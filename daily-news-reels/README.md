@@ -30,6 +30,10 @@ animated Hindi graphics, captions, sound effects and one fixed background music 
   big with a number sticker and headline banner, then moves up while the info card slides in. Pass the same
   hold (default 3.2) as the 6th argument to `mix_audio.py` for the matching SFX. AI pictures carry a
   "सांकेतिक तस्वीर" tag. Images come from the editor (ChatGPT/Gemini, from the prompts in the nightly script).
+- Collage hook: `"intro_style": "collage"` (needs image cards). Flash montage of the card images (0.36 s each,
+  white flash + whoosh), then a 2+3 tile collage with number badges and labels (`"tile"` per card),
+  "5 बड़ी खबरें" slam, "फटाफट अपडेट" badge with a stopwatch; `"tile_highlights"` glows tiles in turn.
+  Mix with `mix_audio.py ... 3.2 collage`. No "60 सेकंड" claim anywhere (Reels run ~70-75 s).
 - `specs/`: one JSON per Reel (card timings, card text, captions, editor name).
 - Name strip shows the editor ("Ashish Rajora | Editor"); the voice can be any reporter.
 - Timing: transcribe the voice with faster-whisper (`small`, `HF_HUB_DISABLE_XET=1`, decode audio with

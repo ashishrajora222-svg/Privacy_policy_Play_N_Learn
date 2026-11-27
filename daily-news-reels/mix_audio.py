@@ -7,7 +7,12 @@ import subprocess, sys, os
 BR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "brand") + "/"
 voice, off, dur, cards, out = sys.argv[1], float(sys.argv[2]), float(sys.argv[3]), sys.argv[4], sys.argv[5]
 cards = [float(x) for x in cards.split(",")]
-sfx = [("whoosh", 0.0, 0.7), ("ding", 0.6, 0.5)]
+if len(sys.argv) > 7 and sys.argv[7] == "collage":  # montage cuts, title slam, stopwatch ticks
+    cut = 0.36; nimg = 5
+    sfx = [("whoosh", k * cut, 0.55) for k in range(nimg)] + [("boom", nimg * cut + 0.35, 0.9), ("ding", nimg * cut + 0.8, 0.5)]
+    sfx += [("tick", nimg * cut + 1.2 + 0.5 * k, 0.35) for k in range(int((cards[0] - nimg * cut - 1.6) / 0.5))]
+else:
+    sfx = [("whoosh", 0.0, 0.7), ("ding", 0.6, 0.5)]
 for c in cards[:-1]:
     sfx += [("whoosh", max(0, c - 0.15), 0.55), ("ding", c + 0.3, 0.35)]
 sfx += [("whoosh", cards[-1] - 0.1, 0.6), ("boom", cards[-1] + 0.1, 0.6)]  # outro

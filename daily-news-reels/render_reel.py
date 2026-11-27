@@ -108,7 +108,7 @@ class Reel:
         self.bg = make_bg()
         self.logo = Image.open(BR + "logo.png").convert("RGBA")
         self.logo_small = self.logo.resize((120, 120), Image.LANCZOS)
-        self.ticker = spec.get("ticker", "  ताज़ा खबर  •  Cockroach Biceps  •  रोज़ की 5 बड़ी खबरें, 60 सेकंड में  •  Follow करें @cockroachbiceps  ")
+        self.ticker = spec.get("ticker", "  ताज़ा खबर  •  Cockroach Biceps  •  रोज़ की 5 बड़ी खबरें, फटाफट  •  Follow करें @cockroachbiceps  ")
         self.tick_font = font(FB, 38)
         self.tick_w = int(text_len(self.ticker, self.tick_font))
         # captions: list of (word, start, end) on reel clock
@@ -204,6 +204,102 @@ class Reel:
             bg = Image.alpha_composite(bg, Image.new("RGBA", (W, H), (20, 0, 0, 150)))
             c["_img"], c["_bg"] = im.convert("RGBA"), bg
         return c["_img"], c["_bg"]
+
+    # ---------- collage hook intro (needs image-led cards) ----------
+    def _cover(self, im, w, h):
+        s = max(w / im.width, h / im.height)
+        r = im.resize((int(im.width * s) + 1, int(im.height * s) + 1), Image.LANCZOS)
+        x, y = (r.width - w) // 2, (r.height - h) // 2
+        return r.crop((x, y, x + w, y + h))
+
+    def _collage_assets(self):
+        if hasattr(self, "_col"): return self._col
+        ims = [self._img_assets(c)[0] for c in self.cards]
+        full = [self._cover(im.convert("RGB"), int(W * 1.15), int(H * 1.15)).convert("RGBA") for im in ims]
+        g = 14; m = 22
+        w1 = (W - 2 * m - g) // 2; w2 = (W - 2 * m - 2 * g) // 3
+        rects = [(m, 190, w1, 440), (m + w1 + g, 190, w1, 440),
+                 (m, 190 + 440 + g, w2, 400), (m + w2 + g, 190 + 440 + g, w2, 400), (m + 2 * (w2 + g), 190 + 440 + g, w2, 400)]
+        tiles = []
+        for k, (im, (x, y, w, h)) in enumerate(zip(ims, rects)):
+            tile = Image.new("RGBA", (w, h), WHITE + (255,))
+            tile.alpha_composite(self._cover(im.convert("RGB"), w - 12, h - 12).convert("RGBA"), (6, 6))
+            d = ImageDraw.Draw(tile)
+            # label strip at the bottom
+            lab = self.cards[k].get("tile", self.cards[k].get("banner", ""))
+            f = font(FB, 40 if w > 400 else 34)
+            lw = int(text_len(lab, f)) + 40
+            d.polygon([(6, h - 70), (min(w - 6, lw + 26), h - 70), (min(w - 6, lw + 6), h - 10), (6, h - 10)], fill=YEL + (255,))
+            _draw_runs(d, (24, h - 40), lab, f, DARK + (255,), "lm")
+            # number badge
+            d.ellipse((14, 14, 94, 94), fill=RED + (255,), outline=WHITE + (255,), width=4)
+            _draw_runs(d, (54, 54), str(k + 1), font(LATB, 50), WHITE + (255,), "mm")
+            tiles.append(((x, y, w, h), tile))
+        self._col = (full, tiles)
+        return self._col
+
+    def intro_collage(self, img, t):
+        e = self.intro_end
+        if t > e + 0.1: return
+        full, tiles = self._collage_assets()
+        out = 1 - ease_out(prog(t, e - 0.35, 0.35))
+        cut = self.s.get("montage_cut", 0.36)
+        mont_end = cut * len(full)
+        if t < mont_end:
+            k = int(t / cut); lt = t - k * cut
+            im = full[k]
+            z = 1.12 - 0.12 * ease_out(lt / cut)
+            w, h = int(W * 1.15 * z / 1.12), int(H * 1.15 * z / 1.12)
+            r = im.resize((w, h), Image.BILINEAR)
+            img.alpha_composite(r, ((W - w) // 2, (H - h) // 2))
+            img.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 70)))
+            # big number + "BREAKING" strip
+            draw_text(img, (W // 2, 860), f"0{k + 1}", font(LATB, 300), fill=YEL)
+            box_text(img, W // 2, 1110, "ताज़ा खबर", font(FB, 70), RED, WHITE, pad=(40, 8), radius=8)
+            if lt < 0.07:  # white flash on every cut
+                img.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(220 * (1 - lt / 0.07)))))
+            return
+        lt = t - mont_end
+        # tiles pop in, staggered
+        for k, ((x, y, w, h), tile) in enumerate(tiles):
+            p = ease_back(prog(lt, 0.08 * k, 0.45))
+            if p <= 0.01: continue
+            s = clamp(p, 0, 1.15)
+            hl = self.s.get("tile_highlights", [])
+            glow = k < len(hl) and hl[k][0] <= t < hl[k][1]
+            tw, th = int(w * s * (1.04 if glow else 1.0)), int(h * s * (1.04 if glow else 1.0))
+            r = tile.resize((max(1, tw), max(1, th)), Image.BILINEAR)
+            if out < 0.99: r.putalpha(r.getchannel("A").point(lambda v: int(v * out)))
+            cx, cy = x + w // 2, y + h // 2
+            if glow:
+                gl = Image.new("RGBA", (tw + 24, th + 24), YEL + (int(230 * out),))
+                img.alpha_composite(gl, (cx - tw // 2 - 12, cy - th // 2 - 12))
+            img.alpha_composite(r, (cx - tw // 2, cy - th // 2))
+        # title slam
+        q = prog(lt, 0.35, 0.35)
+        if q > 0:
+            sc = 1.0 + 1.2 * (1 - ease_out(q))
+            f = font(FB, int(150 * sc)); f5 = font(LATB, int(200 * sc))
+            w5, wt = text_len("5", f5), text_len("बड़ी खबरें", f)
+            x0 = W / 2 - (w5 + 30 * sc + wt) / 2
+            draw_text(img, (x0, 1190), "5", f5, fill=YEL, anchor="lm", alpha=out * clamp(q * 2))
+            draw_text(img, (x0 + w5 + 30 * sc, 1190), "बड़ी खबरें", f, anchor="lm", alpha=out * clamp(q * 2))
+        r = ease_out(prog(lt, 0.8, 0.4))
+        if r > 0.01:
+            box_text(img, W // 2 - 50, 1370, self.s.get("intro_badge", "फटाफट अपडेट"), font(FB, 84), YEL, DARK, alpha=out, skew_in=r, pad=(40, 6))
+            # stopwatch
+            cx, cy, R = W // 2 + 290, 1370, 62
+            sw = Image.new("RGBA", (2 * R + 30, 2 * R + 50), (0, 0, 0, 0)); d = ImageDraw.Draw(sw)
+            o = 15
+            d.rectangle((R + o - 12, 0, R + o + 12, 18), fill=WHITE + (int(255 * out),))
+            d.ellipse((o, 20, o + 2 * R, 20 + 2 * R), fill=WHITE + (int(255 * out),), outline=RED + (int(255 * out),), width=8)
+            import math
+            ang = (t * 2.0) % (2 * math.pi) - math.pi / 2
+            hx, hy = o + R + int((R - 16) * math.cos(ang)), 20 + R + int((R - 16) * math.sin(ang))
+            d.line((o + R, 20 + R, hx, hy), fill=RED + (int(255 * out),), width=7)
+            img.alpha_composite(sw, (cx - R - o, cy - R - 20))
+        u = ease_out(prog(lt, 1.1, 0.4))
+        draw_text(img, (W // 2, 1490), self.s["date"] + "  •  Cockroach Biceps", font(FB, 44), fill=(255, 225, 225), alpha=u * out)
 
     def card_img(self, img, t, c):
         start, end = c["start"], c["end"]
@@ -301,7 +397,7 @@ class Reel:
         draw_text(img, (W // 2, 930 + int(50 * (1 - q))), self.s.get("intro_title", "आज की 5 बड़ी खबरें"), font(FB, 104), alpha=q * out)
         r = ease_out(prog(t, 0.85, 0.45))
         if r > 0.01:
-            box_text(img, W // 2, 1090, self.s.get("intro_badge", "60 सेकंड में"), font(FB, 76), YEL, DARK, alpha=out, skew_in=r)
+            box_text(img, W // 2, 1090, self.s.get("intro_badge", "फटाफट अपडेट"), font(FB, 76), YEL, DARK, alpha=out, skew_in=r)
         u = ease_out(prog(t, 1.2, 0.4))
         draw_text(img, (W // 2, 1230), self.s["date"], font(FB, 48), fill=(255, 220, 220), alpha=u * out)
 
@@ -311,7 +407,7 @@ class Reel:
         s = ease_back(prog(t, o + 0.05, 0.6))
         paste_scaled(img, self.logo, W // 2, 600, 0.9 * clamp(s, 0, 1.2))
         q = ease_out(prog(t, o + 0.4, 0.5))
-        draw_text(img, (W // 2, 940 + int(40 * (1 - q))), "रोज़ की खबरें, 60 सेकंड में", font(FB, 70), alpha=q)
+        draw_text(img, (W // 2, 940 + int(40 * (1 - q))), "रोज़ की खबरें, फटाफट", font(FB, 70), alpha=q)
         r = ease_out(prog(t, o + 0.7, 0.4))
         if r > 0.01:
             box_text(img, W // 2, 1090, "Follow करें", font(FB, 80), YEL, DARK, skew_in=r)
@@ -326,7 +422,7 @@ class Reel:
         sx = int((t * 120) % (W + 600)) - 300
         ImageDraw.Draw(sweep).polygon([(sx, 0), (sx + 160, 0), (sx - 240, H), (sx - 400, H)], fill=(255, 255, 255, 12))
         img.alpha_composite(sweep)
-        self.intro(img, t)
+        (self.intro_collage if self.s.get("intro_style") == "collage" else self.intro)(img, t)
         for c in self.cards:
             (self.card_img if c.get("image") else self.card)(img, t, c)
         self.chrome(img, t)
