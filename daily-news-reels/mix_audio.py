@@ -1,5 +1,6 @@
 """Mix voice + ducked music + SFX for a reel.
 Usage: python3 mix_audio.py voice_file voice_offset duration card_starts_csv out.m4a
+[info_hold]: for image-led cards, seconds after each card start when the info card slides in.
 voice_offset: seconds cut from the start of the voice file (reel t=0 is voice t=offset).
 """
 import subprocess, sys, os
@@ -10,6 +11,10 @@ sfx = [("whoosh", 0.0, 0.7), ("ding", 0.6, 0.5)]
 for c in cards[:-1]:
     sfx += [("whoosh", max(0, c - 0.15), 0.55), ("ding", c + 0.3, 0.35)]
 sfx += [("whoosh", cards[-1] - 0.1, 0.6), ("boom", cards[-1] + 0.1, 0.6)]  # outro
+if len(sys.argv) > 6:  # image-led cards: soft whoosh + tick when the info card slides in
+    hold = float(sys.argv[6])
+    for c in cards[:-1]:
+        sfx += [("whoosh", c + hold - 0.05, 0.3), ("tick", c + hold + 0.35, 0.5)]
 args = ["ffmpeg", "-v", "error", "-y", "-ss", str(off), "-i", voice, "-stream_loop", "-1", "-i", BR + "music.mp3"]
 for n, _, _ in sfx: args += ["-i", BR + n + ".wav"]
 fc = [

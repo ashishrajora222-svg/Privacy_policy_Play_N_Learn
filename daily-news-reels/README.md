@@ -26,6 +26,10 @@ animated Hindi graphics, captions, sound effects and one fixed background music 
 - `clean_voice.py`: ducks breaths/mouth noise (-28 dB outside speech), cuts pauses over 0.4 s down to
   0.28 s and speeds up with atempo (default for quick news: 1.16). Prints where given times land after cleaning.
   `python3 clean_voice.py voice.mp3 clean.wav 1.16 "t1,t2,..."`
+- Image-led cards: give a card `"image": "path.png"` (+ optional `"banner"`, `"image_hold"`). The picture shows
+  big with a number sticker and headline banner, then moves up while the info card slides in. Pass the same
+  hold (default 3.2) as the 6th argument to `mix_audio.py` for the matching SFX. AI pictures carry a
+  "सांकेतिक तस्वीर" tag. Images come from the editor (ChatGPT/Gemini, from the prompts in the nightly script).
 - `specs/`: one JSON per Reel (card timings, card text, captions, editor name).
 - Name strip shows the editor ("Ashish Rajora | Editor"); the voice can be any reporter.
 - Timing: transcribe the voice with faster-whisper (`small`, `HF_HUB_DISABLE_XET=1`, decode audio with

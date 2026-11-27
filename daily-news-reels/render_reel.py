@@ -191,6 +191,94 @@ class Reel:
             q = ease_out(prog(lt, 1.8, 0.5))
             draw_text(img, (cx, y + 30), c["sub"], font(FB, 52), fill=(255, 235, 235), alpha=a * q)
 
+    # ---------- image-led card (news picture first, info card after) ----------
+    def _img_assets(self, c):
+        if "_img" not in c:
+            p = c["image"] if os.path.isabs(c["image"]) else os.path.join(self.s.get("_dir", "."), c["image"])
+            im = Image.open(p).convert("RGB")
+            # blurred, darkened full-screen backdrop
+            s = max(W / im.width, H / im.height)
+            bg = im.resize((int(im.width * s) + 1, int(im.height * s) + 1), Image.LANCZOS)
+            bg = bg.crop(((bg.width - W) // 2, (bg.height - H) // 2, (bg.width - W) // 2 + W, (bg.height - H) // 2 + H))
+            bg = bg.filter(ImageFilter.GaussianBlur(40)).convert("RGBA")
+            bg = Image.alpha_composite(bg, Image.new("RGBA", (W, H), (20, 0, 0, 150)))
+            c["_img"], c["_bg"] = im.convert("RGBA"), bg
+        return c["_img"], c["_bg"]
+
+    def card_img(self, img, t, c):
+        start, end = c["start"], c["end"]
+        if t < start - 0.3 or t > end: return
+        im, bgim = self._img_assets(c)
+        fin = ease_out(prog(t, start - 0.3, 0.4))          # backdrop fade in
+        out = ease_out(prog(t, end - 0.35, 0.35))
+        a = fin * (1 - out)
+        if a <= 0.01: return
+        lt = t - start
+        hold = c.get("image_hold", 3.2)
+        sh = ease_out(prog(lt, hold, 0.6))                  # 0 = big picture, 1 = picture up + info card
+        # backdrop
+        b = bgim if a >= 0.99 else bgim.copy()
+        if a < 0.99: b.putalpha(b.getchannel("A").point(lambda v: int(v * a)))
+        img.alpha_composite(b)
+        # picture with slow zoom (Ken Burns), framed
+        zoom = 1.0 + 0.06 * clamp(lt / max(1, end - start))
+        hA, hB = 1000, 640
+        hh = int((hA + (hB - hA) * sh) * zoom)
+        ww = int(im.width * hh / im.height)
+        cy = int(820 + (590 - 820) * sh)
+        dx = -int(W * out)
+        pop = ease_back(prog(lt, -0.2, 0.5))
+        hh2, ww2 = int(hh * (0.9 + 0.1 * clamp(pop, 0, 1.1))), int(ww * (0.9 + 0.1 * clamp(pop, 0, 1.1)))
+        pic = im.resize((max(1, ww2), max(1, hh2)), Image.BILINEAR)
+        frame = Image.new("RGBA", (ww2 + 16, hh2 + 16), (255, 255, 255, int(235 * a)))
+        if a < 0.99: pic.putalpha(int(255 * a))
+        frame.alpha_composite(pic, (8, 8))
+        x0, y0 = W // 2 - frame.width // 2 + dx, cy - frame.height // 2
+        sha = Image.new("RGBA", (frame.width + 40, frame.height + 40), (0, 0, 0, 0))
+        ImageDraw.Draw(sha).rectangle((20, 26, frame.width + 20, frame.height + 26), fill=(0, 0, 0, int(120 * a)))
+        img.alpha_composite(sha.filter(ImageFilter.GaussianBlur(12)), (x0 - 20, y0 - 20))
+        img.alpha_composite(frame, (x0, y0))
+        # "सांकेतिक तस्वीर" tag, bottom-right of picture
+        draw_text(img, (x0 + frame.width - 14, y0 + frame.height - 30), "सांकेतिक तस्वीर", font(FB, 28),
+                  fill=WHITE, anchor="rm", alpha=a * 0.9)
+        # number sticker + headline banner over the picture's top edge
+        st = ease_back(prog(lt, 0.15, 0.45))
+        if st > 0.01:
+            by = y0 + 10
+            head = c.get("banner", " ".join(c["headline"]))
+            fh = font(FB, 58)
+            hw = int(text_len(head, fh)) + 60
+            bx = max(40, W // 2 - (hw + 120) // 2) + dx
+            ban = Image.new("RGBA", (hw, 96), (0, 0, 0, 0))
+            ImageDraw.Draw(ban).polygon([(0, 0), (hw, 0), (hw - 22, 96), (0, 96)], fill=YEL + (int(255 * a),))
+            sw = int(hw * clamp(st))
+            if sw > 2: img.alpha_composite(ban.crop((0, 0, sw, 96)), (bx + 110, by))
+            if st > 0.95:
+                draw_text(img, (bx + 140, by + 48), head, fh, fill=DARK, anchor="lm", alpha=a, shadow=False)
+            r = int(62 * clamp(st, 0, 1.15))
+            circ = Image.new("RGBA", (2 * r + 8, 2 * r + 8), (0, 0, 0, 0))
+            ImageDraw.Draw(circ).ellipse((4, 4, 2 * r + 4, 2 * r + 4), fill=RED + (int(255 * a),), outline=WHITE + (int(255 * a),), width=5)
+            img.alpha_composite(circ, (bx + 70 - r, by + 48 - r))
+            if st > 0.6:
+                draw_text(img, (bx + 70, by + 48), c["num"], font(LATB, 64), fill=WHITE, alpha=a, shadow=False)
+        # info card below the picture
+        if sh > 0.01:
+            q0 = 1.0 - sh
+            yb = 1010 + int(120 * q0)
+            box_text(img, W // 2 + dx, yb - 50, c["place"], font(FB, 40), WHITE, RED, alpha=a * sh, pad=(26, 6), radius=26)
+            stats = c.get("stats", [])
+            xs = [W // 2] if len(stats) == 1 else [W // 4 + 20, 3 * W // 4 - 20]
+            for k, (stt, sx) in enumerate(zip(stats, xs)):
+                q = ease_out(prog(lt, hold + 0.3 + 0.3 * k, 0.9))
+                if q <= 0.01: continue
+                txt = stt["fmt"].format(stt["value"] * q) if "value" in stt else stt["text"]
+                f = font(LATB if stt.get("latin", True) else FB, min(stt.get("size", 110), 100 if len(stats) > 1 else 120))
+                box_text(img, sx + dx, yb + 90, txt, f, YEL, DARK, alpha=a * clamp(q * 3), pad=(36, 6), radius=20)
+                draw_text(img, (sx + dx, yb + 190), stt.get("label", ""), font(FB, 40), fill=(255, 235, 235), alpha=a * q)
+            if c.get("sub"):
+                q = ease_out(prog(lt, hold + 0.9, 0.5))
+                draw_text(img, (W // 2 + dx, yb + 280), c["sub"], font(FB, 50), fill=WHITE, alpha=a * q)
+
     def lower_third(self, img, t, start, end):
         if t < start or t > end: return
         p = ease_out(prog(t, start, 0.5)) * (1 - ease_out(prog(t, end - 0.4, 0.4)))
@@ -239,7 +327,8 @@ class Reel:
         ImageDraw.Draw(sweep).polygon([(sx, 0), (sx + 160, 0), (sx - 240, H), (sx - 400, H)], fill=(255, 255, 255, 12))
         img.alpha_composite(sweep)
         self.intro(img, t)
-        for c in self.cards: self.card(img, t, c)
+        for c in self.cards:
+            (self.card_img if c.get("image") else self.card)(img, t, c)
         self.chrome(img, t)
         self.caption(img, t)
         for lt in self.s.get("lower_thirds", []): self.lower_third(img, t, lt[0], lt[1])
@@ -258,6 +347,7 @@ def render(spec, out):
 
 if __name__ == "__main__":
     spec = json.load(open(sys.argv[1]))
+    spec["_dir"] = os.path.dirname(os.path.abspath(sys.argv[1]))
     if len(sys.argv) > 3 and sys.argv[3] == "--preview":
         r = Reel(spec)
         ts = [float(x) for x in sys.argv[4].split(",")]
