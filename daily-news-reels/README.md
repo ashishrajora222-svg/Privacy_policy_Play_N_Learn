@@ -23,6 +23,9 @@ animated Hindi graphics, captions, sound effects and one fixed background music 
   `python3 render_reel.py specs/<spec>.json video.mp4` (add `--preview 4,14,32` for a frame strip).
 - `mix_audio.py`: voice (cleaned, loudness -16 LUFS) + music ducked under the voice + SFX at card changes.
   `python3 mix_audio.py voice.mp3 <offset> <duration> <card starts csv incl. outro> audio.m4a`
+- `clean_voice.py`: ducks breaths/mouth noise (-28 dB outside speech), cuts pauses over 0.4 s down to
+  0.28 s and speeds up with atempo (default for quick news: 1.16). Prints where given times land after cleaning.
+  `python3 clean_voice.py voice.mp3 clean.wav 1.16 "t1,t2,..."`
 - `specs/`: one JSON per Reel (card timings, card text, captions, editor name).
 - Name strip shows the editor ("Ashish Rajora | Editor"); the voice can be any reporter.
 - Timing: transcribe the voice with faster-whisper (`small`, `HF_HUB_DISABLE_XET=1`, decode audio with
