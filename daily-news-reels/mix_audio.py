@@ -1,0 +1,28 @@
+"""Mix voice + ducked music + SFX for a reel.
+Usage: python3 mix_audio.py voice_file voice_offset duration card_starts_csv out.m4a
+voice_offset: seconds cut from the start of the voice file (reel t=0 is voice t=offset).
+"""
+import subprocess, sys, os
+BR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "brand") + "/"
+voice, off, dur, cards, out = sys.argv[1], float(sys.argv[2]), float(sys.argv[3]), sys.argv[4], sys.argv[5]
+cards = [float(x) for x in cards.split(",")]
+sfx = [("whoosh", 0.0, 0.7), ("ding", 0.6, 0.5)]
+for c in cards[:-1]:
+    sfx += [("whoosh", max(0, c - 0.15), 0.55), ("ding", c + 0.3, 0.35)]
+sfx += [("whoosh", cards[-1] - 0.1, 0.6), ("boom", cards[-1] + 0.1, 0.6)]  # outro
+args = ["ffmpeg", "-v", "error", "-y", "-ss", str(off), "-i", voice, "-stream_loop", "-1", "-i", BR + "music.mp3"]
+for n, _, _ in sfx: args += ["-i", BR + n + ".wav"]
+fc = [
+  # voice: clean low rumble, gentle compression, loudness
+  f"[0:a]asetpts=PTS-STARTPTS,highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=10:release=200,loudnorm=I=-16:TP=-1.5:LRA=9,aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:{dur}[v]",
+  f"[1:a]atrim=0:{dur},asetpts=PTS-STARTPTS,volume=0.5,afade=t=in:d=0.3,afade=t=out:st={dur-1.5}:d=1.5[mus]",
+  "[v]asplit=2[v1][vk]",
+  "[mus][vk]sidechaincompress=threshold=0.02:ratio=12:attack=20:release=400:makeup=1[md]",
+]
+labs = ["[v1]", "[md]"]
+for i, (n, t, vol) in enumerate(sfx):
+    ms = int(t * 1000)
+    fc.append(f"[{i+2}:a]volume={vol},adelay={ms}|{ms}[s{i}]"); labs.append(f"[s{i}]")
+fc.append("".join(labs) + f"amix=inputs={len(labs)}:normalize=0:duration=first,alimiter=limit=0.95[a]")
+args += ["-filter_complex", ";".join(fc), "-map", "[a]", "-t", str(dur), "-c:a", "aac", "-b:a", "192k", out]
+subprocess.run(args, check=True); print("audio", out)

@@ -19,8 +19,14 @@ animated Hindi graphics, captions, sound effects and one fixed background music 
 - Nothing is published without the host's approval.
 
 ## Files
-- `render_reel.py`: frame-by-frame renderer (PIL with raqm for Devanagari, piped to ffmpeg).
-  Currently the 15 s look sample; it gets extended to take a script + voice file per Reel.
+- `render_reel.py`: spec-driven frame renderer (PIL with raqm for Devanagari, piped to ffmpeg).
+  `python3 render_reel.py specs/<spec>.json video.mp4` (add `--preview 4,14,32` for a frame strip).
+- `mix_audio.py`: voice (cleaned, loudness -16 LUFS) + music ducked under the voice + SFX at card changes.
+  `python3 mix_audio.py voice.mp3 <offset> <duration> <card starts csv incl. outro> audio.m4a`
+- `specs/`: one JSON per Reel (card timings, card text, captions, editor name).
+- Name strip shows the editor ("Ashish Rajora | Editor"); the voice can be any reporter.
+- Timing: transcribe the voice with faster-whisper (`small`, `HF_HUB_DISABLE_XET=1`, decode audio with
+  ffmpeg to 16 kHz first) and use the word times plus pauses to set each card's start.
 - `brand/logo.png`: round channel logo with transparency.
 - `brand/music.mp3`: channel news music bed (68 s, generated once with vidIQ, royalty-free).
 - `brand/*.wav`: synthesized sound effects (whoosh, ding, tick, boom).
@@ -29,8 +35,3 @@ animated Hindi graphics, captions, sound effects and one fixed background music 
 - `ffmpeg`, Python 3 with Pillow built with raqm.
 - Fonts: `apt-get install -y fonts-noto-core` (Noto Sans Devanagari + Noto Sans).
 
-## Render the sample
-```
-cd daily-news-reels
-python3 render_reel.py video_only.mp4
-```
