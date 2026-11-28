@@ -37,6 +37,8 @@ animated Hindi graphics, captions, sound effects and one fixed background music 
   Mix with `mix_audio.py ... 3.2 collage`. No "60 सेकंड" claim anywhere (Reels run ~70-75 s).
 - Segment Reels: collage works with 4 or 5 cards (2x2 or 2+3). Set `"segment"` (montage strip, e.g. "UP Politics"),
   `"top_title"`, `"collage_title"` (default "बड़ी खबरें"; the count comes from the number of cards) and `"ticker"`.
+- `"image_tag"` sets the picture tag (use "सांकेतिक तस्वीर (AI)" for AI pictures). For a 4-image collage run the
+  mixer with `NIMG=4`. Cut any countdown ("3, 2, 1") at the start with the voice offset.
 - `specs/`: one JSON per Reel (card timings, card text, captions, editor name).
 - Name strip shows the editor ("Ashish Rajora | Editor"); the voice can be any reporter.
 - Timing: transcribe the voice with faster-whisper (`small`, `HF_HUB_DISABLE_XET=1`, decode audio with
