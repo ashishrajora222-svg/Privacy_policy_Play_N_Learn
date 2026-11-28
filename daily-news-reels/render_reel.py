@@ -218,8 +218,12 @@ class Reel:
         full = [self._cover(im.convert("RGB"), int(W * 1.15), int(H * 1.15)).convert("RGBA") for im in ims]
         g = 14; m = 22
         w1 = (W - 2 * m - g) // 2; w2 = (W - 2 * m - 2 * g) // 3
-        rects = [(m, 190, w1, 440), (m + w1 + g, 190, w1, 440),
-                 (m, 190 + 440 + g, w2, 400), (m + w2 + g, 190 + 440 + g, w2, 400), (m + 2 * (w2 + g), 190 + 440 + g, w2, 400)]
+        if len(ims) == 4:  # 2 x 2
+            rects = [(m, 190, w1, 420), (m + w1 + g, 190, w1, 420),
+                     (m, 190 + 420 + g, w1, 420), (m + w1 + g, 190 + 420 + g, w1, 420)]
+        else:              # 2 on top, 3 below
+            rects = [(m, 190, w1, 440), (m + w1 + g, 190, w1, 440),
+                     (m, 190 + 440 + g, w2, 400), (m + w2 + g, 190 + 440 + g, w2, 400), (m + 2 * (w2 + g), 190 + 440 + g, w2, 400)]
         tiles = []
         for k, (im, (x, y, w, h)) in enumerate(zip(ims, rects)):
             tile = Image.new("RGBA", (w, h), WHITE + (255,))
@@ -255,7 +259,7 @@ class Reel:
             img.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 70)))
             # big number + "BREAKING" strip
             draw_text(img, (W // 2, 860), f"0{k + 1}", font(LATB, 300), fill=YEL)
-            box_text(img, W // 2, 1110, "ताज़ा खबर", font(FB, 70), RED, WHITE, pad=(40, 8), radius=8)
+            box_text(img, W // 2, 1110, self.s.get("segment", "ताज़ा खबर"), font(FB, 70), RED, WHITE, pad=(40, 8), radius=8)
             if lt < 0.07:  # white flash on every cut
                 img.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(220 * (1 - lt / 0.07)))))
             return
@@ -280,10 +284,11 @@ class Reel:
         if q > 0:
             sc = 1.0 + 1.2 * (1 - ease_out(q))
             f = font(FB, int(150 * sc)); f5 = font(LATB, int(200 * sc))
-            w5, wt = text_len("5", f5), text_len("बड़ी खबरें", f)
+            nn = str(len(self.cards)); ct = self.s.get("collage_title", "बड़ी खबरें")
+            w5, wt = text_len(nn, f5), text_len(ct, f)
             x0 = W / 2 - (w5 + 30 * sc + wt) / 2
-            draw_text(img, (x0, 1190), "5", f5, fill=YEL, anchor="lm", alpha=out * clamp(q * 2))
-            draw_text(img, (x0 + w5 + 30 * sc, 1190), "बड़ी खबरें", f, anchor="lm", alpha=out * clamp(q * 2))
+            draw_text(img, (x0, 1190), nn, f5, fill=YEL, anchor="lm", alpha=out * clamp(q * 2))
+            draw_text(img, (x0 + w5 + 30 * sc, 1190), ct, f, anchor="lm", alpha=out * clamp(q * 2))
         r = ease_out(prog(lt, 0.8, 0.4))
         if r > 0.01:
             box_text(img, W // 2 - 50, 1370, self.s.get("intro_badge", "फटाफट अपडेट"), font(FB, 84), YEL, DARK, alpha=out, skew_in=r, pad=(40, 6))

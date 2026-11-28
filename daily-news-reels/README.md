@@ -4,8 +4,9 @@ Faceless daily news Reels (1080x1920, ~60 s): the host's recorded voice, the cha
 animated Hindi graphics, captions, sound effects and one fixed background music track.
 
 ## Daily flow
-1. **~10:50 PM IST, News Hunter:** top 10 India + World stories from the last 24 hours, each fact
-   checked against 2 reliable sources.
+1. **~1:50 PM IST, News Hunter:** 3 segment Reels a day, 4-5 stories each, from the last 24 hours, each fact
+   checked against 2 reliable sources. Reel 1 UP Politics, Reel 2 Business & Share Market (daily);
+   Reel 3: Mon/Thu Duniya aur India, Tue/Fri India Politics, Wed/Sat Aapke Kaam Ki Khabar, Sun Sports & Entertainment.
 2. **Script Writer:** 3 reporter-style Hindi scripts (facts only, no opinion), ~130-145 words each.
    - Reel 1: "आज की 5 बड़ी खबरें, 60 सेकंड में"
    - Reels 2 and 3: the day's 1-2 biggest stories
@@ -34,6 +35,8 @@ animated Hindi graphics, captions, sound effects and one fixed background music 
   white flash + whoosh), then a 2+3 tile collage with number badges and labels (`"tile"` per card),
   "5 बड़ी खबरें" slam, "फटाफट अपडेट" badge with a stopwatch; `"tile_highlights"` glows tiles in turn.
   Mix with `mix_audio.py ... 3.2 collage`. No "60 सेकंड" claim anywhere (Reels run ~70-75 s).
+- Segment Reels: collage works with 4 or 5 cards (2x2 or 2+3). Set `"segment"` (montage strip, e.g. "UP Politics"),
+  `"top_title"`, `"collage_title"` (default "बड़ी खबरें"; the count comes from the number of cards) and `"ticker"`.
 - `specs/`: one JSON per Reel (card timings, card text, captions, editor name).
 - Name strip shows the editor ("Ashish Rajora | Editor"); the voice can be any reporter.
 - Timing: transcribe the voice with faster-whisper (`small`, `HF_HUB_DISABLE_XET=1`, decode audio with
