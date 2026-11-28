@@ -73,15 +73,50 @@ def words_reveal(img, t, start, text, y, size=84, per=0.28, color=WHITE, font_pa
 
 def frame(t):
     img = bgbase.copy()
-    # 1 HOOK: megaphone, slow push, words reveal
+    # 1 HOOK (0 - 4 s): flash montage of the 4 issues with stamped words, riser, then BASS DROP on the megaphone
     if t < T['mehngai']:
-        lt = t
-        kenburns(img, 'megaphone', lt, T['mehngai'], dark=120, zoom=0.10, gray=0.35)
-        img.alpha_composite(SHADE)
-        a = ease_out(prog(t, 0.1, 0.5))
-        draw_text(img, (W // 2, 1180), 'क्या आपकी आवाज़', font(FB, 104), alpha=a)
-        b = ease_out(prog(t, 1.4, 0.5))
-        box_text(img, W // 2, 1330, 'कोई सुन रहा है?', font(FB, 104), YEL, DARK, alpha=b, pad=(40, 6), radius=10)
+        CUT = 0.45; MONT = 4 * CUT; DROP = 2.3
+        if t < MONT:
+            k = int(t / CUT); lt = t - k * CUT
+            name, word = [('kitchen', 'महंगाई'), ('smog', 'ज़हरीली हवा'), ('pond', 'सूखा'), ('plastic', 'Plastic')][k]
+            z = 1.18 - 0.14 * ease_out(lt / CUT)
+            base = cover(name, int(W * 1.2), int(H * 1.2))
+            r = base.resize((int(W * z), int(H * z)), Image.BILINEAR)
+            sx = int(18 * math.sin(lt * 90) * math.exp(-lt * 12)); sy = int(14 * math.cos(lt * 80) * math.exp(-lt * 12))
+            img.alpha_composite(r, ((W - r.width) // 2 + sx, (H - r.height) // 2 + sy))
+            img.alpha_composite(Image.new('RGBA', (W, H), (40, 0, 0, 90)))
+            st = ease_back(prog(lt, 0.02, 0.18))
+            box_text(img, W // 2 + sx, 1450 + sy, word, font(FB if word != 'Plastic' else LATB, max(12, int(110 * clamp(st, 0, 1.15)))), RED, WHITE, pad=(40, 6), radius=6)
+            if lt < 0.07:
+                img.alpha_composite(Image.new('RGBA', (W, H), (255, 255, 255, int(230 * (1 - lt / 0.07)))))
+        else:
+            lt = t - MONT
+            # megaphone punch-in with shake after the drop
+            shake = 26 * math.exp(-max(0, t - DROP) * 5) if t >= DROP else 4 * math.sin(t * 50)
+            z = 1.35 - 0.30 * ease_out(prog(t, MONT, 0.6))
+            base = cover('megaphone', int(W * 1.4), int(H * 1.4))
+            r = base.resize((int(W * z), int(H * z)), Image.BILINEAR)
+            sx, sy = int(shake * math.sin(t * 70)), int(shake * math.cos(t * 60))
+            img.alpha_composite(r, ((W - r.width) // 2 + sx, (H - r.height) // 2 + sy))
+            img.alpha_composite(Image.new('RGBA', (W, H), (0, 0, 0, 80)))
+            img.alpha_composite(SHADE)
+            if DROP <= t < DROP + 0.08:
+                img.alpha_composite(Image.new('RGBA', (W, H), (255, 255, 255, 220)))
+            # glitch slices right after the drop
+            if DROP + 0.05 <= t < DROP + 0.3 and int(t * 30) % 2 == 0:
+                for gy in (380, 760, 1210):
+                    sl = img.crop((0, gy, W, gy + 60)); img.alpha_composite(sl, (int(30 * math.sin(t * 99 + gy)), gy))
+        # kinetic words on top of everything: "क्या" "आपकी" "आवाज़", then the slam
+        words = [('क्या', 0.55), ('आपकी', 1.25), ('आवाज़', 1.85)]
+        x = W // 2; y = 1150
+        shown = [w for w, ts in words if t >= ts]
+        if shown and t < T['mehngai']:
+            line = ' '.join(shown); ts_last = [ts for w, ts in words if w == shown[-1]][0]
+            s = 1.0 + 0.5 * (1 - ease_out(prog(t, ts_last, 0.15)))
+            draw_text(img, (x, y), line, font(FB, int(112 * s)))
+        if t >= 2.3:
+            s = 1.0 + 1.0 * (1 - ease_out(prog(t, 2.3, 0.22)))
+            box_text(img, W // 2, 1310, 'कोई सुन रहा है?', font(FB, int(112 * s)), YEL, DARK, pad=(44, 8), radius=10)
     # 2 ISSUES montage
     issues = [('mehngai', 'hawa', 'kitchen', 'महंगाई से परेशान रसोई'),
               ('hawa', 'talab', 'smog', 'ज़हरीली होती हवा'),
