@@ -41,6 +41,9 @@ animated Hindi graphics, captions, sound effects and one fixed background music 
   mixer with `NIMG=4`. Cut any countdown ("3, 2, 1") at the start with the voice offset.
 - `library/`: backup copy of reusable b-roll images (same folder names as the editor's Drive asset library).
   Check here and in the Drive library before asking for new images.
+- Voice quality (always): `voice_qc.py` report on the raw voice, then `clean_voice.py` (breaths over 0.2 s
+  ducked by 20 dB, never cut), then the polish chain in `mix_audio.py` (de-clip, denoise, EQ, de-esser,
+  compressor, -16 LUFS), then `voice_qc.py` again; confirm with whisper that no words were lost.
 - `specs/`: one JSON per Reel (card timings, card text, captions, editor name).
 - Name strip shows the editor ("Ashish Rajora | Editor"); the voice can be any reporter.
 - Timing: transcribe the voice with faster-whisper (`small`, `HF_HUB_DISABLE_XET=1`, decode audio with

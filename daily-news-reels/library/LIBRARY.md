@@ -13,7 +13,8 @@ All pictures are AI illustrations ("सांकेतिक तस्वीर 
 | `12-Environment/env_planting-tree_01.jpg` | many hands planting a sapling, golden light | environment hope, plantation drives, solutions |
 | `12-Environment/env_dry-pond_01.jpg` | cracked dry pond, stone ghat, clay pot, lone tree | drought, water crisis, heat |
 | `12-Environment/env_smog-city_01.jpg` | smog-covered city road, people in masks | air pollution, AQI, winter smog |
+| `12-Environment/env_plastic-river_01.jpg` | river ghat choked with plastic bottles and bags, heron, temple | plastic pollution, river cleaning, Ganga/Yamuna |
 | `13-Aam-Aadmi-Samaj/samaj_chaupal-banyan_01.jpg` | village chaupal under a banyan tree, people on charpais | community, village issues, samvaad |
 | `13-Aam-Aadmi-Samaj/samaj_megaphone-awaaz_01.jpg` | young man with megaphone speaking to a crowd (fictional AI person) | public voice, protest, social cause (not tied to any party) |
 
-Still wanted: `aam-aadmi_kitchen-mehngai_01.jpg`, `env_plastic-river_01.jpg`.
+Still wanted: `aam-aadmi_kitchen-mehngai_01.jpg`.

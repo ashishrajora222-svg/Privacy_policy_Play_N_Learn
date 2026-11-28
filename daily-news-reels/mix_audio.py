@@ -1,4 +1,6 @@
 """Mix voice + ducked music + SFX for a reel.
+Voice polish chain: de-clip, low cut, FFT denoise, -2.5 dB mud cut at 250 Hz, +2.5 dB presence at 3.2 kHz,
+de-esser, compressor, loudness -16 LUFS. Run voice_qc.py on the raw voice first and report it.
 Usage: python3 mix_audio.py voice_file voice_offset duration card_starts_csv out.m4a
 [info_hold]: for image-led cards, seconds after each card start when the info card slides in.
 voice_offset: seconds cut from the start of the voice file (reel t=0 is voice t=offset).
@@ -24,7 +26,7 @@ args = ["ffmpeg", "-v", "error", "-y", "-ss", str(off), "-i", voice, "-stream_lo
 for n, _, _ in sfx: args += ["-i", BR + n + ".wav"]
 fc = [
   # voice: clean low rumble, gentle compression, loudness
-  f"[0:a]asetpts=PTS-STARTPTS,highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=10:release=200,loudnorm=I=-16:TP=-1.5:LRA=9,aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:{dur}[v]",
+  f"[0:a]asetpts=PTS-STARTPTS,adeclip,highpass=f=80,afftdn=nf=-30,equalizer=f=250:t=q:w=1.2:g=-2.5,equalizer=f=3200:t=q:w=1:g=2.5,deesser=i=0.4,acompressor=threshold=-20dB:ratio=3:attack=10:release=200,loudnorm=I=-16:TP=-1.5:LRA=9,aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:{dur}[v]",
   f"[1:a]atrim=0:{dur},asetpts=PTS-STARTPTS,volume=0.5,afade=t=in:d=0.3,afade=t=out:st={dur-1.5}:d=1.5[mus]",
   "[v]asplit=2[v1][vk]",
   "[mus][vk]sidechaincompress=threshold=0.02:ratio=12:attack=20:release=400:makeup=1[md]",
