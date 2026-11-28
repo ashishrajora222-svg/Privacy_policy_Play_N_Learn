@@ -326,6 +326,8 @@ class Reel:
         hA, hB = 1000, 640
         hh = int((hA + (hB - hA) * sh) * zoom)
         ww = int(im.width * hh / im.height)
+        if ww > 1000:  # landscape pictures: fit the width instead
+            hh = int(hh * 1000 / ww); ww = 1000
         cy = int(820 + (590 - 820) * sh)
         dx = -int(W * out)
         pop = ease_back(prog(lt, -0.2, 0.5))
