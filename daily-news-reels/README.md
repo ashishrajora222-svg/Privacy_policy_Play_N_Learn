@@ -39,6 +39,8 @@ animated Hindi graphics, captions, sound effects and one fixed background music 
   `"top_title"`, `"collage_title"` (default "बड़ी खबरें"; the count comes from the number of cards) and `"ticker"`.
 - `"image_tag"` sets the picture tag (use "सांकेतिक तस्वीर (AI)" for AI pictures). For a 4-image collage run the
   mixer with `NIMG=4`. Cut any countdown ("3, 2, 1") at the start with the voice offset.
+- `library/`: backup copy of reusable b-roll images (same folder names as the editor's Drive asset library).
+  Check here and in the Drive library before asking for new images.
 - `specs/`: one JSON per Reel (card timings, card text, captions, editor name).
 - Name strip shows the editor ("Ashish Rajora | Editor"); the voice can be any reporter.
 - Timing: transcribe the voice with faster-whisper (`small`, `HF_HUB_DISABLE_XET=1`, decode audio with
