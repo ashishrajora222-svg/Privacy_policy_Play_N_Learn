@@ -222,6 +222,10 @@ class Reel:
         if len(ims) == 4:  # 2 x 2
             rects = [(m, 190, w1, 420), (m + w1 + g, 190, w1, 420),
                      (m, 190 + 420 + g, w1, 420), (m + w1 + g, 190 + 420 + g, w1, 420)]
+        elif len(ims) >= 6:  # 3 on top, 3 or 4 below (6-7 stories)
+            nb = len(ims) - 3; w4 = (W - 2 * m - (nb - 1) * g) // nb
+            rects = [(m + i * (w2 + g), 190, w2, 430) for i in range(3)] + \
+                    [(m + i * (w4 + g), 190 + 430 + g, w4, 410) for i in range(nb)]
         else:              # 2 on top, 3 below
             rects = [(m, 190, w1, 440), (m + w1 + g, 190, w1, 440),
                      (m, 190 + 440 + g, w2, 400), (m + w2 + g, 190 + 440 + g, w2, 400), (m + 2 * (w2 + g), 190 + 440 + g, w2, 400)]
@@ -232,7 +236,7 @@ class Reel:
             d = ImageDraw.Draw(tile)
             # label strip at the bottom
             lab = self.cards[k].get("tile", self.cards[k].get("banner", ""))
-            f = font(FB, 40 if w > 400 else 34)
+            f = font(FB, 40 if w > 400 else (34 if w > 300 else 28))
             lw = int(text_len(lab, f)) + 40
             d.polygon([(6, h - 70), (min(w - 6, lw + 26), h - 70), (min(w - 6, lw + 6), h - 10), (6, h - 10)], fill=YEL + (255,))
             _draw_runs(d, (24, h - 40), lab, f, DARK + (255,), "lm")
