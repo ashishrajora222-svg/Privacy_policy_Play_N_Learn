@@ -144,6 +144,7 @@ class Reel:
         d.rectangle((0, H - 12, int(W * t / self.dur), H), fill=YEL + (255,))
 
     def caption(self, img, t):
+        if self.s.get("hook_words") and t < self.intro_end: return
         i = next((k for k, (w, a, b) in enumerate(self.cap) if a <= t < b), None)
         if i is None: return
         # chunk of up to 3 words within the same caption block
@@ -247,23 +248,54 @@ class Reel:
         if t > e + 0.1: return
         full, tiles = self._collage_assets()
         out = 1 - ease_out(prog(t, e - 0.35, 0.35))
+        import math
         cut = self.s.get("montage_cut", 0.36)
-        mont_end = cut * len(full)
+        rep = self.s.get("montage_repeat", 1)
+        mont_end = cut * len(full) * rep
+        labels = [c.get("tile", c.get("banner", "")) for c in self.cards]
         if t < mont_end:
-            k = int(t / cut); lt = t - k * cut
-            im = full[k]
-            z = 1.12 - 0.12 * ease_out(lt / cut)
+            k = int(t / cut); lt = t - k * cut; ki = k % len(full)
+            im = full[ki]
+            z = 1.16 - 0.16 * ease_out(lt / cut)
             w, h = int(W * 1.15 * z / 1.12), int(H * 1.15 * z / 1.12)
             r = im.resize((w, h), Image.BILINEAR)
-            img.alpha_composite(r, ((W - w) // 2, (H - h) // 2))
-            img.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 70)))
-            # big number + "BREAKING" strip
-            draw_text(img, (W // 2, 860), f"0{k + 1}", font(LATB, 300), fill=YEL)
-            box_text(img, W // 2, 1110, self.s.get("segment", "ताज़ा खबर"), font(FB, 70), RED, WHITE, pad=(40, 8), radius=8)
+            sh = 22 * math.exp(-lt * 14)
+            sx, sy = int(sh * math.sin(lt * 95)), int(sh * math.cos(lt * 80))
+            img.alpha_composite(r, ((W - w) // 2 + sx, (H - h) // 2 + sy))
+            img.alpha_composite(Image.new("RGBA", (W, H), (30, 0, 0, 95)))
+            draw_text(img, (W // 2 + sx, 640 + sy), f"0{ki + 1}", font(LATB, 240), fill=YEL)
+            st = ease_back(prog(lt, 0.02, 0.18))
+            lab = labels[ki] if labels[ki] else self.s.get("segment", "ताज़ा खबर")
+            box_text(img, W // 2 + sx, 860 + sy, lab, font(FB, max(12, int(78 * clamp(st, 0, 1.15)))), RED, WHITE, pad=(36, 6), radius=6)
+            box_text(img, W // 2, 200, self.s.get("segment", "ताज़ा खबर"), font(FB, 54), WHITE, RED, pad=(28, 4), radius=6)
             if lt < 0.07:  # white flash on every cut
                 img.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(220 * (1 - lt / 0.07)))))
+            # kinetic hook question: words slam in on their times, wrapped into lines
+            hw = self.s.get("hook_words", [])
+            shown = [(wd, ts) for wd, ts in hw if t >= ts]
+            if shown:
+                f = font(FB, 92); lines = [[]]; lw = 0
+                for wd, ts in shown:
+                    adv = text_len(wd + " ", f)
+                    if lw + adv > W - 120 and lines[-1]:
+                        lines.append([]); lw = 0
+                    lines[-1].append((wd, ts, adv)); lw += adv
+                lines = lines[-2:]
+                y = 1180
+                for ln in lines:
+                    tot = sum(a for _, _, a in ln); x = (W - tot) / 2
+                    band = Image.new("RGBA", (int(tot + 50), 130), (0, 0, 0, 170))
+                    img.alpha_composite(band, (int(x - 25), y - 65))
+                    for wd, ts, adv in ln:
+                        s = 1.0 + 0.6 * (1 - ease_out(prog(t, ts, 0.14)))
+                        last = (wd, ts) == shown[-1]
+                        draw_text(img, (x + adv / 2 - text_len(" ", f) / 2, y), wd, font(FB, int(92 * s)), fill=YEL if last else WHITE)
+                        x += adv
+                    y += 140
             return
         lt = t - mont_end
+        if lt < 0.09:
+            img.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(230 * (1 - lt / 0.09)))))
         # tiles pop in, staggered
         for k, ((x, y, w, h), tile) in enumerate(tiles):
             p = ease_back(prog(lt, 0.08 * k, 0.45))
@@ -305,6 +337,23 @@ class Reel:
             img.alpha_composite(sw, (cx - R - o, cy - R - 20))
         u = ease_out(prog(lt, 1.1, 0.4))
         draw_text(img, (W // 2, 1490), self.s["date"] + "  •  Cockroach Biceps", font(FB, 44), fill=(255, 225, 225), alpha=u * out)
+        # comment-bait sticker: tilted, bouncing, with a drawn down-arrow (no emoji font needed)
+        cs = self.s.get("comment_sticker", "आपका जवाब comment में")
+        if cs:
+            p = ease_back(prog(lt, 1.3, 0.45))
+            if p > 0.01:
+                bob = 6 * math.sin(lt * 7)
+                f = font(FB, 50); tw = int(text_len(cs, f)) + 130
+                st = Image.new("RGBA", (tw, 110), (0, 0, 0, 0)); d = ImageDraw.Draw(st)
+                d.rounded_rectangle((0, 0, tw - 1, 109), 26, fill=WHITE + (255,), outline=RED + (255,), width=6)
+                _draw_runs(d, (30, 55), cs, f, DARK + (255,), "lm")
+                ax = tw - 62
+                d.polygon([(ax - 22, 40), (ax + 22, 40), (ax, 78)], fill=RED + (255,)); d.rectangle((ax - 8, 18, ax + 8, 42), fill=RED + (255,))
+                st = st.rotate(-4, resample=Image.BICUBIC, expand=True)
+                sc = clamp(p, 0, 1.15)
+                st = st.resize((max(1, int(st.width * sc)), max(1, int(st.height * sc))), Image.BILINEAR)
+                if out < 0.99: st.putalpha(st.getchannel("A").point(lambda v: int(v * out)))
+                img.alpha_composite(st, (W // 2 - st.width // 2, int(1622 + bob - st.height // 2)))
 
     def card_img(self, img, t, c):
         start, end = c["start"], c["end"]
