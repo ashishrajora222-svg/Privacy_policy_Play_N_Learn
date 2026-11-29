@@ -29,6 +29,11 @@ Most pictures are AI illustrations ("सांकेतिक तस्वीर
 | `03-Share-Market-Business/market_bear-red-screen_02_no-numbers.jpg` | BSE building, red bear statue, red falling chart (no numbers) | market fall, Sensex/Nifty down |
 | `03-Share-Market-Business/rupee_dollar-scale_01.jpg` | ₹ and $ on a balance scale over notes | rupee vs dollar |
 | `03-Share-Market-Business/coal_mine-trucks_01.jpg` | open-cast coal mine, dumpers, excavator | coal, mining, Coal India, PSU |
+| `03-Share-Market-Business/market_red-chart-monitor_01.jpg` | AI: close-up of a monitor with a falling red line chart, dark trading room (axis numbers blurred, not real) | market fall, Sensex/Nifty down, volatility |
+| `03-Share-Market-Business/market_trader-panic-red-board_01.jpg` | AI: trader holding his head, red falling board behind, others on phones (fictional people) | market crash, investor loss, panic selling |
+| `03-Share-Market-Business/business_rbi-tower-mumbai-aerial_01_photo.jpg` | RBI tower, Mumbai, aerial at golden hour with the harbour (looks like a real photo) | RBI policy, repo rate, banking; CAUTION: check copyright, prefer an AI version |
+| `03-Share-Market-Business/market_bse-building_01_pressphoto_brand-logo.jpg` | BSE building from below with BSE logo (newspaper-style press photo) | AVOID: press photo + logo; reference only |
+| `03-Share-Market-Business/market_nifty-crash-traders_01_wrong-numbers.jpg` | AI: three people holding heads before a "NIFTY 50" crash screen with BSE building | AVOID as is: fake index numbers baked in (-88.23, -34.08% etc.); use only with numbers blurred |
 | `04-Gold-Silver/gold_silver-bars-jewellery_01.jpg` | gold and silver bars with gold jewellery | gold/silver prices |
 | `05-Oil-Energy/oil_tanker-barrels_01.jpg` | crude tanker at sea, "CRUDE OIL" barrels | crude oil, Brent, shipping |
 | `12-Environment/env_planting-tree_01.jpg` | many hands planting a sapling, golden light | environment hope, plantation drives, solutions |
