@@ -48,6 +48,8 @@ animated Hindi graphics, captions, sound effects and one fixed background music 
   [[word, time], ...] slam in with the voice (captions hide during the intro), collage slams with a bass drop when the
   voice says "N बड़ी खबरें", `"comment_sticker"` (default "आपका जवाब comment में", set "" to hide).
   Mix: `PREPOLISHED=1 NIMG=4 MONT_CUT=0.6 MONT_REP=2 python3 mix_audio.py voice_polished.wav <offset> <dur> <starts> out.m4a 3.2 collage`.
+- `make_kit_page.py`: turns the day's scripts .md into a phone-friendly upload-kit web page with Copy buttons
+  (publish it as an artifact and share the link; .md files do not open well on phones).
 - `specs/`: one JSON per Reel (card timings, card text, captions, editor name).
 - Name strip shows the editor ("Ashish Rajora | Editor"); the voice can be any reporter.
 - Timing: transcribe the voice with faster-whisper (`small`, `HF_HUB_DISABLE_XET=1`, decode audio with
