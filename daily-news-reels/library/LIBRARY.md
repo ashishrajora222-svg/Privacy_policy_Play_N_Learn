@@ -29,6 +29,8 @@ Most pictures are AI illustrations ("सांकेतिक तस्वीर
 | `03-Share-Market-Business/market_bear-red-screen_02_no-numbers.jpg` | BSE building, red bear statue, red falling chart (no numbers) | market fall, Sensex/Nifty down |
 | `03-Share-Market-Business/rupee_dollar-scale_01.jpg` | ₹ and $ on a balance scale over notes | rupee vs dollar |
 | `03-Share-Market-Business/coal_mine-trucks_01.jpg` | open-cast coal mine, dumpers, excavator | coal, mining, Coal India, PSU |
+| `03-Share-Market-Business/market_sectors-up-down_gfx_01.jpg` | our graphic: green line up ("IT"), red line down ("Media", "Bank"), no numbers | sector moves, one up one down; edit labels in b29/make_gfx.py |
+| `03-Share-Market-Business/economy_calendar-gdp-rbi_gfx_01.jpg` | our graphic: calendars "30 NOV GDP" and "4 DEC RBI Policy", rising gold bars | only for this date pair; remake for new dates |
 | `03-Share-Market-Business/market_red-chart-monitor_01.jpg` | AI: close-up of a monitor with a falling red line chart, dark trading room (axis numbers blurred, not real) | market fall, Sensex/Nifty down, volatility |
 | `03-Share-Market-Business/market_trader-panic-red-board_01.jpg` | AI: trader holding his head, red falling board behind, others on phones (fictional people) | market crash, investor loss, panic selling |
 | `03-Share-Market-Business/business_rbi-tower-mumbai-aerial_01_photo.jpg` | RBI tower, Mumbai, aerial at golden hour with the harbour (looks like a real photo) | RBI policy, repo rate, banking; CAUTION: check copyright, prefer an AI version |

@@ -391,7 +391,7 @@ class Reel:
         img.alpha_composite(sha.filter(ImageFilter.GaussianBlur(12)), (x0 - 20, y0 - 20))
         img.alpha_composite(frame, (x0, y0))
         # "सांकेतिक तस्वीर" tag, bottom-right of picture
-        draw_text(img, (x0 + frame.width - 14, y0 + frame.height - 30), self.s.get("image_tag", "सांकेतिक तस्वीर"), font(FB, 28),
+        draw_text(img, (x0 + frame.width - 14, y0 + frame.height - 30), c.get("image_tag", self.s.get("image_tag", "सांकेतिक तस्वीर")), font(FB, 28),
                   fill=WHITE, anchor="rm", alpha=a * 0.9)
         # number sticker + headline banner over the picture's top edge
         st = ease_back(prog(lt, 0.15, 0.45))
