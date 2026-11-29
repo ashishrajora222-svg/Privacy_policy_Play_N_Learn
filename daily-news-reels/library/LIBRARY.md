@@ -21,6 +21,11 @@ Most pictures are AI illustrations ("सांकेतिक तस्वीर
 | `01-UP-Politics/up_yogi-vs-akhilesh-ayodhya_01_realface.jpg` | Yogi vs Akhilesh with temple, Vidhan Bhavan, factory | avoid; use the `_crop` version instead |
 | `01-UP-Politics/up_akhilesh-press_01_realface.jpg` | Akhilesh Yadav at a press conference (looks like a news agency photo) | avoid (real face, likely copyrighted) |
 | `09-Sports/sports_cricket-stadium-night_01.jpg` | empty cricket stadium under floodlights, pitch with stumps | cricket, sports, any match news |
+| `03-Share-Market-Business/business_deal-handshake-office_01.jpg` | AI: business people shaking hands in a modern office, city view (fictional people) | investment deals, MoUs, corporate news, Make in UP, jobs |
+| `03-Share-Market-Business/industry_cnc-factory_01.jpg` | modern CNC machine shop, sparks on a gear, workers far away (machine brand blurred) | manufacturing, industry, PMI, exports, Make in India/UP |
+| `03-Share-Market-Business/industry_car-factory-welding_01_photo.jpg` | worker welding a car body on an assembly line, sparks (looks like a real photo; small brand on cap) | auto sales, manufacturing; check copyright, prefer the CNC image |
+| `11-Generic/city_aerial-roads-flyover_01.jpg` | AI aerial of an Indian city with wide roads, flyover, greenery | infrastructure, roads, city development, UP cities |
+| `11-Generic/city_highrise-aerial_01_stock.jpg` | aerial of high-rise towers and a golf course in haze (looks like a stock photo, small) | real estate, NCR, housing; check licence |
 | `03-Share-Market-Business/market_bear-red-screen_02_no-numbers.jpg` | BSE building, red bear statue, red falling chart (no numbers) | market fall, Sensex/Nifty down |
 | `03-Share-Market-Business/rupee_dollar-scale_01.jpg` | ₹ and $ on a balance scale over notes | rupee vs dollar |
 | `03-Share-Market-Business/coal_mine-trucks_01.jpg` | open-cast coal mine, dumpers, excavator | coal, mining, Coal India, PSU |
