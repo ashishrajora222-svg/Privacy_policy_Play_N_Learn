@@ -7,6 +7,13 @@ Most pictures are AI illustrations ("सांकेतिक तस्वीर
 
 | File | Shows | Good for |
 |---|---|---|
+| `01-UP-Politics/up_ram-mandir-ai_01_crop.jpg` | AI Ram Mandir style temple, blue sky, small crowd (crop, no faces) | Ayodhya, Ram Mandir, UP politics |
+| `01-UP-Politics/up_ips-cap-transfer_01_crop.jpg` | IPS officer's cap on a desk, "IPS TRANSFER" name plate, police in background | IPS/IAS transfers, police news (has printed text) |
+| `01-UP-Politics/up_lucknow-lok-bhavan-night_01_photo.jpg` | Lucknow Lok Bhavan lit up at night with statue (real photo) | Lucknow, UP government; check copyright before use |
+| `01-UP-Politics/up_ram-mandir-devotees_01_pressphoto.jpg` | Ram Mandir Ayodhya with devotees climbing steps (looks like a news agency photo) | avoid (likely copyrighted); use the AI crop |
+| `01-UP-Politics/up_yogi-tribute-statue_01_realface.jpg` | Yogi paying tribute at a martyr's statue (press photo) | avoid (real face, copyright) |
+| `01-UP-Politics/up_yogi-press_01_realface.jpg` | Yogi speaking at a press event (press photo) | avoid (real face, copyright) |
+| `01-UP-Politics/up_collage-5-news_01_realface.jpg` | AI collage of 29 Nov UP news, incl. Akhilesh praying at the temple | avoid: shows Akhilesh's Ram Mandir visit before it has happened (12 Dec); use the crops |
 | `01-UP-Politics/up_ayodhya-temple-vidhan-bhavan_01_crop.jpg` | Ram temple style shrine and Lucknow Vidhan Bhavan at sunset (crop, no faces, landscape, small) | UP politics, Ayodhya, Lucknow, assembly |
 | `01-UP-Politics/up_factory-aerial_02_no-brand.jpg` | aerial view of a large factory campus, company signs blurred | Make in UP, investment, industry, jobs |
 | `01-UP-Politics/up_factory-aerial_01_brand-logo.jpg` | same factory with company name visible | avoid (brand) |
