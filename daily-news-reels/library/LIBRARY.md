@@ -1,10 +1,19 @@
 # Cockroach Biceps b-roll library
 
 Naming: `<topic>_<what-it-shows>_<nn>.jpg`, lowercase, words joined with `-`, no spaces.
-All pictures are AI illustrations ("सांकेतिक तस्वीर (AI)"). No real people unless noted.
+Most pictures are AI illustrations ("सांकेतिक तस्वीर (AI)"). No real people unless noted.
+
+**Flags in file names:** `_realface` = shows a real politician (real photo or AI likeness): avoid; if used, tick YouTube "altered content" for AI and never pair with words like FAKE. `_brand-logo` = a company name/logo is visible: use the `_no-brand` copy. Real press photos may be copyrighted: prefer the AI/crop versions.
 
 | File | Shows | Good for |
 |---|---|---|
+| `01-UP-Politics/up_ayodhya-temple-vidhan-bhavan_01_crop.jpg` | Ram temple style shrine and Lucknow Vidhan Bhavan at sunset (crop, no faces, landscape, small) | UP politics, Ayodhya, Lucknow, assembly |
+| `01-UP-Politics/up_factory-aerial_02_no-brand.jpg` | aerial view of a large factory campus, company signs blurred | Make in UP, investment, industry, jobs |
+| `01-UP-Politics/up_factory-aerial_01_brand-logo.jpg` | same factory with company name visible | avoid (brand) |
+| `01-UP-Politics/up_yogi-vs-akhilesh-party-flags_01_realface.jpg` | Yogi vs Akhilesh with BJP and SP flags and symbols | avoid (real faces, party symbols; looks like press photos) |
+| `01-UP-Politics/up_yogi-vs-akhilesh-ayodhya_01_realface.jpg` | Yogi vs Akhilesh with temple, Vidhan Bhavan, factory | avoid; use the `_crop` version instead |
+| `01-UP-Politics/up_akhilesh-press_01_realface.jpg` | Akhilesh Yadav at a press conference (looks like a news agency photo) | avoid (real face, likely copyrighted) |
+| `09-Sports/sports_cricket-stadium-night_01.jpg` | empty cricket stadium under floodlights, pitch with stumps | cricket, sports, any match news |
 | `03-Share-Market-Business/market_bear-red-screen_02_no-numbers.jpg` | BSE building, red bear statue, red falling chart (no numbers) | market fall, Sensex/Nifty down |
 | `03-Share-Market-Business/rupee_dollar-scale_01.jpg` | ₹ and $ on a balance scale over notes | rupee vs dollar |
 | `03-Share-Market-Business/coal_mine-trucks_01.jpg` | open-cast coal mine, dumpers, excavator | coal, mining, Coal India, PSU |
