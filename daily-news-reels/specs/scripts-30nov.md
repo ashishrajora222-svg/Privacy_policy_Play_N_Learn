@@ -147,7 +147,7 @@ OPEC+ देशों की बैठक के बाद reports हैं क
 America के California में 5 तीव्रता का भूकंप आया। Manhattan Beach के पास आए इस भूकंप में किसी के घायल होने की खबर नहीं है। ये 2014 के बाद इलाके का सबसे बड़ा भूकंप है।
 
 **[CLOSE]**
-ये निवेश सलाह नहीं है। ऐसी ही खबरों के लिए follow करें Cockroach Biceps।
+ऐसी ही खबरों के लिए follow करें Cockroach Biceps।
 
 <sub><i>[Order: sabse viral upar, sabse kam neeche · GFX: Sensex count-up +1,682, GDP 7.9% stat]</i></sub>
 
@@ -175,7 +175,6 @@ America के California में 5 तीव्रता का भूकं�
 9️⃣ OPEC+: उत्पादन नहीं बदलेगा (reports), Brent ~$95
 🔟 California में 5 तीव्रता का भूकंप
 
-⚠️ ये निवेश सलाह नहीं है।
 Editor: Ashish Rajora | तस्वीरें सांकेतिक (AI) / ग्राफ़िक
 #IndiaNews #Delimitation #Sensex #Nifty #GDP #ShareMarket #Gukesh #INDvNZ #HindiNews #Shorts
 ```
@@ -194,14 +193,13 @@ Editor: Ashish Rajora | तस्वीरें सांकेतिक (AI) /
 8️⃣ Delhi AQI 286
 9️⃣ OPEC+ उत्पादन स्थिर
 🔟 California में भूकंप
-⚠️ ये निवेश सलाह नहीं है। Follow करें @cockroachbiceps 🔔
+Follow करें @cockroachbiceps 🔔
 #indianews #delimitation #sensex #nifty #gdp #sharemarket #gukesh #hindinews #reelsindia #cockroachbiceps
 ```
 **Facebook caption:**
 ```
 क्या कल बदल जाएगा देश का चुनावी नक्शा? 🗳️
 देश की 10 बड़ी खबरें: परिसीमन बिल पर बहस, Sensex 1,682 अंक उछला, GDP 7.9%, SIR पर हंगामा, Jharkhand हादसा, Christchurch Test, Gukesh की हार, Delhi की हवा, OPEC+ फैसला और California भूकंप.
-⚠️ ये निवेश सलाह नहीं है।
 रोज़ की खबरें, फटाफट 👉 Follow करें Cockroach Biceps
 #IndiaNews #HindiNews #CockroachBiceps
 ```
