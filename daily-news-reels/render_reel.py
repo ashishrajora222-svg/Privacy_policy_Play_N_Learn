@@ -1,3 +1,4 @@
+import os
 """Cockroach Biceps daily news reel renderer (1080x1920, 30fps).
 
 Usage: python3 render_reel.py spec.json out_video_only.mp4
@@ -216,7 +217,11 @@ class Reel:
     def _collage_assets(self):
         if hasattr(self, "_col"): return self._col
         ims = [self._img_assets(c)[0] for c in self.cards]
-        full = [self._cover(im.convert("RGB"), int(W * 1.15), int(H * 1.15)).convert("RGBA") for im in ims]
+        # montage can use its own text-free photos: "montage_images": [[path, stamp label], ...]
+        mi = self.s.get("montage_images")
+        mims = [Image.open(os.path.join(self.s.get("_dir", "."), pth)) for pth, _ in mi] if mi else ims
+        self._mlabels = [lab for _, lab in mi] if mi else None
+        full = [self._cover(im.convert("RGB"), int(W * 1.15), int(H * 1.15)).convert("RGBA") for im in mims]
         g = 14; m = 22
         w1 = (W - 2 * m - g) // 2; w2 = (W - 2 * m - 2 * g) // 3
         if len(ims) == 4:  # 2 x 2
@@ -262,7 +267,7 @@ class Reel:
         cut = self.s.get("montage_cut", 0.36)
         rep = self.s.get("montage_repeat", 1)
         mont_end = cut * len(full) * rep
-        labels = [c.get("tile", c.get("banner", "")) for c in self.cards]
+        labels = self._mlabels or [c.get("tile", c.get("banner", "")) for c in self.cards]
         if t < mont_end:
             k = int(t / cut); lt = t - k * cut; ki = k % len(full)
             im = full[ki]
