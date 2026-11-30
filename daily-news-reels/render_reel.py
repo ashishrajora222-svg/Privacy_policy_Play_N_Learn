@@ -18,6 +18,37 @@ LATB, LATR = NOTO + "NotoSans-Bold.ttf", NOTO + "NotoSans-Regular.ttf"
 YEL, WHITE, DARK, RED = (255, 210, 31), (255, 255, 255), (20, 6, 6), (200, 20, 30)
 
 _fc = {}
+
+import subprocess as _sp
+class VidReader:
+    """Sequential frame reader for b-roll clips (loops). frame(t) -> RGB PIL image at size."""
+    def __init__(self, path, w, h, fps=30):
+        self.path, self.w, self.h, self.fps = path, w, h, fps; self.p = None; self.idx = -1; self.cur = None
+    def _open(self):
+        if self.p: self.p.kill()
+        self.p = _sp.Popen(["ffmpeg", "-v", "error", "-i", self.path, "-vf", f"fps={self.fps},scale={self.w}:{self.h}",
+                            "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=_sp.PIPE, stderr=_sp.DEVNULL); self.idx = -1
+    def frame(self, t):
+        n = max(0, int(t * self.fps))
+        if getattr(self, "total", None): n %= self.total
+        if self.p is None or n < self.idx: self._open()
+        sz = self.w * self.h * 3
+        while self.idx < n:
+            b = self.p.stdout.read(sz)
+            if len(b) < sz:  # end of clip: remember length, loop from the start
+                self.total = self.idx + 1; n %= self.total; self._open(); continue
+            self.cur = b; self.idx += 1
+        return Image.frombytes("RGB", (self.w, self.h), self.cur)
+
+def _probe_size(path):
+    o = _sp.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", path], capture_output=True, text=True).stdout.strip().split(",")
+    return int(o[0]), int(o[1])
+
+def _video_still(path, at=1.0):
+    w, h = _probe_size(path)
+    b = _sp.run(["ffmpeg", "-v", "error", "-ss", str(at), "-i", path, "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+    return Image.frombytes("RGB", (w, h), b[:w * h * 3])
+
 def font(path, size):
     k = (path, size)
     if k not in _fc:
@@ -196,8 +227,11 @@ class Reel:
     # ---------- image-led card (news picture first, info card after) ----------
     def _img_assets(self, c):
         if "_img" not in c:
-            p = c["image"] if os.path.isabs(c["image"]) else os.path.join(self.s.get("_dir", "."), c["image"])
-            im = Image.open(p).convert("RGB")
+            if c.get("image"):
+                p = c["image"] if os.path.isabs(c["image"]) else os.path.join(self.s.get("_dir", "."), c["image"])
+                im = Image.open(p).convert("RGB")
+            else:
+                im = _video_still(self._vpath(c), c.get("video_still", 1.0))
             # blurred, darkened full-screen backdrop
             s = max(W / im.width, H / im.height)
             bg = im.resize((int(im.width * s) + 1, int(im.height * s) + 1), Image.LANCZOS)
@@ -206,6 +240,16 @@ class Reel:
             bg = Image.alpha_composite(bg, Image.new("RGBA", (W, H), (20, 0, 0, 150)))
             c["_img"], c["_bg"] = im.convert("RGBA"), bg
         return c["_img"], c["_bg"]
+
+    def _vpath(self, c):
+        v = c["video"]; return v if os.path.isabs(v) else os.path.join(self.s.get("_dir", "."), v)
+
+    def _vid(self, c):
+        """Reader for a card's b-roll video, decoded at a size that fits the picture frame."""
+        if "_vr" not in c:
+            vw, vh = _probe_size(self._vpath(c)); sc = min(1000 / vw, 1000 / vh)
+            c["_vr"] = VidReader(self._vpath(c), int(vw * sc) // 2 * 2, int(vh * sc) // 2 * 2)
+        return c["_vr"]
 
     # ---------- collage hook intro (needs image-led cards) ----------
     def _cover(self, im, w, h):
@@ -374,6 +418,8 @@ class Reel:
         start, end = c["start"], c["end"]
         if t < start - 0.3 or t > end: return
         im, bgim = self._img_assets(c)
+        if c.get("video"):  # b-roll clip plays inside the picture frame
+            im = self._vid(c).frame(max(0.0, t - start + 0.3)).convert("RGBA")
         fin = ease_out(prog(t, start - 0.3, 0.4))          # backdrop fade in
         out = ease_out(prog(t, end - 0.35, 0.35))
         a = fin * (1 - out)
@@ -495,7 +541,7 @@ class Reel:
         img.alpha_composite(sweep)
         (self.intro_collage if self.s.get("intro_style") == "collage" else self.intro)(img, t)
         for c in self.cards:
-            (self.card_img if c.get("image") else self.card)(img, t, c)
+            (self.card_img if (c.get("image") or c.get("video")) else self.card)(img, t, c)
         self.chrome(img, t)
         self.caption(img, t)
         for lt in self.s.get("lower_thirds", []): self.lower_third(img, t, lt[0], lt[1])

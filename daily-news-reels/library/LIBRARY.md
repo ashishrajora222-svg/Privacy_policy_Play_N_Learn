@@ -58,3 +58,12 @@ Most pictures are AI illustrations ("सांकेतिक तस्वीर
 | `09-Sports/sports_badminton-court-empty_01.jpg` | AI: empty indoor badminton court, net, stadium lights | badminton tournaments, Syed Modi, sports news |
 
 Still wanted: `aam-aadmi_kitchen-mehngai_01.jpg`.
+
+## videos/ (b-roll clips, 9:16 unless noted)
+| file | what | use |
+|---|---|---|
+| `videos/india_parliament-drone-golden_ai_01.mp4` | Gemini AI: drone shot of a circular parliament building at golden hour (watermark cropped) | Parliament, Lok Sabha, bills, politics |
+| `videos/sports_cricket-test-batsman_ai_01.mp4` | Gemini AI: Test batsman in whites playing a drive, stadium (no face) | cricket, Test matches |
+| `videos/delhi_smog-road-scooter_ai_01.mp4` | Gemini AI: Delhi road in smog, scooter rider from behind (plate + watermark cropped) | Delhi AQI, pollution, winter smog |
+
+Free stock b-roll: Mixkit (https://mixkit.co/free-stock-video/<topic>/, clips at assets.mixkit.co, no key, free licence, no credit needed). Card field: `"video": "vid/x.mp4"` (plays inside the picture frame, loops).
