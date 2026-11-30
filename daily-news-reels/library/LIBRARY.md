@@ -45,4 +45,10 @@ Most pictures are AI illustrations ("सांकेतिक तस्वीर
 | `13-Aam-Aadmi-Samaj/samaj_chaupal-banyan_01.jpg` | village chaupal under a banyan tree, people on charpais | community, village issues, samvaad |
 | `13-Aam-Aadmi-Samaj/samaj_megaphone-awaaz_01.jpg` | young man with megaphone speaking to a crowd (fictional AI person) | public voice, protest, social cause (not tied to any party) |
 
+| `02-Agra/agra_taj-security-gate-sunset_01.jpg` | AI: red-sandstone Taj gate, yellow police barricades, guard from behind, car, Taj dome at sunset | Taj security, Agra police, tourism (small car badge, not readable) |
+| `02-Agra/agra_taj-fog-mist_01_photo.jpg` | Taj Mahal dome in thick fog, water channel, no faces (looks like a real photo) | Agra cold/fog, winter, tourism; check copyright |
+| `02-Agra/agra_taj-fog-tourists_01_photo_realface.jpg` | Taj in fog, tourists in front, woman with mask holding child (real photo, faces) | AVOID: real faces; reference only |
+| `02-Agra/agra_yamuna-rescue-boats_01_pressphoto.jpg` | divers on orange rescue boats in a river (newspaper-style photo) | AVOID: press photo; ask for an AI version for Yamuna searches |
+| `11-Generic/edu_medical-college-corridor_01_photo_realface.jpg` | students in white coats with bags walking down a college corridor, one face visible (real photo) | caution: one real face; use only cropped/blurred |
+
 Still wanted: `aam-aadmi_kitchen-mehngai_01.jpg`.
