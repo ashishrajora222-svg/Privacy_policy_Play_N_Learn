@@ -16,6 +16,16 @@ NOTO = "/usr/share/fonts/truetype/noto/"
 FB, FR = NOTO + "NotoSansDevanagari-Bold.ttf", NOTO + "NotoSansDevanagari-Regular.ttf"
 LATB, LATR = NOTO + "NotoSans-Bold.ttf", NOTO + "NotoSans-Regular.ttf"
 YEL, WHITE, DARK, RED = (255, 210, 31), (255, 255, 255), (20, 6, 6), (200, 20, 30)
+TINT = (20, 0, 0)          # dark overlay tint on pictures
+FILL, PBAR = YEL, YEL       # box/strip fill colour; progress bar
+THEME = "classic"
+def set_theme(name):
+    """'classic' = red/yellow on maroon; 'rwb' = brand red #E0001B + white on charcoal #111, yellow only for highlights."""
+    global YEL, DARK, RED, TINT, THEME, FILL, PBAR
+    THEME = name
+    if name == "rwb":
+        YEL, DARK, RED, TINT = (255, 212, 0), (17, 17, 17), (224, 0, 27), (10, 10, 12)
+        FILL, PBAR = (255, 255, 255), (224, 0, 27)
 
 _fc = {}
 
@@ -123,7 +133,10 @@ def make_bg():
     bg = Image.new("RGB", (W, H)); d = ImageDraw.Draw(bg)
     for y in range(H):
         k = y / H
-        d.line([(0, y), (W, y)], fill=(int(40 + 90 * (1 - abs(k - .45) * 1.6)), int(4 + 8 * k), int(8 + 6 * k)))
+        if THEME == "rwb":
+            v = int(14 + 22 * (1 - abs(k - .45) * 1.6)); d.line([(0, y), (W, y)], fill=(v + 2, v, v))
+        else:
+            d.line([(0, y), (W, y)], fill=(int(40 + 90 * (1 - abs(k - .45) * 1.6)), int(4 + 8 * k), int(8 + 6 * k)))
     grid = Image.new("RGBA", (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(grid)
     for x in range(0, W, 60): gd.line([(x, 0), (x, H)], fill=(255, 255, 255, 10))
     for y in range(0, H, 60): gd.line([(0, y), (W, y)], fill=(255, 255, 255, 10))
@@ -131,12 +144,13 @@ def make_bg():
     vign = Image.new("L", (W, H), 0)
     ImageDraw.Draw(vign).ellipse((-300, -200, W + 300, H + 200), fill=255)
     vign = vign.filter(ImageFilter.GaussianBlur(200))
-    return Image.composite(bg, Image.new("RGBA", (W, H), (8, 0, 0, 255)), vign)
+    return Image.composite(bg, Image.new("RGBA", (W, H), (TINT[0] // 2, 0, 0, 255) if THEME != "rwb" else (6, 6, 7, 255)), vign)
 
 class Reel:
     def __init__(self, spec):
         self.s = spec
         self.dur = spec["duration"]
+        set_theme(spec.get("theme", "classic"))
         self.bg = make_bg()
         self.logo = Image.open(BR + "logo.png").convert("RGBA")
         self.logo_small = self.logo.resize((120, 120), Image.LANCZOS)
@@ -164,7 +178,7 @@ class Reel:
             draw_text(img, (190, 130), self.s.get("top_title", "आज की 5 बड़ी खबरें"), font(FB, 44), anchor="lm", alpha=a)
         d = ImageDraw.Draw(img)
         y0 = H - 210
-        d.rectangle((0, y0, W, y0 + 70), fill=YEL + (255,))
+        d.rectangle((0, y0, W, y0 + 70), fill=FILL + (255,))
         d.rectangle((0, y0, 190, y0 + 70), fill=RED + (255,))
         draw_text(img, (95, y0 + 35), "LIVE", font(LATB, 40), anchor="mm", shadow=False)
         off = int((t * 160) % self.tick_w)
@@ -173,7 +187,7 @@ class Reel:
             _draw_runs(sd, (k * self.tick_w - off, 35), self.ticker, self.tick_font, DARK + (255,), "lm")
         img.alpha_composite(strip, (190, y0))
         d.rectangle((0, H - 12, W, H), fill=(255, 255, 255, 40))
-        d.rectangle((0, H - 12, int(W * t / self.dur), H), fill=YEL + (255,))
+        d.rectangle((0, H - 12, int(W * t / self.dur), H), fill=PBAR + (255,))
 
     def caption(self, img, t):
         if self.s.get("hook_words") and t < self.intro_end: return
@@ -217,7 +231,7 @@ class Reel:
             else:
                 txt = st["text"]
             box_text(img, cx, y + 70, txt, font(LATB if st.get("latin", True) else FB, st.get("size", 120)),
-                     YEL, DARK, alpha=a * clamp(q * 3), pad=(46, 8), radius=22)
+                     FILL, DARK, alpha=a * clamp(q * 3), pad=(46, 8), radius=22)
             draw_text(img, (cx, y + 175), st.get("label", ""), font(FB, 44), fill=(255, 235, 235), alpha=a * q)
             y += 250
         if c.get("sub"):
@@ -237,7 +251,7 @@ class Reel:
             bg = im.resize((int(im.width * s) + 1, int(im.height * s) + 1), Image.LANCZOS)
             bg = bg.crop(((bg.width - W) // 2, (bg.height - H) // 2, (bg.width - W) // 2 + W, (bg.height - H) // 2 + H))
             bg = bg.filter(ImageFilter.GaussianBlur(40)).convert("RGBA")
-            bg = Image.alpha_composite(bg, Image.new("RGBA", (W, H), (20, 0, 0, 150)))
+            bg = Image.alpha_composite(bg, Image.new("RGBA", (W, H), TINT + (150,)))
             c["_img"], c["_bg"] = im.convert("RGBA"), bg
         return c["_img"], c["_bg"]
 
@@ -292,7 +306,7 @@ class Reel:
             lab = self.cards[k].get("tile", self.cards[k].get("banner", ""))
             f = font(FB, 40 if w > 400 else (34 if w > 300 else 26))
             lw = int(text_len(lab, f)) + 40
-            d.polygon([(6, h - 70), (min(w - 6, lw + 26), h - 70), (min(w - 6, lw + 6), h - 10), (6, h - 10)], fill=YEL + (255,))
+            d.polygon([(6, h - 70), (min(w - 6, lw + 26), h - 70), (min(w - 6, lw + 6), h - 10), (6, h - 10)], fill=FILL + (255,))
             _draw_runs(d, (24, h - 40), lab, f, DARK + (255,), "lm")
             # number badge
             br = 40 if h > 300 else 30
@@ -321,7 +335,7 @@ class Reel:
             sh = 22 * math.exp(-lt * 14)
             sx, sy = int(sh * math.sin(lt * 95)), int(sh * math.cos(lt * 80))
             img.alpha_composite(r, ((W - w) // 2 + sx, (H - h) // 2 + sy))
-            img.alpha_composite(Image.new("RGBA", (W, H), (30, 0, 0, 95)))
+            img.alpha_composite(Image.new("RGBA", (W, H), (TINT[0] + 10, TINT[1], TINT[2], 95)))
             draw_text(img, (W // 2 + sx, 640 + sy), f"0{ki + 1}", font(LATB, 240), fill=YEL)
             st = ease_back(prog(lt, 0.02, 0.18))
             lab = labels[ki] if labels[ki] else self.s.get("segment", "ताज़ा खबर")
@@ -367,7 +381,7 @@ class Reel:
             if out < 0.99: r.putalpha(r.getchannel("A").point(lambda v: int(v * out)))
             cx, cy = x + w // 2, y + h // 2
             if glow:
-                gl = Image.new("RGBA", (tw + 24, th + 24), YEL + (int(230 * out),))
+                gl = Image.new("RGBA", (tw + 24, th + 24), FILL + (int(230 * out),))
                 img.alpha_composite(gl, (cx - tw // 2 - 12, cy - th // 2 - 12))
             img.alpha_composite(r, (cx - tw // 2, cy - th // 2))
         # title slam
@@ -382,7 +396,7 @@ class Reel:
             draw_text(img, (x0 + w5 + 30 * sc, 1190), ct, f, anchor="lm", alpha=out * clamp(q * 2))
         r = ease_out(prog(lt, 0.8, 0.4))
         if r > 0.01:
-            box_text(img, W // 2 - 50, 1370, self.s.get("intro_badge", "फटाफट अपडेट"), font(FB, 84), YEL, DARK, alpha=out, skew_in=r, pad=(40, 6))
+            box_text(img, W // 2 - 50, 1370, self.s.get("intro_badge", "फटाफट अपडेट"), font(FB, 84), FILL, DARK, alpha=out, skew_in=r, pad=(40, 6))
             # stopwatch
             cx, cy, R = W // 2 + 290, 1370, 62
             sw = Image.new("RGBA", (2 * R + 30, 2 * R + 50), (0, 0, 0, 0)); d = ImageDraw.Draw(sw)
@@ -463,7 +477,7 @@ class Reel:
             hw = int(text_len(head, fh)) + 60
             bx = max(40, W // 2 - (hw + 120) // 2) + dx
             ban = Image.new("RGBA", (hw, 96), (0, 0, 0, 0))
-            ImageDraw.Draw(ban).polygon([(0, 0), (hw, 0), (hw - 22, 96), (0, 96)], fill=YEL + (int(255 * a),))
+            ImageDraw.Draw(ban).polygon([(0, 0), (hw, 0), (hw - 22, 96), (0, 96)], fill=FILL + (int(255 * a),))
             sw = int(hw * clamp(st))
             if sw > 2: img.alpha_composite(ban.crop((0, 0, sw, 96)), (bx + 110, by))
             if st > 0.95:
@@ -486,7 +500,7 @@ class Reel:
                 if q <= 0.01: continue
                 txt = stt["fmt"].format(stt["value"] * q) if "value" in stt else stt["text"]
                 f = font(LATB if stt.get("latin", True) else FB, min(stt.get("size", 110), 100 if len(stats) > 1 else 120))
-                box_text(img, sx + dx, yb + 90, txt, f, YEL, DARK, alpha=a * clamp(q * 3), pad=(36, 6), radius=20)
+                box_text(img, sx + dx, yb + 90, txt, f, FILL, DARK, alpha=a * clamp(q * 3), pad=(36, 6), radius=20)
                 draw_text(img, (sx + dx, yb + 190), stt.get("label", ""), font(FB, 40), fill=(255, 235, 235), alpha=a * q)
             if c.get("sub"):
                 q = ease_out(prog(lt, hold + 0.9, 0.5))
@@ -514,7 +528,7 @@ class Reel:
         draw_text(img, (W // 2, 930 + int(50 * (1 - q))), self.s.get("intro_title", "आज की 5 बड़ी खबरें"), font(FB, 104), alpha=q * out)
         r = ease_out(prog(t, 0.85, 0.45))
         if r > 0.01:
-            box_text(img, W // 2, 1090, self.s.get("intro_badge", "फटाफट अपडेट"), font(FB, 76), YEL, DARK, alpha=out, skew_in=r)
+            box_text(img, W // 2, 1090, self.s.get("intro_badge", "फटाफट अपडेट"), font(FB, 76), FILL, DARK, alpha=out, skew_in=r)
         u = ease_out(prog(t, 1.2, 0.4))
         draw_text(img, (W // 2, 1230), self.s["date"], font(FB, 48), fill=(255, 220, 220), alpha=u * out)
 
@@ -527,7 +541,7 @@ class Reel:
         draw_text(img, (W // 2, 940 + int(40 * (1 - q))), "रोज़ की खबरें, फटाफट", font(FB, 70), alpha=q)
         r = ease_out(prog(t, o + 0.7, 0.4))
         if r > 0.01:
-            box_text(img, W // 2, 1090, "Follow करें", font(FB, 80), YEL, DARK, skew_in=r)
+            box_text(img, W // 2, 1090, "Follow करें", font(FB, 80), FILL, DARK, skew_in=r)
         u = ease_out(prog(t, o + 1.0, 0.4))
         draw_text(img, (W // 2, 1230), "@cockroachbiceps", font(LATB, 52), alpha=u)
         v = ease_out(prog(t, o + 1.3, 0.4))
