@@ -255,6 +255,18 @@ class Reel:
             c["_img"], c["_bg"] = im.convert("RGBA"), bg
         return c["_img"], c["_bg"]
 
+    def _person(self, pe):
+        """Square face crop of a person's portrait: "people": [{"img": "path", "name": "..", "face": [x0,y0,x1,y1] optional}]"""
+        if "_im" not in pe:
+            p = pe["img"] if os.path.isabs(pe["img"]) else os.path.join(self.s.get("_dir", "."), pe["img"])
+            im = Image.open(p).convert("RGB")
+            if pe.get("face"): im = im.crop(tuple(pe["face"]))
+            else:  # top-centred square (portraits: face is near the top)
+                sd = min(im.width, im.height); x = (im.width - sd) // 2; y = int(max(0, (im.height - sd) * 0.15))
+                im = im.crop((x, y, x + sd, y + sd))
+            pe["_im"] = im.resize((400, 400), Image.LANCZOS)
+        return pe["_im"]
+
     def _vpath(self, c):
         v = c["video"]; return v if os.path.isabs(v) else os.path.join(self.s.get("_dir", "."), v)
 
@@ -468,6 +480,26 @@ class Reel:
         # "सांकेतिक तस्वीर" tag, bottom-right of picture
         draw_text(img, (x0 + frame.width - 14, y0 + frame.height - 30), c.get("image_tag", self.s.get("image_tag", "सांकेतिक तस्वीर")), font(FB, 28),
                   fill=WHITE, anchor="rm", alpha=a * 0.9)
+        # people in the story: real (free-licence) portraits in round frames, 1 = single, 2 = face-off "VS"
+        ppl = c.get("people") or []
+        if ppl:
+            pp = ease_back(prog(lt, 0.35, 0.5))
+            if pp > 0.01:
+                R = int((150 if len(ppl) == 1 else 128) * clamp(pp, 0, 1.15))
+                by = y0 + frame.height - 40
+                xs = [x0 + 40 + R] if len(ppl) == 1 else [x0 + 30 + R, x0 + frame.width - 30 - R]
+                for k, (pe, cx) in enumerate(zip(ppl, xs)):
+                    ph = self._person(pe)
+                    circ = Image.new("RGBA", (2 * R + 16, 2 * R + 16), (0, 0, 0, 0)); dc = ImageDraw.Draw(circ)
+                    dc.ellipse((0, 0, 2 * R + 15, 2 * R + 15), fill=(RED if k == 0 else (30, 90, 200)) + (int(255 * a),))
+                    face = ph.resize((2 * R, 2 * R), Image.LANCZOS)
+                    mk = Image.new("L", (2 * R, 2 * R), 0); ImageDraw.Draw(mk).ellipse((0, 0, 2 * R - 1, 2 * R - 1), fill=int(255 * a))
+                    circ.paste(face, (8, 8), mk)
+                    img.alpha_composite(circ, (int(cx - R - 8), int(by - 2 * R - 8)))
+                    box_text(img, int(cx), int(by + 34), pe["name"], font(FB, 40 if len(ppl) == 1 else 34), WHITE, RED if k == 0 else (30, 90, 200), alpha=a, pad=(18, 4), radius=10)
+                if len(ppl) == 2:
+                    draw_text(img, (x0 + frame.width // 2, by - R), "VS", font(LATB, int(110 * clamp(pp, 0, 1.1))), fill=YEL, alpha=a)
+                draw_text(img, (x0 + 18, y0 + 30), "फ़ाइल फोटो", font(FB, 26), fill=WHITE, anchor="lm", alpha=a * 0.85)
         # number sticker + headline banner over the picture's top edge
         st = ease_back(prog(lt, 0.15, 0.45))
         if st > 0.01:
