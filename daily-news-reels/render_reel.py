@@ -485,7 +485,8 @@ class Reel:
         if ppl:
             pp = ease_back(prog(lt, 0.35, 0.5))
             if pp > 0.01:
-                R = int((150 if len(ppl) == 1 else 128) * clamp(pp, 0, 1.15))
+                base = min(150, frame.height * 0.3) if len(ppl) == 1 else min(128, frame.width * 0.2, frame.height * 0.3)
+                R = int(base * clamp(pp, 0, 1.15)); fsz = max(22, int(base * 0.28))
                 by = y0 + frame.height - 40
                 xs = [x0 + 40 + R] if len(ppl) == 1 else [x0 + 30 + R, x0 + frame.width - 30 - R]
                 for k, (pe, cx) in enumerate(zip(ppl, xs)):
@@ -496,9 +497,9 @@ class Reel:
                     mk = Image.new("L", (2 * R, 2 * R), 0); ImageDraw.Draw(mk).ellipse((0, 0, 2 * R - 1, 2 * R - 1), fill=int(255 * a))
                     circ.paste(face, (8, 8), mk)
                     img.alpha_composite(circ, (int(cx - R - 8), int(by - 2 * R - 8)))
-                    box_text(img, int(cx), int(by + 34), pe["name"], font(FB, 40 if len(ppl) == 1 else 34), WHITE, RED if k == 0 else (30, 90, 200), alpha=a, pad=(18, 4), radius=10)
+                    box_text(img, int(cx), int(by + 34), pe["name"], font(FB, fsz), WHITE, RED if k == 0 else (30, 90, 200), alpha=a, pad=(18, 4), radius=10)
                 if len(ppl) == 2:
-                    draw_text(img, (x0 + frame.width // 2, by - R), "VS", font(LATB, int(110 * clamp(pp, 0, 1.1))), fill=YEL, alpha=a)
+                    draw_text(img, (x0 + frame.width // 2, by - R), "VS", font(LATB, int(base * 0.85 * clamp(pp, 0, 1.1))), fill=YEL, alpha=a)
                 draw_text(img, (x0 + 18, y0 + 30), "फ़ाइल फोटो", font(FB, 26), fill=WHITE, anchor="lm", alpha=a * 0.85)
         # number sticker + headline banner over the picture's top edge
         st = ease_back(prog(lt, 0.15, 0.45))
