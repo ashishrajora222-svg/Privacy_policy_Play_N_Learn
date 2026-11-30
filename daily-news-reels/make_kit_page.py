@@ -1,6 +1,6 @@
 """Build a phone-friendly upload-kit page (HTML) from a daily scripts .md file.
 Usage: python3 make_kit_page.py scripts.md out.html "Page title"
-Reads each '# REEL n · Segment' block and pulls: YouTube title, description, tags, Instagram caption,
+Reads each '# REEL n · Segment' block and pulls: YouTube title, description, tags, Instagram caption, Facebook caption,
 pinned comment, upload slot (from the top table) and sources. Every field gets a Copy button.
 """
 import sys, re, html, json
@@ -9,8 +9,10 @@ md = open(sys.argv[1], encoding="utf-8").read()
 out = sys.argv[2]; page_title = sys.argv[3] if len(sys.argv) > 3 else "Upload Kit"
 
 slots = {}
-for m in re.finditer(r"^\|\s*(\d)\s*\|\s*([^|]+)\|\s*[^|]+\|\s*([^|]+)\|", md, re.M):
-    slots[m.group(1)] = (m.group(2).strip(), m.group(3).strip())
+for line in md.splitlines():  # top table: | n | Reel | ... | Upload slot |  (slot = last cell)
+    cells = [c.strip() for c in line.strip().strip("|").split("|")] if line.startswith("|") else []
+    if len(cells) >= 3 and cells[0].isdigit():
+        slots[cells[0]] = (cells[1], cells[-1])
 
 blocks = re.split(r"^# REEL ", md, flags=re.M)[1:]
 reels = []
@@ -32,6 +34,7 @@ for b in blocks:
                               ("YouTube description", block("Description") or block("YouTube description")),
                               ("Tags", inline("Tags")),
                               ("Instagram caption", block("Instagram caption")),
+                              ("Facebook caption", block("Facebook caption")),
                               ("Pinned comment", inline("Pinned comment"))],
                       sources=srcs))
 
