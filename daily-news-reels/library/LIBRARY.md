@@ -51,4 +51,10 @@ Most pictures are AI illustrations ("सांकेतिक तस्वीर
 | `02-Agra/agra_yamuna-rescue-boats_01_pressphoto.jpg` | divers on orange rescue boats in a river (newspaper-style photo) | AVOID: press photo; ask for an AI version for Yamuna searches |
 | `11-Generic/edu_medical-college-corridor_01_photo_realface.jpg` | students in white coats with bags walking down a college corridor, one face visible (real photo) | caution: one real face; use only cropped/blurred |
 
+| `11-Generic/world_earthquake-cracked-road_01.jpg` | AI: cracked coastal road, palm trees, houses, sea (California style) | earthquake, natural disaster abroad, road damage |
+| `09-Sports/sports_chess-fallen-king_01.jpg` | AI: fallen white king among black pieces, spotlight | chess, defeat/upset, Gukesh, "game over" |
+| `09-Sports/sports_chess-fallen-king_02_crop.jpg` | AI: fallen white king on checkered board, light beam (Gemini mark cropped out) | chess, defeat, strategy |
+| `11-Generic/highway_night-police-barricade-ambulance_01.jpg` | AI: highway at night, yellow barricades, police car lights, ambulance | road accidents, highway crashes, police checks |
+| `09-Sports/sports_badminton-court-empty_01.jpg` | AI: empty indoor badminton court, net, stadium lights | badminton tournaments, Syed Modi, sports news |
+
 Still wanted: `aam-aadmi_kitchen-mehngai_01.jpg`.
