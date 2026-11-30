@@ -131,11 +131,11 @@ SIR पर विपक्ष के हंगामे के बाद Lok Sab
 **[05 · Desh]** (Viral: 🔥 haan – hadse ka video viral)
 Jharkhand के Ramgarh में Ranchi-Patna highway पर तेज़ रफ्तार SUV भारी वाहन से टकरा गई। हादसे में Bihar के Nalanda के एक ही परिवार के 13 लोगों की मौत हुई। PM Modi ने 2-2 लाख रुपये की मदद का ऐलान किया।
 
-**[06 · Sports]** (Viral: haan – Gukesh trend)
-World Chess Championship के पांचवें game में D Gukesh को Javokhir Sindarov ने हरा दिया। पहले चार games draw रहे थे। अब Sindarov 3-2 से आगे हैं, और छठा game आज खेला जा रहा है।
+**[06 · Sports]** (Viral: 🔥 haan – record chase par charcha)
+Christchurch Test में New Zealand ने India को जीत के लिए 418 रन का लक्ष्य दिया है। चौथे दिन का खेल खत्म होने तक India ने 1 विकेट पर 115 रन बना लिए हैं, और KL Rahul 50 पर नाबाद हैं। आखिरी दिन 303 रन और चाहिए।
 
-**[07 · Business]** (Viral: thoda – sona har ghar ki khabar)
-सोने में भी तेज़ी आई है। 24 carat सोना करीब 1 लाख 27 हज़ार से 1 लाख 28 हज़ार रुपये प्रति 10 ग्राम के बीच बिक रहा है। शहर और jeweller के हिसाब से दाम अलग हो सकते हैं।
+**[07 · Sports]** (Viral: haan – Gukesh trend)
+World Chess Championship के पांचवें game में D Gukesh को Javokhir Sindarov ने हरा दिया। पहले चार games draw रहे थे। अब Sindarov 3-2 से आगे हैं, और छठा game आज खेला जा रहा है।
 
 **[08 · Delhi-NCR]** (Viral: thoda – AQI)
 Delhi की हवा फिर 'खराब' श्रेणी में है। आज सुबह AQI करीब 286 रहा, और Gurugram में 269। कमज़ोर हवाओं से प्रदूषण फंसा हुआ है, और ठंड भी बढ़ रही है।
@@ -154,7 +154,7 @@ America के California में 5 तीव्रता का भूकं�
 ### Images (Reel 2)
 - 01: Graphic (सीटें +50%, 33% महिला आरक्षण) · 02: Graphic (Sensex +1,682, Nifty 26,150) · 03: Graphic (GDP 7.9%)
 - 04: Graphic (Lok Sabha hungama) · 05: **Library:** `11-Generic/highway_night-police-barricade-ambulance_01.jpg`
-- 06: **Library:** `09-Sports/sports_chess-fallen-king_01.jpg` · 07: **Library:** `04-Gold-Silver/gold_silver-bars-jewellery_01.jpg`
+- 06: **Library:** `09-Sports/sports_cricket-stadium-night_01.jpg` · 07: **Library:** `09-Sports/sports_chess-fallen-king_01.jpg`
 - 08: **Library:** `12-Environment/env_smog-city_01.jpg` · 09: **Library:** `05-Oil-Energy/oil_tanker-barrels_01.jpg`
 - 10: **Library:** `11-Generic/world_earthquake-cracked-road_01.jpg`
 
@@ -169,17 +169,17 @@ America के California में 5 तीव्रता का भूकं�
 3️⃣ GDP 7.9% बढ़ी, अनुमान से बेहतर
 4️⃣ SIR पर हंगामा, LS स्थगित; DMK और NCP(SP) बिल के साथ
 5️⃣ Jharkhand: Ranchi-Patna highway हादसे में 13 की मौत
-6️⃣ Chess: Gukesh game 5 हारे, Sindarov 3-2 आगे
-7️⃣ सोना ~₹1.27-1.28 लाख / 10 ग्राम
+6️⃣ Cricket: India को 418 का लक्ष्य, 115/1, आखिरी दिन 303 रन चाहिए
+7️⃣ Chess: Gukesh game 5 हारे, Sindarov 3-2 आगे
 8️⃣ Delhi AQI 286 'खराब', Gurugram 269
 9️⃣ OPEC+: उत्पादन नहीं बदलेगा (reports), Brent ~$95
 🔟 California में 5 तीव्रता का भूकंप
 
 ⚠️ ये निवेश सलाह नहीं है।
 Editor: Ashish Rajora | तस्वीरें सांकेतिक (AI) / ग्राफ़िक
-#IndiaNews #Delimitation #Sensex #Nifty #GDP #ShareMarket #Gukesh #HindiNews #Shorts
+#IndiaNews #Delimitation #Sensex #Nifty #GDP #ShareMarket #Gukesh #INDvNZ #HindiNews #Shorts
 ```
-**Tags:** `india news, india news today, aaj ki taza khabar, delimitation bill, women reservation bill, parliament special session, share market news, sensex today, sensex 1682, nifty 26000, gdp 7.9, gdp data, gold price today, delhi aqi, delhi news, gukesh, hindi news, cockroach biceps`
+**Tags:** `india news, india news today, aaj ki taza khabar, delimitation bill, women reservation bill, parliament special session, share market news, sensex today, sensex 1682, nifty 26000, gdp 7.9, gdp data, delhi aqi, delhi news, gukesh, india vs new zealand test, hindi news, cockroach biceps`
 **Instagram caption:**
 ```
 क्या कल बदल जाएगा देश का चुनावी नक्शा? 🗳️
@@ -189,8 +189,8 @@ Editor: Ashish Rajora | तस्वीरें सांकेतिक (AI) /
 3️⃣ GDP 7.9%, अनुमान से बेहतर
 4️⃣ SIR पर हंगामा
 5️⃣ Jharkhand हादसा, 13 की मौत
-6️⃣ Gukesh हारे, Sindarov 3-2
-7️⃣ सोना ~₹1.28 लाख
+6️⃣ India को 418 का लक्ष्य 🏏
+7️⃣ Gukesh हारे, Sindarov 3-2
 8️⃣ Delhi AQI 286
 9️⃣ OPEC+ उत्पादन स्थिर
 🔟 California में भूकंप
@@ -200,11 +200,11 @@ Editor: Ashish Rajora | तस्वीरें सांकेतिक (AI) /
 **Facebook caption:**
 ```
 क्या कल बदल जाएगा देश का चुनावी नक्शा? 🗳️
-देश की 10 बड़ी खबरें: परिसीमन बिल पर बहस, Sensex 1,682 अंक उछला, GDP 7.9%, SIR पर हंगामा, Jharkhand हादसा, Gukesh की हार, सोने का भाव, Delhi की हवा, OPEC+ फैसला और California भूकंप.
+देश की 10 बड़ी खबरें: परिसीमन बिल पर बहस, Sensex 1,682 अंक उछला, GDP 7.9%, SIR पर हंगामा, Jharkhand हादसा, Christchurch Test, Gukesh की हार, Delhi की हवा, OPEC+ फैसला और California भूकंप.
 ⚠️ ये निवेश सलाह नहीं है।
 रोज़ की खबरें, फटाफट 👉 Follow करें Cockroach Biceps
 #IndiaNews #HindiNews #CockroachBiceps
 ```
 **Pinned comment:** `परिसीमन बिल पास होना चाहिए या नहीं? आपकी राय 👇`
 
-**Sources:** [The Week (special session)](https://www.theweek.in/news/india/2026/11/30/parliament-special-session-women-reservation-bill.html) · [ETV Bharat (session live)](https://www.etvbharat.com/en/bharat/live-blog--parliament-special-session-2026-live-lok-sabha-rajya-sabha-constitution-amendment-bill-delimitation-womens-reservation-bjp-congress-nda-opposition-india-bloc-enn26113000607) · [Asianet (session)](https://newsable.asianetnews.com/india/special-session-begins-with-delimitation-and-women-reservation-bills-articleshow-3k1oaee) · [Business Standard (close)](https://www.business-standard.com/markets/news/stock-market-live-november-30-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-bond-yields-lg-electronics-share-price-tata-capital-stock-price-today-ipo-today-126113000082_1.html) · [ZeeBiz (close)](https://www.zeebiz.com/market-news/news-closing-bell-sensex-jumps-1682-points-nifty-closes-above-26000-for-first-time-since-january-7-banks-lead-rally-406182) · [ANI (GDP 7.9%)](https://www.aninews.in/news/business/indias-gdp-grows-79-in-q2-fy27-nominal-gdp-expands-12520261130161922/) · [Business Today (GDP)](https://www.businesstoday.in/india/story/indias-real-gdp-rises-7-9-to-rs81-39-lakh-crore-in-q2-fy27-as-capital-formation-jumps-10-4-570307-2026-11-30) · [Asianet (LS debate)](https://newsable.asianetnews.com/india/debate-heats-up-in-lok-sabha-over-proposed-delimitation-legislation-articleshow-mqmik7z) · [ETV Bharat (Sensex, Nov 30)](https://www.etvbharat.com/en/business/stock-market-news-on-november-30-bse-sensex-nifty-top-stocks-crude-oil-prices-fii-buying-enn26113001103) · [Business Today (GDP)](https://www.businesstoday.in/india/story/indias-q2-gdp-data-out-today-will-growth-remain-above-7-heres-what-to-expect-570190-2026-11-30) · [NationPress (GDP)](https://www.nationpress.com/business/india-q2-gdp-seen-above-7percent-as-data-lands-today) · [Goodreturns (gold)](https://www.goodreturns.in/news/gold-rate-in-india-today-jumps-rs-2700-november-30-24k-22k-18k-gold-prices-bangalore-chennai-cities-1550425.html) · [The Open Press (gold)](https://theopenpress.in/article/gold-rate-today-november-30) · [FinanceFeeds (OPEC+)](https://financefeeds.com/brent-crude-oil-price-95-44-sunday-opec-plus-set-to-hold-q1-2027-output-bull-98-bear-92-57/) · [EnergyNews (Brent)](https://energynews.pro/en/brent-falls-to-9544-ahead-of-opec-meeting-on-2027-output) · [ANI (Delhi AQI)](https://www.aninews.in/news/national/general-news/delhi-aqi-remains-poor-at-286-as-winter-chill-intensifies20261130092201/) · [Business Standard (AQI)](https://www.business-standard.com/india-news/delhi-aqi-at-286-as-weak-winds-keep-pollutants-trapped-over-the-capital-126113000090_1.html) · [Deccan Herald (Jharkhand)](https://www.deccanherald.com/india/jharkhand/13-killed-in-road-crash-in-jharkhands-ramgarh-4235149) · [ETV Bharat (Jharkhand)](https://www.etvbharat.com/en/state/horrific-road-accident-ranchi-patna-highway-in-ramgarh-jharkhand-updates-enn26112900617) · [ESPN (Gukesh)](https://www.espn.com/chess/story/_/id/50630903/gukesh-sindarov-live-fide-world-chess-championship-2026-game-5-latest-updates) · [ChessBase (game 5)](https://en.chessbase.com/post/world-championship-2026-5) · [Washington Post (quake)](https://www.washingtonpost.com/national/2026/11/29/earthquake-california-manhattan-beach/0b952ada-ec52-11f1-9a60-dca748881cec_story.html) · [Boston.com/AP (quake)](https://www.boston.com/news/national-news/2026/11/29/a-magnitude-5-earthquake-hits-california-usgs-says-no-immediate-reports-of-injuries/)
+**Sources:** [The Week (special session)](https://www.theweek.in/news/india/2026/11/30/parliament-special-session-women-reservation-bill.html) · [ETV Bharat (session live)](https://www.etvbharat.com/en/bharat/live-blog--parliament-special-session-2026-live-lok-sabha-rajya-sabha-constitution-amendment-bill-delimitation-womens-reservation-bjp-congress-nda-opposition-india-bloc-enn26113000607) · [Asianet (session)](https://newsable.asianetnews.com/india/special-session-begins-with-delimitation-and-women-reservation-bills-articleshow-3k1oaee) · [Business Standard (close)](https://www.business-standard.com/markets/news/stock-market-live-november-30-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-bond-yields-lg-electronics-share-price-tata-capital-stock-price-today-ipo-today-126113000082_1.html) · [ZeeBiz (close)](https://www.zeebiz.com/market-news/news-closing-bell-sensex-jumps-1682-points-nifty-closes-above-26000-for-first-time-since-january-7-banks-lead-rally-406182) · [ANI (GDP 7.9%)](https://www.aninews.in/news/business/indias-gdp-grows-79-in-q2-fy27-nominal-gdp-expands-12520261130161922/) · [Business Today (GDP)](https://www.businesstoday.in/india/story/indias-real-gdp-rises-7-9-to-rs81-39-lakh-crore-in-q2-fy27-as-capital-formation-jumps-10-4-570307-2026-11-30) · [Asianet (LS debate)](https://newsable.asianetnews.com/india/debate-heats-up-in-lok-sabha-over-proposed-delimitation-legislation-articleshow-mqmik7z) · [ETV Bharat (Sensex, Nov 30)](https://www.etvbharat.com/en/business/stock-market-news-on-november-30-bse-sensex-nifty-top-stocks-crude-oil-prices-fii-buying-enn26113001103) · [Business Today (GDP)](https://www.businesstoday.in/india/story/indias-q2-gdp-data-out-today-will-growth-remain-above-7-heres-what-to-expect-570190-2026-11-30) · [NationPress (GDP)](https://www.nationpress.com/business/india-q2-gdp-seen-above-7percent-as-data-lands-today) · [Cricinfo (2nd Test)](https://www.cricinfo.com/series/india-in-new-zealand-2026-27-1539421/new-zealand-vs-india-2nd-test-1539443/match-report) · [NationPress (418 chase)](https://www.nationpress.com/sports/rain-clouds-over-indias-418-chase-in-christchurch) · [VAVEL (day 4)](https://www.vavel.com/en/cricket/2026/11/29/1281383-new-zealand-vs-india-2nd-test-day-4-live-black-caps-cricket-scorecard-wickets-and-updates.html) · [FinanceFeeds (OPEC+)](https://financefeeds.com/brent-crude-oil-price-95-44-sunday-opec-plus-set-to-hold-q1-2027-output-bull-98-bear-92-57/) · [EnergyNews (Brent)](https://energynews.pro/en/brent-falls-to-9544-ahead-of-opec-meeting-on-2027-output) · [ANI (Delhi AQI)](https://www.aninews.in/news/national/general-news/delhi-aqi-remains-poor-at-286-as-winter-chill-intensifies20261130092201/) · [Business Standard (AQI)](https://www.business-standard.com/india-news/delhi-aqi-at-286-as-weak-winds-keep-pollutants-trapped-over-the-capital-126113000090_1.html) · [Deccan Herald (Jharkhand)](https://www.deccanherald.com/india/jharkhand/13-killed-in-road-crash-in-jharkhands-ramgarh-4235149) · [ETV Bharat (Jharkhand)](https://www.etvbharat.com/en/state/horrific-road-accident-ranchi-patna-highway-in-ramgarh-jharkhand-updates-enn26112900617) · [ESPN (Gukesh)](https://www.espn.com/chess/story/_/id/50630903/gukesh-sindarov-live-fide-world-chess-championship-2026-game-5-latest-updates) · [ChessBase (game 5)](https://en.chessbase.com/post/world-championship-2026-5) · [Washington Post (quake)](https://www.washingtonpost.com/national/2026/11/29/earthquake-california-manhattan-beach/0b952ada-ec52-11f1-9a60-dca748881cec_story.html) · [Boston.com/AP (quake)](https://www.boston.com/news/national-news/2026/11/29/a-magnitude-5-earthquake-hits-california-usgs-says-no-immediate-reports-of-injuries/)
