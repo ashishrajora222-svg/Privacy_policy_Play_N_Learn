@@ -338,7 +338,32 @@ class Reel:
         rep = self.s.get("montage_repeat", 1)
         mont_end = cut * len(full) * rep
         labels = self._mlabels or [c.get("tile", c.get("banner", "")) for c in self.cards]
-        if t < mont_end:
+        co = self.s.get("cold_open")
+        if t < mont_end and co:
+            # COLD OPEN hook: the top story's footage full-screen from frame 1 + BREAKING stamp + big headline
+            if not hasattr(self, "_co_vr"):
+                vp = co["video"] if os.path.isabs(co["video"]) else os.path.join(self.s.get("_dir", "."), co["video"])
+                vw, vh = _probe_size(vp); sc = max(W / vw, H / vh) * 1.08
+                self._co_vr = VidReader(vp, int(vw * sc) // 2 * 2, int(vh * sc) // 2 * 2)
+            fr = self._co_vr.frame(t).convert("RGBA")
+            z = 1.0 + 0.05 * clamp(t / max(0.1, mont_end))
+            fr = fr.resize((int(fr.width * z), int(fr.height * z)), Image.BILINEAR)
+            sh = 18 * math.exp(-t * 6)
+            sx, sy = int(sh * math.sin(t * 70)), int(sh * math.cos(t * 60))
+            img.alpha_composite(fr, ((W - fr.width) // 2 + sx, (H - fr.height) // 2 + sy))
+            shade = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ds = ImageDraw.Draw(shade)
+            for yy in range(0, H, 8):
+                k2 = abs(yy - H * 0.45) / (H * 0.55); ds.rectangle((0, yy, W, yy + 8), fill=(0, 0, 0, int(40 + 120 * k2)))
+            img.alpha_composite(shade)
+            if t < 0.09:
+                img.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(230 * (1 - t / 0.09)))))
+            stp = ease_back(prog(t, 0.05, 0.3))
+            box_text(img, W // 2, 330, co.get("kicker", "BREAKING"), font(LATB, max(12, int(96 * clamp(stp, 0, 1.15)))), RED, WHITE, pad=(40, 8), radius=8)
+            hq = ease_back(prog(t, 0.25, 0.35))
+            if hq > 0.01:
+                box_text(img, W // 2, 520, co["headline"], font(FB, max(12, int(110 * clamp(hq, 0, 1.12)))), FILL, DARK, pad=(40, 10), radius=14)
+            box_text(img, W // 2, 200, self.s.get("segment", "ताज़ा खबर"), font(FB, 54), WHITE, RED, pad=(28, 4), radius=6)
+        if t < mont_end and not co:
             k = int(t / cut); lt = t - k * cut; ki = k % len(full)
             im = full[ki]
             z = 1.16 - 0.16 * ease_out(lt / cut)
@@ -355,6 +380,7 @@ class Reel:
             box_text(img, W // 2, 200, self.s.get("segment", "ताज़ा खबर"), font(FB, 54), WHITE, RED, pad=(28, 4), radius=6)
             if lt < 0.07:  # white flash on every cut
                 img.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(220 * (1 - lt / 0.07)))))
+        if t < mont_end:
             # kinetic hook question: words slam in on their times, wrapped into lines
             hw = self.s.get("hook_words", [])
             shown = [(wd, ts) for wd, ts in hw if t >= ts]
