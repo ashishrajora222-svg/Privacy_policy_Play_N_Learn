@@ -359,9 +359,27 @@ class Reel:
                 img.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(230 * (1 - t / 0.09)))))
             stp = ease_back(prog(t, 0.05, 0.3))
             box_text(img, W // 2, 330, co.get("kicker", "BREAKING"), font(LATB, max(12, int(96 * clamp(stp, 0, 1.15)))), RED, WHITE, pad=(40, 8), radius=8)
-            hq = ease_back(prog(t, 0.25, 0.35))
-            if hq > 0.01:
-                box_text(img, W // 2, 520, co["headline"], font(FB, max(12, int(110 * clamp(hq, 0, 1.12)))), FILL, DARK, pad=(40, 10), radius=14)
+            if co.get("bignum"):
+                # BIG NUMBER hook: a huge yellow number counts up fast, then lands with a punch
+                tgt = int(co["bignum"]); cp = ease_out(prog(t, 0.1, 1.3))
+                val = str(int(round(tgt * cp)))
+                pz = 1.0 + 0.25 * math.exp(-max(0.0, t - 1.4) * 9) * (1 if t >= 1.4 else 0)
+                fbig = font(LATB, int(330 * pz))
+                lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+                dl.text((W // 2, 610), val, font=fbig, fill=(0, 0, 0, 255), anchor="mm")
+                img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(22)))
+                img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(6)))
+                ImageDraw.Draw(img).text((W // 2, 610), val, font=fbig, fill=FILL + (255,), anchor="mm", stroke_width=6, stroke_fill=DARK + (255,))
+                hq = ease_back(prog(t, 1.35, 0.35))
+                if hq > 0.01:
+                    box_text(img, W // 2, 845, co["headline"], font(FB, max(12, int(84 * clamp(hq, 0, 1.12)))), RED, WHITE, pad=(36, 8), radius=10)
+                sq = ease_out(prog(t, 1.7, 0.3))
+                if sq > 0.01 and co.get("sub"):
+                    box_text(img, W // 2, 960, co["sub"], font(FB, 54), DARK, WHITE, pad=(26, 4), radius=8, alpha=sq)
+            else:
+                hq = ease_back(prog(t, 0.25, 0.35))
+                if hq > 0.01:
+                    box_text(img, W // 2, 520, co["headline"], font(FB, max(12, int(110 * clamp(hq, 0, 1.12)))), FILL, DARK, pad=(40, 10), radius=14)
             box_text(img, W // 2, 200, self.s.get("segment", "ताज़ा खबर"), font(FB, 54), WHITE, RED, pad=(28, 4), radius=6)
         if t < mont_end and not co:
             k = int(t / cut); lt = t - k * cut; ki = k % len(full)
