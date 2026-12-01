@@ -174,7 +174,7 @@ UP Reel mein aaj COLD OPEN laga tha, isliye India Reel mein **BADA NUMBER hook**
 **YouTube title:** `India News Today: Lok Sabha में 363 वोट, परिसीमन बिल पास! #Shorts`
 **Description:**
 ```
-Rahul Gandhi के एक दावे पर Lok Sabha में हंगामा क्यों? देश की 10 बड़ी खबरें:
+Lok Sabha में 363 वोट, परिसीमन बिल पास! देश की 10 बड़ी खबरें:
 
 1️⃣ Lok Sabha से परिसीमन और महिला आरक्षण बिल पास: 363 पक्ष में, 166 विरोध में
 2️⃣ voting से पहले हंगामा: Rahul का दावा, Supriya Sule ने किया इनकार
