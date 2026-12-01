@@ -189,7 +189,7 @@ Lok Sabha में 363 वोट, परिसीमन बिल पास! �
 
 रोज़ की खबरें, फटाफट 👉 Subscribe करें Cockroach Biceps
 Editor: Ashish Rajora | तस्वीरें सांकेतिक (AI) / ग्राफ़िक / फ़ाइल फोटो
-Photo credits: Narendra Modi – GODL-India; Rahul Gandhi – CC BY-SA 3.0 (Wikimedia Commons)
+Photo credits: Rahul Gandhi – CC BY-SA 3.0; Rekha Gupta – GODL-India; Om Birla – CC BY 2.0, IAEA Imagebank (Wikimedia Commons)
 #IndiaNews #LokSabha #Delimitation #StockMarket #HindiNews #Shorts
 ```
 **Tags:** `india news, india news today, delimitation bill passed, lok sabha 363 votes, lok sabha, rahul gandhi, supriya sule, delimitation bill, womens reservation bill, sensex today, nifty today, lpg price december 2026, gukesh sindarov, ind vs nz test, gst collection november, delhi aqi, aaj ki taza khabar, hindi news, cockroach biceps`
