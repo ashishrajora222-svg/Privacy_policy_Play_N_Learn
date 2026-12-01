@@ -38,6 +38,6 @@ labs = ["[v1]", "[md]"]
 for i, (n, t, vol) in enumerate(sfx):
     ms = int(t * 1000)
     fc.append(f"[{i+2}:a]volume={vol},adelay={ms}|{ms}[s{i}]"); labs.append(f"[s{i}]")
-fc.append("".join(labs) + f"amix=inputs={len(labs)}:normalize=0:duration=first,alimiter=limit=0.95[a]")
+fc.append("".join(labs) + f"amix=inputs={len(labs)}:normalize=0:duration=first,volume=1.0,alimiter=limit=0.89:attack=5:release=80:level=disabled[a]")
 args += ["-filter_complex", ";".join(fc), "-map", "[a]", "-t", str(dur), "-c:a", "aac", "-b:a", "192k", out]
 subprocess.run(args, check=True); print("audio", out)
