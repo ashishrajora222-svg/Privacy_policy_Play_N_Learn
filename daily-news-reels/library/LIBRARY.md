@@ -65,5 +65,7 @@ Still wanted: `aam-aadmi_kitchen-mehngai_01.jpg`.
 | `videos/india_parliament-drone-golden_ai_01.mp4` | Gemini AI: drone shot of a circular parliament building at golden hour (watermark cropped) | Parliament, Lok Sabha, bills, politics |
 | `videos/sports_cricket-test-batsman_ai_01.mp4` | Gemini AI: Test batsman in whites playing a drive, stadium (no face) | cricket, Test matches |
 | `videos/delhi_smog-road-scooter_ai_01.mp4` | Gemini AI: Delhi road in smog, scooter rider from behind (plate + watermark cropped) | Delhi AQI, pollution, winter smog |
+| `videos/rail_train-fog-platform_ai_01.mp4` | Gemini AI: train arriving at a foggy platform at dawn, people in shawls from behind (watermark cropped) | fog, trains cancelled/late, winter, railways |
+| `videos/edu_exam-hall-students_ai_01.mp4` | Gemini AI: exam hall, students writing, invigilator walking (watermark cropped) | UPPSC/PCS, exams, recruitment, results |
 
 Free stock b-roll: Mixkit (https://mixkit.co/free-stock-video/<topic>/, clips at assets.mixkit.co, no key, free licence, no credit needed). Card field: `"video": "vid/x.mp4"` (plays inside the picture frame, loops).
