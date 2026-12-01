@@ -1,0 +1,149 @@
+<title>Publish Kit – सीट चोरी</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+/* VOICE work: a newsroom handoff sheet
+   IDEA the producer's packaging card that travels with a story
+   PICTURE the two thumbnails, full size, side by side
+   COLOUR brand black/white, CockroachBiceps orange, tricolour green for "copied"
+   TYPE Mukta 800 + Mukta
+   LAYOUT thumbnails band on top, three platform columns below (stack on phone) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0d0c);--ink:light-dark(#141210,#f4f1ec);--mute:light-dark(#5d5850,#a9a39a);--line:light-dark(#e6e1da,#2a2724);--panel:light-dark(#faf8f5,#171513);--acc:#ff5a14;--ok:#1f8a3c;--band:light-dark(#141210,#000)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#fff}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+h1 span{color:var(--acc)}
+.lede{color:#cfc9c0;margin:0;max-width:56ch}
+.thumbs{display:grid;grid-template-columns:minmax(0,0.42fr) minmax(0,1fr);gap:18px;margin-top:26px;align-items:end}
+figure{margin:0}
+figure img{display:block;width:100%;border-radius:12px;border:1px solid #2f2b27}
+figcaption{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#bdb6ac;margin-top:8px}
+figcaption b{color:#fff;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.plat{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:20px}
+.plat h2{margin:0 0 4px;font-size:26px;line-height:1.15;font-weight:800;display:flex;align-items:center;gap:10px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.plat>p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.f{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.fh h3{margin:0;font-size:16px;font-weight:800}
+.cnt{font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cnt.over{color:#d33}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px;margin:0}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;margin-bottom:8px}
+.opt .txt{font-weight:600}
+button{font:600 15px Mukta,system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--acc)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.full{margin-top:8px;width:100%}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:14px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.check{margin:0;padding-left:20px}
+.check li{margin-bottom:6px}
+.note{font-size:14px;color:var(--mute);margin:18px 0 0}
+@media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.hd{grid-template-columns:minmax(0,1fr)}.thumbs{grid-template-columns:minmax(0,0.42fr) minmax(0,1fr);gap:10px}}
+</style>
+
+<section class="band top">
+  <div class="wrap">
+    <div class="hd">
+      <div>
+        <h1>₹1000 करोड़ में <span>सीट चोरी?</span></h1>
+        <p class="lede">CockroachBiceps · परिसीमन बिल पर राहुल गांधी का आरोप। Thumbnail, title, description और tags, सब एक जगह। हर बॉक्स के साथ Copy बटन है।</p>
+      </div>
+    </div>
+    <div class="thumbs">
+      <figure><img src="thumb_vertical.jpg" alt="9:16 thumbnail: ₹1000 करोड़ में सीट चोरी? राहुल गांधी और एंकर"><figcaption><b>Shorts · Reels · Story</b><span>1080×1920</span></figcaption></figure>
+      <figure><img src="thumb_youtube.jpg" alt="16:9 YouTube thumbnail: ₹1000 करोड़ में सीट चोरी?"><figcaption><b>YouTube · Facebook video</b><span>1280×720</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cols" id="cols"></div>
+  <div class="wrap">
+    <div class="plat" style="margin-top:22px">
+      <h2><span class="dot" style="background:var(--acc)"></span>पोस्ट करने से पहले</h2>
+      <ol class="check">
+        <li>YouTube Shorts: अपलोड के बाद ऐप में "Thumbnail" से 9:16 वाली इमेज चुनें; लंबे वीडियो के लिए 16:9 वाली।</li>
+        <li>Instagram: Reel अपलोड करते समय "Edit cover" → "Add from camera roll" से 9:16 thumbnail लगाएँ; ग्रिड में बीच का 3:4 हिस्सा दिखता है, टेक्स्ट उसी में है।</li>
+        <li>Facebook Reels: "Cover" में 9:16 इमेज लगाएँ, पोस्ट के साथ नीचे वाला Facebook टेक्स्ट डालें।</li>
+        <li>पहला कमेंट खुद पिन करें, इससे शुरू के कमेंट तेज़ी से आते हैं।</li>
+        <li>राहुल गांधी के सबटाइटल एक बार वीडियो से मिलाकर देख लें।</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const K=[
+{name:'YouTube',color:'#e8231b',sub:'Shorts और लंबे वीडियो दोनों के लिए। Title 100 अक्षर तक।',fields:[
+ {h:'Title (3 विकल्प)',type:'opts',max:100,items:[
+  '₹1000 करोड़ में बिल पास? राहुल गांधी का बड़ा आरोप | "वोट चोरी के बाद अब सीट चोरी"',
+  'राहुल गांधी: "लिखकर ले लीजिए, ये बचने वाले नहीं" | परिसीमन बिल पर बड़ा हमला',
+  'Delimitation Bill पास, Rahul Gandhi बोले – ₹1000 करोड़ खर्च हुए | Seat Chori? #Shorts']},
+ {h:'Description',type:'text',max:5000,text:`परिसीमन बिल पास होते ही कांग्रेस नेता राहुल गांधी ने केंद्र सरकार पर बड़ा आरोप लगाया है। राहुल गांधी का दावा है कि बिल पास कराने के लिए करीब ₹1000 करोड़ रुपये खर्च किए गए, लोगों को खरीदा गया और सांसदों को धमकाया गया।
+
+उन्होंने कहा – "वोट चोरी का रास्ता बंद हो गया है, तो अब सीट चोरी करना चाहते हैं।" राहुल ने ये भी आरोप लगाया कि सदन में उन्हें बोलने का मौका नहीं दिया गया।
+
+अब देखना होगा कि सरकार और बीजेपी इन आरोपों का क्या जवाब देती है।
+
+👉 इस मुद्दे पर आपकी क्या राय है? कमेंट में ज़रूर बताएं।
+🔔 ऐसी ही खबरों और विश्लेषण के लिए सब्सक्राइब करें CockroachBiceps – संवाद से समाधान तक।
+
+वीडियो में दिखाए गए आरोप राहुल गांधी के हैं; CockroachBiceps इनकी स्वतंत्र पुष्टि नहीं करता।
+
+#RahulGandhi #Delimitation #परिसीमन #SeatChori #CockroachBiceps`},
+ {h:'Tags',type:'tags',max:500,items:['rahul gandhi','rahul gandhi latest','rahul gandhi delimitation','delimitation bill','परिसीमन बिल','राहुल गांधी','राहुल गांधी बयान','seat chori','vote chori','rahul gandhi 1000 crore','rahul gandhi allegation','congress vs bjp','parliament news','लोकसभा','hindi news','political news india','news analysis hindi','CockroachBiceps','samvaad se samadhaan tak']},
+ {h:'Pinned comment',type:'text',max:500,text:'आपको क्या लगता है – क्या परिसीमन बिल पर राहुल गांधी के आरोपों में दम है? 👇 अपनी राय लिखें।'}]},
+{name:'Facebook',color:'#1877f2',sub:'Reel या वीडियो पोस्ट के साथ। पहली दो लाइन ही "See more" से पहले दिखती हैं।',fields:[
+ {h:'Post text',type:'text',max:2200,text:`🚨 ₹1000 करोड़ में परिसीमन बिल पास?
+
+राहुल गांधी का सरकार पर बड़ा आरोप – "लोगों को खरीदा गया, सांसदों को धमकाया गया… वोट चोरी बंद हुई तो अब सीट चोरी!"
+
+राहुल बोले – "लिखकर ले लीजिए, ये बचने वाले नहीं।"
+
+पूरी खबर देखें और बताइए – आप इस आरोप से सहमत हैं या नहीं?
+
+👍 Like | 🔁 Share | ➕ Follow CockroachBiceps – संवाद से समाधान तक
+
+#RahulGandhi #Delimitation #परिसीमन #CockroachBiceps #HindiNews`},
+ {h:'Reel title',type:'opts',max:100,items:['₹1000 करोड़ में सीट चोरी? राहुल गांधी का बड़ा आरोप']}]},
+{name:'Instagram',color:'#d6249f',sub:'Reel caption। पहली लाइन hook है, hashtags आख़िर में।',fields:[
+ {h:'Caption',type:'text',max:2200,text:`₹1000 करोड़ में बिल पास? 😳
+
+परिसीमन बिल पर राहुल गांधी का बड़ा आरोप – लोगों को खरीदा गया, MPs को रोका गया, और अब "सीट चोरी" की तैयारी।
+
+"लिखकर ले लीजिए, ये बचने वाले नहीं" – राहुल गांधी
+
+आपकी राय? कमेंट में बताइए 👇
+Save करें, Share करें और Follow करें CockroachBiceps
+.
+.
+#RahulGandhi #Delimitation #परिसीमन #SeatChori #VoteChori #Congress #BJP #IndianPolitics #Parliament #LokSabha #HindiNews #BreakingNews #NewsUpdate #PoliticalNews #IndiaNews #NewsReels #ReelsIndia #CockroachBiceps #SamvaadSeSamadhaanTak`},
+ {h:'Cover text (Reel grid के लिए)',type:'opts',max:60,items:['₹1000 करोड़ में सीट चोरी?']},
+ {h:'Story sticker / Poll',type:'opts',max:100,items:['क्या राहुल गांधी के आरोपों में दम है?  हाँ / नहीं']}]}];
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const store=[];const put=t=>{store.push(t);return store.length-1};
+const len=t=>[...t].length;
+const cnt=(n,max)=>`<span class="cnt${n>max?' over':''}">${n} / ${max}</span>`;
+const field=f=>{
+ if(f.type==='opts')return `<div class="f"><div class="fh"><h3>${esc(f.h)}</h3></div>${f.items.map(t=>`<div class="opt"><p class="txt">${esc(t)}</p><button type="button" data-i="${put(t)}">Copy</button></div><div class="fh" style="justify-content:flex-end;margin:-4px 0 8px">${cnt(len(t),f.max)}</div>`).join('')}</div>`;
+ if(f.type==='tags'){const all=f.items.join(', ');return `<div class="f"><div class="fh"><h3>${esc(f.h)}</h3>${cnt(len(all),f.max)}</div><div class="tags">${f.items.map(t=>`<span>${esc(t)}</span>`).join('')}</div><button type="button" class="full" data-i="${put(all)}">Copy all tags</button></div>`}
+ return `<div class="f"><div class="fh"><h3>${esc(f.h)}</h3>${cnt(len(f.text),f.max)}</div><p class="txt">${esc(f.text)}</p><button type="button" class="full" data-i="${put(f.text)}">Copy</button></div>`};
+document.getElementById('cols').innerHTML=K.map(p=>`<div class="plat"><h2><span class="dot" style="background:${p.color}"></span>${esc(p.name)}</h2><p>${esc(p.sub)}</p>${p.fields.map(field).join('')}</div>`).join('');
+document.getElementById('cols').addEventListener('click',async e=>{const b=e.target.closest('button[data-i]');if(!b)return;const label=b.textContent;
+ try{await navigator.clipboard.writeText(store[+b.dataset.i]);b.textContent='✓ Copied';b.classList.add('done')}catch(err){b.textContent='Copy नहीं हुआ – टेक्स्ट सेलेक्ट करें'}
+ setTimeout(()=>{b.textContent=label;b.classList.remove('done')},1600)});
+}
+</script>
