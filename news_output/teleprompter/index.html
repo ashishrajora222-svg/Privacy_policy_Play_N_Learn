@@ -1,0 +1,198 @@
+<title>Teleprompter – राहुल परिसीमन आरोप</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+/* VOICE work: a studio tool
+   IDEA a broadcast teleprompter
+   PICTURE the scrolling script itself with a yellow reading band
+   COLOUR near-black ground, warm white ink, prompter yellow
+   TYPE Mukta 600/800
+   LAYOUT full-screen text, floating control bar; send panel as overlay */
+:root{color-scheme:dark;--bg:#0b0b0c;--ink:#f6f4ee;--dim:#8d8a82;--acc:#ffd84a;--bar:#18181b;--fs:56px;--w:900px;--ok:#6ee7a0;--bad:#ff8a7a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;overflow-y:auto;scrollbar-width:none;cursor:pointer}
+#stage::-webkit-scrollbar{display:none}
+#text{max-width:var(--w);margin:0 auto;padding:45vh max(5vw,20px) 80vh;font-size:var(--fs);line-height:1.45;font-weight:600;transition:transform .2s}
+body.mirror #text{transform:scaleX(-1)}
+#text h2{font-size:.42em;font-weight:800;color:var(--acc);margin:1.6em 0 .6em;line-height:1.2}
+#text h2:first-child{margin-top:0}
+#text p{margin:0 0 .75em}
+#text b{color:var(--acc);font-weight:800}
+#text .end{text-align:center;color:var(--dim);font-size:.5em}
+#band{position:fixed;left:0;right:0;top:38%;height:calc(var(--fs) * 1.6);transform:translateY(-35%);pointer-events:none;background:linear-gradient(90deg,rgba(255,216,74,.13),rgba(255,216,74,.06) 50%,rgba(255,216,74,.13));border-top:1px solid rgba(255,216,74,.35);border-bottom:1px solid rgba(255,216,74,.35)}
+#band::before,#band::after{content:"";position:absolute;top:50%;width:0;height:0;border:14px solid transparent;transform:translateY(-50%)}
+#band::before{left:6px;border-left-color:var(--acc)}
+#band::after{right:6px;border-right-color:var(--acc)}
+.fade{position:fixed;left:0;right:0;height:18vh;pointer-events:none}
+.fade.t{top:0;background:linear-gradient(var(--bg),transparent)}
+.fade.b{bottom:0;background:linear-gradient(transparent,var(--bg))}
+#bar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:var(--bar);border:1px solid #2a2a2e;border-radius:14px;padding:10px;max-width:calc(100vw - 24px);transition:opacity .4s}
+body.playing.idle #bar{opacity:0;pointer-events:none}
+button,select,input{font:600 16px Mukta,system-ui,sans-serif;color:var(--ink);background:#26262b;border:1px solid #34343a;border-radius:10px;min-height:44px;padding:0 14px}
+button,select{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+button.on{background:var(--acc);color:#111;border-color:var(--acc)}
+#play{min-width:110px;background:var(--acc);color:#111;border-color:var(--acc)}
+#send{border-color:var(--acc);color:var(--acc)}
+.grp{display:flex;align-items:center;gap:6px}
+.lbl{font-size:14px;color:var(--dim);white-space:nowrap}
+.val{min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+select{max-width:260px}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--acc);width:0}
+#time{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:14px;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums;pointer-events:none}
+#help{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:14px;font-size:13px;color:var(--dim);pointer-events:none}
+body.playing #help{display:none}
+#panel{position:fixed;inset:0;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:16px;z-index:5}
+#card{width:min(560px,100%);max-height:calc(100% - 16px);overflow-y:auto;background:var(--bar);border:1px solid #2f2f35;border-radius:16px;padding:22px}
+#card h3{margin:0 0 4px;font-size:24px;font-weight:800;line-height:1.2}
+#card p{margin:0 0 14px;color:#c9c6bd}
+.step{border-top:1px solid #2a2a2e;padding-top:14px;margin-top:14px}
+.step h4{margin:0 0 8px;font-size:17px;color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row input{flex:1 1 220px}
+#file{padding:8px;flex:1 1 220px}
+.msg{min-height:1.5em;margin-top:8px;font-size:15px}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+#list{list-style:none;padding:0;margin:8px 0 0}
+#list li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #26262b;font-size:15px}
+#list li span:first-child{overflow-wrap:anywhere}
+#list .t{color:var(--dim);white-space:nowrap}
+#list a{color:var(--acc)}
+.close{float:right;min-height:36px;padding:0 12px}
+.note{font-size:14px;color:var(--dim);margin-top:6px}
+@media(max-width:600px){:root{--fs:34px}#help{display:none}select{max-width:150px}button{padding:0 10px}}
+@media(prefers-reduced-motion:reduce){#bar,#text{transition:none}}
+</style>
+<div id="prog"></div>
+<div id="help">Space: चलाएँ/रोकें · ↑↓ speed · ←→ पिछला/अगला हिस्सा · +/− font · M mirror</div>
+<div id="time"></div>
+<div id="stage"><div id="text"></div></div>
+<div class="fade t"></div><div class="fade b"></div>
+<div id="band"></div>
+<div id="bar">
+  <button id="play" type="button">▶ शुरू</button>
+  <button id="top" type="button" title="शुरू से">⟲</button>
+  <div class="grp"><span class="lbl">Speed</span><button id="sDown" type="button">−</button><span id="sVal" class="val">3</span><button id="sUp" type="button">+</button></div>
+  <div class="grp"><span class="lbl">Font</span><button id="fDown" type="button">A−</button><button id="fUp" type="button">A+</button></div>
+  <select id="jump" aria-label="हिस्से पर जाएँ"></select>
+  <button id="mir" type="button" title="Glass teleprompter के लिए">Mirror</button>
+  <button id="fs" type="button">Full screen</button>
+  <button id="send" type="button">⬆ रिकॉर्डिंग भेजें</button>
+</div>
+<div id="panel" hidden>
+  <div id="card" role="dialog" aria-modal="true" aria-labelledby="ph">
+    <button class="close" id="pClose" type="button">✕</button>
+    <h3 id="ph">रिकॉर्डिंग Claude को भेजें</h3>
+    <p>कैमरा ऐप से रिकॉर्ड करें, फिर यहाँ से फ़ाइल भेजें। भेजी गई रिकॉर्डिंग सीधे Claude तक पहुँचती है।</p>
+    <div class="step">
+      <h4>1. वीडियो फ़ाइल भेजें (20 MB तक)</h4>
+      <div class="row"><input id="file" type="file" accept="video/*"><button id="up" type="button" disabled>भेजें</button></div>
+      <div id="upMsg" class="msg"></div>
+      <div class="note">1 मिनट का वीडियो 20 MB में आ जाए, इसके लिए कैमरा 720p पर रखें।</div>
+    </div>
+    <div class="step">
+      <h4>2. फ़ाइल बड़ी है? Google Drive लिंक डालें</h4>
+      <div class="row"><input id="link" type="url" inputmode="url" placeholder="https://drive.google.com/…"><button id="saveLink" type="button">सेव करें</button></div>
+      <div id="linkMsg" class="msg"></div>
+      <div class="note">Drive में शेयरिंग "Anyone with the link" रखें।</div>
+    </div>
+    <div class="step">
+      <h4>भेजी गई रिकॉर्डिंग</h4>
+      <ul id="list"><li><span>लोड हो रहा है…</span></li></ul>
+    </div>
+  </div>
+</div>
+<script>
+{
+const S=[
+["इंट्रो",["परिसीमन बिल पास होने के बाद कांग्रेस नेता और लोकसभा में नेता प्रतिपक्ष **राहुल गांधी** ने केंद्र सरकार पर बड़ा आरोप लगाया है।"]],
+["1000 करोड़ का आरोप",["राहुल गांधी ने कहा कि सरकार इसे बड़ी जीत बता रही है, लेकिन इस बिल को पास कराने के लिए **लगभग एक हज़ार करोड़ रुपये** खर्च किए गए। उनका आरोप है कि लोगों को खरीदा गया, सांसदों को रोका गया और उन्हें धमकाया भी गया।"]],
+["वोट चोरी से सीट चोरी",["राहुल गांधी ने कहा – **\"वोट चोरी का रास्ता बंद हो गया है, तो अब ये सीट चोरी करना चाहते हैं।\"**","उन्होंने दावा किया कि जनता सब समझ रही है कि क्या हो रहा है। राहुल ने कहा – **\"ये कुछ भी कर लें, बचने वाले नहीं हैं। आप मुझसे लिखकर ले लीजिए।\"**"]],
+["भाषण का मौका नहीं",["राहुल गांधी ने यह भी कहा कि उन्हें सदन में बोलने का मौका नहीं दिया गया – \"अगर मुझे भाषण की अपॉर्च्युनिटी देते, तो मैं वहीं काम कर देता।\""]],
+["क्लोज़",["फिलहाल राहुल गांधी के इन आरोपों पर सरकार या बीजेपी की ओर से कोई प्रतिक्रिया नहीं आई है।"]]
+];
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const text=document.getElementById('text'),stage=document.getElementById('stage');
+text.innerHTML=S.map((s,i)=>`<h2 id="s${i}">${esc(s[0])}</h2>`+s[1].map(p=>`<p>${fmt(p)}</p>`).join('')).join('')+'<p class="end">— समाप्त —</p>';
+const jump=document.getElementById('jump');
+jump.innerHTML=S.map((s,i)=>`<option value="${i}">${esc(s[0])}</option>`).join('');
+let st={speed:3,fs:innerWidth<600?34:56,mirror:false};
+try{Object.assign(st,JSON.parse(localStorage.getItem('tp-set')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('tp-set',JSON.stringify(st))}catch(e){}};
+const sVal=document.getElementById('sVal'),mir=document.getElementById('mir'),playB=document.getElementById('play');
+const apply=()=>{document.documentElement.style.setProperty('--fs',st.fs+'px');sVal.textContent=st.speed;document.body.classList.toggle('mirror',st.mirror);mir.classList.toggle('on',st.mirror);save()};
+apply();
+let playing=false,last=0,acc=0;
+const pxPerSec=()=>st.speed*st.fs*0.22;
+function tick(t){if(!playing)return;if(last){acc+=pxPerSec()*(t-last)/1000;const w=Math.floor(acc);if(w){stage.scrollTop+=w;acc-=w}}last=t;if(stage.scrollTop+stage.clientHeight>=stage.scrollHeight-2){setPlay(false)}else requestAnimationFrame(tick)}
+function setPlay(p){playing=p;last=0;acc=0;document.body.classList.toggle('playing',p);playB.textContent=p?'❚❚ रोकें':'▶ चलाएँ';if(p)requestAnimationFrame(tick);nudge()}
+playB.onclick=e=>{e.stopPropagation();setPlay(!playing)};
+stage.onclick=()=>setPlay(!playing);
+document.getElementById('top').onclick=()=>{stage.scrollTop=0;setPlay(false)};
+const sp=d=>{st.speed=Math.max(1,Math.min(15,st.speed+d));apply()};
+const fz=d=>{const y=stage.scrollTop/stage.scrollHeight;st.fs=Math.max(24,Math.min(110,st.fs+d));apply();stage.scrollTop=y*stage.scrollHeight};
+document.getElementById('sUp').onclick=()=>sp(1);document.getElementById('sDown').onclick=()=>sp(-1);
+document.getElementById('fUp').onclick=()=>fz(6);document.getElementById('fDown').onclick=()=>fz(-6);
+mir.onclick=()=>{st.mirror=!st.mirror;apply()};
+document.getElementById('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){}};
+const go=i=>{i=Math.max(0,Math.min(S.length-1,i));const h=document.getElementById('s'+i);stage.scrollTop=h.offsetTop-stage.clientHeight*0.38;jump.value=i};
+jump.onchange=()=>go(+jump.value);
+const cur=()=>{const line=stage.scrollTop+stage.clientHeight*0.38;let c=0;S.forEach((s,i)=>{if(document.getElementById('s'+i).offsetTop<=line+5)c=i});return c};
+const panel=document.getElementById('panel');
+addEventListener('keydown',e=>{const tg=e.target.tagName;if(tg==='SELECT'||tg==='INPUT')return;const k=e.key;
+  if(!panel.hidden){if(k==='Escape')closeP();return}
+  if(k===' '){e.preventDefault();setPlay(!playing)}
+  else if(k==='ArrowUp'){e.preventDefault();sp(1)}
+  else if(k==='ArrowDown'){e.preventDefault();sp(-1)}
+  else if(k==='ArrowRight'){e.preventDefault();go(cur()+1)}
+  else if(k==='ArrowLeft'){e.preventDefault();go(cur()-1)}
+  else if(k==='+'||k==='='){fz(6)}else if(k==='-'){fz(-6)}
+  else if(k==='m'||k==='M'){st.mirror=!st.mirror;apply()}
+  else if(k==='Home'){stage.scrollTop=0}});
+const prog=document.getElementById('prog'),time=document.getElementById('time');
+const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+stage.addEventListener('scroll',()=>{const max=stage.scrollHeight-stage.clientHeight;const f=max>0?stage.scrollTop/max:0;prog.style.width=(f*100)+'%';const left=(max-stage.scrollTop)/pxPerSec();time.textContent=`${Math.round(f*100)}% · बाक़ी ≈ ${mmss(left)}`;if(!playing)jump.value=cur()});
+stage.dispatchEvent(new Event('scroll'));
+let idleT;function nudge(){document.body.classList.remove('idle');clearTimeout(idleT);if(playing)idleT=setTimeout(()=>document.body.classList.add('idle'),2500)}
+addEventListener('mousemove',nudge);addEventListener('touchstart',nudge,{passive:true});
+
+/* ---- recording send panel ---- */
+const fileI=document.getElementById('file'),upB=document.getElementById('up'),upMsg=document.getElementById('upMsg');
+const linkI=document.getElementById('link'),linkB=document.getElementById('saveLink'),linkMsg=document.getElementById('linkMsg');
+const list=document.getElementById('list');
+const say=(el,t,c)=>{el.textContent=t;el.className='msg'+(c?' '+c:'')};
+let assets=null,db=null,listening=false;
+const ready=Promise.all([claude.use('assets').catch(()=>null),claude.use('db').catch(()=>null)]).then(([a,d])=>{assets=a;db=d});
+function closeP(){panel.hidden=true}
+document.getElementById('pClose').onclick=closeP;
+panel.onclick=e=>{if(e.target===panel)closeP()};
+document.getElementById('send').onclick=async e=>{e.stopPropagation();setPlay(false);panel.hidden=false;await ready;
+  if(!assets){fileI.disabled=true;say(upMsg,'इस व्यू में फ़ाइल भेजना उपलब्ध नहीं है। Drive लिंक का इस्तेमाल करें।','bad')}
+  if(!db){linkB.disabled=true;say(linkMsg,'इस व्यू में सेव उपलब्ध नहीं है (साइन इन करें)।','bad');list.innerHTML='<li><span>—</span></li>';return}
+  if(!listening){listening=true;const to=setTimeout(()=>{list.innerHTML='<li><span>सूची लोड नहीं हुई।</span></li>'},10000);
+    db.collection('recordings').onSnapshot(snap=>{clearTimeout(to);const rows=snap.docs.map(d=>d.data()).sort((a,b)=>(b.at||0)-(a.at||0));
+      list.innerHTML=rows.length?rows.map(r=>{const when=r.at?new Date(r.at).toLocaleString('hi-IN',{dateStyle:'short',timeStyle:'short'}):'';
+        const href=r.kind==='upload'&&/^[0-9a-f]{32}$/.test(r.assetId||'')?'/_blob/'+r.assetId:(/^https:\/\//.test(r.link||'')?r.link:'');
+        const label=r.kind==='upload'?(r.name||'वीडियो')+' · '+((r.size||0)/1048576).toFixed(1)+' MB':'Drive लिंक';
+        return `<li><span>${href?`<a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>`:esc(label)}</span><span class="t">${esc(when)}</span></li>`}).join(''):'<li><span>अभी कोई रिकॉर्डिंग नहीं भेजी गई।</span></li>'},
+      ()=>{clearTimeout(to);list.innerHTML='<li><span>सूची लोड नहीं हुई।</span></li>'})}};
+fileI.onchange=()=>{const f=fileI.files[0];upB.disabled=!f;if(!f){say(upMsg,'');return}
+  const mb=f.size/1048576;if(f.size>20*1048576){upB.disabled=true;say(upMsg,`फ़ाइल ${mb.toFixed(1)} MB है, सीमा 20 MB है। 720p पर दोबारा रिकॉर्ड करें या Drive लिंक डालें।`,'bad')}else say(upMsg,`${f.name} · ${mb.toFixed(1)} MB`)};
+upB.onclick=async()=>{const f=fileI.files[0];if(!f||!assets)return;upB.disabled=true;fileI.disabled=true;say(upMsg,'भेज रहे हैं… पेज बंद न करें।');
+  const type=/webm/i.test(f.type)||/\.webm$/i.test(f.name)?'video/webm':'video/mp4';
+  try{const r=await assets.upload(f,{type});
+    if(db){try{await db.collection('recordings').add({kind:'upload',assetId:r.id,name:f.name.slice(0,120),size:r.sizeBytes,at:Date.now()})}catch(e){}}
+    say(upMsg,'✓ रिकॉर्डिंग भेज दी गई। Claude को चैट में बता दें।','ok');fileI.value=''}
+  catch(e){const c=e&&e.code;say(upMsg,c==='too_large'?'फ़ाइल 20 MB से बड़ी है। Drive लिंक डालें।':c==='unsupported_type'?'यह फ़ॉर्मेट नहीं चला। MP4 या WebM भेजें, या Drive लिंक डालें।':c==='rate_limited'?'थोड़ी देर बाद फिर कोशिश करें।':'भेजा नहीं जा सका ('+(c||'error')+')। Drive लिंक डालें।','bad')}
+  finally{fileI.disabled=false;upB.disabled=!fileI.files[0]}};
+linkB.onclick=async()=>{const v=linkI.value.trim();if(!/^https:\/\/\S+$/.test(v)){say(linkMsg,'पूरा https:// लिंक डालें।','bad');return}
+  if(!db)return;linkB.disabled=true;
+  try{await db.collection('recordings').add({kind:'link',link:v.slice(0,500),at:Date.now()});say(linkMsg,'✓ लिंक सेव हो गया। Claude को चैट में बता दें।','ok');linkI.value=''}
+  catch(e){say(linkMsg,'सेव नहीं हो सका, दोबारा कोशिश करें।','bad')}finally{linkB.disabled=false}};
+}
+</script>
