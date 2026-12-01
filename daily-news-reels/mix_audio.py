@@ -30,9 +30,9 @@ for n, _, _ in sfx: args += ["-i", BR + n + ".wav"]
 fc = [
   # voice: clean low rumble, gentle compression, loudness
   ("[0:a]asetpts=PTS-STARTPTS," + ("" if PRE else "adeclip,highpass=f=80,afftdn=nf=-30,equalizer=f=250:t=q:w=1.2:g=-2.5,equalizer=f=3200:t=q:w=1:g=2.5,deesser=i=0.4,acompressor=threshold=-20dB:ratio=3:attack=10:release=200,loudnorm=I=-16:TP=-1.5:LRA=9,") + f"aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:{dur}[v]"),
-  f"[1:a]atrim=0:{dur},asetpts=PTS-STARTPTS,highpass=f=120,equalizer=f=3000:t=q:w=1.5:g=-5,volume={os.environ.get('MUSIC_VOL','0.22')},afade=t=in:d=0.3,afade=t=out:st={dur-1.5}:d=1.5[mus]",
+  f"[1:a]atrim=0:{dur},asetpts=PTS-STARTPTS,highpass=f=120,equalizer=f=3000:t=q:w=1.5:g=-5,volume={os.environ.get('MUSIC_VOL','0.6')},afade=t=in:d=0.3,afade=t=out:st={dur-1.5}:d=1.5[mus]",
   "[v]asplit=2[v1][vk]",
-  "[mus][vk]sidechaincompress=threshold=0.015:ratio=20:attack=10:release=350:makeup=1[md]",
+  "[mus][vk]sidechaincompress=threshold=0.03:ratio=8:attack=15:release=300:makeup=1[md]",
 ]
 labs = ["[v1]", "[md]"]
 for i, (n, t, vol) in enumerate(sfx):
