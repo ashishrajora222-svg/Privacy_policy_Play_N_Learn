@@ -1,0 +1,1 @@
+adeclip,highpass=f=100,afftdn=nf=-25:nr=16,equalizer=f=150:t=q:w=1:g=-4,equalizer=f=300:t=q:w=1.2:g=-5,equalizer=f=3500:t=q:w=1.0:g=7,highshelf=f=7000:g=4,deesser=i=0.6,acompressor=threshold=-26dB:ratio=4:attack=5:release=150:makeup=2,alimiter=limit=0.89,loudnorm=I=-15:TP=-1.5:LRA=7
