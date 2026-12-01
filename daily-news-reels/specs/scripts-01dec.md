@@ -116,13 +116,13 @@ UP की 10 बड़ी खबरें: PCS 2024 result रद्द, Agra �
 # REEL 2 · India News
 
 **[HOOK]**
-Rahul Gandhi के एक दावे पर Lok Sabha में हंगामा क्यों? देश की 10 बड़ी खबरें…
+Lok Sabha में 363 वोट… अब क्या बदलेगा? देश की 10 बड़ी खबरें…
 
-**[01 · Politics]** (Viral: 🔥 bahut – Lok Sabha clip, X par Rahul/Sule trend)
-Lok Sabha में आज जमकर हंगामा हुआ। Rahul Gandhi ने दावा किया कि सांसदों को धमकाया जा रहा है, और Supriya Sule ने खुद उन्हें ये बताया। Sule ने इससे इनकार किया, और सदन स्थगित करना पड़ा।
+**[01 · Politics]** (Viral: 🔥 bahut – #Delimitation trend, aaj ki sabse badi khabar)
+Lok Sabha ने परिसीमन और महिला आरक्षण वाला बिल दो-तिहाई बहुमत से पास कर दिया। पक्ष में 363 और विरोध में 166 वोट पड़े। लोकसभा की सीटें 850 तक हो सकती हैं, अब बिल Rajya Sabha जाएगा।
 
-**[02 · Politics]** (Viral: 🔥 bahut – #Delimitation trend)
-परिसीमन और महिला आरक्षण वाले बिल पर आज Lok Sabha में voting है। पास होने के लिए दो-तिहाई बहुमत चाहिए। बिल में लोकसभा की सीटें 850 तक करने का प्रस्ताव है।
+**[02 · Politics]** (Viral: 🔥 bahut – Lok Sabha clip, X par Rahul/Sule trend)
+voting से पहले Lok Sabha में जमकर हंगामा हुआ। Rahul Gandhi ने दावा किया कि सांसदों को धमकाया जा रहा है, और Supriya Sule ने खुद उन्हें ये बताया। Sule ने इससे इनकार किया, और सदन स्थगित करना पड़ा।
 
 **[03 · Business]** (Viral: 🔥 haan – kal ki tezi ke baad girawat)
 कल की तेज़ी के बाद आज बाज़ार फिसला। Sensex 538 अंक गिरकर 84,483 पर, और Nifty 257 अंक टूटकर 25,893 पर बंद हुआ। कच्चे तेल और bank शेयरों ने दबाव बनाया।
@@ -153,16 +153,12 @@ November में Maruti ने 2 लाख 35 हज़ार से ज़्
 
 <sub><i>[Order: sabse viral upar · labels: Politics / Business / Kaam ki khabar / Sports / Delhi-NCR · Neta photos: 01 Rahul Gandhi (library) + Supriya Sule (library mein nahi, Wikimedia se try) · 02 Om Birla / Modi (library) · Aaj ki UP Reel ki koi khabar repeat nahi; Gukesh, AQI = kal ki khabar ka update]</i></sub>
 
-**⚠️ Khabar 02 update:** voting ka result aate hi (aaj shaam) main line badal doonga. Agar aap pehle record kar rahe hain to 02 ki jagah ye bolein, jo result aaya ho:
-- PASS: `Lok Sabha ने परिसीमन और महिला आरक्षण वाला बिल दो-तिहाई बहुमत से पास कर दिया। इसमें लोकसभा की सीटें 850 तक करने का प्रस्ताव है। कल ये Rajya Sabha में जाएगा।`
-- FAIL: `परिसीमन और महिला आरक्षण वाला बिल Lok Sabha में दो-तिहाई बहुमत नहीं जुटा पाया। April में भी ऐसा ही बिल गिर गया था।`
-
-### Hook idea (Reel 2) – naya: VS FACE-OFF
-UP Reel mein aaj COLD OPEN laga tha, isliye India Reel mein **VS face-off**: Rahul Gandhi (left) vs Supriya Sule (right) ki asli file photos, beech mein bada laal "VS", upar "LOK SABHA में हंगामा", phir 10 khabron ka collage. (Renderer mein naya branch banega, preview dekh kar hi lagega.)
+### Hook (Reel 2) – naya: BADA NUMBER
+UP Reel mein aaj COLD OPEN laga tha, isliye India Reel mein **BADA NUMBER hook**: parliament b-roll par screen bharta peela "363" (0 se tezi se ginti chadhe), neeche laal patti "LOK SABHA से पास", chhota "166 विरोध में"; phir 10 khabron ka collage. Khabar 2 par **VS face-off** (Rahul Gandhi vs Supriya Sule). Renderer mein naya branch, preview dekh kar hi lagega.
 
 ### Visuals (Reel 2)
-- 01: **Video:** `library/videos/india_parliament-drone-golden_ai_01.mp4` + **Neta VS:** Rahul Gandhi vs Supriya Sule
-- 02: Graphic "543 → 850 सीटें" + "दो-तिहाई बहुमत" + **Neta:** Om Birla (library)
+- 01: **Video:** `library/videos/india_parliament-drone-golden_ai_01.mp4` + graphic "363 – 166", "543 से 850 सीटें" + **Neta:** Modi (library)
+- 02: **Neta VS:** Rahul Gandhi vs Supriya Sule (Sule ki photo: Wikimedia se try, warna user se)
 - 03: Graphic Sensex/Nifty laal (−538 / −257) + **Library:** `03-Share-Market-Business/market_red-chart-monitor_01.jpg`
 - 04: Graphic "₹2,840 (+₹20)" cylinder + Mixkit b-roll (gas stove/kitchen)
 - 05: **Library:** `09-Sports/chess-fallen-king_01.jpg` + graphic "4-2"
@@ -175,13 +171,13 @@ UP Reel mein aaj COLD OPEN laga tha, isliye India Reel mein **VS face-off**: Rah
 **Gemini video prompt (optional, 1):** `Vertical 9:16, 8 seconds, cinematic: heavy rain falling on an empty cricket stadium with covers on the pitch, floodlights on, grey sky, slow push-in. No people faces, no text, no logos.`
 
 ### Upload kit (Reel 2)
-**YouTube title:** `India News Today: Rahul के दावे पर Lok Sabha में हंगामा क्यों? #Shorts`
+**YouTube title:** `India News Today: Lok Sabha में 363 वोट, परिसीमन बिल पास! #Shorts`
 **Description:**
 ```
 Rahul Gandhi के एक दावे पर Lok Sabha में हंगामा क्यों? देश की 10 बड़ी खबरें:
 
-1️⃣ Rahul का दावा: सांसदों को धमकाया जा रहा; Supriya Sule ने किया इनकार, सदन स्थगित
-2️⃣ परिसीमन और महिला आरक्षण बिल पर Lok Sabha में voting, दो-तिहाई बहुमत ज़रूरी
+1️⃣ Lok Sabha से परिसीमन और महिला आरक्षण बिल पास: 363 पक्ष में, 166 विरोध में
+2️⃣ voting से पहले हंगामा: Rahul का दावा, Supriya Sule ने किया इनकार
 3️⃣ Sensex 538 अंक गिरकर 84,483, Nifty 25,893 पर बंद
 4️⃣ Commercial LPG ₹20 तक महंगा, Delhi में ₹2,840; घरेलू cylinder के दाम वही
 5️⃣ Gukesh की लगातार दूसरी हार, Sindarov 4-2 से आगे
@@ -193,16 +189,16 @@ Rahul Gandhi के एक दावे पर Lok Sabha में हंगा�
 
 रोज़ की खबरें, फटाफट 👉 Subscribe करें Cockroach Biceps
 Editor: Ashish Rajora | तस्वीरें सांकेतिक (AI) / ग्राफ़िक / फ़ाइल फोटो
-Photo credits: Rahul Gandhi – CC BY-SA 3.0; Om Birla – GODL-India (Wikimedia Commons)
+Photo credits: Narendra Modi – GODL-India; Rahul Gandhi – CC BY-SA 3.0 (Wikimedia Commons)
 #IndiaNews #LokSabha #Delimitation #StockMarket #HindiNews #Shorts
 ```
-**Tags:** `india news, india news today, lok sabha, rahul gandhi, supriya sule, delimitation bill, womens reservation bill, sensex today, nifty today, lpg price december 2026, gukesh sindarov, ind vs nz test, gst collection november, delhi aqi, aaj ki taza khabar, hindi news, cockroach biceps`
+**Tags:** `india news, india news today, delimitation bill passed, lok sabha 363 votes, lok sabha, rahul gandhi, supriya sule, delimitation bill, womens reservation bill, sensex today, nifty today, lpg price december 2026, gukesh sindarov, ind vs nz test, gst collection november, delhi aqi, aaj ki taza khabar, hindi news, cockroach biceps`
 **Instagram caption:**
 ```
-Rahul Gandhi के दावे पर Lok Sabha में हंगामा क्यों? 😮
+Lok Sabha में 363 वोट, परिसीमन बिल पास! 😮
 देश की 10 बड़ी खबरें 👇
-1️⃣ Rahul vs Sule, सदन स्थगित
-2️⃣ परिसीमन बिल पर voting
+1️⃣ परिसीमन बिल Lok Sabha से पास
+2️⃣ Rahul vs Sule, हंगामा
 3️⃣ Sensex 538 अंक गिरा
 4️⃣ Commercial LPG ₹20 महंगा
 5️⃣ Gukesh फिर हारे, 2-4
@@ -216,12 +212,12 @@ Follow करें @cockroachbiceps 🔔 | Editor: Ashish Rajora
 ```
 **Facebook caption:**
 ```
-Rahul Gandhi के दावे पर Lok Sabha में हंगामा क्यों? 😮
-देश की 10 बड़ी खबरें: Rahul vs Sule, परिसीमन बिल पर voting, Sensex 538 अंक गिरा, commercial LPG महंगा, Gukesh की दूसरी हार, Christchurch Test draw, GST ₹2.16 लाख करोड़, Delhi AQI 304 और भी.
+Lok Sabha में 363 वोट, परिसीमन बिल पास! 😮
+देश की 10 बड़ी खबरें: परिसीमन बिल 363 वोट से पास, Rahul vs Sule, Sensex 538 अंक गिरा, commercial LPG महंगा, Gukesh की दूसरी हार, Christchurch Test draw, GST ₹2.16 लाख करोड़, Delhi AQI 304 और भी.
 आपकी राय comment में बताएं 👇
 रोज़ की खबरें, फटाफट 👉 Follow करें Cockroach Biceps
 #IndiaNews #LokSabha #CockroachBiceps
 ```
-**Pinned comment:** `Lok Sabha में आज के हंगामे पर आपकी राय क्या है? 👇`
+**Pinned comment:** `लोकसभा की सीटें 850 करना सही है या गलत? 👇`
 
-**Sources:** [Tribune (LS adjourned, Rahul-Sule row)](https://www.tribuneindia.com/liveblog/special-parliament-session-day-2-live-lok-sabha-set-to-vote-on-delimitation-bills-today) · [India TV (Rahul, Sule, Kanimozhi)](https://www.indiatvnews.com/news/india/parliament-special-session-on-delimitation-women-reservation-bills-live-updates-pm-modi-rahul-gandhi-lok-sabha-voting-bjp-congress-dmk-tmc-latest-1060796) · [Republic (adjourned till 5:15)](https://www.republicworld.com/india/parliament-special-session-live-will-women-s-reservation-get-a-green-signal-lok-sabha-to-vote-on-3-bills-today-live-news-2026-12-01-142280) · [Dainik Jagran (vote, 850 seats)](https://english.dainikjagranmpcg.com/top-stories/delimitation-bill-lok-sabha-vote-at-4-pm-today/article-47939) · [LiveLaw (live)](https://www.livelaw.in/top-stories/delimitation-bills-lok-sabha-special-session-day-2-live-updates-560716) · [Business Standard (market close)](https://www.business-standard.com/amp/markets/news/stock-market-live-december-1-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-ipo-today-126120100091_1.html) · [Kotak Neo (market wrap)](https://www.kotakneo.com/news/market-news/stock-market-falls-amid-domestic-and-global-headwinds/) · [Business Today (LPG)](https://www.businesstoday.in/latest/economy/story/commercial-lpg-price-hike-december-2026-19-kg-cylinder-rates-570392-2026-12-01) · [Business Standard (LPG)](https://www.business-standard.com/amp/economy/news/commercial-cylinder-prices-hiked-from-december-1-check-rates-in-your-city-126120100160_1.html) · [ChessBase India (Game 6)](https://chessbase.in/news/world-championship-2026-game-6-report) · [Sportscape (Game 6)](https://www.sportscapemagazine.com/blog/gukesh-vs-sindarov-game-6-sindarov-wins-world-chess-championship-2026) · [Cricket World (Day 5)](https://www.cricketworld.com/new-zealand-vs-india-2nd-test-day-5-rain-ends-christchurch-test-as-both-sides-suffer-wtc-setback/114584.htm) · [CricTracker (0-0)](https://www.crictracker.com/cricket-news/india-involved-in-only-second-0-0-test-series-in-25-years-after-christchurch-washout-0479/) · [Forbes India (GST)](https://www.forbesindia.com/business/economy/gross-gst-collections-rise-27-percent-in-november-net-collections-16-8-percent-article/3001178) · [Oneindia (GST)](https://www.oneindia.com/business/indias-gst-collections-jump-27-2-to-rs-2-16-lakh-crore-in-november-2026-8275225.html) · [Outlook (Delhi AQI)](https://www.outlookindia.com/national/delhi-aqi-today-december-1-2026-alipur-278-sirifort-dtu-air-quality-pm25) · [Indian Express live (visibility)](https://kiosknews.app/article/d97f01dc6973575f) · [Tribune (child begging database)](https://www.tribuneindia.com/news/delhi/delhi-govt-plans-database-of-children-begging-on-streets/) · [Asianet (Helpline 1098)](https://newsable.asianetnews.com/india/delhi-to-launch-child-begging-free-campaign-cm-rekha-gupta-announces-rescue-and-rehabilitation-plan-articleshow-15ruoto) · [Equitybulls (Mahindra)](https://www.equitybulls.com/news/379907/mahindra-auto-clocks-56-424-suvs-1-05) · [IndiaCarNews (Nov sales)](https://www.indiacarnews.com/news/car-sales-november-2026-maruti-hyundai-tata-mahindra-more-69426/)
+**Sources:** [ThePrint (363-166)](https://theprint.in/politics/delimitation-bill-day-2-live-updates/3113614/) · [IBC24 (363 वोट)](https://www.ibc24.in/country/delimitation-bill-voting-live-updates-lok-sabha-women-reservation-parliament-session-3849394.html) · [Zee Business (two-thirds)](https://www.zeebiz.com/india/news-delimitation-bill-in-lok-sabha-dec-1-voting-status-bharatiya-janata-party-bjp-congress-inc-406278) · [Tribune (LS adjourned, Rahul-Sule row)](https://www.tribuneindia.com/liveblog/special-parliament-session-day-2-live-lok-sabha-set-to-vote-on-delimitation-bills-today) · [India TV (Rahul, Sule, Kanimozhi)](https://www.indiatvnews.com/news/india/parliament-special-session-on-delimitation-women-reservation-bills-live-updates-pm-modi-rahul-gandhi-lok-sabha-voting-bjp-congress-dmk-tmc-latest-1060796) · [Republic (adjourned till 5:15)](https://www.republicworld.com/india/parliament-special-session-live-will-women-s-reservation-get-a-green-signal-lok-sabha-to-vote-on-3-bills-today-live-news-2026-12-01-142280) · [Dainik Jagran (vote, 850 seats)](https://english.dainikjagranmpcg.com/top-stories/delimitation-bill-lok-sabha-vote-at-4-pm-today/article-47939) · [LiveLaw (live)](https://www.livelaw.in/top-stories/delimitation-bills-lok-sabha-special-session-day-2-live-updates-560716) · [Business Standard (market close)](https://www.business-standard.com/amp/markets/news/stock-market-live-december-1-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-ipo-today-126120100091_1.html) · [Kotak Neo (market wrap)](https://www.kotakneo.com/news/market-news/stock-market-falls-amid-domestic-and-global-headwinds/) · [Business Today (LPG)](https://www.businesstoday.in/latest/economy/story/commercial-lpg-price-hike-december-2026-19-kg-cylinder-rates-570392-2026-12-01) · [Business Standard (LPG)](https://www.business-standard.com/amp/economy/news/commercial-cylinder-prices-hiked-from-december-1-check-rates-in-your-city-126120100160_1.html) · [ChessBase India (Game 6)](https://chessbase.in/news/world-championship-2026-game-6-report) · [Sportscape (Game 6)](https://www.sportscapemagazine.com/blog/gukesh-vs-sindarov-game-6-sindarov-wins-world-chess-championship-2026) · [Cricket World (Day 5)](https://www.cricketworld.com/new-zealand-vs-india-2nd-test-day-5-rain-ends-christchurch-test-as-both-sides-suffer-wtc-setback/114584.htm) · [CricTracker (0-0)](https://www.crictracker.com/cricket-news/india-involved-in-only-second-0-0-test-series-in-25-years-after-christchurch-washout-0479/) · [Forbes India (GST)](https://www.forbesindia.com/business/economy/gross-gst-collections-rise-27-percent-in-november-net-collections-16-8-percent-article/3001178) · [Oneindia (GST)](https://www.oneindia.com/business/indias-gst-collections-jump-27-2-to-rs-2-16-lakh-crore-in-november-2026-8275225.html) · [Outlook (Delhi AQI)](https://www.outlookindia.com/national/delhi-aqi-today-december-1-2026-alipur-278-sirifort-dtu-air-quality-pm25) · [Indian Express live (visibility)](https://kiosknews.app/article/d97f01dc6973575f) · [Tribune (child begging database)](https://www.tribuneindia.com/news/delhi/delhi-govt-plans-database-of-children-begging-on-streets/) · [Asianet (Helpline 1098)](https://newsable.asianetnews.com/india/delhi-to-launch-child-begging-free-campaign-cm-rekha-gupta-announces-rescue-and-rehabilitation-plan-articleshow-15ruoto) · [Equitybulls (Mahindra)](https://www.equitybulls.com/news/379907/mahindra-auto-clocks-56-424-suvs-1-05) · [IndiaCarNews (Nov sales)](https://www.indiacarnews.com/news/car-sales-november-2026-maruti-hyundai-tata-mahindra-more-69426/)
