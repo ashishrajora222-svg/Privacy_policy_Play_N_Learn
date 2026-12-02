@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teleprompter – Delimitation Bill पास कैसे हुआ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--ink:#f6f4ee;--dim:#8d8a82;--acc:#ffd84a;--bar:#18181b;--fs:56px;--w:900px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;overflow-y:auto;scrollbar-width:none;cursor:pointer}
+#stage::-webkit-scrollbar{display:none}
+#text{max-width:var(--w);margin:0 auto;padding:45vh max(5vw,20px) 80vh;font-size:var(--fs);line-height:1.45;font-weight:600;transition:transform .2s}
+body.mirror #text{transform:scaleX(-1)}
+#text h2{font-size:.42em;font-weight:800;color:var(--acc);margin:1.6em 0 .6em;line-height:1.2}
+#text h2:first-child{margin-top:0}
+#text p{margin:0 0 .75em}
+#text b{color:var(--acc);font-weight:800}
+#text .end{text-align:center;color:var(--dim);font-size:.5em}
+#band{position:fixed;left:0;right:0;top:38%;height:calc(var(--fs) * 1.6);transform:translateY(-35%);pointer-events:none;background:linear-gradient(90deg,rgba(255,216,74,.13),rgba(255,216,74,.06) 50%,rgba(255,216,74,.13));border-top:1px solid rgba(255,216,74,.35);border-bottom:1px solid rgba(255,216,74,.35)}
+#band::before,#band::after{content:"";position:absolute;top:50%;width:0;height:0;border:14px solid transparent;transform:translateY(-50%)}
+#band::before{left:6px;border-left-color:var(--acc)}
+#band::after{right:6px;border-right-color:var(--acc)}
+.fade{position:fixed;left:0;right:0;height:18vh;pointer-events:none}
+.fade.t{top:0;background:linear-gradient(var(--bg),transparent)}
+.fade.b{bottom:0;background:linear-gradient(transparent,var(--bg))}
+#bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:var(--bar);border:1px solid #2a2a2e;border-radius:14px;padding:10px;max-width:calc(100vw - 24px);transition:opacity .4s}
+body.playing.idle #bar{opacity:0;pointer-events:none}
+button,select{font:600 16px Mukta,system-ui,sans-serif;color:var(--ink);background:#26262b;border:1px solid #34343a;border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.on{background:var(--acc);color:#111;border-color:var(--acc)}
+#play{min-width:110px;background:var(--acc);color:#111;border-color:var(--acc)}
+.grp{display:flex;align-items:center;gap:6px}
+.lbl{font-size:14px;color:var(--dim);white-space:nowrap}
+.val{min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+select{max-width:260px}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--acc);width:0}
+#time{position:fixed;top:10px;right:14px;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums;pointer-events:none}
+#help{position:fixed;top:10px;left:14px;font-size:13px;color:var(--dim);pointer-events:none}
+body.playing #help{display:none}
+@media(max-width:600px){:root{--fs:34px}#help{display:none}select{max-width:150px}button{padding:0 10px}}
+@media(prefers-reduced-motion:reduce){#bar,#text{transition:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="help">Space: चलाएँ/रोकें · ↑↓ speed · ←→ पिछली/अगली खबर · +/− font · M mirror</div>
+<div id="time"></div>
+<div id="stage"><div id="text"></div></div>
+<div class="fade t"></div><div class="fade b"></div>
+<div id="band"></div>
+<div id="bar">
+  <button id="play" type="button">▶ शुरू</button>
+  <button id="top" type="button" title="शुरू से">⟲</button>
+  <div class="grp"><span class="lbl">Speed</span><button id="sDown" type="button">−</button><span id="sVal" class="val">3</span><button id="sUp" type="button">+</button></div>
+  <div class="grp"><span class="lbl">Font</span><button id="fDown" type="button">A−</button><button id="fUp" type="button">A+</button></div>
+  <select id="jump" aria-label="Section पर जाएँ"></select>
+  <button id="mir" type="button" title="Glass teleprompter के लिए">Mirror</button>
+  <button id="fs" type="button">Full screen</button>
+</div>
+<script>
+{
+const S=[
+["Cold open", ["अगर April में कोई कहता कि यही सरकार, यही Lok Sabha, और यही delimitation… सात महीने बाद पास हो जाएगा, तो लोग कहते — भाई, सपना देख रहे हो क्या?", "17 April को सरकार को मिले थे सिर्फ़ **298 वोट**… bill गिर गया था।", "और 1 December को? **363 वोट**। Bill पास।", "तो सवाल सीधा है… बीच में ये 65 वोट आए कहाँ से?"]],
+["आज के चार सवाल", ["आज चार सवालों का जवाब देंगे।", "**नंबर एक** — bill पास करने के लिए चाहिए कितने वोट थे?", "**नंबर दो** — सदन में कौन-कौन गायब था?", "**नंबर तीन** — किसने पाला बदला?", "**और नंबर चार** — अब आगे क्या होगा, और आपको किस बात पर नज़र रखनी है?"]],
+["नंबर एक: गिनती का खेल", ["ये कोई आम bill नहीं, संविधान संशोधन है — Constitution (132nd Amendment)। इसके लिए चाहिए **special majority**, यानी सदन में मौजूद और वोट करने वाले MPs का **दो-तिहाई**।", "1 December को वोट पड़े — 363 पक्ष में, 166 विरोध में। कुल 529। इसका दो-तिहाई बनता है करीब **353**।", "यानी सरकार सिर्फ़ **करीब 10 वोट** से पार हुई।", "Deccan Herald के मुताबिक BJP के सभी 239 वोट पक्ष में गए, लेकिन अकेले BJP से 353 नहीं बनता। तो रास्ते दो थे — या विरोधी कम हों, या विरोधी साथ आ जाएँ। और दोनों हुए।"]],
+["नंबर दो: खाली कुर्सियाँ", ["सबसे ज़्यादा चर्चा Congress के **Prashant Padole** की रही — Nagpur से Delhi पहुँच ही नहीं पाए। Congress ने इसके लिए Amit Shah पर उंगली उठाई, Shah ने आरोप ख़ारिज कर दिया।", "Aaj Tak की रिपोर्ट के मुताबिक Samajwadi Party के **Neeraj Maurya** और **Rambhual Nishad**, TMC की **Sajda Ahmed** और **Shatrughan Sinha** भी वोट में शामिल नहीं हुए।", "**ध्यान से सुनिएगा** — गैरहाजिर रहना, वोट न देने जितना मासूम नहीं होता। हर गैरहाजिर विपक्षी MP दो काम करता है — विरोध का एक वोट घटाता है, **और** दो-तिहाई का target भी नीचे खिसका देता है। मतलब कुर्सी खाली, फ़ायदा पूरा।"]],
+["नंबर तीन: पाला किसने बदला?", ["Deccan Herald के मुताबिक Speaker's office के record में RJD की **Misa Bharti**, निर्दलीय **Pappu Yadav** और **Mohammad Haneefa** के वोट bill के **पक्ष** में दर्ज हैं।", "लेकिन… Misa Bharti कहती हैं ये झूठी ख़बर है, और Pappu Yadav ने तो फ़ोन पर अपनी correction slip दिखाकर कहा — मैंने \"NO\" दबाया था।", "एक तरफ़ record, दूसरी तरफ़ सफ़ाई। **फ़ैसला अभी बाकी है।**", "राहुल गांधी का आरोप — करीब **1000 करोड़ रुपये** खर्च हुए। ये आरोप है, सबूत अभी सामने नहीं आया।"]],
+["दोनों पक्ष", ["**सरकार कहती है** — Amit Shah के मुताबिक Delimitation Commission स्वतंत्र रहेगा, किसी राज्य से भेदभाव नहीं होगा।", "**विपक्ष कहता है** — दक्षिण के राज्यों की आवाज़ घटेगी; Karnataka के CM Siddaramaiah को इस भरोसे पर ही भरोसा नहीं।", "और bill में है क्या? Lok Sabha की सीमा **850 सीट** तक, नई सीमाएँ **2011 की जनगणना** से, और महिला आरक्षण वाली सीटें बारी-बारी से तय होंगी।"]],
+["समाधान क्या हो सकता है?", ["**पहला** — संविधान संशोधन पर हर MP का वोट उसी दिन, नाम के साथ public हो। \"मैंने NO दबाया था\" वाली बहस ख़त्म।", "**दूसरा** — बीमार या रास्ते में फँसे MP के लिए साफ़ इंतज़ाम हो, ताकि वोट रास्ते में न छूटे।", "**तीसरा** — और ये आपके लिए — अपने MP का वोट ख़ुद देखिए। Lok Sabha की website पर record आता है। वोट आपका था, हिसाब भी आपका है।"]],
+["आगे क्या + Close", ["Lok Sabha तो पार… अब बारी Rajya Sabha की। **3 December** को वहाँ वोटिंग है, और वहाँ भी दो-तिहाई चाहिए।", "तो याद रखिए — April में 298, December में 363। संसद में नंबर बदले… अब देखना है जवाब कब बदलेंगे।", "आपको क्या लगता है — ये रणनीति थी या सौदा? **कमेंट में ज़रूर बताइए।**", "आप देख रहे हैं **CockroachBiceps**… संवाद से समाधान तक।"]]
+];
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const text=document.getElementById('text'),stage=document.getElementById('stage');
+text.innerHTML=S.map((s,i)=>`<h2 id="s${i}">${esc(s[0])}</h2>`+s[1].map(p=>`<p>${fmt(p)}</p>`).join('')).join('')+'<p class="end">— समाप्त —</p>';
+const jump=document.getElementById('jump');
+jump.innerHTML=S.map((s,i)=>`<option value="${i}">${esc(s[0])}</option>`).join('');
+let st={speed:3,fs:innerWidth<600?34:56,mirror:false};
+try{Object.assign(st,JSON.parse(localStorage.getItem('tp-set')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('tp-set',JSON.stringify(st))}catch(e){}};
+const sVal=document.getElementById('sVal'),mir=document.getElementById('mir'),playB=document.getElementById('play');
+const apply=()=>{document.documentElement.style.setProperty('--fs',st.fs+'px');sVal.textContent=st.speed;document.body.classList.toggle('mirror',st.mirror);mir.classList.toggle('on',st.mirror);save()};
+apply();
+let playing=false,last=0,acc=0;
+const pxPerSec=()=>st.speed*st.fs*0.22;
+function tick(t){if(!playing)return;if(last){acc+=pxPerSec()*(t-last)/1000;const w=Math.floor(acc);if(w){stage.scrollTop+=w;acc-=w}}last=t;if(stage.scrollTop+stage.clientHeight>=stage.scrollHeight-2){setPlay(false)}else requestAnimationFrame(tick)}
+function setPlay(p){playing=p;last=0;acc=0;document.body.classList.toggle('playing',p);playB.textContent=p?'❚❚ रोकें':'▶ चलाएँ';if(p)requestAnimationFrame(tick);nudge()}
+playB.onclick=e=>{e.stopPropagation();setPlay(!playing)};
+stage.onclick=()=>setPlay(!playing);
+document.getElementById('top').onclick=()=>{stage.scrollTop=0;setPlay(false)};
+const sp=d=>{st.speed=Math.max(1,Math.min(15,st.speed+d));apply()};
+const fz=d=>{const y=stage.scrollTop/stage.scrollHeight;st.fs=Math.max(24,Math.min(110,st.fs+d));apply();stage.scrollTop=y*stage.scrollHeight};
+document.getElementById('sUp').onclick=()=>sp(1);document.getElementById('sDown').onclick=()=>sp(-1);
+document.getElementById('fUp').onclick=()=>fz(6);document.getElementById('fDown').onclick=()=>fz(-6);
+mir.onclick=()=>{st.mirror=!st.mirror;apply()};
+document.getElementById('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){}};
+const go=i=>{i=Math.max(0,Math.min(S.length-1,i));const h=document.getElementById('s'+i);stage.scrollTop=h.offsetTop-stage.clientHeight*0.38;jump.value=i};
+jump.onchange=()=>go(+jump.value);
+const cur=()=>{const line=stage.scrollTop+stage.clientHeight*0.38;let c=0;S.forEach((s,i)=>{if(document.getElementById('s'+i).offsetTop<=line+5)c=i});return c};
+addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;const k=e.key;
+  if(k===' '){e.preventDefault();setPlay(!playing)}
+  else if(k==='ArrowUp'){e.preventDefault();sp(1)}
+  else if(k==='ArrowDown'){e.preventDefault();sp(-1)}
+  else if(k==='ArrowRight'){e.preventDefault();go(cur()+1)}
+  else if(k==='ArrowLeft'){e.preventDefault();go(cur()-1)}
+  else if(k==='+'||k==='='){fz(6)}else if(k==='-'){fz(-6)}
+  else if(k==='m'||k==='M'){st.mirror=!st.mirror;apply()}
+  else if(k==='Home'){stage.scrollTop=0}});
+const prog=document.getElementById('prog'),time=document.getElementById('time');
+const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+stage.addEventListener('scroll',()=>{const max=stage.scrollHeight-stage.clientHeight;const f=max>0?stage.scrollTop/max:0;prog.style.width=(f*100)+'%';const left=(max-stage.scrollTop)/pxPerSec();time.textContent=`${Math.round(f*100)}% · बाक़ी ≈ ${mmss(left)}`;if(!playing)jump.value=cur()});
+stage.dispatchEvent(new Event('scroll'));
+let idleT;function nudge(){document.body.classList.remove('idle');clearTimeout(idleT);if(playing)idleT=setTimeout(()=>document.body.classList.add('idle'),2500)}
+addEventListener('mousemove',nudge);addEventListener('touchstart',nudge,{passive:true});
+}
+</script>
+</body>
+</html>
