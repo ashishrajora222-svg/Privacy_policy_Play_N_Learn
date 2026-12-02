@@ -9,6 +9,9 @@ Naye niyam yahan jodte raho; scheduled task ka prompt badalne ki zaroorat nahi.
 - Montage hook ho to pehli 2-3 tasveerein intro ke neeche chhupti hain: kam zaroori tasveerein pehle rakho.
 - Poora 10 sec intro kabhi nahi (retention girti hai); 2.5 sec wala fast version hi. Asli 10 sec file: `library/videos/brand_logo-intro-mic-sparks_ai_01.mp4` (jaise special/weekly video ke liye).
 
+## 2 Dec 2026 – DOHRAYE SHABD (user: 'mangalwar shabd do bar hai')
+- Voice mein atka/dohraya shabd (jaise 'मंगलवार… मंगलवार रात') kaat do. Transcript mein ek shabd ke baad lamba gap ya ek hi shabd do baar dikhe to us hisse ko 1 sec ke tukdon mein dobara transcribe karke pakka karo, phir atrim/concat se pehla adhoora wala hatao aur baad ke card times utna hi khiska do.
+
 ## 1-2 Dec 2026 – baaki niyam (scheduled task prompt mein bhi hain)
 - Aawaz phatni nahi chahiye: `polish_chain.txt`, har alimiter mein level=disabled.
 - Music: voiceover na ho to upar, aawaz ke neeche halka (mix_audio.py default).
