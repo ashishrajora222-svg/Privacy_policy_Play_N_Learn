@@ -42,7 +42,7 @@ for i, (n, t, vol) in enumerate(sfx):
     ms = int(t * 1000)
     fc.append(f"[{i+2}:a]volume={vol},adelay={ms}|{ms}[s{i}]"); labs.append(f"[s{i}]")
 if IA:
-    fc.append(f"[{len(sfx)+2}:a]volume={os.environ.get('INTRO_VOL','0.7')},apad[ia]"); labs.append("[ia]")
+    fc.append(f"[{len(sfx)+2}:a]volume={os.environ.get('INTRO_VOL','0.35')},apad[ia]"); labs.append("[ia]")
 fc.append("".join(labs) + f"amix=inputs={len(labs)}:normalize=0:duration=first,volume=1.0,alimiter=limit=0.89:attack=5:release=80:level=disabled[a]")
 args += ["-filter_complex", ";".join(fc), "-map", "[a]", "-t", str(dur), "-c:a", "aac", "-b:a", "192k", out]
 subprocess.run(args, check=True); print("audio", out)
