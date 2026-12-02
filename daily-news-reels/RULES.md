@@ -2,12 +2,11 @@
 
 Naye niyam yahan jodte raho; scheduled task ka prompt badalne ki zaroorat nahi.
 
-## 2 Dec 2026 – BRAND INTRO (user: "intro ka video hook ki tarah use karo, aage as needed")
-- Har Reel ki shuruat hamare logo-reveal intro se: spec mein `"brand_intro": {"video": "<abs path>/daily-news-reels/brand/intro_fast.mp4", "dur": 2.5}`.
-- Mixer: `INTRO_AUDIO=<abs path>/daily-news-reels/brand/intro_fast.wav` (default INTRO_VOL 0.35, taaki hook ki aawaz na dabe). Intro ke 2.5 sec mein mixer apne whoosh/impact SFX nahi lagata.
-- Hook ki aawaz aur hook_words intro ke upar hi chalte hain; intro ke baad hook style (montage / cold open / bada number / VS / poll) waise hi rotate hota hai.
-- Montage hook ho to pehli 2-3 tasveerein intro ke neeche chhupti hain: kam zaroori tasveerein pehle rakho.
-- Poora 10 sec intro kabhi nahi (retention girti hai); 2.5 sec wala fast version hi. Asli 10 sec file: `library/videos/brand_logo-intro-mic-sparks_ai_01.mp4` (jaise special/weekly video ke liye).
+## 2 Dec 2026 – BRAND INTRO (user ka sudhaar: "pehle sirf 3 sec intro chalaye, fir news lagaye, merge na kare")
+- Har Reel: PEHLE 3 sec sirf hamara logo-reveal intro (apni aawaz ke saath), uske upar koi voice/text NAHI. Uske BAAD normal Reel (hook voice, hook style, khabrein) shuru.
+- Tarika: Reel normal render + mix karo (spec mein "brand_intro" mat daalo, mixer mein INTRO_AUDIO mat do), phir `./add_intro.sh reel.mp4 final.mp4` (brand/intro_3s.mp4 aage jodta hai, 25 MB se chhota encode).
+- Cover/thumbnail: intro ke frame se nahi, Reel ke hook/collage frame se (make_cover.py mein time +3 sec).
+- Asli 10 sec file: `library/videos/brand_logo-intro-mic-sparks_ai_01.mp4`. Purana overlay tarika (brand_intro spec field) ab use nahi karna.
 
 ## 2 Dec 2026 – DOHRAYE SHABD (user: 'mangalwar shabd do bar hai')
 - Voice mein atka/dohraya shabd (jaise 'मंगलवार… मंगलवार रात') kaat do. Transcript mein ek shabd ke baad lamba gap ya ek hi shabd do baar dikhe to us hisse ko 1 sec ke tukdon mein dobara transcribe karke pakka karo, phir atrim/concat se pehla adhoora wala hatao aur baad ke card times utna hi khiska do.
