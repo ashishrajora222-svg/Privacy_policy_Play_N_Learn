@@ -69,5 +69,6 @@ Still wanted: `aam-aadmi_kitchen-mehngai_01.jpg`.
 | `videos/edu_exam-hall-students_ai_01.mp4` | Gemini AI: exam hall, students writing, invigilator walking (watermark cropped) | UPPSC/PCS, exams, recruitment, results |
 | `videos/police_night-patrol-jeep-street_ai_01_plate-visible.mp4` | Gemini AI: police jeep with blue-red lights on a wet old-city market street at night (watermark cropped; AI number plate visible at the end, use first ~7 s or blur) | police patrol, night crime, murder, law and order |
 | `videos/court_gavel-desk-files_ai_01.mp4` | Gemini AI: wooden gavel striking a sound block next to legal files, warm light (watermark cropped) | court, High Court verdicts, results cancelled, acquittal |
+| `videos/brand_logo-intro-mic-sparks_ai_01.mp4` | OUR BRAND INTRO (user ne diya, 2 Dec): sparks, mic, Cockroach Biceps logo reveal, 10 s (Gemini watermark removed). 4x fast 2.5 s version + sound: `brand/intro_fast.mp4` / `brand/intro_fast.wav` | Reel ki shuruat: spec `"brand_intro": {"video": "../brand/intro_fast.mp4", "dur": 2.5}` + mixer `INTRO_AUDIO=brand/intro_fast.wav` |
 
 Free stock b-roll: Mixkit (https://mixkit.co/free-stock-video/<topic>/, clips at assets.mixkit.co, no key, free licence, no credit needed). Card field: `"video": "vid/x.mp4"` (plays inside the picture frame, loops).

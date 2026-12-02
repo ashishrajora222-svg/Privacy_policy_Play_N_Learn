@@ -26,7 +26,10 @@ if len(sys.argv) > 6:  # image-led cards: soft whoosh + tick when the info card 
         sfx += [("whoosh", c + hold - 0.05, 0.3), ("tick", c + hold + 0.35, 0.5)]
 PRE = os.environ.get('PREPOLISHED') == '1'
 args = ["ffmpeg", "-v", "error", "-y", "-ss", str(off), "-i", voice, "-stream_loop", "-1", "-i", BR + "music.mp3"]
+IA = os.environ.get("INTRO_AUDIO")
+if IA: sfx = [s_ for s_ in sfx if s_[1] > 2.4]  # brand intro carries its own sound in the first 2.5 s
 for n, _, _ in sfx: args += ["-i", BR + n + ".wav"]
+if IA: args += ["-i", IA]
 fc = [
   # voice: clean low rumble, gentle compression, loudness
   ("[0:a]asetpts=PTS-STARTPTS," + ("" if PRE else "adeclip,highpass=f=80,afftdn=nf=-30,equalizer=f=250:t=q:w=1.2:g=-2.5,equalizer=f=3200:t=q:w=1:g=2.5,deesser=i=0.4,acompressor=threshold=-20dB:ratio=3:attack=10:release=200,loudnorm=I=-16:TP=-1.5:LRA=9,") + f"aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:{dur}[v]"),
@@ -38,6 +41,8 @@ labs = ["[v1]", "[md]"]
 for i, (n, t, vol) in enumerate(sfx):
     ms = int(t * 1000)
     fc.append(f"[{i+2}:a]volume={vol},adelay={ms}|{ms}[s{i}]"); labs.append(f"[s{i}]")
+if IA:
+    fc.append(f"[{len(sfx)+2}:a]volume={os.environ.get('INTRO_VOL','0.7')},apad[ia]"); labs.append("[ia]")
 fc.append("".join(labs) + f"amix=inputs={len(labs)}:normalize=0:duration=first,volume=1.0,alimiter=limit=0.89:attack=5:release=80:level=disabled[a]")
 args += ["-filter_complex", ";".join(fc), "-map", "[a]", "-t", str(dur), "-c:a", "aac", "-b:a", "192k", out]
 subprocess.run(args, check=True); print("audio", out)

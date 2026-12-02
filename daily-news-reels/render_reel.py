@@ -398,6 +398,17 @@ class Reel:
             box_text(img, W // 2, 200, self.s.get("segment", "ताज़ा खबर"), font(FB, 54), WHITE, RED, pad=(28, 4), radius=6)
             if lt < 0.07:  # white flash on every cut
                 img.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(220 * (1 - lt / 0.07)))))
+        bi = self.s.get("brand_intro")
+        if bi and t < bi.get("dur", 2.5):
+            # BRAND INTRO hook: our logo-reveal clip (sped up) full-screen, fading into the hook visuals
+            if not hasattr(self, "_bi_vr"):
+                vp = bi["video"] if os.path.isabs(bi["video"]) else os.path.join(self.s.get("_dir", "."), bi["video"])
+                vw, vh = _probe_size(vp); sc = max(W / vw, H / vh)
+                self._bi_vr = VidReader(vp, int(vw * sc) // 2 * 2, int(vh * sc) // 2 * 2)
+            fr = self._bi_vr.frame(min(t, bi.get("dur", 2.5) - 0.05)).convert("RGBA")
+            fo = 1 - clamp((t - (bi.get("dur", 2.5) - 0.3)) / 0.3)
+            if fo < 1: fr.putalpha(int(255 * fo))
+            img.alpha_composite(fr, ((W - fr.width) // 2, (H - fr.height) // 2))
         if t < mont_end:
             # kinetic hook question: words slam in on their times, wrapped into lines
             hw = self.s.get("hook_words", [])
