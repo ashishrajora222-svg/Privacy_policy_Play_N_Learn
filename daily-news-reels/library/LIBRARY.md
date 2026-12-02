@@ -67,5 +67,7 @@ Still wanted: `aam-aadmi_kitchen-mehngai_01.jpg`.
 | `videos/delhi_smog-road-scooter_ai_01.mp4` | Gemini AI: Delhi road in smog, scooter rider from behind (plate + watermark cropped) | Delhi AQI, pollution, winter smog |
 | `videos/rail_train-fog-platform_ai_01.mp4` | Gemini AI: train arriving at a foggy platform at dawn, people in shawls from behind (watermark cropped) | fog, trains cancelled/late, winter, railways |
 | `videos/edu_exam-hall-students_ai_01.mp4` | Gemini AI: exam hall, students writing, invigilator walking (watermark cropped) | UPPSC/PCS, exams, recruitment, results |
+| `videos/police_night-patrol-jeep-street_ai_01_plate-visible.mp4` | Gemini AI: police jeep with blue-red lights on a wet old-city market street at night (watermark cropped; AI number plate visible at the end, use first ~7 s or blur) | police patrol, night crime, murder, law and order |
+| `videos/court_gavel-desk-files_ai_01.mp4` | Gemini AI: wooden gavel striking a sound block next to legal files, warm light (watermark cropped) | court, High Court verdicts, results cancelled, acquittal |
 
 Free stock b-roll: Mixkit (https://mixkit.co/free-stock-video/<topic>/, clips at assets.mixkit.co, no key, free licence, no credit needed). Card field: `"video": "vid/x.mp4"` (plays inside the picture frame, loops).
