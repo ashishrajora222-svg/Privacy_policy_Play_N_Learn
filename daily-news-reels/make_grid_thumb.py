@@ -65,6 +65,12 @@ for k in range(3):
 mtext(d,(W//2-10,yb+55),cfg["slab"],78,KES)
 y2=yb+140
 d.rounded_rectangle((52,y2+8,W-44,y2+330),24,fill=(195,195,195)); d.rounded_rectangle((44,y2,W-52,y2+322),24,fill=WHITE,outline=GRN,width=7); d.rectangle((W//2-160,y2-6,W//2+160,y2+8),fill=KES)
+def fitsize(t,sz):
+    while sz>30:
+        rs=[(r,F(FD if dv else FL,int(sz*(1 if dv else 0.92)))) for r,dv in runs(t)]
+        if sum(d.textlength(r,font=f) for r,f in rs)<=W-150: return sz
+        sz-=2
+    return sz
 for i,line in enumerate(cfg["lines"]):
-    mtext(d,(W//2-4,y2+62+i*98),line,54 if i else 58,BLACK if i else DKES)
+    mtext(d,(W//2-4,y2+62+i*98),line,fitsize(line,54 if i else 58),BLACK if i else DKES)
 im.save(sys.argv[2],quality=93)
