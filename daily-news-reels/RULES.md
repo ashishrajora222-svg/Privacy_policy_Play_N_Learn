@@ -2,6 +2,11 @@
 
 Naye niyam yahan jodte raho; scheduled task ka prompt badalne ki zaroorat nahi.
 
+## 3 Dec 2026 – OPENING HAR BAAR ALAG (user: "ek sa start mat rakho, creative bano, naye tarike seekho")
+- Har script (lamba episode ho ya Reel) likhne se pehle `OPENERS.md` padho: 12 opener types + USED LOG. Pichhle 3 mein jo type laga, wo nahi; use karke log update karo.
+- "अगर X दिन पहले कोई कहता…" (असंभव → हुआ) mahine mein max 1 baar.
+- Lambe episode ke saath 2 alternate openers bhi do (alag type), taaki user chun sake.
+
 ## 2 Dec 2026 – BRAND INTRO (user ka sudhaar: "pehle sirf 3 sec intro chalaye, fir news lagaye, merge na kare")
 - Har Reel: PEHLE 3 sec sirf hamara logo-reveal intro (apni aawaz ke saath), uske upar koi voice/text NAHI. Uske BAAD normal Reel (hook voice, hook style, khabrein) shuru.
 - Tarika: Reel normal render + mix karo (spec mein "brand_intro" mat daalo, mixer mein INTRO_AUDIO mat do), phir `./add_intro.sh reel.mp4 final.mp4` (brand/intro_3s.mp4 aage jodta hai, 25 MB se chhota encode).
