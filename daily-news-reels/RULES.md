@@ -2,6 +2,11 @@
 
 Naye niyam yahan jodte raho; scheduled task ka prompt badalne ki zaroorat nahi.
 
+## 4 Dec: video clips over 50% (user rule)
+- Every Reel: **more than 50% of the screen time must be moving video**, not still photos. Count by card duration.
+- When writing a script, map every khabar to a clip in `library/videos/` (see LIBRARY.md). If fewer than 6 of 10 have a clip, tell the user which ones are missing **with ready Gemini prompts** (9:16, no real faces, no text, no logos) in the script message, and try Mixkit free stock.
+- A clip may be reused only for a clearly related khabar (e.g. market grid for Sensex and rupee), never more than twice in one Reel.
+
 ## 3 Dec 2026 – OPENING HAR BAAR ALAG (user: "ek sa start mat rakho, creative bano, naye tarike seekho")
 - Har script (lamba episode ho ya Reel) likhne se pehle `OPENERS.md` padho: 12 opener types + USED LOG. Pichhle 3 mein jo type laga, wo nahi; use karke log update karo.
 - "अगर X दिन पहले कोई कहता…" (असंभव → हुआ) mahine mein max 1 baar.

@@ -72,3 +72,6 @@ Still wanted: `aam-aadmi_kitchen-mehngai_01.jpg`.
 | `videos/brand_logo-intro-mic-sparks_ai_01.mp4` | OUR BRAND INTRO (user ne diya, 2 Dec): sparks, mic, Cockroach Biceps logo reveal, 10 s (Gemini watermark removed). 4x fast 2.5 s version + sound: `brand/intro_fast.mp4` / `brand/intro_fast.wav` | Reel ki shuruat: spec `"brand_intro": {"video": "../brand/intro_fast.mp4", "dur": 2.5}` + mixer `INTRO_AUDIO=brand/intro_fast.wav` |
 
 Free stock b-roll: Mixkit (https://mixkit.co/free-stock-video/<topic>/, clips at assets.mixkit.co, no key, free licence, no credit needed). Card field: `"video": "vid/x.mp4"` (plays inside the picture frame, loops).
+| `videos/market_ticker-grid-green-red_stock_01.mp4` | Mixkit stock: 3D grid of green/red market bars rising and falling (no numbers, landscape) | Sensex/Nifty, market, RBI, rupee, any finance |
+| `videos/housing_construction-frame-worker_stock_01.mp4` | Mixkit stock: wooden house frame, worker on a ladder, from behind (landscape) | home loan, EMI, real estate, housing schemes |
+| `videos/sports_chess-players-board_stock_01.mp4` | Mixkit stock: two players at a chess board with a clock, library room (fictional people, landscape) | chess, Gukesh, World Championship |
