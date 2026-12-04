@@ -2,6 +2,9 @@
 
 Naye niyam yahan jodte raho; scheduled task ka prompt badalne ki zaroorat nahi.
 
+## 4 Dec: copyright ka faisla user ka (user rule)
+Social media / news ki real footage dhoondh kar link do, har link ke saath copyright-claim ka khatra (kam/madhyam/ooncha) likho. Khud reject mat karo; user decide karega. Crop, logo blur, chhota clip, apni awaaz upar: ye suggestions do.
+
 ## 4 Dec: koi pre-promise nahi (user rule)
 Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir mein ek baat bataunga", na "iska jawab thodi der mein", na "jo vaada kiya tha". Har episode/reel apne aap mein poora ho. CTA sirf comment/follow tak.
 
