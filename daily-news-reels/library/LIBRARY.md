@@ -59,6 +59,21 @@ Most pictures are AI illustrations ("सांकेतिक तस्वीर
 
 Still wanted: `aam-aadmi_kitchen-mehngai_01.jpg`.
 
+## CC photos from Wikimedia Commons (landscape 1920px, `_cc`) — credit required on screen/description
+
+| File | Shows | Credit (license) |
+|---|---|---|
+| `15-Courts-Exams/uppsc_campus-memorial-wall-prayagraj_01_cc.jpg` | UPPSC campus, Prayagraj: black memorial wall with "उत्तर प्रदेश लोक सेवा आयोग", Ashoka pillar | Gautam Yadav Nadi, CC BY-SA 4.0 |
+| `15-Courts-Exams/court_supreme-court-dome_01_cc.jpg` | Supreme Court of India dome, close, with tricolour | Subhashish Panigrahi, CC BY-SA 4.0 |
+| `15-Courts-Exams/court_supreme-court-lawn-front_02_cc.jpg` | Supreme Court front with lawn and trees (two people far, backs) | Subhashish Panigrahi, CC BY-SA 4.0 |
+| `15-Courts-Exams/court_supreme-court-dusk-parking_03_cc.jpg` | Supreme Court at dusk, cars in front | Pin, CC BY-SA 4.0 |
+| `01-UP-Politics/up_lucknow-vidhan-bhawan-night-lights_01_cc.jpg` | Lucknow Vidhan Bhawan lit in tricolour lights at night, traffic | Mohammad Azahar, CC BY-SA 4.0 |
+| `11-Generic/prayagraj_sangam-boats-dusk_01_cc.jpg` | Prayagraj Sangam, boats on river at dusk | Rangan Datta Wiki, CC BY-SA 4.0 |
+| `11-Generic/prayagraj_sangam-ghat-children-misty_02_cc.jpg` | Sangam ghat, misty morning, children on bank (small, far) | Pradum Shukla, CC BY 4.0 |
+| `11-Generic/prayagraj_sangam-sunset_03_cc.jpg` | Sangam sunset, bird and boat silhouette | Clickmaster21, CC BY 4.0 |
+
+Credit line format: "Photo: <name> / Wikimedia Commons, <license>". Not kept: a UPPSC campus selfie (private person's face).
+
 ## videos/ (b-roll clips, 9:16 unless noted)
 | file | what | use |
 |---|---|---|
