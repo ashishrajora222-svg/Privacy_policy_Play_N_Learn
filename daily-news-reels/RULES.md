@@ -2,6 +2,11 @@
 
 Naye niyam yahan jodte raho; scheduled task ka prompt badalne ki zaroorat nahi.
 
+## 4 Dec: Shorts safe zone (user rule)
+- YouTube Shorts ka UI (upar back/search, daayein like/comment/share, neeche channel naam + title + Share patti) Reel ke kinaron ko dhak leta hai. Reference: `brand/shorts_ui_reference_4dec.jpg`.
+- Saare figures, numbers, captions aur stickers **y 210-1390 (1080x1920 frame)** ke andar rakhein; neeche ka ~28% aur upar ka ~11% khaali. Neeche wala text daayein button column (x > 920) se door, centre x = 480.
+- `render_reel.py` mein ye default hai (`SAFE_ZONE=1`): logo y 265, caption y 1300, ticker band, picture/info card upar shift, collage title 1100, comment sticker 1335. Purana layout sirf `SAFE_ZONE=0` se.
+
 ## 4 Dec: video clips over 50% (user rule)
 - Every Reel: **more than 50% of the screen time must be moving video**, not still photos. Count by card duration.
 - When writing a script, map every khabar to a clip in `library/videos/` (see LIBRARY.md). If fewer than 6 of 10 have a clip, tell the user which ones are missing **with ready Gemini prompts** (9:16, no real faces, no text, no logos) in the script message, and try Mixkit free stock.

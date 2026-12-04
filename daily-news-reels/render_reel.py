@@ -19,6 +19,9 @@ YEL, WHITE, DARK, RED = (255, 210, 31), (255, 255, 255), (20, 6, 6), (200, 20, 3
 TINT = (20, 0, 0)          # dark overlay tint on pictures
 FILL, PBAR = YEL, YEL       # box/strip fill colour; progress bar
 THEME = "classic"
+# YouTube Shorts safe zone (user rule 4 Dec): keep text/figures in y 210-1390 and away from the right-side buttons
+SAFE = os.environ.get("SAFE_ZONE", "1") != "0"
+SAFE_CX = 480   # centre for bottom text, shifted left of the like/comment/share column
 def set_theme(name):
     """'classic' = red/yellow on maroon; 'rwb' = brand red #E0001B + white on charcoal #111, yellow only for highlights."""
     global YEL, DARK, RED, TINT, THEME, FILL, PBAR
@@ -174,10 +177,12 @@ class Reel:
     def chrome(self, img, t):
         a = ease_out(prog(t, self.intro_end - 0.2, 0.4)) * (1 - ease_out(prog(t, self.outro_start - 0.1, 0.3)))
         if a > 0.01:
-            paste_scaled(img, self.logo_small, 110, 130, 1.0, a)
-            draw_text(img, (190, 130), self.s.get("top_title", "आज की 5 बड़ी खबरें"), font(FB, 44), anchor="lm", alpha=a)
+            paste_scaled(img, self.logo_small, 110, 265, 1.0, a)
+            draw_text(img, (190, 265), self.s.get("top_title", "आज की 5 बड़ी खबरें"), font(FB, 44), anchor="lm", alpha=a)
         d = ImageDraw.Draw(img)
         y0 = H - 210
+        if SAFE:  # YouTube Shorts UI covers the bottom ~28%: no ticker there
+            d.rectangle((0, H - 12, W, H), fill=(255, 255, 255, 40)); d.rectangle((0, H - 12, int(W * t / self.dur), H), fill=PBAR + (255,)); return
         d.rectangle((0, y0, W, y0 + 70), fill=FILL + (255,))
         d.rectangle((0, y0, 190, y0 + 70), fill=RED + (255,))
         draw_text(img, (95, y0 + 35), "LIVE", font(LATB, 40), anchor="mm", shadow=False)
@@ -199,7 +204,9 @@ class Reel:
         f = font(FB, 62)
         parts = [(w, text_len(w + " ", f)) for w, _, _ in chunk]
         total = sum(p[1] for p in parts)
-        x = (W - total) / 2; y = H - 330
+        if SAFE and total > 800:
+            f = font(FB, int(62 * 800 / total)); parts = [(w, text_len(w + " ", f)) for w, _, _ in chunk]; total = sum(p[1] for p in parts)
+        x = (SAFE_CX * 2 - total) / 2 if SAFE else (W - total) / 2; y = 1300 if SAFE else H - 330
         layer = Image.new("RGBA", (int(total + 60), 130), (0, 0, 0, 0))
         ImageDraw.Draw(layer).rounded_rectangle((0, 0, int(total + 40), 120), 18, fill=(0, 0, 0, 150))
         img.alpha_composite(layer, (int(x - 30), y - 60))
@@ -298,10 +305,10 @@ class Reel:
             rects = [(m, 190, w1, 420), (m + w1 + g, 190, w1, 420),
                      (m, 190 + 420 + g, w1, 420), (m + w1 + g, 190 + 420 + g, w1, 420)]
         elif len(ims) >= 8:  # 3 rows for 8-10 stories: 3 / 4 / rest
-            rows = [3, 4, len(ims) - 7]; hgt = 278; rects = []
+            rows = [3, 4, len(ims) - 7]; hgt = 250 if SAFE else 278; rects = []; T0 = 230 if SAFE else 190
             for r, nr in enumerate(rows):
                 wr = (W - 2 * m - (nr - 1) * g) // nr
-                rects += [(m + i * (wr + g), 190 + r * (hgt + g), wr, hgt) for i in range(nr)]
+                rects += [(m + i * (wr + g), T0 + r * (hgt + g), wr, hgt) for i in range(nr)]
         elif len(ims) >= 6:  # 3 on top, 3 or 4 below (6-7 stories)
             nb = len(ims) - 3; w4 = (W - 2 * m - (nb - 1) * g) // nb
             rects = [(m + i * (w2 + g), 190, w2, 430) for i in range(3)] + \
@@ -358,7 +365,7 @@ class Reel:
             if t < 0.09:
                 img.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(230 * (1 - t / 0.09)))))
             stp = ease_back(prog(t, 0.05, 0.3))
-            box_text(img, W // 2, 330, co.get("kicker", "BREAKING"), font(LATB, max(12, int(96 * clamp(stp, 0, 1.15)))), RED, WHITE, pad=(40, 8), radius=8)
+            box_text(img, W // 2, 380 if SAFE else 330, co.get("kicker", "BREAKING"), font(LATB, max(12, int(96 * clamp(stp, 0, 1.15)))), RED, WHITE, pad=(40, 8), radius=8)
             if co.get("bignum"):
                 # BIG NUMBER hook: a huge yellow number counts up fast, then lands with a punch
                 tgt = int(co["bignum"]); cp = ease_out(prog(t, 0.1, 1.3))
@@ -380,7 +387,7 @@ class Reel:
                 hq = ease_back(prog(t, 0.25, 0.35))
                 if hq > 0.01:
                     box_text(img, W // 2, 520, co["headline"], font(FB, max(12, int(110 * clamp(hq, 0, 1.12)))), FILL, DARK, pad=(40, 10), radius=14)
-            box_text(img, W // 2, 200, self.s.get("segment", "ताज़ा खबर"), font(FB, 54), WHITE, RED, pad=(28, 4), radius=6)
+            box_text(img, W // 2, 265 if SAFE else 200, self.s.get("segment", "ताज़ा खबर"), font(FB, 54), WHITE, RED, pad=(28, 4), radius=6)
         if t < mont_end and not co:
             k = int(t / cut); lt = t - k * cut; ki = k % len(full)
             im = full[ki]
@@ -395,7 +402,7 @@ class Reel:
             st = ease_back(prog(lt, 0.02, 0.18))
             lab = labels[ki] if labels[ki] else self.s.get("segment", "ताज़ा खबर")
             box_text(img, W // 2 + sx, 860 + sy, lab, font(FB, max(12, int(78 * clamp(st, 0, 1.15)))), RED, WHITE, pad=(36, 6), radius=6)
-            box_text(img, W // 2, 200, self.s.get("segment", "ताज़ा खबर"), font(FB, 54), WHITE, RED, pad=(28, 4), radius=6)
+            box_text(img, W // 2, 265 if SAFE else 200, self.s.get("segment", "ताज़ा खबर"), font(FB, 54), WHITE, RED, pad=(28, 4), radius=6)
             if lt < 0.07:  # white flash on every cut
                 img.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(220 * (1 - lt / 0.07)))))
         bi = self.s.get("brand_intro")
@@ -417,11 +424,11 @@ class Reel:
                 f = font(FB, 92); lines = [[]]; lw = 0
                 for wd, ts in shown:
                     adv = text_len(wd + " ", f)
-                    if lw + adv > W - 120 and lines[-1]:
+                    if lw + adv > (W - 220 if SAFE else W - 120) and lines[-1]:
                         lines.append([]); lw = 0
                     lines[-1].append((wd, ts, adv)); lw += adv
                 lines = lines[-2:]
-                y = 1180
+                y = 1110 if SAFE else 1180
                 for ln in lines:
                     tot = sum(a for _, _, a in ln); x = (W - tot) / 2
                     band = Image.new("RGBA", (int(tot + 50), 130), (0, 0, 0, 170))
@@ -459,13 +466,13 @@ class Reel:
             nn = str(len(self.cards)); ct = self.s.get("collage_title", "बड़ी खबरें")
             w5, wt = text_len(nn, f5), text_len(ct, f)
             x0 = W / 2 - (w5 + 30 * sc + wt) / 2
-            draw_text(img, (x0, 1190), nn, f5, fill=YEL, anchor="lm", alpha=out * clamp(q * 2))
-            draw_text(img, (x0 + w5 + 30 * sc, 1190), ct, f, anchor="lm", alpha=out * clamp(q * 2))
+            draw_text(img, (x0, 1100 if SAFE else 1190), nn, f5, fill=YEL, anchor="lm", alpha=out * clamp(q * 2))
+            draw_text(img, (x0 + w5 + 30 * sc, 1100 if SAFE else 1190), ct, f, anchor="lm", alpha=out * clamp(q * 2))
         r = ease_out(prog(lt, 0.8, 0.4))
         if r > 0.01:
-            box_text(img, W // 2 - 50, 1370, self.s.get("intro_badge", "फटाफट अपडेट"), font(FB, 84), FILL, DARK, alpha=out, skew_in=r, pad=(40, 6))
+            box_text(img, W // 2 - 50, 1230 if SAFE else 1370, self.s.get("intro_badge", "फटाफट अपडेट"), font(FB, 84), FILL, DARK, alpha=out, skew_in=r, pad=(40, 6))
             # stopwatch
-            cx, cy, R = W // 2 + 290, 1370, 62
+            cx, cy, R = W // 2 + 290, (1230 if SAFE else 1370), 62
             sw = Image.new("RGBA", (2 * R + 30, 2 * R + 50), (0, 0, 0, 0)); d = ImageDraw.Draw(sw)
             o = 15
             d.rectangle((R + o - 12, 0, R + o + 12, 18), fill=WHITE + (int(255 * out),))
@@ -476,7 +483,7 @@ class Reel:
             d.line((o + R, 20 + R, hx, hy), fill=RED + (int(255 * out),), width=7)
             img.alpha_composite(sw, (cx - R - o, cy - R - 20))
         u = ease_out(prog(lt, 1.1, 0.4))
-        draw_text(img, (W // 2, 1490), self.s["date"] + "  •  Cockroach Biceps", font(FB, 44), fill=(255, 225, 225), alpha=u * out)
+        if not SAFE: draw_text(img, (W // 2, 1490), self.s["date"] + "  •  Cockroach Biceps", font(FB, 44), fill=(255, 225, 225), alpha=u * out)
         # comment-bait sticker: tilted, bouncing, with a drawn down-arrow (no emoji font needed)
         cs = self.s.get("comment_sticker", "आपका जवाब comment में")
         if cs:
@@ -493,7 +500,8 @@ class Reel:
                 sc = clamp(p, 0, 1.15)
                 st = st.resize((max(1, int(st.width * sc)), max(1, int(st.height * sc))), Image.BILINEAR)
                 if out < 0.99: st.putalpha(st.getchannel("A").point(lambda v: int(v * out)))
-                img.alpha_composite(st, (W // 2 - st.width // 2, int(1622 + bob - st.height // 2)))
+                if SAFE and st.width > 840: st = st.resize((840, int(st.height * 840 / st.width)), Image.BILINEAR)
+                img.alpha_composite(st, ((SAFE_CX if SAFE else W // 2) - st.width // 2, int((1335 if SAFE else 1622) + bob - st.height // 2)))
 
     def card_img(self, img, t, c):
         start, end = c["start"], c["end"]
@@ -514,12 +522,12 @@ class Reel:
         img.alpha_composite(b)
         # picture with slow zoom (Ken Burns), framed
         zoom = 1.0 + 0.06 * clamp(lt / max(1, end - start))
-        hA, hB = 1000, 640
+        hA, hB = (760, 480) if SAFE else (1000, 640)
         hh = int((hA + (hB - hA) * sh) * zoom)
         ww = int(im.width * hh / im.height)
         if ww > 1000:  # landscape pictures: fit the width instead
             hh = int(hh * 1000 / ww); ww = 1000
-        cy = int(820 + (590 - 820) * sh)
+        cy = int(700 + (545 - 700) * sh) if SAFE else int(820 + (590 - 820) * sh)
         dx = -int(W * out)
         pop = ease_back(prog(lt, -0.2, 0.5))
         hh2, ww2 = int(hh * (0.9 + 0.1 * clamp(pop, 0, 1.1))), int(ww * (0.9 + 0.1 * clamp(pop, 0, 1.1)))
@@ -579,7 +587,7 @@ class Reel:
         # info card below the picture
         if sh > 0.01:
             q0 = 1.0 - sh
-            yb = 1010 + int(120 * q0)
+            yb = (870 if SAFE else 1010) + int(120 * q0)
             box_text(img, W // 2 + dx, yb - 50, c["place"], font(FB, 40), WHITE, RED, alpha=a * sh, pad=(26, 6), radius=26)
             stats = c.get("stats", [])
             xs = [W // 2] if len(stats) == 1 else [W // 4 + 20, 3 * W // 4 - 20]
@@ -597,7 +605,7 @@ class Reel:
     def lower_third(self, img, t, start, end):
         if t < start or t > end: return
         p = ease_out(prog(t, start, 0.5)) * (1 - ease_out(prog(t, end - 0.4, 0.4)))
-        x = int(-720 + 780 * p); y = H - 480
+        x = int(-720 + 780 * p); y = 1140 if SAFE else H - 480
         layer = Image.new("RGBA", (720, 170), (0, 0, 0, 0)); ld = ImageDraw.Draw(layer)
         ld.rectangle((0, 0, 700, 110), fill=(255, 255, 255, 240))
         ld.rectangle((0, 0, 14, 110), fill=RED + (255,))
