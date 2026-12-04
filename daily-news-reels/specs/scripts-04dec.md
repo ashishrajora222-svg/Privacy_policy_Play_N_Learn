@@ -121,13 +121,13 @@ UP की 10 बड़ी खबरें: PCS prelims पर HC का फै�
 # REEL 2 · India News
 
 **[HOOK]**
-RBI ने एक झटके में ब्याज बढ़ाया… आपकी EMI कितनी बढ़ेगी? देश की 10 बड़ी खबरें…
+RBI ने एक झटके में ब्याज बढ़ाया… और अब Tata भी शेयर बाज़ार में? देश की 10 बड़ी खबरें…
 
 **[01 · Business]** (Viral: 🔥 bahut – har loan wale ki jeb, umeed se bada hike)
 RBI ने repo rate 0.5 प्रतिशत बढ़ाकर 6 प्रतिशत कर दिया है। बाज़ार को 0.25 प्रतिशत की उम्मीद थी। Governor Sanjay Malhotra ने कहा, महंगाई पर काबू ज़रूरी है, और growth पर बड़ा असर नहीं दिखता।
 
-**[02 · Kaam ki khabar]** (Viral: 🔥 bahut – EMI calculator wali khabar)
-अगर बैंक पूरा बोझ आप पर डालें, तो 20 साल के 50 लाख रुपये के home loan की EMI करीब 1,569 रुपये महीना बढ़ सकती है। कई बैंक EMI की जगह loan की अवधि बढ़ा देते हैं।
+**[02 · Business]** (Viral: 🔥 bahut – Tata Sons IPO, desh ka sabse bada IPO ho sakta hai)
+Tata Sons भी शेयर बाज़ार में आने की तैयारी में है। Group CFO की अगुवाई में टीम बनी है, और bankers से बातचीत शुरू हो गई है। RBI ने नियमों में ढील देने से इनकार किया है, अब 11 December तक listing का roadmap देना होगा। IPO 2027 में आ सकता है।
 
 **[03 · Politics]** (Viral: 🔥 bahut – 'ghar wapsi', Punjab chunav)
 पंजाब के पूर्व CM Captain Amarinder Singh पांच साल बाद BJP छोड़कर फिर Congress में लौट आए। उन्होंने कहा, वो चुनाव नहीं लड़ेंगे। Rahul Gandhi और Kharge ने उनका स्वागत किया।
@@ -163,7 +163,7 @@ Aaj UP mein COLD OPEN, kal India mein BADA NUMBER aur UP mein POLL tha; isliye I
 
 ### Visuals (Reel 2)
 - 01: **Library:** `03-Share-Market-Business/business_rbi-tower-mumbai-aerial_01_photo.jpg` + graphic "5.5% → 6%"
-- 02: Graphic EMI table ("₹50 लाख, 20 साल: +₹1,569/महीना") + Mixkit b-roll (ghar/chaabi)
+- 02: Photo: generic office tower / business photo (no Tata logo); text card "Tata Sons IPO: 11 Dec तक roadmap". Video clip nahi (market grid clip 2 baar already use: khabar 4, 9)
 - 03: **Neta:** Kharge + Rahul (library) – Amarinder ki photo bhejein to lagegi; graphic "BJP → Congress"
 - 04: **Library:** `03-Share-Market-Business/market_sectors-up-down_gfx_01.jpg` + graphic "+430"
 - 05: Graphic "HDI 0.700 · Rank 127"
@@ -176,13 +176,13 @@ Aaj UP mein COLD OPEN, kal India mein BADA NUMBER aur UP mein POLL tha; isliye I
 **Gemini video prompt (optional):** `Vertical 9:16, 8 seconds, a hand holding new house keys in front of a modern Indian apartment door, warm evening light, shallow depth of field. No faces, no text, no logos.`
 
 ### Upload kit (Reel 2)
-**YouTube title:** `India News Today: RBI ने ब्याज बढ़ाया, आपकी EMI कितनी बढ़ेगी? #Shorts`
+**YouTube title:** `India News Today: RBI ने ब्याज बढ़ाया… और अब Tata भी शेयर बाज़ार में? #Shorts`
 **Description:**
 ```
-RBI ने एक झटके में ब्याज बढ़ाया… आपकी EMI कितनी बढ़ेगी? देश की 10 बड़ी खबरें:
+RBI ने एक झटके में ब्याज बढ़ाया… और अब Tata भी शेयर बाज़ार में? देश की 10 बड़ी खबरें:
 
 1️⃣ RBI ने repo rate 0.5% बढ़ाकर 6% किया
-2️⃣ ₹50 लाख, 20 साल के home loan की EMI करीब ₹1,569 बढ़ सकती है
+2️⃣ Tata Sons IPO की तैयारी, RBI को 11 Dec तक roadmap; IPO 2027 में संभव
 3️⃣ Captain Amarinder Singh 5 साल बाद Congress में लौटे
 4️⃣ Sensex 430 अंक चढ़कर 83,797 पर, 3 दिन की गिरावट थमी
 5️⃣ UNDP: भारत पहली बार 'उच्च मानव विकास' श्रेणी में, HDI 0.700
@@ -195,15 +195,15 @@ RBI ने एक झटके में ब्याज बढ़ाया… �
 रोज़ की खबरें, फटाफट 👉 Subscribe करें Cockroach Biceps
 Editor: Ashish Rajora | तस्वीरें सांकेतिक (AI) / ग्राफ़िक / फ़ाइल फोटो
 Photo credits: Rahul Gandhi – CC BY-SA 3.0; Mallikarjun Kharge – GODL-India (Wikimedia Commons)
-#IndiaNews #RBI #RepoRate #EMI #HindiNews #Shorts
+#IndiaNews #RBI #RepoRate #TataSons #IPO #HindiNews #Shorts
 ```
 **Tags:** `india news, india news today, rbi repo rate hike, repo rate 6 percent, rbi policy december 2026, home loan emi increase, amarinder singh congress, sensex today, nifty today, undp hdi india 2026, gukesh sindarov game 8, delimitation bill next step, delhi aqi, rupee dollar, navy day, hindi news, cockroach biceps`
 **Instagram caption:**
 ```
-RBI ने एक झटके में ब्याज बढ़ाया… आपकी EMI कितनी बढ़ेगी? 😮
+RBI ने एक झटके में ब्याज बढ़ाया… और अब Tata भी शेयर बाज़ार में? 😮
 देश की 10 बड़ी खबरें 👇
 1️⃣ Repo rate 6%
-2️⃣ ₹50 लाख loan: EMI +₹1,569
+2️⃣ Tata Sons IPO की तैयारी
 3️⃣ Amarinder फिर Congress में
 4️⃣ Sensex +430
 5️⃣ भारत 'उच्च मानव विकास' में
@@ -217,12 +217,12 @@ Follow करें @cockroachbiceps 🔔 | Editor: Ashish Rajora
 ```
 **Facebook caption:**
 ```
-RBI ने एक झटके में ब्याज बढ़ाया… आपकी EMI कितनी बढ़ेगी? 😮
-देश की 10 बड़ी खबरें: Repo rate 6%, EMI का हिसाब, Amarinder Singh की Congress में वापसी, Sensex +430, भारत का HDI 0.700, Gukesh का draw और भी.
+RBI ने एक झटके में ब्याज बढ़ाया… और अब Tata भी शेयर बाज़ार में? 😮
+देश की 10 बड़ी खबरें: Repo rate 6%, Tata Sons IPO, Amarinder Singh की Congress में वापसी, Sensex +430, भारत का HDI 0.700, Gukesh का draw और भी.
 आपकी राय comment में बताएं 👇
 रोज़ की खबरें, फटाफट 👉 Follow करें Cockroach Biceps
 #IndiaNews #RBI #CockroachBiceps
 ```
-**Pinned comment:** `आपकी EMI कितनी बढ़ी? Comment में बताएं 👇`
+**Pinned comment:** `Tata Sons का IPO आया तो आप खरीदेंगे? Comment में बताएं 👇`
 
-**Sources:** [Business Standard (RBI 50 bps to 6%)](https://www.business-standard.com/amp/finance/news/rbi-mpc-december-2026-repo-rate-hike-inflation-growth-gdp-sanjay-malhotra-126120400168_1.html) · [Upstox (Governor quotes)](https://upstox.com/news/market-news/economy/rbi-mpc-meeting-live-updates-governor-sanjay-malhotra-speech-address-highlights-repo-rate-december-4-2026/liveblog-204453/) · [Zee Business (bigger than expected)](https://www.zeebiz.com/economy-infra/live-updates-rbi-mpc-dec-2026-review-rate-hike-or-hold-sanjay-malhotra-speech-highlights-home-loan-emi-takeaways-inflation-cpi-gdp-growth-406418) · [Kotak Neo (EMI calculator)](https://www.kotakneo.com/news/personal-finance/home-loan-emi-increase-after-rbi-repo-rate-hike-30-lakh-50-lakh-1-crore/) · [Business Upturn (EMI)](https://businessupturn.com/sectors/banking/rbi-repo-rate-hike-heres-how-much-your-house-loan-emi-will-be-impacted-after-rbi-hikes-repo-rate-to-50-bps/) · [Deccan Herald (Amarinder rejoins)](https://www.deccanherald.com/india/good-to-be-back-home-captain-amarinder-singh-rejoins-congress-4241680) · [Outlook (won't fight elections)](https://www.outlookindia.com/elections/capt-amarinder-singh-set-to-return-to-congress-after-five-years) · [Tribune (markets end losing run)](https://www.tribuneindia.com/news/business/markets-end-3-day-losing-run-as-bank-stocks-lead-rally-after-rbi-rate-hike) · [FPJ (Sensex +430, rupee 92.76)](https://www.freepressjournal.in/business/sensex-rebounds-430-points-after-rbi-rate-hike-nifty-closes-near-25700) · [The Better India (HDI high category)](https://thebetterindia.com/governance/india-human-development-index-ranking-high-category-undp-2026-12862209) · [AIR News (HDI 0.700)](https://www.airnews.in/articles/bd64374f42-india-joins-undp-high-human-development-rank-with-0-700-hdi) · [ANI (Game 8 draw)](https://www.aninews.in/news/sports/others/i-will-try-to-get-more-solid-positions-gukesh-eyes-stronger-approach-after-game-8-draw-against-sindarov20261204090619/) · [Daily Pioneer (5-3)](https://dailypioneer.com/sports/world-chess-championship-game-8-between-gukesh-and-sindarov-ends-in-a-draw) · [PRS (delimitation process)](https://prsindia.org/files/bills_acts/bills_parliament/2026/Issues_for_Consideration_Delimitation_Bills_of_2026.pdf) · [KUNR/AP (UP 80 to 120)](https://www.kunr.org/world-headlines/2026-12-03/indias-parliament-expansion-draws-scrutiny-over-gerrymandering-modi-gains) · [The Hawk (Delhi AQI 302)](https://www.thehawk.in/news/states-and-uts/delhi/delhi-wakes-up-to-chilly-morning-as-aqi-hits-302-remains-very-poor) · [ThePrint (10.8°C)](https://theprint.in/india/delhi-records-minimum-temperature-of-10-8-degrees-celsius/3116470/) · [Sikshatak (Navy Day)](https://sikshatak.com/school-assembly-news-headlines-4-december-2026-in-hindi/)
+**Sources:** [Business Standard (RBI 50 bps to 6%)](https://www.business-standard.com/amp/finance/news/rbi-mpc-december-2026-repo-rate-hike-inflation-growth-gdp-sanjay-malhotra-126120400168_1.html) · [Upstox (Governor quotes)](https://upstox.com/news/market-news/economy/rbi-mpc-meeting-live-updates-governor-sanjay-malhotra-speech-address-highlights-repo-rate-december-4-2026/liveblog-204453/) · [Zee Business (bigger than expected)](https://www.zeebiz.com/economy-infra/live-updates-rbi-mpc-dec-2026-review-rate-hike-or-hold-sanjay-malhotra-speech-highlights-home-loan-emi-takeaways-inflation-cpi-gdp-growth-406418) · [Kotak Neo (EMI calculator)](https://www.kotakneo.com/news/personal-finance/home-loan-emi-increase-after-rbi-repo-rate-hike-30-lakh-50-lakh-1-crore/) · [Business Upturn (EMI)](https://businessupturn.com/sectors/banking/rbi-repo-rate-hike-heres-how-much-your-house-loan-emi-will-be-impacted-after-rbi-hikes-repo-rate-to-50-bps/) · [Deccan Herald (Amarinder rejoins)](https://www.deccanherald.com/india/good-to-be-back-home-captain-amarinder-singh-rejoins-congress-4241680) · [Outlook (won't fight elections)](https://www.outlookindia.com/elections/capt-amarinder-singh-set-to-return-to-congress-after-five-years) · [Tribune (markets end losing run)](https://www.tribuneindia.com/news/business/markets-end-3-day-losing-run-as-bank-stocks-lead-rally-after-rbi-rate-hike) · [FPJ (Sensex +430, rupee 92.76)](https://www.freepressjournal.in/business/sensex-rebounds-430-points-after-rbi-rate-hike-nifty-closes-near-25700) · [The Better India (HDI high category)](https://thebetterindia.com/governance/india-human-development-index-ranking-high-category-undp-2026-12862209) · [AIR News (HDI 0.700)](https://www.airnews.in/articles/bd64374f42-india-joins-undp-high-human-development-rank-with-0-700-hdi) · [ANI (Game 8 draw)](https://www.aninews.in/news/sports/others/i-will-try-to-get-more-solid-positions-gukesh-eyes-stronger-approach-after-game-8-draw-against-sindarov20261204090619/) · [Daily Pioneer (5-3)](https://dailypioneer.com/sports/world-chess-championship-game-8-between-gukesh-and-sindarov-ends-in-a-draw) · [PRS (delimitation process)](https://prsindia.org/files/bills_acts/bills_parliament/2026/Issues_for_Consideration_Delimitation_Bills_of_2026.pdf) · [KUNR/AP (UP 80 to 120)](https://www.kunr.org/world-headlines/2026-12-03/indias-parliament-expansion-draws-scrutiny-over-gerrymandering-modi-gains) · [The Hawk (Delhi AQI 302)](https://www.thehawk.in/news/states-and-uts/delhi/delhi-wakes-up-to-chilly-morning-as-aqi-hits-302-remains-very-poor) · [ThePrint (10.8°C)](https://theprint.in/india/delhi-records-minimum-temperature-of-10-8-degrees-celsius/3116470/) · [Sikshatak (Navy Day)](https://sikshatak.com/school-assembly-news-headlines-4-december-2026-in-hindi/) · [UNI (Tata Sons bankers, 4 Dec)](https://www.uniindia.com/business-economy/business-tata-sons-investment-bankers/266621) · [Alive News (RBI refuses relaxation, roadmap by 11 Dec)](https://alivenews.co.in/rbi-refuses-to-relax-tata-sons-ipo-rules-listing-roadmap-due-by-december-11-ipo-likely-in-2027/)
