@@ -2,6 +2,9 @@
 
 Naye niyam yahan jodte raho; scheduled task ka prompt badalne ki zaroorat nahi.
 
+## 4 Dec: doosre channels ka footage GitHub par nahi (user rule)
+News channel / social media se kaate clips repo mein commit mat karo. Seedha user ko file bhej do (SendUserFile), wo local save karega. Library mein sirf apne/AI/CC wale assets.
+
 ## 4 Dec: copyright ka faisla user ka (user rule)
 Social media / news ki real footage dhoondh kar link do, har link ke saath copyright-claim ka khatra (kam/madhyam/ooncha) likho. Khud reject mat karo; user decide karega. Crop, logo blur, chhota clip, apni awaaz upar: ye suggestions do.
 
