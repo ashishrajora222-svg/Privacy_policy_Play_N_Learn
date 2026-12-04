@@ -19,7 +19,8 @@ Naye niyam yahan jodte raho; scheduled task ka prompt badalne ki zaroorat nahi.
 
 ## 2 Dec 2026 – BRAND INTRO (user ka sudhaar: "pehle sirf 3 sec intro chalaye, fir news lagaye, merge na kare")
 - Har Reel: PEHLE 3 sec sirf hamara logo-reveal intro (apni aawaz ke saath), uske upar koi voice/text NAHI. Uske BAAD normal Reel (hook voice, hook style, khabrein) shuru.
-- Tarika: Reel normal render + mix karo (spec mein "brand_intro" mat daalo, mixer mein INTRO_AUDIO mat do), phir `./add_intro.sh reel.mp4 final.mp4` (brand/intro_3s.mp4 aage jodta hai, 25 MB se chhota encode).
+- Tarika: Reel normal render + mix karo (spec mein "brand_intro" mat daalo, mixer mein INTRO_AUDIO mat do), phir `./add_intro.sh reel.mp4 final.mp4` (brand/intro_end4s.mp4 aage jodta hai, 25 MB se chhota encode).
+- **4 Dec fix (user):** intro ko kabhi speed-up mat karo ("minion voice"). Intro = original 10 s logo clip ka aakhri 3.8 s (6.2-10.0 s, logo reveal), normal speed, apni awaaz ke saath: `brand/intro_end4s.mp4`. Purana `intro_3s.mp4` (10 s ko 3 s mein daba diya tha) use NA karein.
 - Cover/thumbnail: intro ke frame se nahi, Reel ke hook/collage frame se (make_cover.py mein time +3 sec).
 - Asli 10 sec file: `library/videos/brand_logo-intro-mic-sparks_ai_01.mp4`. Purana overlay tarika (brand_intro spec field) ab use nahi karna.
 
