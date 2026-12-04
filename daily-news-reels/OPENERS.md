@@ -27,6 +27,7 @@ User ka niyam (3 Dec 2026): "Har baar ek-sa start mat rakho ('अगर एक �
 ## USED LOG (naya upar)
 | Date | Content | Opener type |
 |---|---|---|
+| 4 Dec 2026 | India Reel | Montage |
 | 4 Dec 2026 | UP Reel | Cold open ("परीक्षा हाँ, नतीजा नहीं!") |
 | 3 Dec 2026 | India Reel | Bada number (177) |
 | 3 Dec 2026 | UPPSC khoji episode (v2) | #1 Document open (alt diye: #11, #4) |
