@@ -299,7 +299,7 @@ UP में हर साल लाखों परिवार अपनी �
 
 <sub><i>[GFX: comment sticker "मेधावी आरक्षित छात्रों के साथ अन्याय हुआ? हाँ / ना"]</i></sub>
 
-ऐसी ही गहरी खबरों के लिए follow कीजिए **Cockroach Biceps**, संवाद से समाधान तक।
+आप देख रहे हैं **Cockroach Biceps**, संवाद से समाधान तक। नमस्कार।
 
 <sub><i>[SFX: outro music · logo]</i></sub>
 
