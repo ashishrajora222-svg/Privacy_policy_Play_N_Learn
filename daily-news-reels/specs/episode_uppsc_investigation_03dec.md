@@ -78,7 +78,9 @@
 
 अब असली कहानी।
 
-**1 October 2026:** High Court की Lucknow division bench, Justice Rajan Roy और Justice Manjive Shukla, ने UPPSC के एक advertisement की **Condition 10** हटा दी। आयोग से कहा कि अपने 2020 वाले memorandum पर तीन महीने में दोबारा विचार करे। इससे पहले **Bhavna Yadav** केस में एक division bench कह चुकी थी कि आयोग के पास आरक्षण नीति तय करने का कानूनी अधिकार ही नहीं है।
+**1 October 2026:** पहला झटका Lucknow से आया। High Court के दो जजों, Justice Rajan Roy और Justice Manjive Shukla, ने UPPSC की एक भर्ती के विज्ञापन से **Condition 10** हटा दी। ये वही शर्त थी, जो आरक्षित वर्ग के छात्र को शुरुआती दौर में open list में जाने से रोकती थी। साथ ही अदालत ने आयोग से कहा: **अपने 2020 वाले नियम पर तीन महीने में दोबारा सोचिए।**
+
+और ये पहली चेतावनी भी नहीं थी। इससे पहले **Bhavna Yadav** केस में High Court की एक और bench साफ़ कह चुकी थी: **आरक्षण का ऐसा नियम बनाने का कानूनी अधिकार आयोग के पास है ही नहीं।**
 
 <sub><i>[GFX: "1 Oct: Condition 10 हटी" · Source: Legal Republic, LiveLaw]</i></sub>
 
