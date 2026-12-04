@@ -71,6 +71,7 @@ Still wanted: `aam-aadmi_kitchen-mehngai_01.jpg`.
 | `11-Generic/prayagraj_sangam-boats-dusk_01_cc.jpg` | Prayagraj Sangam, boats on river at dusk | Rangan Datta Wiki, CC BY-SA 4.0 |
 | `11-Generic/prayagraj_sangam-ghat-children-misty_02_cc.jpg` | Sangam ghat, misty morning, children on bank (small, far) | Pradum Shukla, CC BY 4.0 |
 | `11-Generic/prayagraj_sangam-sunset_03_cc.jpg` | Sangam sunset, bird and boat silhouette | Clickmaster21, CC BY 4.0 |
+| `15-Courts-Exams/uppsc_gate-protest-crowd_01_pressphoto.jpg` | UPPSC gate Prayagraj ("उ0 प्र0 लोक सेवा आयोग प्रयागराज"), big student crowd, arms raised (user-supplied, looks like PTI press photo; faces visible) | user decides copyright; crop/mirror, blur close faces |
 
 Credit line format: "Photo: <name> / Wikimedia Commons, <license>". Not kept: a UPPSC campus selfie (private person's face).
 
