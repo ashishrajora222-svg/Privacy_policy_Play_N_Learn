@@ -21,6 +21,7 @@ FILL, PBAR = YEL, YEL       # box/strip fill colour; progress bar
 THEME = "classic"
 # YouTube Shorts safe zone (user rule 4 Dec): keep text/figures in y 210-1390 and away from the right-side buttons
 SAFE = os.environ.get("SAFE_ZONE", "1") != "0"
+VW_W, VW_H, VW_Y = 1080, 608, 405   # wide video window (16:9, full width)
 SAFE_CX = 480   # centre for bottom text, shifted left of the like/comment/share column
 def set_theme(name):
     """'classic' = red/yellow on maroon; 'rwb' = brand red #E0001B + white on charcoal #111, yellow only for highlights."""
@@ -244,6 +245,92 @@ class Reel:
         if c.get("sub"):
             q = ease_out(prog(lt, 1.8, 0.5))
             draw_text(img, (cx, y + 30), c["sub"], font(FB, 52), fill=(255, 235, 235), alpha=a * q)
+
+
+    # ---------- wide video card (user 4 Dec): b-roll full width, 16:9, centre of the screen ----------
+    def _vid_wide(self, c):
+        if "_vrw" not in c:
+            vw, vh = _probe_size(self._vpath(c)); sc = max(VW_W * 1.1 / vw, VW_H * 1.1 / vh)
+            c["_vrw"] = VidReader(self._vpath(c), int(vw * sc) // 2 * 2, int(vh * sc) // 2 * 2)
+        return c["_vrw"]
+
+    def card_vid(self, img, t, c):
+        start, end = c["start"], c["end"]
+        if t < start - 0.3 or t > end: return
+        lt = t - start
+        k = int(c.get("num", "1")) - 1
+        side = 1 if k % 2 == 0 else -1                      # alternate entry side
+        fin = ease_out(prog(t, start - 0.3, 0.45)); out = ease_out(prog(t, end - 0.35, 0.35))
+        a = fin * (1 - out)
+        if a <= 0.01: return
+        # dark blurred backdrop from the clip itself
+        fr = self._vid_wide(c).frame(max(0.0, lt + 0.3)).convert("RGB")
+        if not hasattr(self, "_bgcache"): self._bgcache = {}
+        key = (id(c), int(lt * 3))
+        if key not in self._bgcache:
+            bgi = fr.resize((W // 8, int(fr.height * W / fr.width) // 8)).filter(ImageFilter.GaussianBlur(4))
+            bgi = self._cover(bgi, W, H).convert("RGBA")
+            bgi.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 150)))
+            self._bgcache = {key: bgi}
+        b = self._bgcache[key]
+        if a < 0.99: b = b.copy(); b.putalpha(int(255 * a))
+        img.alpha_composite(b)
+        # the clip: cover-crop to 16:9 full width, slow push-in or pull-out (alternating)
+        z = 1.0 + 0.07 * (clamp(lt / max(1, end - start)) if k % 3 != 1 else 1 - clamp(lt / max(1, end - start)))
+        cw, ch = int(VW_W / z), int(VW_H / z)
+        fy = c.get("vfy", 0.5)
+        x1 = (fr.width - cw) // 2; y1 = int(clamp(fy * fr.height - ch / 2, 0, fr.height - ch))
+        win = fr.crop((x1, y1, x1 + cw, y1 + ch)).resize((VW_W, VW_H), Image.BILINEAR).convert("RGBA")
+        slide = int(side * W * (1 - ease_out(prog(lt, -0.3, 0.45)))) - int(W * out)
+        y0 = VW_Y
+        if a < 0.99: win.putalpha(int(255 * a))
+        img.alpha_composite(win, (slide, y0))
+        d = ImageDraw.Draw(img)
+        d.rectangle((slide, y0 - 6, slide + W, y0), fill=FILL + (int(255 * a),))
+        d.rectangle((slide, y0 + VW_H, slide + W, y0 + VW_H + 6), fill=FILL + (int(255 * a),))
+        if lt < 0.08:
+            img.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(150 * (1 - lt / 0.08)))))
+        draw_text(img, (slide + W - 24, y0 + VW_H - 26), c.get("image_tag", self.s.get("image_tag", "सांकेतिक वीडियो")), font(FB, 28), fill=WHITE, anchor="rm", alpha=a * 0.9)
+        # place tag, bottom-left on the clip
+        pq = ease_out(prog(lt, 0.5, 0.4))
+        box_text(img, slide + 40 + int(text_len(c["place"], font(FB, 40)) / 2 + 26), y0 + VW_H - 40, c["place"], font(FB, 40), WHITE, RED, alpha=a * pq, pad=(26, 6), radius=26)
+        # number + headline banner over the clip's top edge
+        st = ease_back(prog(lt, 0.15, 0.45))
+        if st > 0.01:
+            by = y0 - 60
+            head = c.get("banner", " ".join(c["headline"]))
+            fh = font(FB, 60)
+            hw = int(text_len(head, fh)) + 60
+            bx = max(30, W // 2 - (hw + 120) // 2)
+            ban = Image.new("RGBA", (hw, 100), (0, 0, 0, 0))
+            ImageDraw.Draw(ban).polygon([(0, 0), (hw, 0), (hw - 22, 100), (0, 100)], fill=FILL + (int(255 * a),))
+            sw = int(hw * clamp(st))
+            if sw > 2: img.alpha_composite(ban.crop((0, 0, sw, 100)), (bx + 110, by))
+            if st > 0.95: draw_text(img, (bx + 140, by + 50), head, fh, fill=DARK, anchor="lm", alpha=a, shadow=False)
+            r = int(64 * clamp(st, 0, 1.15))
+            circ = Image.new("RGBA", (2 * r + 8, 2 * r + 8), (0, 0, 0, 0))
+            ImageDraw.Draw(circ).ellipse((4, 4, 2 * r + 4, 2 * r + 4), fill=RED + (int(255 * a),), outline=WHITE + (int(255 * a),), width=5)
+            img.alpha_composite(circ, (bx + 70 - r, by + 50 - r))
+            if st > 0.6: draw_text(img, (bx + 70, by + 50), c["num"], font(LATB, 64), fill=WHITE, alpha=a, shadow=False)
+        # stats below the clip (video keeps playing full size)
+        hold = c.get("image_hold", 2.2)
+        stats = c.get("stats", [])
+        xs = [W // 2] if len(stats) == 1 else [W // 4 + 20, 3 * W // 4 - 20]
+        sy = y0 + VW_H + 95
+        for kk, (stt, sx) in enumerate(zip(stats, xs)):
+            q = ease_back(prog(lt, hold + 0.3 * kk, 0.5))
+            if q <= 0.01: continue
+            txt = stt["text"]
+            f = font(LATB if stt.get("latin", True) else FB, int(min(stt.get("size", 110), 110) * clamp(q, 0, 1.12)))
+            box_text(img, sx, sy, txt, f, FILL, DARK, alpha=a * clamp(q * 3), pad=(36, 6), radius=20)
+            draw_text(img, (sx, sy + 92), stt.get("label", ""), font(FB, 40), fill=(255, 235, 235), alpha=a * clamp(q))
+        if c.get("sub"):
+            q = ease_out(prog(lt, hold + 0.8, 0.5))
+            if q > 0.01:
+                f = font(FB, 44); tw = int(text_len(c["sub"], f)) + 50
+                band = Image.new("RGBA", (tw, 70), (0, 0, 0, int(170 * a * q)))
+                bx2 = slide + W - 30 - tw; img.alpha_composite(band, (bx2, y0 + 64))
+                draw_text(img, (bx2 + tw // 2, y0 + 99), c["sub"], f, fill=WHITE, alpha=a * q)
 
     # ---------- image-led card (news picture first, info card after) ----------
     def _img_assets(self, c):
@@ -651,7 +738,8 @@ class Reel:
         img.alpha_composite(sweep)
         (self.intro_collage if self.s.get("intro_style") == "collage" else self.intro)(img, t)
         for c in self.cards:
-            (self.card_img if (c.get("image") or c.get("video")) else self.card)(img, t, c)
+            if c.get("video") and SAFE and self.s.get("video_wide", True): self.card_vid(img, t, c)
+            else: (self.card_img if (c.get("image") or c.get("video")) else self.card)(img, t, c)
         self.chrome(img, t)
         self.caption(img, t)
         for lt in self.s.get("lower_thirds", []): self.lower_third(img, t, lt[0], lt[1])

@@ -2,6 +2,11 @@
 
 Naye niyam yahan jodte raho; scheduled task ka prompt badalne ki zaroorat nahi.
 
+## 4 Dec: video poori chaudai mein (user rule)
+- B-roll video kabhi chhote "stamp" frame mein nahi. Video card = full width 1080 x 608 (16:9) beech mein (y 405-1013), video poore card tak bada chalta rahe; stats video ke neeche, sub-line video ke upar-daayein patti mein.
+- `render_reel.py` mein `card_vid` default hai (video wale cards; `video_wide: false` se purana). Har card ki crop `vfy` (0-1) se set karo taaki chehra/flag/building kate nahi.
+- Monotony todne ke liye: card baari-baari se daayein/baayein se aata hai, zoom in/out badalta hai, har card par halka flash.
+
 ## 4 Dec: Shorts safe zone (user rule)
 - YouTube Shorts ka UI (upar back/search, daayein like/comment/share, neeche channel naam + title + Share patti) Reel ke kinaron ko dhak leta hai. Reference: `brand/shorts_ui_reference_4dec.jpg`.
 - Saare figures, numbers, captions aur stickers **y 210-1390 (1080x1920 frame)** ke andar rakhein; neeche ka ~28% aur upar ka ~11% khaali. Neeche wala text daayein button column (x > 920) se door, centre x = 480.
