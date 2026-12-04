@@ -2,6 +2,9 @@
 
 Naye niyam yahan jodte raho; scheduled task ka prompt badalne ki zaroorat nahi.
 
+## 4 Dec: koi pre-promise nahi (user rule)
+Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir mein ek baat bataunga", na "iska jawab thodi der mein", na "jo vaada kiya tha". Har episode/reel apne aap mein poora ho. CTA sirf comment/follow tak.
+
 ## 4 Dec: video poori chaudai mein (user rule)
 - B-roll video kabhi chhote "stamp" frame mein nahi. Video card = full width 1080 x 608 (16:9) beech mein (y 405-1013), video poore card tak bada chalta rahe; stats video ke neeche, sub-line video ke upar-daayein patti mein.
 - `render_reel.py` mein `card_vid` default hai (video wale cards; `video_wide: false` se purana). Har card ki crop `vfy` (0-1) se set karo taaki chehra/flag/building kate nahi.
