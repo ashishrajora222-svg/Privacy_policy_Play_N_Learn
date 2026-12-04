@@ -2,7 +2,7 @@
 
 **लंबाई:** ~2,200 शब्द ≈ 14–15 मिनट · **फॉर्मेट:** anchor face-to-camera + GFX · **तारीख:** 4 December 2026 (v3: HC का 4 Dec आदेश + आरक्षित वर्ग से भेदभाव का angle)
 **Title idea:** `नंबर ज़्यादा, फिर भी बाहर: UPPSC में दलित (SC) छात्रों से भेदभाव? | खोजी रिपोर्ट`
-**Thumbnail idea:** बीच में UPPSC की इमारत, ऊपर बड़ा "5,640 मेधावी छात्र बाहर", नीचे "नंबर ज़्यादा, फिर भी open में नहीं" (तिरंगा + काला)
+**Thumbnail idea:** बीच में UPPSC की इमारत, ऊपर बड़ा "5,640 मेधावी छात्र बाहर", नीचे "नंबर ज़्यादा, फिर भी open category में नहीं" (तिरंगा + काला)
 
 ---
 
@@ -13,7 +13,7 @@
 
 ये एक पन्ना है। सरकारी, सादा, और लगभग भुला दिया गया। ये UPPSC का अपना बनाया एक अंदरूनी आदेश है, तारीख 9 January 2020।
 
-इस पन्ने पर एक ही बात लिखी है: **आरक्षित वर्ग का छात्र कितने भी नंबर ले आए, शुरुआती दौर में उसे open list में जगह नहीं मिलेगी।**
+इस पन्ने पर एक ही बात लिखी है: **आरक्षित वर्ग का छात्र कितने भी नंबर ले आए, शुरुआती दौर में उसे open category की list में जगह नहीं मिलेगी।**
 
 इस पन्ने पर न कोई पेपर लीक है, न कोई नकल माफिया, न कोई रिश्वत। फिर भी इसी एक पन्ने की वजह से, सात दिनों के अंदर, UPPSC की **तीन भर्तियों के नतीजे** अदालत में गिर गए।
 
@@ -22,9 +22,9 @@
 
 और इसी पन्ने की वजह से आज Prayagraj में आयोग के गेट पर हज़ारों छात्र सड़क पर बैठे हैं।
 
-<sub><i>[GFX: "5,640" बड़ा, नीचे "Prelims में open list से बाहर रखे गए आरक्षित वर्ग के छात्र"]</i></sub>
+<sub><i>[GFX: "5,640" बड़ा, नीचे "Prelims में open category की list से बाहर रखे गए आरक्षित वर्ग के छात्र"]</i></sub>
 
-ये 5,640 वो छात्र हैं जो आरक्षित वर्गों से आते हैं, यानी दलित (SC), आदिवासी (ST) और पिछड़े (OBC), और जिनके नंबर general के आखिरी चुने गए उम्मीदवार के बराबर या उससे ज़्यादा थे। फिर भी आयोग ने उन्हें open list में जगह नहीं दी।
+ये 5,640 वो छात्र हैं जो आरक्षित वर्गों से आते हैं, यानी दलित (SC), आदिवासी (ST) और पिछड़े (OBC), और जिनके नंबर general के आखिरी चुने गए उम्मीदवार के बराबर या उससे ज़्यादा थे। फिर भी आयोग ने उन्हें open category की list में जगह नहीं दी।
 
 आज इस खोजी रिपोर्ट में हम इस पन्ने की पूरी कहानी खोलेंगे: इसमें लिखा क्या था, आयोग और सरकार ने Supreme Court की बात छह साल तक क्यों नहीं मानी, और इस भेदभाव की कीमत कौन चुका रहा है।
 
@@ -40,15 +40,15 @@
 
 नियम बहुत सीधा है। Supreme Court सालों से कहता आया है कि **Open category किसी जाति का कोटा नहीं, मेरिट का मैदान है।**
 
-यानी अगर OBC, SC, ST या EWS का कोई छात्र बिना किसी छूट के general cut-off से ज़्यादा नंबर लाता है, तो उसे open seat पर गिना जाएगा। उसकी आरक्षित सीट किसी और ज़रूरतमंद को मिलेगी।
+यानी अगर OBC, SC, ST या EWS का कोई छात्र बिना किसी छूट के general cut-off से ज़्यादा नंबर लाता है, तो उसे open category की सीट पर गिना जाएगा। उसकी आरक्षित सीट किसी और ज़रूरतमंद को मिलेगी।
 
 <sub><i>[GFX: दो बाल्टी – "Open (सबके लिए)" और "आरक्षित" – एक topper SC छात्र Open वाली बाल्टी में जाता है, उसकी जगह नीचे से दूसरा SC छात्र ऊपर आता है]</i></sub>
 
 इससे आरक्षित वर्ग को दो फायदे मिलते हैं: मेधावी छात्र को उसकी मेरिट का हक़, और उसके पीछे खड़े छात्र को आरक्षित सीट। यही आरक्षण की असली भावना है।
 
-अब अपवाद सुनिए। UPPSC ने 9 January 2020 को अपना एक अंदरूनी **office memorandum** बनाया। इसके हिसाब से आरक्षित वर्ग का छात्र open list में सिर्फ **आखिरी, final selection** के वक्त जा सकता था। Prelims और Mains की screening में उसे उसकी अपनी category में ही बांधकर रखा गया।
+अब अपवाद सुनिए। UPPSC ने 9 January 2020 को अपना एक अंदरूनी **office memorandum** बनाया। इसके हिसाब से आरक्षित वर्ग का छात्र open category की list में सिर्फ **आखिरी, final selection** के वक्त जा सकता था। Prelims और Mains की screening में उसे उसकी अपनी category में ही बांधकर रखा गया।
 
-सुनने में ये तकनीकी लगता है, लेकिन असर ख़तरनाक था। **SC, ST या OBC का छात्र कितने भी नंबर लाए, screening में उसे 'आरक्षित' के डिब्बे में ही बंद रखा गया।** Open का दरवाज़ा मानो कुछ ख़ास लोगों के लिए ही खुला रहा, और आरक्षित सीटों पर भीड़ बढ़ने से उसी वर्ग के कई और छात्र बाहर हो गए।
+सुनने में ये तकनीकी लगता है, लेकिन असर ख़तरनाक था। **SC, ST या OBC का छात्र कितने भी नंबर लाए, screening में उसे 'आरक्षित' के डिब्बे में ही बंद रखा गया।** Open category का दरवाज़ा मानो कुछ ख़ास लोगों के लिए ही खुला रहा, और आरक्षित सीटों पर भीड़ बढ़ने से उसी वर्ग के कई और छात्र बाहर हो गए।
 
 इसे UP Roadways की बस से समझिए। बस में 50 सीटें, जिनमें 10 महिलाओं के लिए आरक्षित। एक महिला सबसे पहले टिकट लेकर चढ़ती है, आगे की सारी सीटें खाली हैं। Conductor साहब रोक देते हैं: "मैडम, आगे नहीं। आपकी सीट पीछे वाली है।" ऐसे करते-करते पीछे की 10 सीटें भर जाती हैं। अगले stop पर एक और महिला हाथ दिखाती है, और conductor कहता है: **"बस फ़ुल है।"** जबकि आगे की सीटें उन लोगों को मिल गईं जो बाद में चढ़े।
 
@@ -78,7 +78,7 @@
 
 अब असली कहानी।
 
-**1 October 2026:** पहला झटका Lucknow से आया। High Court के दो जजों, Justice Rajan Roy और Justice Manjive Shukla, ने UPPSC की एक भर्ती के विज्ञापन से **Condition 10** हटा दी। ये वही शर्त थी, जो आरक्षित वर्ग के छात्र को शुरुआती दौर में open list में जाने से रोकती थी। साथ ही अदालत ने आयोग से कहा: **अपने 2020 वाले नियम पर तीन महीने में दोबारा सोचिए।**
+**1 October 2026:** पहला झटका Lucknow से आया। High Court के दो जजों, Justice Rajan Roy और Justice Manjive Shukla, ने UPPSC की एक भर्ती के विज्ञापन से **Condition 10** हटा दी। ये वही शर्त थी, जो आरक्षित वर्ग के छात्र को शुरुआती दौर में open category की list में जाने से रोकती थी। साथ ही अदालत ने आयोग से कहा: **अपने 2020 वाले नियम पर तीन महीने में दोबारा सोचिए।**
 
 और ये पहली चेतावनी भी नहीं थी। इससे पहले **Bhavna Yadav** केस में High Court की एक और bench साफ़ कह चुकी थी: **आरक्षण का ऐसा नियम बनाने का कानूनी अधिकार आयोग के पास है ही नहीं।**
 
@@ -100,23 +100,23 @@
 
 Bar and Bench और LiveLaw की reporting के मुताबिक, अदालत ने साफ कहा, **unreserved category किसी खास वर्ग का कोटा नहीं है।** वो हर वर्ग के मेधावी छात्र के लिए खुली है।
 
-अदालत ने आयोग की ये दलील भी नहीं मानी कि 1994 के आरक्षण कानून की धारा 3(6) के तहत adjustment सिर्फ final stage पर होता है। कोर्ट ने कहा, **हर stage पर पहले open merit list बनेगी, फिर आरक्षित वर्गों की list।**
+अदालत ने आयोग की ये दलील भी नहीं मानी कि 1994 के आरक्षण कानून की धारा 3(6) के तहत adjustment सिर्फ final stage पर होता है। कोर्ट ने कहा, **हर stage पर पहले open category की merit list बनेगी, फिर आरक्षित वर्गों की list।**
 
-<sub><i>[GFX: सही तरीका → 1. सबकी एक open list (मेरिट से) → 2. बाकी बचे लोगों की category-wise list]</i></sub>
+<sub><i>[GFX: सही तरीका → 1. सबकी एक open category की list (मेरिट से) → 2. बाकी बचे लोगों की category-wise list]</i></sub>
 
 और अब वो आंकड़ा, जो इस पूरी कहानी की रीढ़ है। आयोग ने खुद अदालत को बताया कि PCS-2024 में:
 
 <sub><i>[GFX: बड़े अक्षरों में – "Prelims: 5,640" · "Mains: 938" · "जिनके नंबर आखिरी चुने गए general उम्मीदवार के बराबर या ज़्यादा थे" · Source: Bar and Bench / HT]</i></sub>
 
-**Prelims में 5,640** और **Mains में 938** आरक्षित वर्ग के ऐसे उम्मीदवार थे, जिनके नंबर आखिरी चुने गए general उम्मीदवार के बराबर या उससे ज़्यादा थे। फिर भी उन्हें open list में नहीं गिना गया।
+**Prelims में 5,640** और **Mains में 938** आरक्षित वर्ग के ऐसे उम्मीदवार थे, जिनके नंबर आखिरी चुने गए general उम्मीदवार के बराबर या उससे ज़्यादा थे। फिर भी उन्हें open category की list में नहीं गिना गया।
 
 इस पर कोई बहस नहीं है। ये आंकड़ा आयोग का अपना है।
 
-**ध्यान से सुनिएगा।** ये मामला "आरक्षण बनाम मेरिट" नहीं है, जैसा social media पर दिखाया जा रहा है। ये मामला **आरक्षित वर्ग की मेरिट से भेदभाव** का है। एक दलित या पिछड़े वर्ग का छात्र, जो सारी मुश्किलों के बावजूद general से ज़्यादा नंबर लाया, उसकी मेहनत को open में गिना ही नहीं गया।
+**ध्यान से सुनिएगा।** ये मामला "आरक्षण बनाम मेरिट" नहीं है, जैसा social media पर दिखाया जा रहा है। ये मामला **आरक्षित वर्ग की मेरिट से भेदभाव** का है। एक दलित या पिछड़े वर्ग का छात्र, जो सारी मुश्किलों के बावजूद general से ज़्यादा नंबर लाया, उसकी मेहनत को open category में गिना ही नहीं गया।
 
-Supreme Court Saurav Yadav केस में December 2020 में साफ कह चुका है: जो बिना छूट लिए open cut-off पार करे, वो open का हक़दार है, और ये नियम prelims जैसी screening पर भी लागू होता है। और ध्यान दीजिए, **वो केस भी Uttar Pradesh की ही भर्ती का था।**
+Supreme Court Saurav Yadav केस में December 2020 में साफ कह चुका है: जो बिना छूट लिए open category का cut-off पार करे, वो open category का हक़दार है, और ये नियम prelims जैसी screening पर भी लागू होता है। और ध्यान दीजिए, **वो केस भी Uttar Pradesh की ही भर्ती का था।**
 
-**और सबसे गहरी चोट SC छात्र को।** समझिए क्यों। UP में SC के लिए **21%** सीटें आरक्षित हैं, OBC के लिए 27%, ST के लिए 2%। SC की सीटें पहले से कम हैं। अब अगर SC का topper, जिसे open में जाना था, SC list में ही बंद रहे, तो SC की इन गिनी-चुनी सीटों पर भीड़ और बढ़ जाती है, और SC का cut-off ऊपर चढ़ जाता है। यानी एक SC topper को open से रोकने का मतलब है, **उसके पीछे खड़ा एक और SC छात्र बाहर।** एक गलती, दलित समाज के दो बच्चों का नुकसान।
+**और सबसे गहरी चोट SC छात्र को।** समझिए क्यों। UP में SC के लिए **21%** सीटें आरक्षित हैं, OBC के लिए 27%, ST के लिए 2%। SC की सीटें पहले से कम हैं। अब अगर SC का topper, जिसे open category में जाना था, SC list में ही बंद रहे, तो SC की इन गिनी-चुनी सीटों पर भीड़ और बढ़ जाती है, और SC का cut-off ऊपर चढ़ जाता है। यानी एक SC topper को open category से रोकने का मतलब है, **उसके पीछे खड़ा एक और SC छात्र बाहर।** एक गलती, दलित समाज के दो बच्चों का नुकसान।
 
 <sub><i>[GFX: SC की 21% वाली छोटी बाल्टी, ऊपर से topper भी उसी में डाला जाता है, नीचे वाला SC छात्र बाहर गिरता है · "1 topper रोका = 1 और SC छात्र बाहर"]</i></sub>
 
@@ -144,7 +144,7 @@ Supreme Court Saurav Yadav केस में December 2020 में साफ
 
 <sub><i>[GFX: "मान लीजिए" label के साथ एक सांकेतिक कहानी card]</i></sub>
 
-**मान लीजिए** Bundelkhand के एक गांव का SC वर्ग का छात्र। पिता मज़दूरी करते हैं, वो Prayagraj के एक छोटे कमरे में तीन साल तैयारी करता है। Prelims में उसके नंबर general के cut-off से ऊपर आते हैं। उसे लगता है वो open में है। लेकिन आयोग की गिनती उसे SC list में ही रखती है, और वहां cut-off और ऊपर चला जाता है। वो बाहर हो जाता है। ये कोई असली नाम नहीं, सांकेतिक कहानी है। लेकिन आयोग के अपने आंकड़े के हिसाब से ऐसे **5,640 छात्र** prelims की इस गिनती में फंसे।
+**मान लीजिए** Bundelkhand के एक गांव का SC वर्ग का छात्र। पिता मज़दूरी करते हैं, वो Prayagraj के एक छोटे कमरे में तीन साल तैयारी करता है। Prelims में उसके नंबर general के cut-off से ऊपर आते हैं। उसे लगता है वो open category में है। लेकिन आयोग की गिनती उसे SC list में ही रखती है, और वहां cut-off और ऊपर चला जाता है। वो बाहर हो जाता है। ये कोई असली नाम नहीं, सांकेतिक कहानी है। लेकिन आयोग के अपने आंकड़े के हिसाब से ऐसे **5,640 छात्र** prelims की इस गिनती में फंसे।
 
 **PCS-2025 prelims:** Akhilesh Yadav का दावा है कि इससे **2,65,270 उम्मीदवार** प्रभावित हुए। ये आंकड़ा उनका दिया हुआ है, आयोग ने इसकी पुष्टि नहीं की है।
 
@@ -183,7 +183,7 @@ CM Yogi ने कहा, "एक जज कुछ कहता है, दू�
 
 <sub><i>[GFX: तराज़ू – बाएं "Single bench + Bhavna Yadav" · दाएं "Rajat Mishra stay (आयोग का दावा)"]</i></sub>
 
-**Facts बनाम अंदाज़ा:** ये सच है कि अलग-अलग bench ने अलग-अलग तरह के आदेश दिए हैं। लेकिन ये भी सच है कि **Supreme Court का बुनियादी सिद्धांत एक ही है:** मेधावी आरक्षित छात्र open में गिना जाएगा। टकराव "क्या करना है" पर कम है, "कब से और कैसे करना है" पर ज़्यादा है।
+**Facts बनाम अंदाज़ा:** ये सच है कि अलग-अलग bench ने अलग-अलग तरह के आदेश दिए हैं। लेकिन ये भी सच है कि **Supreme Court का बुनियादी सिद्धांत एक ही है:** मेधावी आरक्षित छात्र open category में गिना जाएगा। टकराव "क्या करना है" पर कम है, "कब से और कैसे करना है" पर ज़्यादा है।
 
 और यहां एक सवाल सरकार से भी बनता है। अगर नियम उलझा हुआ था, तो उसे **कानून या government order से साफ** करने की ज़िम्मेदारी किसकी थी? अदालत की, या सरकार और आयोग की?
 
@@ -199,7 +199,7 @@ CM Yogi ने कहा, "एक जज कुछ कहता है, दू�
 
 लेकिन असली खेल यहां से शुरू होता है।
 
-यही सवाल, कि आरक्षित वर्ग का मेधावी छात्र कब और कैसे open में जाएगा, UP की **69,000 सहायक शिक्षक भर्ती** में भी उठा था। High Court की division bench ने list दोबारा बनाने को कहा, और **September 2024** में Supreme Court ने उस आदेश पर stay लगा दिया। मामला आज तक पूरी तरह सुलझा नहीं है।
+यही सवाल, कि आरक्षित वर्ग का मेधावी छात्र कब और कैसे open category में जाएगा, UP की **69,000 सहायक शिक्षक भर्ती** में भी उठा था। High Court की division bench ने list दोबारा बनाने को कहा, और **September 2024** में Supreme Court ने उस आदेश पर stay लगा दिया। मामला आज तक पूरी तरह सुलझा नहीं है।
 
 <sub><i>[GFX: "69,000 शिक्षक भर्ती: HC ने नई list कहा → SC ने stay किया (Sep 2024)" · Source: LiveLaw]</i></sub>
 
@@ -226,7 +226,7 @@ Akhilesh Yadav का दावा है कि BJP सरकार में �
 
 **छात्रों की तीन मांगें:**
 1. 6 December की PCS-2026 prelims टाली जाए।
-2. आयोग लिखकर बताए कि इस बार open merit list हर stage पर कैसे बनेगी।
+2. आयोग लिखकर बताए कि इस बार open category की merit list हर stage पर कैसे बनेगी।
 3. आयोग के अध्यक्ष छात्रों से सीधे बात करें।
 
 <sub><i>[GFX: तीन मांगें, एक-एक करके]</i></sub>
@@ -251,7 +251,7 @@ Akhilesh Yadav का दावा है कि BJP सरकार में �
 - **Special appeal:** आयोग ने तीनों फैसलों (APO-2025, PCS-2025, PCS-2024) के खिलाफ़ division bench में अपील की है। सुनवाई की पक्की तारीख अभी सामने नहीं आई।
 - **उसके बाद:** division bench से राहत न मिली, तो मामला Supreme Court जा सकता है। ये अभी अंदाज़ा है।
 
-**सोचने वाली बात:** आयोग अपना 2020 वाला नियम सुधारने के बजाय अदालत में उसका बचाव कर रहा है। यानी लड़ाई इस बात की है कि आरक्षित वर्ग के मेधावी छात्र को open में गिना जाए या नहीं, जबकि Supreme Court इसका जवाब 2020 में ही दे चुका है।
+**सोचने वाली बात:** आयोग अपना 2020 वाला नियम सुधारने के बजाय अदालत में उसका बचाव कर रहा है। यानी लड़ाई इस बात की है कि आरक्षित वर्ग के मेधावी छात्र को open category में गिना जाए या नहीं, जबकि Supreme Court इसका जवाब 2020 में ही दे चुका है।
 
 ---
 
@@ -269,9 +269,9 @@ UP में हर साल लाखों परिवार अपनी �
 
 **एक:** Supreme Court का सिद्धांत साफ है। UP सरकार इसे **कानून या government order में लिख दे**, ताकि हर आयोग, हर भर्ती में एक ही नियम चले। अंदरूनी memorandum से आरक्षण नहीं चलना चाहिए। छह साल की देरी का जवाब भी सरकार को देना चाहिए।
 
-**दो:** हर भर्ती का **आरक्षण audit** हो: हर stage पर कितने SC, ST, OBC छात्र open merit में आए, ये आंकड़ा सार्वजनिक हो। जो आंकड़ा छुपा है, वहीं भेदभाव छुपता है।
+**दो:** हर भर्ती का **आरक्षण audit** हो: हर stage पर कितने SC, ST, OBC छात्र open category की merit में आए, ये आंकड़ा सार्वजनिक हो। जो आंकड़ा छुपा है, वहीं भेदभाव छुपता है।
 
-**तीन:** हर stage पर **category-wise cut-off और merit list public हो।** जब हर कोई देख सके कि open list में कौन है और क्यों, तो केस होने से पहले ही गलती पकड़ी जाएगी।
+**तीन:** हर stage पर **category-wise cut-off और merit list public हो।** जब हर कोई देख सके कि open category की list में कौन है और क्यों, तो केस होने से पहले ही गलती पकड़ी जाएगी।
 
 **चार:** भर्ती से जुड़े केसों के लिए **समय-सीमा वाली सुनवाई।** एक तय bench, तय तारीखें, ताकि फैसला result से पहले आए, दो साल बाद नहीं।
 
@@ -283,7 +283,7 @@ UP में हर साल लाखों परिवार अपनी �
 
 **आयोग और सरकार का कहना:** 2020 का नियम सालों से चल रहा था, बीच में बदलने से पूरी प्रक्रिया उलटती है, और मामला अभी अदालत में है।
 
-**लेकिन सवाल बाकी हैं:** अगर नियम सालों से गलत चल रहा था, तो उसे "पुराना" कहकर सही नहीं ठहराया जा सकता। Supreme Court का फैसला UP के ही केस में 2020 में आ गया था। उसके बाद हर भर्ती में आरक्षित वर्ग के मेधावी छात्र open से बाहर रखे जाते रहे।
+**लेकिन सवाल बाकी हैं:** अगर नियम सालों से गलत चल रहा था, तो उसे "पुराना" कहकर सही नहीं ठहराया जा सकता। Supreme Court का फैसला UP के ही केस में 2020 में आ गया था। उसके बाद हर भर्ती में आरक्षित वर्ग के मेधावी छात्र open category से बाहर रखे जाते रहे।
 
 **छात्रों और याचिकाकर्ताओं का पक्ष:** गलती आयोग ने की, तो उसकी कीमत SC, ST, OBC के छात्र और उनके परिवार क्यों चुकाएं?
 
@@ -320,4 +320,4 @@ UP में हर साल लाखों परिवार अपनी �
 - **9 Dec affidavit / 6 Dec exam:** recording se pehle taaza update check karein.
 
 ### Sources
-[ThePrint (4 Dec: exam on, results withheld)](https://theprint.in/judiciary/hc-refuses-to-stay-6-dec-uppsc-pcs-prelims-says-results-will-depend-on-outcome-of-pending-appeals/3117593/) · [The Statesman (4 Dec order)](https://www.thestatesman.com/cities/shimla/allahabad-hc-refuses-to-stay-up-pcs-2026-preliminary-exam-bars-declaration-of-results-1503670741.html) · [Indian Masterminds (8.79 lakh, results withheld)](https://indianmasterminds.com/news/up-pcs-2026-exam-allahabad-high-court-up-psc-results-withheld-255511/) · [KollegeApply (UPPSC appeals)](https://news.kollegeapply.com/news/uppsc-appeals-against-hc-orders-on-apo-pcs-2024-and-2025) · [Outlook (aspirants, 'headless chicken')](https://www.outlookindia.com/national/uppsc-aspirants-protest-prayagraj-pcs-2026-prelims-postponement-recruitment-uncertainty) · [Bar and Bench (3 results, reasons)](https://www.barandbench.com/news/litigation/allahabad-high-court-quashes-pcs-2024-final-result-pcs-2025-and-apo-2025-prelims-over-anomalies-in-reservation) · [LiveLaw (PCS-2024 quashed, selected continue)](https://www.livelaw.in/high-court/allahabad-high-court/allahabad-hc-quashes-uppsc-pcs-2024-result-revised-prelims-merit-list-fresh-mains-560624) · [LiveLaw (PCS-2025 prelims)](https://www.livelaw.in/amp/high-court/allahabad-high-court/allahabad-high-court-quashes-uppsc-pcs-preliminary-examination2025-result-560527) · [ThePrint (PCS-2025 quashed)](https://theprint.in/india/hc-quashes-up-pcs-2025-preliminary-examination-results/3111043/) · [Law Trend (APO, open to all)](https://lawtrend.in/allahabad-high-court-unreserved-category-open-to-all-uppsc-apo-prelims-result-quashed/) · [LiveLaw (2020 OM quashed, Bhavna Yadav)](https://www.livelaw.in/high-court/allahabad-high-court/allahabad-high-court-strikes-down-office-memorandum-560182) · [Legal Republic (Condition 10, 1 Oct)](https://www.legalrepublic.in/high-courts/allahabad-hc/reserved-category-migration-screening-stage-uppsc-condition-10/) · [Business Standard (judges disagree)](https://www.business-standard.com/india-news/uppsc-reservation-row-what-happens-when-high-court-judges-disagree-126120200819_1.html) · [Millennium Post (3 results in a week)](https://www.millenniumpost.in/lead-story/allahabad-hc-cancels-3-uppsc-exam-results-in-a-week-over-faulty-reservation-lists-685241) · [Deccan Herald (UPPSC moves HC, seeks stay)](https://www.deccanherald.com/india/uttar-pradesh/uppsc-moves-hc-against-cancellation-of-2025-results-seeks-stay-on-orders-4240554) · [Particle (appeals, Rajat Mishra, 9 Dec affidavit)](https://particle.news/story/uppsc-files-appeals-after-high-court-voids-three-results-and-says-pcs-prelims-will-go-ahead) · [LiveLaw (CM Yogi on HC)](https://www.livelaw.in/news-updates/yogi-allahabad-hc-uppsc-exam-cancellation-recruitment-560844) · [Outlook (Yogi, PCS)](https://www.outlookindia.com/elections/up-pcs-2024-result-scrapped-yogi-negative-narrative-allahabad-high-court-akhilesh-yadav-2027-polls) · [ThePrint (protest feature)](https://theprint.in/feature/aspirants-protest-uppsc-office-prelims-cancel-reservation-rules/3116350/) · [Deccan Herald (Prayagraj protest)](https://www.deccanherald.com/elections/uttar-pradesh/uppsc-aspirants-protest-in-prayagraj-seek-postponement-of-december-6-pcs-2026-prelims-exam-4237753) · [Deccan Herald (exam on 6 Dec, 8,79,234)](https://www.deccanherald.com/india/uttar-pradesh/uppsc-protests-pcs-2026-prelims-to-be-conducted-as-scheduled-on-december-6-commission-reiterates-4238854) · [National Herald (3rd day)](https://www.nationalheraldindia.com/national/uppsc-protests-pcs-2026-exam-postponement-high-court-appeal) · [Indian Masterminds (Divya Mittal)](https://indianmasterminds.com/news/divya-mittal-uppsc-protest-prayagraj-pcs-exam-255315/) · [Free Press Journal (Divya Mittal)](https://www.freepressjournal.in/india/uttar-pradesh-former-ias-officer-divya-mittal-joins-students-protest-outside-uppsc-office-in-prayagraj-backs-exam-postponement-demand-video) · [Careers360 (PCS-2024 final 932)](https://news.careers360.com/pcs-result-2024-out-final-pdf-interview-932-appointed-6-women-top-10-allahabad-high-court-order-cut-offs-soon-uppsc-up-nic-in/amp) · [Varthabharati (Akhilesh on PCS-2024)](https://english.varthabharati.in/india/akhilesh-yadav-slams-bjp-over-allahabad-hc-order-cancelling-uppcs-2024-exam-2294904) · [The Hawk (Akhilesh, 22 exams)](https://www.thehawk.in/news/states-and-uts/uttar-pradesh/akhilesh-yadav-slams-up-govt-over-cancellation-of-apo-exam-results-says-bjps-anti-reservation-stance-exposed) · [LiveLaw (SC: reserved above open cut-off → open)](https://www.livelaw.in/supreme-court/reserved-category-candidates-scoring-above-open-cut-off-entitled-to-open-category-posts-supreme-court-516839) · [LiveLaw (69,000 teachers, SC stay)](https://www.livelaw.in/amp/top-stories/supreme-court-stays-allahabad-hc-direction-to-up-govt-to-prepare-fresh-list-of-candidates-to-fill-69k-assistant-teachers-vacancies-269053)
+[ThePrint (4 Dec: exam on, results withheld)](https://theprint.in/judiciary/hc-refuses-to-stay-6-dec-uppsc-pcs-prelims-says-results-will-depend-on-outcome-of-pending-appeals/3117593/) · [The Statesman (4 Dec order)](https://www.thestatesman.com/cities/shimla/allahabad-hc-refuses-to-stay-up-pcs-2026-preliminary-exam-bars-declaration-of-results-1503670741.html) · [Indian Masterminds (8.79 lakh, results withheld)](https://indianmasterminds.com/news/up-pcs-2026-exam-allahabad-high-court-up-psc-results-withheld-255511/) · [KollegeApply (UPPSC appeals)](https://news.kollegeapply.com/news/uppsc-appeals-against-hc-orders-on-apo-pcs-2024-and-2025) · [Outlook (aspirants, 'headless chicken')](https://www.outlookindia.com/national/uppsc-aspirants-protest-prayagraj-pcs-2026-prelims-postponement-recruitment-uncertainty) · [Bar and Bench (3 results, reasons)](https://www.barandbench.com/news/litigation/allahabad-high-court-quashes-pcs-2024-final-result-pcs-2025-and-apo-2025-prelims-over-anomalies-in-reservation) · [LiveLaw (PCS-2024 quashed, selected continue)](https://www.livelaw.in/high-court/allahabad-high-court/allahabad-hc-quashes-uppsc-pcs-2024-result-revised-prelims-merit-list-fresh-mains-560624) · [LiveLaw (PCS-2025 prelims)](https://www.livelaw.in/amp/high-court/allahabad-high-court/allahabad-high-court-quashes-uppsc-pcs-preliminary-examination2025-result-560527) · [ThePrint (PCS-2025 quashed)](https://theprint.in/india/hc-quashes-up-pcs-2025-preliminary-examination-results/3111043/) · [Law Trend (APO, open to all)](https://lawtrend.in/allahabad-high-court-unreserved-category-open-to-all-uppsc-apo-prelims-result-quashed/) · [LiveLaw (2020 OM quashed, Bhavna Yadav)](https://www.livelaw.in/high-court/allahabad-high-court/allahabad-high-court-strikes-down-office-memorandum-560182) · [Legal Republic (Condition 10, 1 Oct)](https://www.legalrepublic.in/high-courts/allahabad-hc/reserved-category-migration-screening-stage-uppsc-condition-10/) · [Business Standard (judges disagree)](https://www.business-standard.com/india-news/uppsc-reservation-row-what-happens-when-high-court-judges-disagree-126120200819_1.html) · [Millennium Post (3 results in a week)](https://www.millenniumpost.in/lead-story/allahabad-hc-cancels-3-uppsc-exam-results-in-a-week-over-faulty-reservation-lists-685241) · [Deccan Herald (UPPSC moves HC, seeks stay)](https://www.deccanherald.com/india/uttar-pradesh/uppsc-moves-hc-against-cancellation-of-2025-results-seeks-stay-on-orders-4240554) · [Particle (appeals, Rajat Mishra, 9 Dec affidavit)](https://particle.news/story/uppsc-files-appeals-after-high-court-voids-three-results-and-says-pcs-prelims-will-go-ahead) · [LiveLaw (CM Yogi on HC)](https://www.livelaw.in/news-updates/yogi-allahabad-hc-uppsc-exam-cancellation-recruitment-560844) · [Outlook (Yogi, PCS)](https://www.outlookindia.com/elections/up-pcs-2024-result-scrapped-yogi-negative-narrative-allahabad-high-court-akhilesh-yadav-2027-polls) · [ThePrint (protest feature)](https://theprint.in/feature/aspirants-protest-uppsc-office-prelims-cancel-reservation-rules/3116350/) · [Deccan Herald (Prayagraj protest)](https://www.deccanherald.com/elections/uttar-pradesh/uppsc-aspirants-protest-in-prayagraj-seek-postponement-of-december-6-pcs-2026-prelims-exam-4237753) · [Deccan Herald (exam on 6 Dec, 8,79,234)](https://www.deccanherald.com/india/uttar-pradesh/uppsc-protests-pcs-2026-prelims-to-be-conducted-as-scheduled-on-december-6-commission-reiterates-4238854) · [National Herald (3rd day)](https://www.nationalheraldindia.com/national/uppsc-protests-pcs-2026-exam-postponement-high-court-appeal) · [Indian Masterminds (Divya Mittal)](https://indianmasterminds.com/news/divya-mittal-uppsc-protest-prayagraj-pcs-exam-255315/) · [Free Press Journal (Divya Mittal)](https://www.freepressjournal.in/india/uttar-pradesh-former-ias-officer-divya-mittal-joins-students-protest-outside-uppsc-office-in-prayagraj-backs-exam-postponement-demand-video) · [Careers360 (PCS-2024 final 932)](https://news.careers360.com/pcs-result-2024-out-final-pdf-interview-932-appointed-6-women-top-10-allahabad-high-court-order-cut-offs-soon-uppsc-up-nic-in/amp) · [Varthabharati (Akhilesh on PCS-2024)](https://english.varthabharati.in/india/akhilesh-yadav-slams-bjp-over-allahabad-hc-order-cancelling-uppcs-2024-exam-2294904) · [The Hawk (Akhilesh, 22 exams)](https://www.thehawk.in/news/states-and-uts/uttar-pradesh/akhilesh-yadav-slams-up-govt-over-cancellation-of-apo-exam-results-says-bjps-anti-reservation-stance-exposed) · [LiveLaw (SC: reserved above open category का cut-off → open)](https://www.livelaw.in/supreme-court/reserved-category-candidates-scoring-above-open-cut-off-entitled-to-open-category-posts-supreme-court-516839) · [LiveLaw (69,000 teachers, SC stay)](https://www.livelaw.in/amp/top-stories/supreme-court-stays-allahabad-hc-direction-to-up-govt-to-prepare-fresh-list-of-candidates-to-fill-69k-assistant-teachers-vacancies-269053)
