@@ -111,19 +111,26 @@ def look(rgba):
 EDGE = np.ones((CROP_H, 1080), np.float32)
 EDGE[:, :40] *= np.linspace(0, 1, 40)[None]; EDGE[:, -40:] *= np.linspace(1, 0, 40)[None]
 
-def anchor_frames(i0, i1):
-    """yield processed RGBA frames for segments i0..i1-1 at FPS after speed-up."""
-    parts, labs = [], []
-    for k, i in enumerate(range(i0, i1)):
+class SegReader:
+    """Reads source frames of one segment (native 30 fps) on demand; frame(t_src) -> nearest frame at/below t_src."""
+    SFPS = 30
+    def __init__(self): self.i = None; self.p = None
+    def get(self, i, src_t):
         s = SEG[i]
-        parts.append(f"[0:v]trim={s['s']}:{s['e']},setpts=(PTS-STARTPTS)/{SPD}[v{k}]"); labs.append(f"[v{k}]")
-    fc = ";".join(parts) + ";" + "".join(labs) + f"concat=n={len(labs)}:v=1:a=0,fps={FPS},crop=1080:{CROP_H}:0:{CROP_Y},hqdn3d=1.5:1.5:4:4[o]"
-    p = sp.Popen(["ffmpeg", "-v", "error", "-ss", "0", "-i", SRC, "-filter_complex", fc, "-map", "[o]", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=sp.PIPE)
-    sz = 1080 * CROP_H * 3
-    while True:
-        b = p.stdout.read(sz)
-        if len(b) < sz: break
-        yield np.frombuffer(b, np.uint8).reshape(CROP_H, 1080, 3)
+        if self.i != i:
+            if self.p: self.p.kill(); self.p.wait()
+            self.p = sp.Popen(["ffmpeg", "-v", "error", "-ss", f"{s['s']:.3f}", "-i", SRC, "-t", f"{s['e'] - s['s'] + 0.3:.3f}",
+                               "-vf", f"crop=1080:{CROP_H}:0:{CROP_Y},hqdn3d=1.5:1.5:4:4", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                              stdout=sp.PIPE, stderr=sp.DEVNULL)
+            self.i = i; self.idx = -1; self.cur = None
+        want = int((src_t - s["s"]) * self.SFPS + 1e-6)
+        sz = 1080 * CROP_H * 3
+        while self.idx < want:
+            b = self.p.stdout.read(sz)
+            if len(b) < sz: break
+            self.cur = b; self.idx += 1
+        if self.cur is None: raise RuntimeError(f"no frame for segment {i}")
+        return np.frombuffer(self.cur, np.uint8).reshape(CROP_H, 1080, 3)
 
 def place_anchor(img, rgba, layout, lt, ax):
     im = Image.fromarray(rgba)
@@ -269,17 +276,20 @@ def render_video(w, n):
     out = f"{HERE}/part_{w}.mp4"
     enc = sp.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                     "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", out], stdin=sp.PIPE)
-    af = anchor_frames(i0, i1); cur = None
+    rd = SegReader(); cur = None; got = {}
     n0, n1 = int(round(t0 * FPS)), int(round(t1 * FPS))
     for k in range(n0, n1):
         t = k / FPS
         if HOOK <= t < SPEECH_END:
-            raw = next(af, None)
-            if raw is not None: cur = look(key(raw))
+            i = seg_at(t)
+            if i is not None:
+                src_t = SEG[i]["s"] + (t - T[i][0]) * SPD
+                cur = look(key(rd.get(i, src_t))); got[i] = rd.idx
         img = frame(t, cur)
         enc.stdin.write(img.convert("RGB").tobytes())
         if k % 250 == 0: print(w, f"{t:.1f}/{t1:.1f}", flush=True)
     enc.stdin.close(); enc.wait()
+    print("segments read:", len(got), "of", i1 - i0, flush=True)
 
 def still(t, out):
     i = seg_at(t)
