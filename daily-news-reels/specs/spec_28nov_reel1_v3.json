@@ -1,0 +1,161 @@
+{
+ "duration": 74.2,
+ "date": "28 नवंबर 2026",
+ "editor": "Ashish Rajora",
+ "editor_role": "Editor  |  Cockroach Biceps",
+ "outro_start": 69.2,
+ "lower_thirds": [
+  [
+   2.0,
+   7.2
+  ]
+ ],
+ "cards": [
+  {
+   "start": 7.5,
+   "end": 19.9,
+   "num": "01",
+   "place": "भारत · Parliament",
+   "headline": [
+    "Parliament फिर बैठेगी"
+   ],
+   "stats": [
+    {
+     "text": "30 Nov",
+     "size": 110,
+     "label": "Lok Sabha"
+    },
+    {
+     "text": "2 Dec",
+     "size": 110,
+     "label": "Rajya Sabha"
+    }
+   ],
+   "sub": "women reservation Bill पर चर्चा",
+   "image": "img_28nov/n1.png",
+   "banner": "Parliament फिर बैठेगी"
+  },
+  {
+   "start": 19.8,
+   "end": 33.4,
+   "num": "02",
+   "place": "अर्थव्यवस्था",
+   "headline": [
+    "Q2 GDP आँकड़े",
+    "30 November को"
+   ],
+   "stats": [
+    {
+     "value": 7.35,
+     "fmt": "{:.2f}%",
+     "label": "Finance Ministry का अनुमान"
+    },
+    {
+     "value": 7.8,
+     "fmt": "{:.1f}%",
+     "label": "SBI Research का अनुमान"
+    }
+   ],
+   "image": "img_28nov/n2.png",
+   "banner": "GDP के नए आँकड़े"
+  },
+  {
+   "start": 33.3,
+   "end": 45.5,
+   "num": "03",
+   "place": "New Delhi",
+   "headline": [
+    "IORA मंत्रियों की",
+    "25वीं बैठक"
+   ],
+   "stats": [
+    {
+     "value": 23,
+     "fmt": "{:.0f}",
+     "label": "सदस्य देशों के प्रतिनिधि"
+    }
+   ],
+   "sub": "अध्यक्षता: S. Jaishankar",
+   "image": "img_28nov/n3.png",
+   "banner": "IORA की 25वीं बैठक"
+  },
+  {
+   "start": 45.4,
+   "end": 55.9,
+   "num": "04",
+   "place": "India – UAE",
+   "headline": [
+    "Defence equipment",
+    "मिलकर बनाएँगे"
+   ],
+   "stats": [
+    {
+     "text": "14वीं JDCC बैठक",
+     "latin": false,
+     "size": 90,
+     "label": "Abu Dhabi"
+    }
+   ],
+   "image": "img_28nov/n4.png",
+   "banner": "India–UAE defence",
+   "sub": "अगली पीढ़ी के equipment मिलकर बनेंगे"
+  },
+  {
+   "start": 55.8,
+   "end": 69.2,
+   "num": "05",
+   "place": "दुनिया · Kuwait",
+   "headline": [
+    "Kuwait में",
+    "drone हमला"
+   ],
+   "stats": [
+    {
+     "value": 2,
+     "fmt": "{:.0f}",
+     "label": "Italian technicians की मौत"
+    }
+   ],
+   "sub": "Iran ने आरोपों से इनकार किया",
+   "image": "img_28nov/n5.png",
+   "banner": "Kuwait में drone हमला"
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.62,
+   "end": 7.5,
+   "text": "Parliament की special sitting से लेकर GDP के नए आँकड़ों तक… ये हैं 5 बड़ी खबरें, 60 सेकंड में।"
+  },
+  {
+   "start": 7.66,
+   "end": 19.7,
+   "text": "Parliament फिर बैठेगी। सरकार ने Lok Sabha को 30 November और Rajya Sabha को 2 December से बुलाने का अनुरोध किया है। चर्चा है कि delimitation से जुड़ा women reservation Bill लाया जा सकता है।"
+  },
+  {
+   "start": 20.0,
+   "end": 33.2,
+   "text": "30 November को July से September तिमाही के GDP आँकड़े आएँगे। Finance Ministry का अनुमान 7.35 प्रतिशत है, जबकि SBI Research ने करीब 7.8 प्रतिशत का अनुमान दिया है।"
+  },
+  {
+   "start": 33.5,
+   "end": 45.3,
+   "text": "New Delhi में 27 November को IORA के Council of Ministers की 25वीं बैठक हुई, जिसकी अध्यक्षता S. Jaishankar ने की। PM Modi ने 23 सदस्य देशों के प्रतिनिधियों से मुलाकात की।"
+  },
+  {
+   "start": 45.64,
+   "end": 55.7,
+   "text": "India और UAE अगली पीढ़ी के defence equipment मिलकर बनाने का काम तेज़ करेंगे। ये सहमति Abu Dhabi में Joint Defence Cooperation Committee की 14वीं बैठक में बनी।"
+  },
+  {
+   "start": 56.0,
+   "end": 69.0,
+   "text": "Kuwait में एक military site पर drone हमले में Italy के दो technicians की मौत हो गई। Kuwait और Italy ने Iran को ज़िम्मेदार ठहराया, लेकिन Iran ने इनकार करते हुए US और Israel पर आरोप लगाया।"
+  },
+  {
+   "start": 69.25,
+   "end": 72.9,
+   "text": "ऐसी ही खबरों के लिए follow करें Cockroach Biceps।"
+  }
+ ]
+}

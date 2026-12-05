@@ -1,0 +1,36 @@
+{
+ "duration": 65.6,
+ "date": "28 नवंबर 2026",
+ "editor": "Ashish Rajora",
+ "editor_role": "Editor  |  Cockroach Biceps",
+ "intro_style": "collage",
+ "segment": "Business",
+ "top_title": "Business & Share Market",
+ "collage_title": "बड़ी खबरें",
+ "image_tag": "सांकेतिक तस्वीर (AI)",
+ "ticker": "  Business & Share Market  •  ये निवेश सलाह नहीं है  •  Cockroach Biceps  •  Follow करें @cockroachbiceps  ",
+ "outro_start": 59.0,
+ "lower_thirds": [[5.2, 8.0]],
+ "tile_highlights": [[2.6, 3.05], [3.05, 3.5], [3.5, 3.95], [3.95, 4.4], [4.4, 4.85]],
+ "cards": [
+  {"start": 4.9, "end": 21.0, "num": "01", "image": "n1.png", "place": "Share Market", "banner": "Sensex 989 अंक टूटा", "tile": "Sensex -989", "headline": ["Sensex 989 अंक टूटा"],
+   "stats": [{"text": "-989", "size": 110, "label": "Sensex: 83,339"}, {"text": "-277", "size": 110, "label": "Nifty: 25,607"}], "sub": "IT, bank, auto में बिकवाली; metal चढ़े"},
+  {"start": 20.9, "end": 31.6, "num": "02", "image": "n2.png", "place": "कच्चा तेल", "banner": "Brent crude $97 के पास", "tile": "Crude $97", "headline": ["Brent crude"],
+   "stats": [{"value": 97, "fmt": "${:.0f}", "size": 120, "label": "प्रति barrel (Brent)"}], "sub": "OPEC+ बैठक 29 November"},
+  {"start": 31.5, "end": 36.2, "num": "03", "image": "n3.png", "image_hold": 1.8, "place": "रुपया", "banner": "रुपया 93 के करीब", "tile": "रुपया 93", "headline": ["रुपया कमज़ोर"],
+   "stats": [{"text": "93 के करीब", "latin": false, "size": 100, "label": "रुपया / dollar"}]},
+  {"start": 36.1, "end": 46.9, "num": "04", "image": "n4.png", "place": "सोना-चांदी", "banner": "सोना-चांदी में तेज़ी", "tile": "सोना-चांदी", "headline": ["सोना-चांदी में तेज़ी"],
+   "stats": [{"text": "1.24 लाख", "latin": false, "size": 90, "label": "सोना / 10 gram"}, {"text": "1.5 लाख+", "latin": false, "size": 90, "label": "चांदी / kg"}]},
+  {"start": 46.8, "end": 59.0, "num": "05", "image": "n5.png", "place": "IPO Listing", "banner": "Mahanadi Coalfields listing", "tile": "MCL listing", "headline": ["MCL listing"],
+   "stats": [{"text": "133.15", "size": 110, "label": "listing (IPO price 136 रुपये)"}], "sub": "करीब 2% नीचे list हुआ"}
+ ],
+ "captions": [
+  {"start": 0.34, "end": 4.8, "text": "क्या कच्चे तेल ने बिगाड़ा बाज़ार का मूड? Business की 5 बड़ी खबरें…"},
+  {"start": 4.98, "end": 20.8, "text": "27 November को Sensex 989 अंक गिरकर 83,339 पर और Nifty 277 अंक गिरकर 25,607 पर बंद हुआ। IT, bank और auto shares में सबसे ज़्यादा बिकवाली रही, जबकि metal shares चढ़े।"},
+  {"start": 21.0, "end": 31.4, "text": "West Asia में tankers और Saudi energy ठिकानों पर हमलों के बाद Brent crude करीब 97 dollar प्रति barrel पहुँच गया। OPEC+ की बैठक 29 November को है।"},
+  {"start": 31.68, "end": 36.0, "text": "रुपया भी कमज़ोर हुआ और dollar के मुकाबले 93 के करीब पहुँच गया।"},
+  {"start": 36.26, "end": 46.7, "text": "सोना-चांदी में तेज़ी रही। MCX पर सोना करीब 1.24 लाख रुपये प्रति 10 gram और चांदी 1.5 लाख रुपये प्रति kilo के पार पहुँची।"},
+  {"start": 46.97, "end": 58.8, "text": "Coal India की कंपनी Mahanadi Coalfields के shares, IPO price 136 रुपये से करीब 2 प्रतिशत नीचे, 133.15 रुपये पर BSE पर list हुए।"},
+  {"start": 59.06, "end": 64.4, "text": "ये निवेश सलाह नहीं है। ऐसी ही खबरों के लिए follow करें Cockroach Biceps।"}
+ ]
+}

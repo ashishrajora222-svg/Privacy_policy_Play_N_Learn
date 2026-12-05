@@ -1,0 +1,422 @@
+{
+ "duration": 141.16,
+ "date": "4 दिसंबर 2026",
+ "editor": "Ashish Rajora",
+ "editor_role": "Editor  |  Cockroach Biceps",
+ "intro_style": "collage",
+ "montage_cut": 0.325,
+ "montage_repeat": 2,
+ "montage_images": [
+  [
+   "mont/rbi.jpg",
+   "RBI"
+  ],
+  [
+   "mont/tata.jpg",
+   "BANKING"
+  ],
+  [
+   "mont/amar.jpg",
+   "CONGRESS"
+  ],
+  [
+   "mont/market.jpg",
+   "SENSEX"
+  ],
+  [
+   "mont/parl.jpg",
+   "SANSAD"
+  ],
+  [
+   "mont/chess.jpg",
+   "CHESS"
+  ],
+  [
+   "mont/smog.jpg",
+   "DELHI"
+  ],
+  [
+   "mont/navy.jpg",
+   "PARISIMAN"
+  ]
+ ],
+ "hook_words": [
+  [
+   "RBI ने",
+   0.08
+  ],
+  [
+   "एक",
+   1.16
+  ],
+  [
+   "झटके",
+   1.38
+  ],
+  [
+   "में",
+   1.74
+  ],
+  [
+   "ब्याज",
+   1.98
+  ],
+  [
+   "बढ़ाया…",
+   2.2
+  ],
+  [
+   "और",
+   2.62
+  ],
+  [
+   "अब",
+   3.26
+  ],
+  [
+   "Tata",
+   3.46
+  ],
+  [
+   "भी",
+   3.88
+  ],
+  [
+   "शेयर",
+   4.04
+  ],
+  [
+   "बाज़ार",
+   4.3
+  ],
+  [
+   "में?",
+   4.66
+  ]
+ ],
+ "segment": "India News",
+ "top_title": "India News",
+ "collage_title": "बड़ी खबरें",
+ "image_tag": "सांकेतिक तस्वीर",
+ "comment_sticker": "Tata IPO खरीदेंगे? comment करें",
+ "ticker": "  India News  •  Business  •  Politics  •  Delhi-NCR  •  Cockroach Biceps  ",
+ "outro_start": 137.78,
+ "lower_thirds": [
+  [
+   8.38,
+   11.18
+  ]
+ ],
+ "tile_highlights": [
+  [
+   6.0,
+   6.3
+  ],
+  [
+   6.3,
+   6.6
+  ],
+  [
+   6.6,
+   6.9
+  ],
+  [
+   6.9,
+   7.2
+  ],
+  [
+   7.2,
+   7.5
+  ],
+  [
+   7.5,
+   7.8
+  ],
+  [
+   7.8,
+   8.1
+  ],
+  [
+   8.1,
+   8.4
+  ],
+  [
+   8.4,
+   8.7
+  ],
+  [
+   8.7,
+   9.0
+  ]
+ ],
+ "cards": [
+  {
+   "place": "Business",
+   "banner": "RBI ने ब्याज बढ़ाया",
+   "tile": "Repo 6%",
+   "video": "vid/rbi.mp4",
+   "image_tag": "सांकेतिक वीडियो (AI)",
+   "headline": [
+    "Repo rate"
+   ],
+   "stats": [
+    {
+     "text": "6%",
+     "size": 130,
+     "label": "+0.5% (उम्मीद थी 0.25%)"
+    }
+   ],
+   "sub": "'महंगाई पर काबू ज़रूरी'",
+   "start": 7.83,
+   "end": 23.4,
+   "num": "01"
+  },
+  {
+   "place": "Business",
+   "banner": "Tata Sons IPO की तैयारी",
+   "tile": "Tata Sons IPO",
+   "image": "img/n02.jpg",
+   "image_tag": "ग्राफ़िक",
+   "headline": [
+    "Tata Sons"
+   ],
+   "stats": [
+    {
+     "text": "11 Dec",
+     "size": 110,
+     "label": "तक RBI को roadmap"
+    }
+   ],
+   "sub": "IPO 2027 में संभव",
+   "start": 23.35,
+   "end": 40.89,
+   "num": "02"
+  },
+  {
+   "place": "Politics",
+   "banner": "Amarinder फिर Congress में",
+   "tile": "Amarinder लौटे",
+   "video": "vid/amar.mp4",
+   "image_tag": "वीडियो: Indian National Congress",
+   "headline": [
+    "Punjab"
+   ],
+   "stats": [
+    {
+     "text": "5 साल",
+     "latin": false,
+     "size": 110,
+     "label": "बाद BJP छोड़ी"
+    }
+   ],
+   "sub": "चुनाव नहीं लड़ेंगे",
+   "start": 40.84,
+   "end": 52.18,
+   "num": "03"
+  },
+  {
+   "place": "Business",
+   "banner": "बाज़ार गिरकर संभला",
+   "tile": "Sensex +430",
+   "video": "vid/market.mp4",
+   "image_tag": "सांकेतिक वीडियो",
+   "headline": [
+    "Sensex 83,797"
+   ],
+   "stats": [
+    {
+     "text": "+430",
+     "size": 130,
+     "label": "Sensex अंक"
+    }
+   ],
+   "sub": "Nifty 25,699 पर बंद",
+   "start": 52.13,
+   "end": 69.1,
+   "num": "04"
+  },
+  {
+   "place": "Desh",
+   "banner": "भारत 'उच्च मानव विकास' में",
+   "tile": "HDI 0.700",
+   "image": "img/n05.jpg",
+   "image_tag": "ग्राफ़िक",
+   "headline": [
+    "UNDP report"
+   ],
+   "stats": [
+    {
+     "text": "127",
+     "size": 130,
+     "label": "193 देशों में रैंक"
+    }
+   ],
+   "sub": "पहली बार 'उच्च' श्रेणी",
+   "start": 69.05,
+   "end": 82.58,
+   "num": "05"
+  },
+  {
+   "place": "Sports",
+   "banner": "Game 8 भी draw",
+   "tile": "Gukesh 3-5",
+   "video": "vid/chess.mp4",
+   "image_tag": "सांकेतिक वीडियो",
+   "headline": [
+    "World Chess Championship"
+   ],
+   "stats": [
+    {
+     "text": "5-3",
+     "size": 130,
+     "label": "Sindarov आगे"
+    }
+   ],
+   "sub": "आज game 9",
+   "start": 82.53,
+   "end": 92.33,
+   "num": "06"
+  },
+  {
+   "place": "Politics",
+   "banner": "परिसीमन: अब राज्यों की बारी",
+   "tile": "UP: 80 से 120",
+   "video": "vid/parl.mp4",
+   "image_tag": "सांकेतिक वीडियो (AI)",
+   "headline": [
+    "आधे राज्य + राष्ट्रपति"
+   ],
+   "stats": [
+    {
+     "text": "120",
+     "size": 130,
+     "label": "UP की सीटें (अभी 80)"
+    }
+   ],
+   "sub": "अभी प्रस्ताव है",
+   "start": 92.28,
+   "end": 105.85,
+   "num": "07"
+  },
+  {
+   "place": "Delhi-NCR",
+   "banner": "Delhi: ठंड और ज़हरीली हवा",
+   "tile": "AQI 302",
+   "video": "vid/smog.mp4",
+   "image_tag": "सांकेतिक वीडियो (AI)",
+   "headline": [
+    "Delhi"
+   ],
+   "stats": [
+    {
+     "text": "302",
+     "size": 130,
+     "label": "AQI, 'बहुत खराब'"
+    }
+   ],
+   "sub": "न्यूनतम 10.8°C",
+   "start": 105.8,
+   "end": 119.55,
+   "num": "08"
+  },
+  {
+   "place": "Business",
+   "banner": "रुपया मज़बूत हुआ",
+   "tile": "₹92.76",
+   "video": "vid/market.mp4",
+   "image_tag": "सांकेतिक वीडियो",
+   "headline": [
+    "डॉलर के मुकाबले"
+   ],
+   "stats": [
+    {
+     "text": "92.76",
+     "size": 130,
+     "label": "₹ प्रति $ (93.02 से)"
+    }
+   ],
+   "sub": "RBI फैसले के बाद",
+   "start": 119.5,
+   "end": 129.54,
+   "num": "09"
+  },
+  {
+   "place": "Desh",
+   "banner": "आज नौसेना दिवस",
+   "tile": "Navy Day",
+   "image": "img/n10.jpg",
+   "image_tag": "ग्राफ़िक",
+   "headline": [
+    "4 December"
+   ],
+   "stats": [
+    {
+     "text": "1971",
+     "size": 130,
+     "label": "Operation Trident की याद"
+    }
+   ],
+   "sub": "नौसेना को सलाम",
+   "start": 129.49,
+   "end": 137.78,
+   "num": "10"
+  }
+ ],
+ "captions": [
+  {
+   "start": 3.3,
+   "end": 5.4,
+   "text": "देश की 10 बड़ी खबरें…"
+  },
+  {
+   "start": 8.18,
+   "end": 23.5,
+   "text": "RBI ने repo rate 0.5 प्रतिशत बढ़ाकर 6 प्रतिशत कर दिया है। बाज़ार को 0.25 प्रतिशत की उम्मीद थी। Governor Sanjay Malhotra ने कहा, महंगाई पर काबू ज़रूरी है, और growth पर बड़ा असर नहीं दिखता।"
+  },
+  {
+   "start": 23.7,
+   "end": 40.99,
+   "text": "Tata Sons भी शेयर बाज़ार में आने की तैयारी में है। Group CFO की अगुवाई में टीम बनी है, और bankers से बातचीत शुरू हो गई है। RBI ने नियमों में ढील देने से इनकार किया है, अब 11 December तक listing का roadmap देना होगा। IPO 2027 में आ सकता है।"
+  },
+  {
+   "start": 41.19,
+   "end": 52.28,
+   "text": "पंजाब के पूर्व CM Captain Amarinder Singh पांच साल बाद BJP छोड़कर फिर Congress में लौट आए। उन्होंने कहा, वो चुनाव नहीं लड़ेंगे। Rahul Gandhi और Kharge ने उनका स्वागत किया।"
+  },
+  {
+   "start": 52.48,
+   "end": 69.2,
+   "text": "Rate hike के बाद बाज़ार पहले गिरा, फिर संभल गया। Sensex 430 अंक चढ़कर 83,797 पर, और Nifty करीब 25,699 पर बंद हुआ। तीन दिन की गिरावट थम गई, और bank shares सबसे आगे रहे।"
+  },
+  {
+   "start": 69.4,
+   "end": 82.68,
+   "text": "UNDP की नई report में भारत पहली बार 'उच्च मानव विकास' श्रेणी में पहुंच गया है। भारत का score 0.700 है, और 193 देशों में रैंक 127 है।"
+  },
+  {
+   "start": 82.88,
+   "end": 92.43,
+   "text": "Chess World Championship का आठवां game भी draw रहा। Sindarov अब 5-3 से आगे हैं। आज नौवां game है, और Gukesh को वापसी के लिए जीत चाहिए।"
+  },
+  {
+   "start": 92.63,
+   "end": 105.95,
+   "text": "परिसीमन बिल अब देश के कम से कम आधे राज्यों की विधानसभाओं से पास होगा, फिर राष्ट्रपति की मंज़ूरी मिलेगी। प्रस्ताव लागू हुआ, तो UP की लोकसभा सीटें 80 से बढ़कर 120 हो सकती हैं।"
+  },
+  {
+   "start": 106.15,
+   "end": 119.65,
+   "text": "Delhi में ठंड बढ़ी, न्यूनतम तापमान 10.8 डिग्री रहा। सुबह AQI 302 के साथ हवा 'बहुत खराब' रही, और Sirifort में 396 दर्ज हुआ। सुबह कोहरा भी रहा।"
+  },
+  {
+   "start": 119.85,
+   "end": 129.64,
+   "text": "RBI के फैसले के बाद रुपया मज़बूत हुआ। डॉलर के मुकाबले ये 93.02 से सुधरकर 92.76 पर पहुंच गया।"
+  },
+  {
+   "start": 129.84,
+   "end": 137.68,
+   "text": "आज नौसेना दिवस है। 1971 की जंग में Operation Trident की याद में हर साल 4 December को ये दिन मनाया जाता है।"
+  }
+ ]
+}
