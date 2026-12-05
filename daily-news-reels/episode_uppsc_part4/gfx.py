@@ -706,9 +706,9 @@ def g_points(img, gt, sc):
     text(img, (x0 + 40, 215), sc.get("title", "समाधान"), 42, fill=YEL, alpha=p)
     n = len(sc["items"]); gap = min(160, 640 / n)
     for i, (s_, t) in enumerate(sc["items"]):
-        q = B(gt, t, 0.4)
+        q = B(gt, t, 0.4) if gt >= t else 0
         if q <= 0: continue
-        on = i == max(k for k, (_, tt) in enumerate(sc["items"]) if gt >= tt)
+        on = i == max((k for k, (_, tt) in enumerate(sc["items"]) if gt >= tt), default=-1)
         y = 320 + i * gap
         card(img, (x0 + 40, y - gap / 2 + 10, x1 - 40, y + gap / 2 - 10), fill=((60, 40, 10) if on else (32, 32, 40)) + (int(245 * clamp(q)),), rad=12,
              border=(YEL + (255,)) if on else None, bw=2)
