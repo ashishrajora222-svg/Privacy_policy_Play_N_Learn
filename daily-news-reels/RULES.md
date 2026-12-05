@@ -2,6 +2,9 @@
 
 Naye niyam yahan jodte raho; scheduled task ka prompt badalne ki zaroorat nahi.
 
+## 5 Dec: Drive में पुराना version (चेयरपर्सन का नियम)
+Drive की कोई file Trash मत करो। नया version बने तो नाम में _v2, _v3 लगाओ, और पुराना version उसी फ़ोल्डर के "Old" sub-folder में move करो (01_Scripts/Old बन चुका है)। फ़ोल्डर में सिर्फ़ फ़ाइनल version दिखे।
+
 ## 5 Dec: thumbnail में चेहरा (चेयरपर्सन का नियम)
 Thumbnail/cover में anchor का मुँह बहुत खुला (wide open) नहीं होना चाहिए; basic hygiene/गरिमा से समझौता नहीं। मुँह बंद या हल्का खुला, गंभीर/भरोसेमंद भाव, नज़र कैमरे पर वाला frame चुनो।
 
