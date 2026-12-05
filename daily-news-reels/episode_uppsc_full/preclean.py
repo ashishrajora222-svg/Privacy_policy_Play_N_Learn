@@ -4,7 +4,7 @@ import subprocess as sp, sys
 S = "/tmp/claude-0/-home-user-Privacy-policy-Play-N-Learn/89a2b175-7f72-5ea2-8b12-3d3b62c12b21/scratchpad"
 SRC = {"ep1": "ep1/src/rec1.mp4", "ep2": "ep2/src/part2.mp4", "ep3": "ep3/src/part3.mp4", "ep4": "ep4/src/part4.mp4"}
 NR = {"ep1": (14, -50), "ep2": (10, -62), "ep3": (10, -60), "ep4": (10, -60)}     # noise reduction dB, noise floor dB
-RING = {"ep4": [(294.0, 297.0, [1746, 2013, 2036]), (307.3, 312.2, [387, 469, 773, 943, 1157, 1415, 1886, 2314, 2830])]}
+RING = {"ep4": [(294.0, 297.0, [1746, 2013, 2036]), (307.3, 312.2, [387, 469, 773, 943, 990, 1017, 1157, 1415, 1886, 2314, 2722, 2830])]}
 def chain(k):
     f = ["aresample=48000:async=1:min_hard_comp=0.001:first_pts=0"]   # fill timestamp gaps exactly (keeps lips in sync)
     for h in range(1, 11):                       # 800 Hz whine + harmonics
