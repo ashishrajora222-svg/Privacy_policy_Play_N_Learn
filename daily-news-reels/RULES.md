@@ -48,6 +48,10 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 - When writing a script, map every khabar to a clip in `library/videos/` (see LIBRARY.md). If fewer than 6 of 10 have a clip, tell the user which ones are missing **with ready Gemini prompts** (9:16, no real faces, no text, no logos) in the script message, and try Mixkit free stock.
 - A clip may be reused only for a clearly related khabar (e.g. market grid for Sensex and rupee), never more than twice in one Reel.
 
+## 5 Dec 2026 – SCRIPT SE PEHLE CHECKLIST (user: "Creative head, you have disappointed me… don't use repetitive thing")
+- Koi bhi script likhne se PEHLE `OPENERS.md` aur ye RULES.md padho. "अगर X में कोई कहता…" is mahine (Dec 2026) mein ab NAHI.
+- Pichhle episode ke section-naam/ढाँचे ("नियम बनाम अपवाद", "ध्यान से सुनिएगा", "निचोड़", "सवाल 1–5") har episode mein naye roop mein likho; same label lagatar mat dohraao.
+
 ## 3 Dec 2026 – OPENING HAR BAAR ALAG (user: "ek sa start mat rakho, creative bano, naye tarike seekho")
 - Har script (lamba episode ho ya Reel) likhne se pehle `OPENERS.md` padho: 12 opener types + USED LOG. Pichhle 3 mein jo type laga, wo nahi; use karke log update karo.
 - "अगर X दिन पहले कोई कहता…" (असंभव → हुआ) mahine mein max 1 baar.

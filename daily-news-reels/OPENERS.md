@@ -27,6 +27,8 @@ User ka niyam (3 Dec 2026): "Har baar ek-sa start mat rakho ('अगर एक �
 ## USED LOG (naya upar)
 | Date | Content | Opener type |
 |---|---|---|
+| 5 Dec 2026 | Delimitation UP episode (v2) | #5 Seedha sawaal (Voter ID card), alt: #10 Quiz, #6 Myth-buster |
+| 5 Dec 2026 | Delimitation UP episode (v1, user ne mana kiya) | असंभव → हुआ (galti: is mahine 3 Dec ko lag chuka tha) |
 | 5 Dec 2026 | India Reel | Cold open ("6 दिन, 0 उड़ान!" + departure board) |
 | 5 Dec 2026 | UP Reel | #8 Countdown ("बस एक रात बाकी…") |
 | 4 Dec 2026 | India Reel | Montage |
