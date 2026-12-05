@@ -7,7 +7,8 @@ BR = R.BR
 # v3: user found transition SFX (whoosh/glitch "t"/"shh") too loud and harsh -> gain trims + top-end cut
 TAME = {"whoosh": (0.45, 4000), "glitch": (0.3, 4500), "impact": (0.55, 6000), "riser": (0.45, 5000),
         "heartbeat": (0.7, 6000), "tick": (0.5, 5000), "ding": (0.6, 7000), "boom": (0.85, 6000)}
-CHAIN = open("/home/user/Privacy_policy_Play_N_Learn/daily-news-reels/polish_chain.txt").read().strip()
+CHAIN = open("/tmp/claude-0/-home-user-Privacy-policy-Play-N-Learn/89a2b175-7f72-5ea2-8b12-3d3b62c12b21/scratchpad/comp/soft_chain.txt").read().strip()   # softer than the reel chain: user found the voice harsh ("phat")
+SRC_CLEAN = HERE + "/src_clean.wav"           # whine/ring/noise removed by comp/preclean.py
 
 def voice(out):
     """sample-exact voice track: each segment is sped up on its own and cut to exactly the samples its video occupies,
@@ -18,7 +19,7 @@ def voice(out):
     N = int(round((R.SPEECH_END - t0) * SR)); buf = np.zeros(N, np.float32)
     for i, s in enumerate(SEG):
         a0 = int(round((R.T[i][0] - t0) * SR)); a1 = int(round((R.T[i][1] - t0) * SR)); n = a1 - a0
-        raw = sp.run(["ffmpeg", "-v", "error", "-ss", f"{s['s']:.4f}", "-t", f"{s['e'] - s['s']:.4f}", "-i", R.SRC,
+        raw = sp.run(["ffmpeg", "-v", "error", "-ss", f"{s['s']:.4f}", "-t", f"{s['e'] - s['s']:.4f}", "-i", SRC_CLEAN,
                       "-af", f"aresample={SR},atempo={s['spd']}", "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
         x = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
         x = x[:n] if len(x) >= n else np.concatenate([x, np.zeros(n - len(x), np.float32)])
@@ -29,7 +30,7 @@ def voice(out):
     tmp = HERE + "/voice_raw.wav"
     w = wave.open(tmp, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((np.clip(buf, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
-    sp.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", f"{CHAIN},aresample={SR},atrim=start=0.025,asetpts=PTS-STARTPTS,apad=whole_len={N},atrim=end_sample={N}",
+    sp.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", f"{CHAIN},aresample={SR},atrim=start=0.024,asetpts=PTS-STARTPTS,apad=whole_len={N},atrim=end_sample={N}",
             "-ac", "1", "-ar", str(SR), out], check=True)
 
 def sfx_events():

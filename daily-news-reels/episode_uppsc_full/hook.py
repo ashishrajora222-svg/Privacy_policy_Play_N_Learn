@@ -110,7 +110,7 @@ def video():
 def audio():
     """hook audio, mixed in numpy (ffmpeg amix cut it short): voice (polished, sped up) + protest ambience + SFX."""
     import wave
-    chain = open("/home/user/Privacy_policy_Play_N_Learn/daily-news-reels/polish_chain.txt").read().strip()
+    chain = open(HERE + "/soft_chain.txt").read().strip()
     def dec(args, af):
         raw = sp.run(["ffmpeg", "-v", "error", *args, "-af", af, "-f", "s16le", "-ac", "1", "-ar", "48000", "-"], capture_output=True, check=True).stdout
         return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
@@ -118,7 +118,7 @@ def audio():
     def add(x, t, g=1.0):
         i = int(t * 48000); n = min(len(x), N - i)
         if n > 0: out[i:i + n] += x[:n] * g
-    vo = dec(["-ss", f"{VS - 0.05:.3f}", "-t", f"{VE - VS + 0.1:.3f}", "-i", SRC], f"aresample=48000,afade=t=in:d=0.03,{chain},aresample=48000,atempo={SPD}")
+    vo = dec(["-ss", f"{VS - 0.05:.3f}", "-t", f"{VE - VS + 0.1:.3f}", "-i", S + "/ep3/src_clean.wav"], f"aresample=48000,afade=t=in:d=0.03,{chain},aresample=48000,atrim=start=0.024,asetpts=PTS-STARTPTS,atempo={SPD}")
     add(vo, A_DUR)
     amb = dec(["-ss", "6", "-t", f"{A_DUR}", "-i", CL], f"aresample=48000,afade=t=out:st={A_DUR - 0.4}:d=0.4")
     add(amb, 0, 0.45)

@@ -22,9 +22,9 @@ ffmpeg -y -v error -i speech.wav -stream_loop -1 -i $BR/music.mp3 -i intro16.mp4
 [mu0][sp2]sidechaincompress=threshold=0.02:ratio=9:attack=15:release=500[mud];\
 [2:a]aresample=48000,pan=mono|c0=0.5*c0+0.5*c1,apad=whole_dur=$VD[intro];\
 [sp1][mud][intro]amix=inputs=3:normalize=0:duration=first,alimiter=limit=0.9:level=disabled[o]" -map "[o]" -t $VD -ar 48000 -ac 1 mix.wav
-# loudness to -15 LUFS (single gain, no extra compression)
+# loudness to -16 LUFS (softer) (single gain, no extra compression)
 I=$(ffmpeg -i mix.wav -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1 | awk '{print $2}')
-G=$(python3 -c "print(round(-15.0-($I),2))"); echo "loudness $I -> gain $G dB"
-ffmpeg -y -v error -i full_v.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy -af "volume=${G}dB,alimiter=limit=0.95:level=disabled" -c:a aac -b:a 192k -ar 48000 -ac 2 -movflags +faststart UPPSC_full_16x9_v3.mp4
-ffprobe -v error -show_entries format=duration -of csv=p=0 UPPSC_full_16x9_v3.mp4
-ffmpeg -i UPPSC_full_16x9_v3.mp4 -af ebur128 -f null - 2>&1 | grep -E "^\s+(I|Peak):" | tail -2
+G=$(python3 -c "print(round(-16.0-($I),2))"); echo "loudness $I -> gain $G dB"
+ffmpeg -y -v error -i full_v.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy -af "volume=${G}dB,alimiter=limit=0.95:level=disabled" -c:a aac -b:a 192k -ar 48000 -ac 2 -movflags +faststart UPPSC_full_16x9_v5.mp4
+ffprobe -v error -show_entries format=duration -of csv=p=0 UPPSC_full_16x9_v5.mp4
+ffmpeg -i UPPSC_full_16x9_v5.mp4 -af ebur128 -f null - 2>&1 | grep -E "^\s+(I|Peak):" | tail -2
