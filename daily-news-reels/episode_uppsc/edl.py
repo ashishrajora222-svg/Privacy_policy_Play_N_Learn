@@ -1,7 +1,7 @@
 """Edit decision list for recording 1 (cold open -> timeline). Times are source seconds.
 Marks in scene params: "m3" = start of the scene's 4th segment; "m3@1.5" = 1.5 *source* seconds into it; "m3+0.4" = +0.4 output s."""
 import os
-SPD = float(os.environ.get("SPD", "1.15"))
+SPD = float(os.environ.get("SPD", "1.12"))
 HOOK = 3.4
 CAPTION_OFF = False
 SFX_EXTRA = []
