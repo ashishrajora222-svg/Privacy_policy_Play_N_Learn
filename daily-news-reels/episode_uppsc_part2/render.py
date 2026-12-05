@@ -10,6 +10,12 @@ import gfx
 from gfx import W, H, text, card, tl, clamp, ease_out, P, RED, YEL, WHITE
 from keyer import key
 from edl import SEG, SCENES, SPD, HOOK, SFX_EXTRA, CAPTION_OFF
+import json as _json
+# compile mode: BODY=1 -> no per-part hook/end card; per-scene speeds from SPEEDMAP (json {scene: spd})
+BODY = os.environ.get("BODY") == "1"
+if BODY: HOOK = 0.0
+_SPM = _json.load(open(os.environ["SPEEDMAP"])) if os.environ.get("SPEEDMAP") else {}
+for _s in SEG: _s["spd"] = float(_SPM.get(_s["scene"], SPD))
 
 FPS = 25
 SRC = HERE + "/src/part2.mp4"
@@ -20,23 +26,23 @@ AS = 1080 / CROP_H                     # display scale for full-height anchor
 # ---------- timeline ----------
 T = []; t = HOOK
 for s in SEG:
-    d = (s["e"] - s["s"]) / SPD
+    d = (s["e"] - s["s"]) / s["spd"]
     T.append((t, t + d)); t += d
 SPEECH_END = t
-END = 4.0
+END = 0.0 if BODY else 4.0
 TOTAL = t + END
 # scenes: name -> start time (first segment) and segment-relative marks
-SC_START, SC_MARKS, SC_END = {}, {}, {}
-for (a, b), s in zip(T, SEG):
+SC_START, SC_MARKS, SC_END, SC_SEGS = {}, {}, {}, {}
+for i_, ((a, b), s) in enumerate(zip(T, SEG)):
     n = s["scene"]
-    SC_START.setdefault(n, a); SC_MARKS.setdefault(n, []).append(a - SC_START[n]); SC_END[n] = b
+    SC_START.setdefault(n, a); SC_MARKS.setdefault(n, []).append(a - SC_START[n]); SC_END[n] = b; SC_SEGS.setdefault(n, []).append(i_)
 import re
 def _res(v, n, sh=0.0):
     if isinstance(v, str):
         m = re.fullmatch(r"m(\d+)(?:@([\d.]+))?(?:\+([\d.]+))?", v)
         if m:
             k = int(m.group(1)); x = SC_MARKS[n][k]
-            if m.group(2): x += float(m.group(2)) / SPD
+            if m.group(2): x += float(m.group(2)) / SEG[SC_SEGS[n][k]]["spd"]
             if m.group(3): x += float(m.group(3))
             return x - sh
         return v
@@ -273,7 +279,9 @@ def render_video(w, n):
     t0 = HOOK if w else 0.0
     if w: t0 = T[i0][0]
     t1 = T[i1 - 1][1] if w < n - 1 else TOTAL
-    out = f"{HERE}/part_{w}.mp4"
+    if BODY: out_tag = "body_"
+    else: out_tag = ""
+    out = f"{HERE}/{out_tag}part_{w}.mp4"
     enc = sp.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                     "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", out], stdin=sp.PIPE)
     rd = SegReader(); cur = None; got = {}
@@ -283,7 +291,7 @@ def render_video(w, n):
         if HOOK <= t < SPEECH_END:
             i = seg_at(t)
             if i is not None:
-                src_t = SEG[i]["s"] + (t - T[i][0]) * SPD
+                src_t = SEG[i]["s"] + (t - T[i][0]) * SEG[i]["spd"]
                 cur = look(key(rd.get(i, src_t))); got[i] = rd.idx
         img = frame(t, cur)
         enc.stdin.write(img.convert("RGB").tobytes())
@@ -295,7 +303,7 @@ def still(t, out):
     i = seg_at(t)
     rgba = None
     if i is not None:
-        s = SEG[i]; src_t = s["s"] + (t - T[i][0]) * SPD
+        s = SEG[i]; src_t = s["s"] + (t - T[i][0]) * s["spd"]
         raw = sp.run(["ffmpeg", "-v", "error", "-ss", str(src_t), "-i", SRC, "-frames:v", "1", "-vf", f"crop=1080:{CROP_H}:0:{CROP_Y}",
                       "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
         rgba = look(key(np.frombuffer(raw, np.uint8).reshape(CROP_H, 1080, 3)))
