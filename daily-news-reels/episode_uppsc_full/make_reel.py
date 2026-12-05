@@ -15,6 +15,8 @@ REELS = {
               title=[("5,640 मेधावी छात्र", YEL), ("फिर भी Open से बाहर!", WHITE)], tag="UPPSC खोजी रिपोर्ट"),
     "2": dict(ep="ep1", off=15.0, a=159.0, b=214.72,
               title=[("UP Roadways की बस से", YEL), ("समझिए UPPSC का खेल", WHITE)], tag="UPPSC खोजी रिपोर्ट"),
+    "3": dict(ep="ep3", off=914.8, a=1005.75, b=1046.53,
+              title=[("क्या फिर द्रोणाचार्य ने", YEL), ("माँग लिया एकलव्य का अंगूठा?", WHITE)], tag="UPPSC खोजी रिपोर्ट"),
 }
 
 LAT = "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"

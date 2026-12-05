@@ -50,7 +50,7 @@ def background():
 
 def build(kind, out):
     img = background()
-    if kind == "A":
+    if kind in ("A", "C"):
         a = anchor(S + "/ep2/src/part2.mp4", 280.0)
     else:
         a = anchor(S + "/ep2/src/part2.mp4", 319.2)
@@ -66,6 +66,14 @@ def build(kind, out):
         txt(d, (36, 250), "5,640", 210, YEL, stroke=10, anchor="lm", font=LAT)
         txt(d, (44, 430), "मेधावी बाहर", 104, WHITE, stroke=9, anchor="lm")
         txt(d, (44, 560), "क्यों?", 120, YEL, stroke=9, anchor="lm")
+    elif kind == "C":
+        txt(d, (40, 190), "क्या फिर", 78, WHITE, stroke=8, anchor="lm")
+        txt(d, (40, 300), "द्रोणाचार्य ने", 108, YEL, stroke=10, anchor="lm")
+        txt(d, (40, 420), "माँग लिया", 100, WHITE, stroke=9, anchor="lm")
+        f = ImageFont.truetype(DEV, 82, layout_engine=ImageFont.Layout.RAQM)
+        bb = d.textbbox((60, 560), "एकलव्य का अंगूठा?", font=f, anchor="lm")
+        d.rounded_rectangle((bb[0] - 20, bb[1] - 16, bb[2] + 20, bb[3] + 16), 14, fill=RED)
+        d.text((60, 560), "एकलव्य का अंगूठा?", font=f, fill=WHITE, anchor="lm")
     else:
         txt(d, (40, 230), "मेरिट: पास", 120, (120, 235, 120), stroke=10, anchor="lm")
         txt(d, (40, 390), "गिनती: फ़ेल", 120, (255, 90, 90), stroke=10, anchor="lm")
