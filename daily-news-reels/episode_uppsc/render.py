@@ -117,9 +117,15 @@ def look(rgba):
 EDGE = np.ones((CROP_H, 1080), np.float32)
 EDGE[:, :40] *= np.linspace(0, 1, 40)[None]; EDGE[:, -40:] *= np.linspace(1, 0, 40)[None]
 
+def _probe_fps(path):
+    r = sp.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=avg_frame_rate", "-of", "csv=p=0", path],
+               capture_output=True, text=True).stdout.strip()
+    a, b = r.split("/"); return float(a) / float(b)
+SRC_FPS = _probe_fps(SRC)
+
 class SegReader:
     """Reads source frames of one segment (native 30 fps) on demand; frame(t_src) -> nearest frame at/below t_src."""
-    SFPS = 30
+    SFPS = SRC_FPS
     def __init__(self): self.i = None; self.p = None
     def get(self, i, src_t):
         s = SEG[i]

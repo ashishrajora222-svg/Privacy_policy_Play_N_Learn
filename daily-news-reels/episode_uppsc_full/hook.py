@@ -94,7 +94,7 @@ def video():
             part_a(img, t)
         else:
             bt = t - A_DUR
-            want = int(bt * SPD * 30)
+            want = int(bt * SPD * R.SRC_FPS)
             while idx < want:
                 b = rd.stdout.read(sz)
                 if len(b) < sz: break
