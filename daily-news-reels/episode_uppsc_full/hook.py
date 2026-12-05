@@ -108,22 +108,31 @@ def video():
     print("hook video", TOTAL)
 
 def audio():
+    """hook audio, mixed in numpy (ffmpeg amix cut it short): voice (polished, sped up) + protest ambience + SFX."""
+    import wave
     chain = open("/home/user/Privacy_policy_Play_N_Learn/daily-news-reels/polish_chain.txt").read().strip()
+    def dec(args, af):
+        raw = sp.run(["ffmpeg", "-v", "error", *args, "-af", af, "-f", "s16le", "-ac", "1", "-ar", "48000", "-"], capture_output=True, check=True).stdout
+        return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+    N = int(round(TOTAL * FPS)) * 48000 // FPS; out = np.zeros(N, np.float32)
+    def add(x, t, g=1.0):
+        i = int(t * 48000); n = min(len(x), N - i)
+        if n > 0: out[i:i + n] += x[:n] * g
+    vo = dec(["-ss", f"{VS - 0.05:.3f}", "-t", f"{VE - VS + 0.1:.3f}", "-i", SRC], f"aresample=48000,afade=t=in:d=0.03,{chain},aresample=48000,atempo={SPD}")
+    add(vo, A_DUR)
+    amb = dec(["-ss", "6", "-t", f"{A_DUR}", "-i", CL], f"aresample=48000,afade=t=out:st={A_DUR - 0.4}:d=0.4")
+    add(amb, 0, 0.45)
     ev = [(0.15, "impact", 0.35), (0.75, "impact", 0.35), (1.45, "boom", 0.5), (0.0, "heartbeat", 0.45), (A_DUR - 0.15, "whoosh", 0.3),
           (A_DUR + 1.15, "glitch", 0.25), (A_DUR + 1.3, "impact", 0.3), (A_DUR + T_EK, "riser", 0.35),
           (A_DUR + T_EK + 1.6 / SPD, "impact", 0.3), (A_DUR + T_EK + 5.1 / SPD, "boom", 0.55), (TOTAL - 0.9, "whoosh", 0.35)]
     lp = {"whoosh": 4000, "glitch": 4500, "impact": 6000, "riser": 5000, "heartbeat": 6000, "boom": 6000}
-    ins = ["-ss", f"{VS - 0.05:.3f}", "-t", f"{VE - VS + 0.1:.3f}", "-i", SRC, "-ss", "6", "-t", f"{A_DUR}", "-i", CL]
-    fc = [f"[0:a]aresample=48000,afade=t=in:d=0.03,{chain},atempo={SPD},adelay={int(A_DUR * 1000)}:all=1,apad=whole_dur={TOTAL}[vo]",
-          f"[1:a]aresample=48000,volume=0.45,afade=t=out:st={A_DUR - 0.4}:d=0.4[amb]"]
-    mix = ["[vo]", "[amb]"]
-    for k, (t, n, g) in enumerate(ev):
-        ins += ["-i", BR + n + ".wav"]
-        fc.append(f"[{k + 2}:a]aresample=48000,lowpass=f={lp.get(n, 7000)},volume={g},adelay={int(t * 1000)}:all=1[s{k}]"); mix.append(f"[s{k}]")
-    fc.append("".join(mix) + f"amix=inputs={len(mix)}:normalize=0:duration=first,atrim=0:{TOTAL}[o]")
-    open(HERE + "/hfc.txt", "w").write(";".join(fc))
-    sp.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex_script", HERE + "/hfc.txt", "-map", "[o]", "-ar", "48000", "-ac", "1", HERE + "/hook_a.wav"], check=True)
-    print("hook audio")
+    for t, n, g in ev:
+        add(dec(["-i", BR + n + ".wav"], f"aresample=48000,lowpass=f={lp.get(n, 7000)}"), t, g)
+    pk = np.abs(out).max()
+    if pk > 0.95: out *= 0.95 / pk
+    w = wave.open(HERE + "/hook_a.wav", "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(48000)
+    w.writeframes((out * 32767).astype(np.int16).tobytes()); w.close()
+    print("hook audio", N / 48000, "peak", round(float(pk), 3))
 
 def end():
     out = HERE + "/end_v.mp4"; dur = 5.0
