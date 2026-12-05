@@ -2,6 +2,12 @@
 
 Naye niyam yahan jodte raho; scheduled task ka prompt badalne ki zaroorat nahi.
 
+## 5 Dec 2026 – vidIQ CREDITS (chairperson ka niyam)
+- Koi bhi vidIQ tool chalane se PEHLE uski credit cost dekho (tool description / quoteOnly / generation_models_list).
+- **10 se zyada credit** wala koi bhi call: pehle chairperson ko batao (kitne credit, kis kaam ke liye, kya manual/free vikalp hai jaise khud YouTube search, Studio analytics, apna ffmpeg/PIL render), aur sirf unki "haan" ke baad chalao.
+- 0-10 credit wale call (jaise score_title, balance) bina puchhe chal sakte hain, par report mein kul kharch likho.
+- Ek kaam mein kai chhote call milkar 10 se zyada hon, to bhi pehle poochho.
+
 ## 5 Dec: Drive में पुराना version (चेयरपर्सन का नियम)
 Drive की कोई file Trash मत करो। नया version बने तो नाम में _v2, _v3 लगाओ, और पुराना version उसी फ़ोल्डर के "Old" sub-folder में move करो (01_Scripts/Old बन चुका है)। फ़ोल्डर में सिर्फ़ फ़ाइनल version दिखे।
 
