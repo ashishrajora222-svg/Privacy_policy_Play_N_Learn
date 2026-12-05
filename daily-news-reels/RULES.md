@@ -2,6 +2,13 @@
 
 Naye niyam yahan jodte raho; scheduled task ka prompt badalne ki zaroorat nahi.
 
+## 5 Dec: बोर्ड ढाँचा (चेयरपर्सन का नियम)
+- याददाश्त Google Drive का "CockroachBiceps HQ" फ़ोल्डर है (00_Channel_Bible, 01_Scripts, 02_Reels_Pack, 03_Quick_News, 04_Board_Reports, 05_Decision_Log, 06_Sources_Log, 07_Team_Skills)। हर काम से पहले वहाँ की ताज़ा स्थिति पढ़ो; चैट को याददाश्त मत मानो।
+- Channel Bible: https://claude.ai/artifact/M7SAY8ShpeK1ECqJxPUG9J · बोर्ड मीटिंग #1: https://claude.ai/artifact/ErUXyhTLMYPxjn2iKJpSKi
+- हर स्क्रिप्ट, वीडियो, Reel, थंबनेल पर 4 चरण: (1) मार्केटिंग हेड: विषय, keywords, टाइमिंग, सामग्री; (2) क्रिएटिव हेड: hook, intro, बीच, outro, व्यंग्य/comic punches; (3) कंप्लायंस हेड: जोखिम + रेटिंग (हरा/पीला/लाल); (4) हेड सिर्फ़ सुझाव देंगे; बदलाव, अपलोड या खर्च चेयरपर्सन की अंतिम मंज़ूरी के बिना नहीं।
+- 01_Scripts में सिर्फ़ फ़ाइनल वर्ज़न रिव्यू करो और बताओ कौन-सी फ़ाइल देखी। रिपोर्ट 04_Board_Reports में, मंज़ूर फ़ैसले 05_Decision_Log में, सूत्र 06_Sources_Log में।
+- हर वीडियो के लिए अलग चैट। जवाब हिंदी देवनागरी में, English शब्द/नाम Roman में। अनुमान को तथ्य की तरह नहीं। साप्ताहिक अपने-आप बनने वाली रिपोर्ट होल्ड पर।
+
 ## 5 Dec: daily scheduled scripts BAND (user rule)
 UP (3 PM) aur India (6 PM) wale dono scheduled tasks 5 Dec shaam se band (disabled, delete nahi). Ab koi script/Reel apne aap nahi banegi; user jab maangega tabhi banegi. User ke kahe bina dobara chalu mat karo.
 
