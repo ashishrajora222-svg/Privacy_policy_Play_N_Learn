@@ -27,6 +27,7 @@ User ka niyam (3 Dec 2026): "Har baar ek-sa start mat rakho ('अगर एक �
 ## USED LOG (naya upar)
 | Date | Content | Opener type |
 |---|---|---|
+| 5 Dec 2026 | India Reel | Cold open ("6 दिन, 0 उड़ान!" + departure board) |
 | 5 Dec 2026 | UP Reel | #8 Countdown ("बस एक रात बाकी…") |
 | 4 Dec 2026 | India Reel | Montage |
 | 4 Dec 2026 | UP Reel | Cold open ("परीक्षा हाँ, नतीजा नहीं!") |
