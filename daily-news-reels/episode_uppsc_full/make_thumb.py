@@ -50,7 +50,9 @@ def background():
 
 def build(kind, out):
     img = background()
-    if kind in ("A", "C"):
+    if kind == "C":
+        a = anchor(S + "/ep4/src/part4.mp4", 127.0)     # mouth closed, serious, eyes to camera (chairperson: no wide-open mouth)
+    elif kind == "A":
         a = anchor(S + "/ep2/src/part2.mp4", 280.0)
     else:
         a = anchor(S + "/ep2/src/part2.mp4", 319.2)

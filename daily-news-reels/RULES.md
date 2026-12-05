@@ -2,6 +2,9 @@
 
 Naye niyam yahan jodte raho; scheduled task ka prompt badalne ki zaroorat nahi.
 
+## 5 Dec: thumbnail में चेहरा (चेयरपर्सन का नियम)
+Thumbnail/cover में anchor का मुँह बहुत खुला (wide open) नहीं होना चाहिए; basic hygiene/गरिमा से समझौता नहीं। मुँह बंद या हल्का खुला, गंभीर/भरोसेमंद भाव, नज़र कैमरे पर वाला frame चुनो।
+
 ## 5 Dec: बोर्ड ढाँचा (चेयरपर्सन का नियम)
 - याददाश्त Google Drive का "CockroachBiceps HQ" फ़ोल्डर है (00_Channel_Bible, 01_Scripts, 02_Reels_Pack, 03_Quick_News, 04_Board_Reports, 05_Decision_Log, 06_Sources_Log, 07_Team_Skills)। हर काम से पहले वहाँ की ताज़ा स्थिति पढ़ो; चैट को याददाश्त मत मानो।
 - Channel Bible: https://claude.ai/artifact/M7SAY8ShpeK1ECqJxPUG9J · बोर्ड मीटिंग #1: https://claude.ai/artifact/ErUXyhTLMYPxjn2iKJpSKi
