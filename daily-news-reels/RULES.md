@@ -2,6 +2,9 @@
 
 Naye niyam yahan jodte raho; scheduled task ka prompt badalne ki zaroorat nahi.
 
+## 5 Dec: daily scheduled scripts BAND (user rule)
+UP (3 PM) aur India (6 PM) wale dono scheduled tasks 5 Dec shaam se band (disabled, delete nahi). Ab koi script/Reel apne aap nahi banegi; user jab maangega tabhi banegi. User ke kahe bina dobara chalu mat karo.
+
 ## 4 Dec: doosre channels ka footage GitHub par nahi (user rule)
 News channel / social media se kaate clips repo mein commit mat karo. Seedha user ko file bhej do (SendUserFile), wo local save karega. Library mein sirf apne/AI/CC wale assets.
 
