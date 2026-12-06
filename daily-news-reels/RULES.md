@@ -2,6 +2,10 @@
 
 Naye niyam yahan jodte raho; scheduled task ka prompt badalne ki zaroorat nahi.
 
+## 6 Dec 2026 – DRIVE PERMISSION (chairperson ka niyam, final)
+- **"CockroachBiceps HQ" folder ke ANDAR** (01_Scripts, 02_Reels_Pack, 04/05/06, Old sub-folders): naya version upload, purana `Old` mein move, rename — sab bina ruke karo, aur kaam ke baad chairperson ko batao kya kiya. (Trash/delete ab bhi kabhi nahi.)
+- **HQ folder ke BAHAR** (Drive mein kahin bhi, ya koi aur jagah): pehle poochho, samjhao, approval ke baad hi.
+
 ## 5 Dec 2026 – vidIQ CREDITS (chairperson ka niyam)
 - Koi bhi vidIQ tool chalane se PEHLE uski credit cost dekho (tool description / quoteOnly / generation_models_list).
 - **10 se zyada credit** wala koi bhi call: pehle chairperson ko batao (kitne credit, kis kaam ke liye, kya manual/free vikalp hai jaise khud YouTube search, Studio analytics, apna ffmpeg/PIL render), aur sirf unki "haan" ke baad chalao.
