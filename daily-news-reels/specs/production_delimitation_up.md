@@ -67,19 +67,20 @@
 
 ---
 
-## 4. असली footage: कहाँ मिलेगी (copyright फ़ैसला Chairperson का)
-| # | Footage | कहाँ से | लंबाई | नोट |
+## 4. असली footage: links (6 Dec को ढूँढे; copyright फ़ैसला Chairperson का: 35% वाला बँटवारा मंज़ूर)
+| # | Footage | Link (इनमें से एक चुनें) | लंबाई | नोट |
 |---|---|---|---|---|
-| R1 | Lok Sabha vote board 17 April (298–230) | Sansad TV YouTube (17 Apr 2026) | ≤3s | credit "Sansad TV" |
-| R2 | Lok Sabha vote 1 Dec (363–166) | Sansad TV / DD News live (1 Dec) | ≤3s | credit |
-| R3 | Rajya Sabha vote 3 Dec (177–65) | Sansad TV (3 Dec) | ≤3s | credit |
-| R4 | Stalin Namakkal, 16 April 2026 | किसी news agency/channel का YouTube | ≤4s | credit, सिर्फ़ दृश्य |
-| R5 | PM Modi, BJP HQ, 3 Dec | BJP / Narendra Modi official YouTube | ≤8s | credit; official source सबसे सुरक्षित |
-| R6 | Akhilesh Yadav X post | X (screenshot) | still | handle दिखे |
-| R7 | Assam परिसीमन विरोध, Aug 2023 | किसी news channel का YouTube | ≤5s | credit |
-| R8 | संसद भवन exterior | हमारी library: `india_parliament-drone-golden_ai_01.mp4` (AI) या free stock | — | AI हो तो "सांकेतिक" |
+| R1 | Lok Sabha 17 April: बिल गिरा (298–230) | [Women's Reservation Bill defeated](https://www.youtube.com/watch?v=HnaDUAXuWt4) · [Opposition stands united](https://www.youtube.com/watch?v=ndk2if_0gQA) | ≤3s | channel का नाम credit में |
+| R2 | Lok Sabha 1 Dec (363–166) | [Lok Sabha Live: Delimitation Bill कार्यवाही](https://www.youtube.com/watch?v=kEAUXrddSlw) · [Voting begins](https://www.youtube.com/watch?v=xjyWtpvTLkI) · [363 Ayes, 166 Noes](https://www.youtube.com/watch?v=5H6gGo5NTBc) | ≤3s | Sansad TV वाला हिस्सा सबसे अच्छा |
+| R3 | Rajya Sabha 3 Dec (177–65) | [Passed in Rajya Sabha, 177 vs 65](https://www.youtube.com/watch?v=f3vcTfSjV1w) | ≤3s | credit |
+| R4 | Stalin, Namakkal, 16 April | [Black flag, burns copy](https://www.youtube.com/watch?v=TLU06g83Pb0) · [Statewide protest](https://www.youtube.com/watch?v=DUt57xH-DvM) | ≤4s | credit |
+| R4b | Stalin: "Tamil Nadu First" (Dec) | [Stalin's message to INDIA bloc](https://www.youtube.com/watch?v=e9wwqmqtprA) | ≤4s | DMK line के साथ (optional) |
+| R5 | PM Modi, BJP HQ, 3 Dec | अभी साफ़ link नहीं मिला; [BJP HQ speech short](https://www.youtube.com/shorts/cDrW1NmwnR0) सिर्फ़ संकेत। **बेहतर: BJP / Narendra Modi official YouTube पर 3 Dec का भाषण** | ≤8s | official source से लें |
+| R6 | Akhilesh Yadav का X post | X (screenshot) | still | handle दिखे |
+| R7 | Assam परिसीमन विरोध (2023) | [Congress protest in Barak against ECI draft](https://www.youtube.com/watch?v=yW8c6Bj0fGg) | ≤5s | Sivasagar वाला clip नहीं मिला; Barak वाला लें, GFX पर "Assam, 2023" |
+| R8 | संसद भवन exterior | library: `india_parliament-drone-golden_ai_01.mp4` (AI, "सांकेतिक") | — | — |
 
-**आपसे मदद:** R1–R5, R7 के YouTube links मैं ढूँढकर दे सकता हूँ; download/इस्तेमाल का फ़ैसला आपका।
+**Prop:** नकली Voter ID card: `prop/voter_card_print_A4.pdf` (Drive 01_Scripts में भी)। "SAMPLE / नमूना" लिखा है, कोई सरकारी निशान या असली number नहीं।
 
 ## 5. Free stock (Pexels / Pixabay / Mixkit, बिना credit की ज़रूरत, फिर भी नाम लिखेंगे)
 - भारतीय वोटर line / उँगली पर स्याही
@@ -134,6 +135,7 @@
 - **नियम:** SFX आवाज़ से कम से कम 12 dB नीचे; "श" जैसी तीखी whoosh नहीं (आपका पुराना feedback)।
 
 ## 9. Music
+- **6 Dec:** Chairperson के पास पुराना track है (अब तक YouTube से कोई claim नहीं)। Track का नाम/स्रोत मिलने पर license जाँचेंगे; वरना YouTube Audio Library ("Attribution not required") से।
 - Opener/timeline: हल्का tension bed · पड़ाव 2–4: investigative pulse · समाधान: soft piano · अंत: brand outro
 - Music आवाज़ के नीचे duck होगा (पहले जैसा)। **License वाला सवाल अभी खुला है** (UPPSC episode से); मुफ़्त/royalty-free track ही लें।
 
