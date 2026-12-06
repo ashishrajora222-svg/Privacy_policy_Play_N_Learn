@@ -1,7 +1,7 @@
 # परिसीमन पास: UP में आपकी सीट, आपका वोट, आपका नेता कैसे बदलेगा? (Script v2)
 
 **Format:** 16:9, single-topic explainer, anchor on mic + GFX + real footage · **लक्ष्य:** 10–12 मिनट · **तारीख:** 5 Dec 2026 तक की रिपोर्टों पर आधारित
-**Status:** Draft v2.6 (Stalin: "तब के" हटाया; CNN-News18 29 Nov उन्हें TN CM बताता है) · पहले v2.5 (6 Dec: UP 120/605, कुल ~824, DMK तथ्य पक्के) · पहले v2.4 (अंत: सिर्फ़ "नमस्कार, आप देख रहे हैं Cockroach Biceps") · पहले v2.3 (मोटा-माटी), v2.2 (6 Dec: पंगत/888 हटाया; "copy"/"मोटी-मोटी" बदले; अंत में छोटा निष्कर्ष). Opener बदला (OPENERS.md #5, alt: #10, #6), दोहराए जाने वाले ढाँचे हटाए, Compliance के 6 सुझाव शामिल (Chairperson की मंज़ूरी बाकी)
+**Status:** Draft v2.7 (April vote: संख्या हटाई, असली board दिखेगा; Akhilesh का X post शब्दशः) · पहले v2.6 (Stalin: "तब के" हटाया; CNN-News18 29 Nov उन्हें TN CM बताता है) · पहले v2.5 (6 Dec: UP 120/605, कुल ~824, DMK तथ्य पक्के) · पहले v2.4 (अंत: सिर्फ़ "नमस्कार, आप देख रहे हैं Cockroach Biceps") · पहले v2.3 (मोटा-माटी), v2.2 (6 Dec: पंगत/888 हटाया; "copy"/"मोटी-मोटी" बदले; अंत में छोटा निष्कर्ष). Opener बदला (OPENERS.md #5, alt: #10, #6), दोहराए जाने वाले ढाँचे हटाए, Compliance के 6 सुझाव शामिल (Chairperson की मंज़ूरी बाकी)
 **Footage नोट:** हर `[CLIP]` के इस्तेमाल पर copyright फ़ैसला Chairperson का। जहाँ "सांकेतिक" लिखा है, वो AI/graphic है।
 
 ---
@@ -47,9 +47,9 @@
 
 16 April 2026. सरकार परिसीमन का पैकेज लाती है, और उसी दिन Tamil Nadu के मुख्यमंत्री और DMK प्रमुख MK Stalin बिल की प्रतियाँ जलाते हैं। उनका आरोप था कि ये South की आवाज़ कम करने की कोशिश है।
 
-<sub><i>[CLIP: Sansad TV, 17 April, vote board 298–230, ~3 sec, credit] [SFX: buzzer, हल्का]</i></sub>
+<sub><i>[CLIP: India Today / Sansad TV, 17 April, असली vote board (R1, 12:00–12:20), ~4 sec, credit; board पर जो संख्या है वही दिखे, आवाज़ में संख्या नहीं] [SFX: buzzer, हल्का]</i></sub>
 
-17 April. Lok Sabha में 298 हाँ, 230 ना। संविधान संशोधन के लिए दो-तिहाई चाहिए था। बिल गिर गया।
+17 April. Lok Sabha में बिल को बहुमत तो मिला, पर संविधान संशोधन के लिए ज़रूरी दो-तिहाई नहीं। बिल गिर गया।
 
 <sub><i>[GFX: "27 Nov: Cabinet की मंज़ूरी" → "1 Dec: Lok Sabha 363–166" → "3 Dec: Rajya Sabha 177–65"]</i></sub>
 
@@ -117,7 +117,7 @@ UP के लिए इसका मतलब, अनुमान के हि�
 
 <sub><i>[GFX: Akhilesh Yadav का X post, screenshot, handle के साथ]</i></sub>
 
-जवाब में Akhilesh Yadav ने बिना नाम लिए X पर लिखा कि ज़िम्मेदार पद पर बैठे लोगों को प्रदेश बाँटने की बात करना शोभा नहीं देता।
+जवाब में Akhilesh Yadav ने बिना नाम लिए X पर लिखा: "ज़िम्मेदार पद पर बैठे लोगों के मुख से प्रदेश के बंटवारे की बात शोभा नहीं देती है।"
 
 <sub><i>[GFX: flowchart: "403 × 1.5 = 605" → "सीमा 500 रहती तो?" → "सीमा 650 → एक विधानसभा"]</i></sub>
 
@@ -268,6 +268,7 @@ Gerrymandering को क्रिकेट की भाषा में सम
 - [ ] Voter ID पर विधानसभा क्षेत्र का नाम/नंबर: नए EPIC card के format से पक्का करें।
 
 ## स्रोत
+- [Akhilesh Yadav X post, 3 Dec 2026](https://x.com/yadavakhilesh/status/2128519561901449390) · April vote board: India Today/Sansad TV clip (AYES 278, NOES 211, Voted 489); कुछ रिपोर्टों में 298–230, इसलिए आवाज़ में संख्या नहीं
 - [PRS: Delimitation (Second) Bill, UP 120 / कुल ~824](https://prsindia.org/billtrack/the-delimitation-second-bill-2026) · [Dainik Jagran English: UP 120](https://english.dainikjagranmpcg.com/national/delimitation-vote-316-mps-back-proposal-state-wise-seat-expansion-estimates/article-48030)
 - [ThePrint: UP के लिए 500 की सीमा तोड़ने का प्रावधान](https://theprint.in/india/special-provision-for-up-to-break-500-seat-assembly-ceiling-as-state-wont-be-bifurcated/3111383/) · [Deccan Herald: UP विधानसभा +50%](https://www.deccanherald.com/india/centre-revises-delimitation-bill-to-accommodate-50-increase-in-up-assembly-seats-4233990) · [Oneindia: UP 605](https://www.oneindia.com/india/up-assembly-to-have-605-mlas-after-2029-delimitation-check-state-wise-seat-expansion-plan-8272773.html)
 - [Open Magazine: Stalin defends DMK vote](https://openthemagazine.com/politics/tamil-nadu-first-mk-stalin-defends-dmks-delimitation-vote-amid-india-bloc-criticism) · [Particle: DMK defends vote](https://particle.news/story/dmk-defends-delimitation-vote-and-rules-out-ties-with-bjp-or-congress)

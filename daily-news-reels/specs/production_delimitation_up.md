@@ -41,7 +41,7 @@
 |---|---|---|---|---|
 | 0:00–0:27 | **Opener: Voter ID** | F: card उठाते हुए close-up (prop shot) → G: card पर नाम धुंधला/हिलता → AI: नक्शे पर लकीर खिंचती → G: UP नक्शा, counter 80→120, 403→605 + "अनुमान" stamp → F: "ये वीडियो उसी लकीर के बारे में है" | card "tak", pencil scratch, riser → boom, logo sting | ~50% |
 | 0:27–0:55 | नमस्कार + पाँच पड़ाव | F: नमस्कार → G: पाँच पड़ाव वाला रास्ता (एक-एक कर पड़ाव जलते हैं) | whoosh ×5 (हल्का) | ~40% |
-| 0:55–1:50 | April से December | G: calendar पलटता → R: Stalin Namakkal (≤4s) → R: Sansad TV board 298–230 (≤3s) → G: timeline 27 Nov / 1 Dec / 3 Dec + vote numbers → G: "April: बिल जलाया · December: समर्थन" → F: "हमारी कहानी Lucknow से Ballia तक की है" | page flip, buzzer, typewriter clicks, whoosh | ~20% |
+| 0:55–1:50 | April से December | G: calendar पलटता → R: Stalin Namakkal (≤4s) → R: Sansad TV का असली April vote board (≤4s) → G: timeline 27 Nov / 1 Dec / 3 Dec + vote numbers → G: "April: बिल जलाया · December: समर्थन" → F: "हमारी कहानी Lucknow से Ballia तक की है" | page flip, buzzer, typewriter clicks, whoosh | ~20% |
 | 1:50–3:05 | पड़ाव 1: कानून | F: पड़ाव की पहली line → G: 4 बॉक्स (850, 2011, 2051, एक-तिहाई महिला) → S: संसद भवन exterior → G: UP card (120, 605, 40, 200) → G: Article 170 page highlight "500" → F: "यही पेच तीसरे पड़ाव की सबसे गर्म बहस बनेगा" | pop ×4, alarm (छोटा), impact | ~30% |
 | 3:05–4:20 | पड़ाव 2: quiz + लकीर | F: quiz पूछते हुए → G: quiz card + 3s countdown → G: pie 14.7% → 14.6% → G: तराज़ू (25 / 17 / 18.5 लाख) → S: भीड़ / वोटर line → F: "गिनती में नहीं, लकीर में" → G: बड़ा text | tick-tock, ding, bass drop | ~35% |
 | 4:20–5:25 | पड़ाव 3: दो आवाज़ें | G: split screen → R: Modi BJP HQ (≤8s) → G: Akhilesh X post → G: flowchart 403×1.5=605 → सीमा 650 → G: "PM का दावा / विपक्ष का दावा / तथ्य" → F: "ये राजनीतिक आरोप है, साबित तथ्य नहीं" | whoosh, gavel (हल्का) | ~30% |
@@ -70,7 +70,7 @@
 ## 4. असली footage: links (6 Dec को ढूँढे; copyright फ़ैसला Chairperson का: 35% वाला बँटवारा मंज़ूर)
 | # | Footage | Link (इनमें से एक चुनें) | लंबाई | नोट |
 |---|---|---|---|---|
-| R1 | Lok Sabha 17 April: बिल गिरा (298–230) | [Women's Reservation Bill defeated](https://www.youtube.com/watch?v=HnaDUAXuWt4) · [Opposition stands united](https://www.youtube.com/watch?v=ndk2if_0gQA) | ≤3s | channel का नाम credit में |
+| R1 | Lok Sabha 17 April: बिल गिरा (असली board) | [Women's Reservation Bill defeated](https://www.youtube.com/watch?v=HnaDUAXuWt4) · [Opposition stands united](https://www.youtube.com/watch?v=ndk2if_0gQA) | ≤3s | channel का नाम credit में |
 | R2 | Lok Sabha 1 Dec (363–166) | [Lok Sabha Live: Delimitation Bill कार्यवाही](https://www.youtube.com/watch?v=kEAUXrddSlw) · [Voting begins](https://www.youtube.com/watch?v=xjyWtpvTLkI) · [363 Ayes, 166 Noes](https://www.youtube.com/watch?v=5H6gGo5NTBc) | ≤3s | Sansad TV वाला हिस्सा सबसे अच्छा |
 | R3 | Rajya Sabha 3 Dec (177–65) | [Passed in Rajya Sabha, 177 vs 65](https://www.youtube.com/watch?v=f3vcTfSjV1w) | ≤3s | credit |
 | R4 | Stalin, Namakkal, 16 April | [Black flag, burns copy](https://www.youtube.com/watch?v=TLU06g83Pb0) · [Statewide protest](https://www.youtube.com/watch?v=DUt57xH-DvM) | ≤4s | credit |
