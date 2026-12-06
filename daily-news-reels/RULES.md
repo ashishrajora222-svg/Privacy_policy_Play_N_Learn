@@ -2,6 +2,10 @@
 
 Naye niyam yahan jodte raho; scheduled task ka prompt badalne ki zaroorat nahi.
 
+## 6 Dec 2026 – vidIQ SE VIDEO NAHI (chairperson)
+- vidIQ se koi AI video/clip generate NAHI karna, jab tak chairperson khud na kahe. AI clips chairperson apne Gemini/Veo se banayenge (prompts hum denge, Drive `08_AI_Clips`).
+- Gemini clips par chhota "✦" watermark hota hai: use hatana/chhupana nahi; upar hamara "सांकेतिक" tag alag kone mein.
+
 ## 6 Dec 2026 – DRIVE PERMISSION (chairperson ka niyam, final)
 - **"CockroachBiceps HQ" folder ke ANDAR** (01_Scripts, 02_Reels_Pack, 04/05/06, Old sub-folders): naya version upload, purana `Old` mein move, rename — sab bina ruke karo, aur kaam ke baad chairperson ko batao kya kiya. (Trash/delete ab bhi kabhi nahi.)
 - **HQ folder ke BAHAR** (Drive mein kahin bhi, ya koi aur jagah): pehle poochho, samjhao, approval ke baad hi.
