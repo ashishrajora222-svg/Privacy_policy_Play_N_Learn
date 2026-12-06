@@ -2,6 +2,10 @@
 
 Naye niyam yahan jodte raho; scheduled task ka prompt badalne ki zaroorat nahi.
 
+## 6 Dec 2026 – STUDIO UPGRADE BOARD
+- Mic/lighting/green-screen ki charcha + status: artifact https://claude.ai/artifact/625eeFRHcFciiyibdvKewC (source `specs/studio_board.html`, plan `specs/studio_upgrade_plan.md`, Drive `00_Channel_Bible`).
+- Dec 2026: sirf Phase 1 (mic, ₹3–4k). Phase 2–3 chairperson ke kehne par. Jab chairperson pooche, yahi share karo; kaam hone par board ka status update karke republish.
+
 ## 6 Dec 2026 – WEBSITE NIYAM (chairperson, sakht)
 - Network khula hai, par website sirf chairperson ke kaam (CockroachBiceps channel) ke liye kholni hai.
 - Network ab LIMITED hai (Drive, Pexels, Mixkit, Wikimedia, Hugging Face, PRS). Research ke liye nayi site chahiye to: pehle chairperson ko poora samjhao (kaun si site, kyon, kis kaam ke liye, kya padhna hai), phir `update_environment` se sirf wahi exact host jodne ka approval card bhejo. Kaam ke baad zarurat na ho to hatane ka sujhav do.

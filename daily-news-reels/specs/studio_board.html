@@ -1,0 +1,134 @@
+<title>Studio Upgrade Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style id="pagestyle">
+/* VOICE everyday work board for one creator
+   IDEA a studio notice board: pinned phase cards, each task a tick row
+   PICTURE the phase strip: three pinned cards with a fill bar each, phase 1 lit
+   COLOUR channel red #c8141e, yellow #ffd21f, ink near-black, warm cork ground
+   TYPE Mukta 800 headings + Mukta text
+   LAYOUT laptop: progress strip then three columns; phone: one column, active phase first */
+:root{color-scheme:light dark;--bg:light-dark(#efe4cf,#17130e);--card:light-dark(#fffdf8,#221c15);--ink:light-dark(#1d1612,#f3ebdf);--mut:light-dark(#6b5d4f,#b5a796);--line:light-dark(#dccdb3,#3a3026);--red:light-dark(#c8141e,#ff5a5f);--yel:#ffd21f;--ok:light-dark(#1d7a3a,#5fd38a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 4px;font-weight:800}
+.sub{color:var(--mut);margin:0}
+.top{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between}
+.big{display:flex;gap:18px;flex-wrap:wrap}
+.big div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 16px}
+.big b{display:block;font-size:30px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
+.big span{color:var(--mut);font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.phase{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 10px;position:relative;box-shadow:0 2px 0 var(--line)}
+.phase::before{content:"";position:absolute;top:-8px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--red);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.phase.hold{opacity:.82}
+.phase.hold::before{background:var(--mut)}
+.ph{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ph h2{font-size:21px;margin:0;font-weight:800;line-height:1.2}
+.tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap;background:var(--yel);color:#1d1612}
+.hold .tag{background:var(--line);color:var(--ink)}
+.meta{color:var(--mut);font-size:14px;margin:4px 0 10px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+ul{list-style:none;margin:0;padding:0}
+li{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+li .t{font-weight:600}
+li .d{color:var(--mut);font-size:14px}
+li.done .t{text-decoration:line-through;text-decoration-color:var(--ok)}
+.st{font:700 13px Mukta,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;min-height:36px;min-width:92px;padding:0 10px;cursor:pointer}
+.st[data-s=doing]{background:var(--yel);color:#1d1612;border-color:var(--yel)}
+.st[data-s=done]{background:var(--ok);color:#fff;border-color:var(--ok)}
+.st:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+details{margin:6px 0 4px}
+summary{cursor:pointer;color:var(--red);font-weight:700;font-size:15px}
+details p,details li{font-size:15px}
+details ul li{display:block;border:0;padding:3px 0}
+.foot{color:var(--mut);font-size:14px;margin-top:18px}
+.save{font-size:14px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<div class="band">
+  <div class="top">
+    <div>
+      <h1>Studio Upgrade Board</h1>
+      <p class="sub">CockroachBiceps · आवाज़, light और green screen सुधार की सूची। इस महीने सिर्फ़ Phase 1 (mic), budget ₹3–4 हज़ार।</p>
+    </div>
+    <div class="big" id="stats"></div>
+  </div>
+  <div class="cols" id="cols"></div>
+  <p class="foot">हर काम के आगे का बटन दबाएँ: करना है → चल रहा → हो गया। बदलाव अपने आप save होता है। <span class="save" id="save"></span></p>
+  <p class="foot">दाम अंदाज़ा हैं (Dec 2026), ख़रीदने से पहले Amazon/Flipkart पर आज का दाम देखें। · आख़िरी बदलाव: <span id="upd"></span></p>
+</div>
+
+<script type="application/json" id="state">{"updated":"6 Dec 2026","phases":[{"id":"p1","name":"Phase 1 · आवाज़ (Mic)","when":"इस महीने · Dec 2026","budget":"₹3–4 हज़ार","hold":false,"notes":["Bluetooth mic नहीं, 2.4 GHz wireless lavalier लें: आवाज़ साफ़, lip sync पर देरी नहीं।","देखें: USB-C receiver, noise cancellation on/off button, 3.5mm headphone jack, battery 6+ घंटे।","विकल्प: Boya BY-WM3T2 / Boya Mini · Maono WM820/WM821 · Hollyland Lark M1/M2 (थोड़ा महँगा, quality बेहतर)।","Noise cancellation low पर रखें, ज़्यादा पर आवाज़ रोबोट जैसी होती है।","Mic ठुड्डी से 15–20 cm नीचे, कॉलर के बीच, कपड़े से रगड़ न खाए।"],"tasks":[{"id":"a1","t":"कमरे में गूँज कम करें","d":"फ़र्श पर दरी/कालीन, दीवार पर परदा/कंबल · ₹0","s":"todo"},{"id":"a2","t":"Recording में पंखा, AC, fridge बंद","d":"पिछली hum शायद किसी बिजली के उपकरण से थी · ₹0","s":"todo"},{"id":"a3","t":"फ़ोन flight mode में","d":"Ring और mic में 'बज़' दोनों से बचाव · ₹0","s":"todo"},{"id":"a4","t":"हर recording की शुरुआत में 10 सेकंड चुप्पी","d":"Noise हटाने में मदद · ₹0","s":"todo"},{"id":"a5","t":"Mic चुनें (2.4 GHz wireless lav)","d":"Boya / Maono / Hollyland में से, आज का दाम देखकर","s":"todo"},{"id":"a6","t":"Mic ख़रीदें","d":"Budget ₹3–4 हज़ार","s":"todo"},{"id":"a7","t":"1 मिनट की test recording","d":"NC low पर; Claude से आवाज़ की जाँच","s":"todo"},{"id":"a8","t":"नए mic से पहला episode","d":"परिसीमन UP episode","s":"todo"}]},{"id":"p2","name":"Phase 2 · Lighting","when":"बाद में · आपके कहने पर","budget":"₹3–4 हज़ार","hold":true,"notes":["Green screen पर 2 lights, दोनों तरफ़ से 45°: पूरा कपड़ा एक जैसा चमके।","चेहरे पर key light: softbox/LED panel, 45° पर, आँखों से थोड़ा ऊपर।","Fill light दूसरी तरफ़ आधी तेज़ (या सफ़ेद thermocol sheet)।","Back light (optional) पीछे ऊपर से: cut-out साफ़ आता है।","चश्मे की चमक: light ऊपर और बगल से; ring light सामने नहीं।"],"tasks":[{"id":"b1","t":"2 softbox kit ख़रीदें (green screen के लिए)","d":"₹2.5–4 हज़ार","s":"todo"},{"id":"b2","t":"Key light 45° पर, आँखों से ऊपर","d":"मौजूदा light से भी","s":"todo"},{"id":"b3","t":"Fill light या सफ़ेद reflector","d":"Key से आधी तेज़","s":"todo"},{"id":"b4","t":"Back light (optional)","d":"बालों/कंधों के पीछे, हल्की","s":"todo"},{"id":"b5","t":"चश्मे में चमक test","d":"Light ऊँची/बगल में","s":"todo"}]},{"id":"p3","name":"Phase 3 · Green screen परफ़ेक्ट","when":"बाद में · आपके कहने पर","budget":"ज़्यादातर ₹0","hold":true,"notes":["आप और screen के बीच 1.5–2 मीटर: परछाईं नहीं, हरी रोशनी कंधों पर नहीं।","कपड़ा matte, बिना सिलवट (इस्त्री या कसकर)।","हरे/teal/चमकदार कपड़े नहीं; कुर्सी काली या भूरी।","कैमरा lock: focus, exposure, white balance (AE/AF lock)।","30 fps तय रखें (24/30 मिलाने से lip sync में मेहनत लगी थी)।","Landscape (आड़ा) recording: 16:9 वीडियो में बेहतर quality।"],"tasks":[{"id":"c1","t":"Screen से 1.5–2 मीटर दूर बैठें","d":"₹0","s":"todo"},{"id":"c2","t":"Green कपड़ा बिना सिलवट, matte","d":"इस्त्री/कसकर खींचें","s":"todo"},{"id":"c3","t":"कुर्सी और कपड़ों में हरा/teal नहीं","d":"काली/भूरी कुर्सी","s":"todo"},{"id":"c4","t":"कैमरा lock: focus, exposure, WB","d":"फ़ोन में tap-hold (AE/AF lock)","s":"todo"},{"id":"c5","t":"30 fps, landscape recording","d":"₹0","s":"todo"},{"id":"c6","t":"Setup की photo Claude को भेजें","d":"कमरा, light, screen, कुर्सी: पहले क्या ठीक करें","s":"todo"}]}]}</script>
+
+<script id="app">
+{
+const ST = JSON.parse(document.getElementById('state').textContent);
+const APP = document.getElementById('app').textContent;
+const BAND0 = document.querySelector('.band').outerHTML;
+const LABEL = {todo:'करना है', doing:'चल रहा', done:'हो गया'};
+const NEXT = {todo:'doing', doing:'done', done:'todo'};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let artifact = null, timer = null;
+
+function render(){
+  const all = ST.phases.flatMap(p => p.tasks);
+  const done = all.filter(t => t.s === 'done').length;
+  const p1 = ST.phases[0].tasks, p1d = p1.filter(t => t.s === 'done').length;
+  document.getElementById('stats').innerHTML =
+    `<div><b>${p1d}/${p1.length}</b><span>Phase 1 पूरे</span></div><div><b>${done}/${all.length}</b><span>कुल काम पूरे</span></div>`;
+  document.getElementById('upd').textContent = ST.updated;
+  document.getElementById('cols').innerHTML = ST.phases.map(p => {
+    const n = p.tasks.length, d = p.tasks.filter(t => t.s === 'done').length;
+    return `<section class="phase${p.hold ? ' hold' : ''}">
+      <div class="ph"><h2>${esc(p.name)}</h2><span class="tag">${p.hold ? 'होल्ड पर' : 'अभी चालू'}</span></div>
+      <p class="meta">${esc(p.when)} · ${esc(p.budget)} · ${d}/${n} पूरे</p>
+      <div class="bar"><i style="width:${n ? Math.round(d / n * 100) : 0}%"></i></div>
+      <details${p.hold ? '' : ' open'}><summary>हमारी चर्चा (सुझाव)</summary><ul>${p.notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>
+      <ul>${p.tasks.map(t => `<li class="${t.s === 'done' ? 'done' : ''}">
+        <button type="button" class="st" data-p="${esc(p.id)}" data-t="${esc(t.id)}" data-s="${esc(t.s)}">${LABEL[t.s] || LABEL.todo}</button>
+        <div><div class="t">${esc(t.t)}</div><div class="d">${esc(t.d)}</div></div></li>`).join('')}</ul>
+    </section>`;
+  }).join('');
+}
+
+function today(){
+  const d = new Date(), m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return d.getDate() + ' ' + m[d.getMonth()] + ' ' + d.getFullYear();
+}
+
+function buildDoc(){
+  const style = document.getElementById('pagestyle').outerHTML;
+  const json = JSON.stringify(ST).replace(/</g, '\\u003c');
+  return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>'
+    + '<title>Studio Upgrade Board</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">\n'
+    + style + '\n\n' + BAND0
+    + '\n\n<script type="application/json" id="state">' + json + '<\/script>\n\n<script id="app">' + APP + '<\/script>\n</body></html>';
+}
+
+function save(){
+  clearTimeout(timer);
+  timer = setTimeout(async () => {
+    const msg = document.getElementById('save');
+    if (!artifact) { msg.textContent = '(इस view में save नहीं होता)'; return; }
+    ST.updated = today();
+    try { msg.textContent = 'save हो रहा…'; await artifact.publish(buildDoc()); }
+    catch (e) { msg.textContent = (e && (e.code === 'not_granted' || e.code === 'not_writer')) ? '(सिर्फ़ देख सकते हैं)' : ''; }
+  }, 900);
+}
+
+document.getElementById('cols').addEventListener('click', e => {
+  const b = e.target.closest('button.st'); if (!b) return;
+  const p = ST.phases.find(x => x.id === b.dataset.p); const t = p && p.tasks.find(x => x.id === b.dataset.t); if (!t) return;
+  t.s = NEXT[t.s] || 'doing'; render(); save();
+});
+
+render();
+if (window.claude && window.claude.use) window.claude.use('artifact').then(a => { artifact = a; }).catch(() => {});
+}
+</script>
