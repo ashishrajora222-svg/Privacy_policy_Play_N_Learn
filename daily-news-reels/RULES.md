@@ -9,6 +9,7 @@ Naye niyam yahan jodte raho; scheduled task ka prompt badalne ki zaroorat nahi.
 
 ## 6 Dec 2026 – vidIQ SE VIDEO NAHI (chairperson)
 - vidIQ se koi AI video/clip generate NAHI karna, jab tak chairperson khud na kahe. AI clips chairperson apne Gemini/Veo se banayenge (prompts hum denge, Drive `08_AI_Clips`).
+- **Backup (sirf chairperson ke kehne par):** YouTube footage ke tukde vidIQ `edit_media` trim_media se (YouTube URL → 30–90s ka mp4, ~1 credit/clip; download host ke liye network approval card). Default: chairperson khud screen-record karke Drive `09_Original_Footage` mein dete hain.
 - Gemini clips par chhota "✦" watermark hota hai: use hatana/chhupana nahi; upar hamara "सांकेतिक" tag alag kone mein.
 
 ## 6 Dec 2026 – DRIVE PERMISSION (chairperson ka niyam, final)
