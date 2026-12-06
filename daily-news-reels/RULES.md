@@ -2,6 +2,9 @@
 
 Naye niyam yahan jodte raho; scheduled task ka prompt badalne ki zaroorat nahi.
 
+## 7 Dec 2026 – FOOTAGE DATABASE
+- Saari original footage Drive `09_Original_Footage` mein; link-sharing chalu rahegi (chairperson ka faisla). Har nayi file par `library/FOOTAGE_DB.md` mein ek row (ID, source, date, kya dikhta, kaam ke timestamps, tags, episode) aur Drive copy update.
+
 ## 6 Dec 2026 – STUDIO UPGRADE BOARD
 - Mic/lighting/green-screen ki charcha + status: artifact https://claude.ai/artifact/625eeFRHcFciiyibdvKewC (source `specs/studio_board.html`, plan `specs/studio_upgrade_plan.md`, Drive `00_Channel_Bible`).
 - Dec 2026: sirf Phase 1 (mic, ₹3–4k). Phase 2–3 chairperson ke kehne par. Jab chairperson pooche, yahi share karo; kaam hone par board ka status update karke republish.
