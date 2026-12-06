@@ -1,7 +1,7 @@
 # परिसीमन पास: UP में आपकी सीट, आपका वोट, आपका नेता कैसे बदलेगा? (Script v2)
 
 **Format:** 16:9, single-topic explainer, anchor on mic + GFX + real footage · **लक्ष्य:** 10–12 मिनट · **तारीख:** 5 Dec 2026 तक की रिपोर्टों पर आधारित
-**Status:** Draft v2.5 (6 Dec: UP 120/605, कुल ~824, DMK तथ्य पक्के) · पहले v2.4 (अंत: सिर्फ़ "नमस्कार, आप देख रहे हैं Cockroach Biceps") · पहले v2.3 (मोटा-माटी), v2.2 (6 Dec: पंगत/888 हटाया; "copy"/"मोटी-मोटी" बदले; अंत में छोटा निष्कर्ष). Opener बदला (OPENERS.md #5, alt: #10, #6), दोहराए जाने वाले ढाँचे हटाए, Compliance के 6 सुझाव शामिल (Chairperson की मंज़ूरी बाकी)
+**Status:** Draft v2.6 (Stalin: "तब के" हटाया; CNN-News18 29 Nov उन्हें TN CM बताता है) · पहले v2.5 (6 Dec: UP 120/605, कुल ~824, DMK तथ्य पक्के) · पहले v2.4 (अंत: सिर्फ़ "नमस्कार, आप देख रहे हैं Cockroach Biceps") · पहले v2.3 (मोटा-माटी), v2.2 (6 Dec: पंगत/888 हटाया; "copy"/"मोटी-मोटी" बदले; अंत में छोटा निष्कर्ष). Opener बदला (OPENERS.md #5, alt: #10, #6), दोहराए जाने वाले ढाँचे हटाए, Compliance के 6 सुझाव शामिल (Chairperson की मंज़ूरी बाकी)
 **Footage नोट:** हर `[CLIP]` के इस्तेमाल पर copyright फ़ैसला Chairperson का। जहाँ "सांकेतिक" लिखा है, वो AI/graphic है।
 
 ---
@@ -45,7 +45,7 @@
 
 <sub><i>[CLIP: Namakkal, 16 April 2026, MK Stalin बिल की प्रतियाँ जलाते हुए, ~4 sec, news footage, credit]</i></sub>
 
-16 April 2026. सरकार परिसीमन का पैकेज लाती है, और उसी दिन Tamil Nadu के तब के मुख्यमंत्री MK Stalin बिल की प्रतियाँ जलाते हैं। उनका आरोप था कि ये South की आवाज़ कम करने की कोशिश है।
+16 April 2026. सरकार परिसीमन का पैकेज लाती है, और उसी दिन Tamil Nadu के मुख्यमंत्री और DMK प्रमुख MK Stalin बिल की प्रतियाँ जलाते हैं। उनका आरोप था कि ये South की आवाज़ कम करने की कोशिश है।
 
 <sub><i>[CLIP: Sansad TV, 17 April, vote board 298–230, ~3 sec, credit] [SFX: buzzer, हल्का]</i></sub>
 
