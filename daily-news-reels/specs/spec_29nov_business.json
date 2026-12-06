@@ -1,0 +1,214 @@
+{
+ "duration": 57.0,
+ "date": "29 नवंबर 2026",
+ "editor": "Ashish Rajora",
+ "editor_role": "Editor  |  Cockroach Biceps",
+ "intro_style": "collage",
+ "montage_cut": 0.43,
+ "montage_repeat": 2,
+ "hook_words": [
+  [
+   "क्या",
+   0.1
+  ],
+  [
+   "चार",
+   0.3
+  ],
+  [
+   "हफ्तों",
+   0.55
+  ],
+  [
+   "की",
+   0.88
+  ],
+  [
+   "तेज़ी",
+   1.04
+  ],
+  [
+   "पर",
+   1.32
+  ],
+  [
+   "लग",
+   1.54
+  ],
+  [
+   "गया",
+   1.72
+  ],
+  [
+   "ब्रेक?",
+   2.06
+  ]
+ ],
+ "segment": "Business",
+ "top_title": "Business & Share Market",
+ "collage_title": "बड़ी खबरें",
+ "image_tag": "सांकेतिक तस्वीर (AI)",
+ "comment_sticker": "RBI rate घटाएगा? comment करें",
+ "ticker": "  Business & Share Market  •  ये निवेश सलाह नहीं है  •  Cockroach Biceps  •  Follow करें @cockroachbiceps  ",
+ "outro_start": 50.1,
+ "lower_thirds": [
+  [
+   6.4,
+   9.2
+  ]
+ ],
+ "tile_highlights": [
+  [
+   4.0,
+   4.45
+  ],
+  [
+   4.45,
+   4.9
+  ],
+  [
+   4.9,
+   5.35
+  ],
+  [
+   5.35,
+   5.8
+  ]
+ ],
+ "cards": [
+  {
+   "start": 6.0,
+   "end": 20.7,
+   "num": "01",
+   "image": "img/n1.jpg",
+   "place": "Share Market",
+   "banner": "4 हफ्तों की तेज़ी टूटी",
+   "tile": "Sensex -580",
+   "headline": [
+    "हफ्ते का हिसाब"
+   ],
+   "stats": [
+    {
+     "text": "-580",
+     "size": 110,
+     "label": "Sensex: 83,339"
+    },
+    {
+     "text": "-193",
+     "size": 110,
+     "label": "Nifty: 25,607"
+    }
+   ],
+   "sub": "हफ्ते में 0.69% की गिरावट"
+  },
+  {
+   "start": 20.7,
+   "end": 30.9,
+   "num": "02",
+   "image": "img/n2.jpg",
+   "place": "FPI",
+   "banner": "विदेशी निवेशक फिर खरीदार",
+   "tile": "FPI खरीदारी",
+   "headline": [
+    "FPI की खरीदारी"
+   ],
+   "stats": [
+    {
+     "text": "17,630 करोड़",
+     "latin": false,
+     "size": 92,
+     "label": "इस हफ्ते shares की खरीद"
+    }
+   ],
+   "sub": "लगातार 5वाँ हफ्ता"
+  },
+  {
+   "start": 30.8,
+   "end": 42.0,
+   "num": "03",
+   "image": "img/n3_sectors_gfx.jpg",
+   "image_tag": "ग्राफ़िक",
+   "place": "Sectors",
+   "banner": "IT सबसे आगे",
+   "tile": "IT +4.6%",
+   "headline": [
+    "Sectors का हाल"
+   ],
+   "stats": [
+    {
+     "text": "+4.6%",
+     "size": 110,
+     "label": "Nifty IT"
+    },
+    {
+     "text": "-4.5%",
+     "size": 100,
+     "label": "Media index"
+    }
+   ],
+   "sub": "Bank Nifty -2.5%"
+  },
+  {
+   "start": 41.9,
+   "end": 50.1,
+   "num": "04",
+   "image": "img/n4_nextweek_gfx.jpg",
+   "image_tag": "ग्राफ़िक",
+   "place": "अगला हफ्ता",
+   "banner": "GDP और RBI policy",
+   "tile": "GDP • RBI",
+   "headline": [
+    "अगला हफ्ता अहम"
+   ],
+   "stats": [
+    {
+     "text": "30 Nov",
+     "size": 100,
+     "label": "GDP के आँकड़े"
+    },
+    {
+     "text": "4 Dec",
+     "size": 100,
+     "label": "RBI policy का फैसला"
+    }
+   ]
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.1,
+   "end": 2.5,
+   "text": "क्या चार हफ्तों की तेज़ी पर लग गया ब्रेक?"
+  },
+  {
+   "start": 2.8,
+   "end": 4.6,
+   "text": "बाज़ार की 4 बड़ी खबरें…"
+  },
+  {
+   "start": 6.1,
+   "end": 20.6,
+   "text": "चार हफ्तों की बढ़त के बाद इस हफ्ते बाज़ार गिरा। Sensex हफ्ते में 580 अंक यानी 0.69 प्रतिशत गिरकर 83,339 पर और Nifty 193 अंक गिरकर 25,607 पर बंद हुआ।"
+  },
+  {
+   "start": 20.8,
+   "end": 29.95,
+   "text": "गिरावट के बावजूद विदेशी निवेशक लगातार पाँचवें हफ्ते खरीदार रहे। FPIs ने इस हफ्ते करीब 17,630 करोड़ रुपये के shares खरीदे।"
+  },
+  {
+   "start": 30.85,
+   "end": 41.7,
+   "text": "Sectors में IT सबसे आगे रहा। Nifty IT हफ्ते में करीब 4.6 प्रतिशत चढ़ा, जबकि Media index करीब 4.5 प्रतिशत और Bank Nifty 2.5 प्रतिशत गिरा।"
+  },
+  {
+   "start": 42.1,
+   "end": 50.1,
+   "text": "अगला हफ्ता बहुत अहम है। 30 November को GDP के आँकड़े आएँगे, और RBI की monetary policy का फैसला 4 December को आएगा।"
+  },
+  {
+   "start": 50.2,
+   "end": 54.6,
+   "text": "ये निवेश सलाह नहीं है। ऐसी ही खबरों के लिए follow करें Cockroach Biceps।"
+  }
+ ]
+}
