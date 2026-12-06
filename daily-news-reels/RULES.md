@@ -2,6 +2,11 @@
 
 Naye niyam yahan jodte raho; scheduled task ka prompt badalne ki zaroorat nahi.
 
+## 7 Dec 2026 – VIRTUAL GREEN SCREEN RECORDING (edit app)
+- Chairperson phone edit-app ki virtual green screen se shoot karenge (asli green screen abhi nahi). File 1080x1920 aati hai par andar landscape 90° ghumi hoti hai: `transpose=2` (90° CCW) se 1920x1080 seedhi.
+- Green ekdam flat: ~RGB(22,166,79) = 0x16A64F; `chromakey=0x16A64F:0.13:0.06,despill=type=green` test mein saaf. Kinaron par app kabhi kaale tukde/kursi headrest chhodta hai: matte cleanup karo.
+- Test (7 Dec): audio SNR ~31 dB, 30 fps, HEVC. Frame bahut paas tha: aage se door + tripod ka sujhav diya.
+
 ## 7 Dec 2026 – FOOTAGE DATABASE
 - Saari original footage Drive `09_Original_Footage` mein; link-sharing chalu rahegi (chairperson ka faisla). Har nayi file par `library/FOOTAGE_DB.md` mein ek row (ID, source, date, kya dikhta, kaam ke timestamps, tags, episode) aur Drive copy update.
 
