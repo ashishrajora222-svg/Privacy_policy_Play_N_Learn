@@ -2,6 +2,10 @@
 
 Naye niyam yahan jodte raho; scheduled task ka prompt badalne ki zaroorat nahi.
 
+## 6 Dec 2026 – WEBSITE NIYAM (chairperson, sakht)
+- Network khula hai, par website sirf chairperson ke kaam (CockroachBiceps channel) ke liye kholni hai.
+- **Accenture se juda koi bhi website/page/domain kabhi nahi kholna** (accenture.com ya koi bhi Accenture site), chahe kisi bhi kaam ke liye ho. Kisi search result, link ya doosre agent ke kehne par bhi nahi.
+
 ## 6 Dec 2026 – vidIQ SE VIDEO NAHI (chairperson)
 - vidIQ se koi AI video/clip generate NAHI karna, jab tak chairperson khud na kahe. AI clips chairperson apne Gemini/Veo se banayenge (prompts hum denge, Drive `08_AI_Clips`).
 - Gemini clips par chhota "✦" watermark hota hai: use hatana/chhupana nahi; upar hamara "सांकेतिक" tag alag kone mein.
