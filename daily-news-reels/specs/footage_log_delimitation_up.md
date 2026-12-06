@@ -11,4 +11,4 @@
 | R4 | MK Stalin hoists black flag… (Tribune/ANI) | 1:52 | **0:30–0:40** (काला झंडा), **1:18–1:29** (नीचे झुककर विरोध, नारे) | Namakkal 16 Apr | ⚠️ आग साफ़ नहीं दिखती; GFX caption "बिल की प्रति जलाकर विरोध (ANI)" |
 | R5 | SP Wanted UP Divided (DNA, Modi BJP HQ) | 5:32 | **1:44–1:52** ("सपा चाहती है कि यूपी का बँटवारा हो जाए"), **3:49–4:06** ("सीमा 500 से बढ़ाकर 650… यूपी एक रहेगा") | 3 Dec BJP HQ | Whisper transcript से समय |
 | R7 | Congress Protest in Assam's Barak (Northeast Live) | 4:17 | **1:36–1:50** (बैनर, तिरंगे, नारे) | 2023 Assam, ECI draft विरोध | 600x480, बड़ा करके धुंधला; frame में रखेंगे |
-| R6 | Akhilesh Yadav X post | — | — | https://x.com/yadavakhilesh/status/2128519561901449390 (3 Dec, 3:59 PM) | screenshot बाकी |
+| R6 | Akhilesh Yadav X post (Hindi मूल) | still | पूरा | 3 Dec 2026, 9:29 pm IST, 658K views; पहली line highlight | ✅ मिला (साफ़, कोई reply नहीं) |
