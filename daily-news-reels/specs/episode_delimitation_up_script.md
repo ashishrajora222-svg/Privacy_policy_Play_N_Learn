@@ -1,7 +1,7 @@
 # परिसीमन पास: UP में आपकी सीट, आपका वोट, आपका नेता कैसे बदलेगा? (Script v2)
 
 **Format:** 16:9, single-topic explainer, anchor on mic + GFX + real footage · **लक्ष्य:** 10–12 मिनट · **तारीख:** 5 Dec 2026 तक की रिपोर्टों पर आधारित
-**Status:** Draft v2.4 (अंत: सिर्फ़ "नमस्कार, आप देख रहे हैं Cockroach Biceps") · पहले v2.3 (मोटा-माटी), v2.2 (6 Dec: पंगत/888 हटाया; "copy"/"मोटी-मोटी" बदले; अंत में छोटा निष्कर्ष). Opener बदला (OPENERS.md #5, alt: #10, #6), दोहराए जाने वाले ढाँचे हटाए, Compliance के 6 सुझाव शामिल (Chairperson की मंज़ूरी बाकी)
+**Status:** Draft v2.5 (6 Dec: UP 120/605, कुल ~824, DMK तथ्य पक्के) · पहले v2.4 (अंत: सिर्फ़ "नमस्कार, आप देख रहे हैं Cockroach Biceps") · पहले v2.3 (मोटा-माटी), v2.2 (6 Dec: पंगत/888 हटाया; "copy"/"मोटी-मोटी" बदले; अंत में छोटा निष्कर्ष). Opener बदला (OPENERS.md #5, alt: #10, #6), दोहराए जाने वाले ढाँचे हटाए, Compliance के 6 सुझाव शामिल (Chairperson की मंज़ूरी बाकी)
 **Footage नोट:** हर `[CLIP]` के इस्तेमाल पर copyright फ़ैसला Chairperson का। जहाँ "सांकेतिक" लिखा है, वो AI/graphic है।
 
 ---
@@ -55,9 +55,9 @@
 
 फिर 27 November को Cabinet ने इसे नए रूप में मंज़ूरी दी। 1 December को Lok Sabha में 363 हाँ, 166 ना। 3 December को Rajya Sabha में 177 हाँ, 65 ना।
 
-<sub><i>[GFX: दो तस्वीरें अगल-बगल: "April: बिल जलाया" | "December: समर्थन?" · छोटा text "स्रोत: रिपोर्टें"]</i></sub>
+<sub><i>[GFX: दो तस्वीरें अगल-बगल: "April: बिल जलाया" | "December: समर्थन" · छोटा text "स्रोत: रिपोर्टें"]</i></sub>
 
-रिपोर्टों के मुताबिक, इस बार DMK भी बिल के साथ थी। April में बिल जलाया, December में साथ दिया। ये हृदय परिवर्तन किस शर्त पर हुआ, इसका पूरा जवाब अभी सामने नहीं आया।
+रिपोर्टों के मुताबिक, इस बार DMK के 22 सांसदों ने बिल के पक्ष में वोट दिया। April में बिल जलाया, December में साथ दिया। Stalin का कहना है कि ये "Tamil Nadu First" है, क्योंकि राज्य की सीटें 39 से 59 होंगी और उसका हिस्सा 2051 तक सुरक्षित रहेगा।
 
 <sub><i>[SFX: छोटा whoosh]</i></sub>
 
@@ -71,7 +71,7 @@
 
 रिपोर्टों और PRS Legislative Research के मुताबिक, मोटा-माटी चार बातें हैं।
 
-**एक,** Lok Sabha की अधिकतम सीमा 543 से बढ़कर 850। हर राज्य की सीटें करीब 50% बढ़ेंगी, और सरकार का अनुमान है कि कुल करीब 816 सीटें होंगी।
+**एक,** Lok Sabha की अधिकतम सीमा 543 से बढ़कर 850। हर राज्य की सीटें करीब 50% बढ़ेंगी, और PRS के हिसाब से कुल करीब 824 सीटें होंगी।
 **दो,** राज्यों के अंदर सीटों का नया नक्शा 2011 की जनगणना के आधार पर बनेगा।
 **तीन,** राज्यों का ये हिस्सा 2051 तक फ़्रीज़ रहेगा।
 **चार,** नई सीटों में एक-तिहाई महिलाओं के लिए आरक्षित होंगी।
@@ -92,9 +92,9 @@ UP के लिए इसका मतलब, अनुमान के हि�
 
 चलिए, एक छोटा सा सवाल। डेढ़ गुना सीटों के बाद पूरे देश की Lok Sabha में UP का हिस्सा बढ़ेगा, घटेगा, या वही रहेगा? तीन सेकंड सोचिए।
 
-<sub><i>[GFX: pie chart: "80/543 ≈ 14.7%" → "120/816 ≈ 14.7%"] [SFX: "ding"]</i></sub>
+<sub><i>[GFX: pie chart: "80/543 ≈ 14.7%" → "120/824 ≈ 14.6%"] [SFX: "ding"]</i></sub>
 
-जवाब है, वही रहेगा। आज करीब 14.7%, डेढ़ गुना होने के बाद भी करीब 14.7%। सीटें बढ़ीं, पर हर राज्य का अनुपात वही रहा।
+जवाब है, लगभग वही रहेगा। आज करीब 14.7%, डेढ़ गुना होने के बाद करीब 14.6%। सीटें बढ़ीं, पर हर राज्य का अनुपात लगभग वही रहा।
 
 <sub><i>[GFX: तराज़ू: "UP: 1 सांसद ≈ 25 लाख लोग" | "Kerala: ≈ 17 लाख" | "Tamil Nadu: ≈ 18.5 लाख" · छोटा text "Census 2011 के आधार पर हमारी गणना"]</i></sub>
 
@@ -237,7 +237,7 @@ Gerrymandering को क्रिकेट की भाषा में सम
 ## Satire / comic punches (Compliance देखें)
 | # | Line | जगह | राय |
 |---|---|---|---|
-| 2 | "April में बिल जलाया, December में साथ दिया। किस शर्त पर?" (DMK) | 1:35 | सवाल के रूप में, "रिपोर्टों के मुताबिक"; primary report से पक्का करें, न मिले तो हटाएँ |
+| 2 | "April में बिल जलाया, December में साथ दिया" + Stalin का "Tamil Nadu First" (DMK) | 1:35 | 6 Dec को पक्का: Open Magazine (22 सांसद, Stalin का बचाव); "रिपोर्टों के मुताबिक" रखें |
 | 3 | "Boundary की रस्सी अंदर खिसका देना" (gerrymandering) | 6:45 | Assam को "आरोप" कहकर ही |
 | 4 | "Editor साहब, Ballia तक" | 8:20 | fourth-wall gag, "मिसाल के तौर पर" + "सांकेतिक" |
 | 5 | "आप 1976 से 2026 तक सही थे" (Alt A) | opener | सुरक्षित |
@@ -259,14 +259,18 @@ Gerrymandering को क्रिकेट की भाषा में सम
 - Voter ID card: सैंपल/धुंधला, कोई असली व्यक्ति का नहीं
 
 ## Fact-check सूची (script lock से पहले)
-- [ ] UP 120 / 605: PRS या bill text से पक्का करें (prsindia.org अभी इस session से नहीं खुल रही)।
+- [x] UP 120: PRS bill-tracker ("UP would now get 120 seats as per the Bill"; कुल ~824, UP हिस्सा 14.56%) + Dainik Jagran, Sunday Guardian (6 Dec)
+- [x] UP 605 + सीमा 650: ThePrint, Deccan Herald, Oneindia (403 × 1.5; 132वें संशोधन में विधानसभा की अधिकतम सीमा 650) (6 Dec)
 - [ ] Commission का ढाँचा: स्रोतों में फ़र्क है।
 - [ ] Ratification: Article 368(2) proviso के तहत आधे राज्य।
-- [ ] DMK का समर्थन: primary report।
+- [x] DMK का समर्थन: Open Magazine, Particle (22 LS सांसद पक्ष में; Stalin: "Tamil Nadu First", TN 39→59) (6 Dec)
 - [ ] प्रति सांसद आबादी: Census 2011 से हमारी गणना।
 - [ ] Voter ID पर विधानसभा क्षेत्र का नाम/नंबर: नए EPIC card के format से पक्का करें।
 
 ## स्रोत
+- [PRS: Delimitation (Second) Bill, UP 120 / कुल ~824](https://prsindia.org/billtrack/the-delimitation-second-bill-2026) · [Dainik Jagran English: UP 120](https://english.dainikjagranmpcg.com/national/delimitation-vote-316-mps-back-proposal-state-wise-seat-expansion-estimates/article-48030)
+- [ThePrint: UP के लिए 500 की सीमा तोड़ने का प्रावधान](https://theprint.in/india/special-provision-for-up-to-break-500-seat-assembly-ceiling-as-state-wont-be-bifurcated/3111383/) · [Deccan Herald: UP विधानसभा +50%](https://www.deccanherald.com/india/centre-revises-delimitation-bill-to-accommodate-50-increase-in-up-assembly-seats-4233990) · [Oneindia: UP 605](https://www.oneindia.com/india/up-assembly-to-have-605-mlas-after-2029-delimitation-check-state-wise-seat-expansion-plan-8272773.html)
+- [Open Magazine: Stalin defends DMK vote](https://openthemagazine.com/politics/tamil-nadu-first-mk-stalin-defends-dmks-delimitation-vote-amid-india-bloc-criticism) · [Particle: DMK defends vote](https://particle.news/story/dmk-defends-delimitation-vote-and-rules-out-ties-with-bjp-or-congress)
 - [Outlook: Rajya Sabha 177–65](https://www.outlookindia.com/national/delimitation-bill-passed-rajya-sabha-177-65-lok-sabha-850-seats-womens-reservation-amit-shah)
 - [The Week: Rajya Sabha passes delimitation bills](https://www.theweek.in/news/india/2026/12/03/rajya-sabha-passes-landmark-delimitation-bills-177-ayes-to-65-noes.html)
 - [Al Jazeera: Lok Sabha seats +50%](https://www.aljazeera.com/news/2026/11/29/india-to-increase-lok-sabha-seats-by-50-percent-what-are-the-implications)
