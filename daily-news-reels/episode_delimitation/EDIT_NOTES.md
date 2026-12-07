@@ -8,3 +8,12 @@ Pipeline
 3. Takes: align2.py = script-sentence matching + monotonic DP (later take preferred) + gap keep/drop; overrides.py = manual editor pass (retakes the ASR missed, continuations).
 4. Pauses >0.55 s trimmed to ~0.26 s. Speed per piece from syllable rate: target = median*1.12, clamp 1.00-1.30 (avg 1.12).
 5. Video: transpose=2, bilateral skin smooth + eq/colorbalance + unsharp; setpts = audio atempo (same factor, lip sync kept). Green screen kept.
+
+## Final video v1 (Dec 2026)
+- Theme "नक्शा और लकीर": navy→maroon background, contour lines, red boundary line (`final/theme.py`).
+- Anchor keyed off the green screen (`final/keyer.py`); about 35% face, the rest cards/B-roll (`final/shots.py`).
+- Cards: list, flow, check, big+stamp, bars, split, quiz with a 3-2-1 countdown. Subtitles are on throughout.
+- Quiz: a 1.5 s hold was added so the countdown finishes before the answer (`final/patch.py`).
+- Audio (`final/mix.py`): five music beds, ducked under the voice; whoosh on shot changes; tick/ding for the quiz; sting at "सबक साफ़"; loudnorm -16.
+- `final/assemble.sh` joins the parts, puts in the quiz patch, inserts the brand intro after the opener (44.9 s) and ends with the 6 s end screen.
+- Third-party footage stays out of git.
