@@ -17,3 +17,10 @@ Pipeline
 - Audio (`final/mix.py`): five music beds, ducked under the voice; whoosh on shot changes; tick/ding for the quiz; sting at "सबक साफ़"; loudnorm -16.
 - `final/assemble.sh` joins the parts, puts in the quiz patch, inserts the brand intro after the opener (44.9 s) and ends with the 6 s end screen.
 - Third-party footage stays out of git.
+
+## Final video v2 (chairperson feedback on v1)
+- No graphic is ever drawn over the anchor. The screen shows either the anchor (~31%), the anchor at the side with a card beside him (~12%), or full-screen graphics/footage (~57%).
+- No subtitles. Key words pop up beside the anchor (Khand font from Google Fonts, OFL) with a soft pop sound.
+- One speaking pace for the whole video (`recut.py`): constant syllable rate, speed 1.0–1.45, pauses padded by 0.07 s per side.
+- Background: same gradient with the lines removed; UP heritage skyline (vidIQ AI illustration, 12 credits) along the bottom (`final/theme2.py`).
+- Music is 6 dB lower and ducks harder under the voice. Footage gets a news-style headline bar with its source; there is one LIKE pop-up.

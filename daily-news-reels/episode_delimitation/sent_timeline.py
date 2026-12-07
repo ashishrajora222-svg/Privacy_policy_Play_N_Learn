@@ -1,6 +1,7 @@
 """sentence -> output time, via the source windows in edit_report.txt (+ manual windows) mapped through pieces."""
 import json, re
-P = json.load(open("pieces_final.json")); S = json.load(open("script_sents.json"))
+import os
+P = json.load(open(os.environ.get("PIECES", "pieces_final.json"))); S = json.load(open("script_sents.json"))
 src = {}
 for l in open("edit_report.txt"):
     m = re.match(r"\[(\d+)\] (r\d_\d+) ([\d.]+)-([\d.]+) sc", l)
@@ -34,7 +35,7 @@ for i, k in enumerate(ks):
     if i + 1 < len(ks): b = max(a + 0.3, ST[ks[i + 1]][0])
     ST[k] = (a, b)
 main_end = max(t1 for pf, a, b, t0, t1, s in MAP if not pf.startswith("r3"))
-json.dump({"sent": {str(k): v for k, v in ST.items()}, "main_end": main_end, "total": t}, open("sent_times.json", "w"), ensure_ascii=False, indent=0)
+json.dump({"sent": {str(k): v for k, v in ST.items()}, "main_end": main_end, "total": t}, open(os.environ.get("STOUT", "sent_times.json"), "w"), ensure_ascii=False, indent=0)
 prev = 0
 for k in ks:
     flag = " <<< back" if ST[k][0] < prev - 0.5 else ""
