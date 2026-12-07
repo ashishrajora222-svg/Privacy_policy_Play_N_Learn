@@ -66,6 +66,16 @@
 8. सीधा निष्कर्ष, "नमस्कार, आप देख रहे हैं Cockroach Biceps।"
 9. 6 s end screen (Subscribe + comment prompt)
 
+## 7b. Promo pack (thumbnail + Reels)
+- **Video thumbnail 16:9:** दो versions, A = Sunday Show look (gradient, धरोहरें, नक्शा, सवाल वाला headline) और B = लाल-पीला news look। Chairperson चुनते हैं।
+- **Reels 9:16:**
+  - 45–75 s के हिस्से final video से (`promo/make_reels.py`)।
+  - ऊपर title, बीच में episode picture (1080x608), नीचे बड़े captions: Khand, 2-3 शब्द, अंक और key words पीले।
+  - Reels में captions ज़रूरी हैं; long video में नहीं।
+  - Caption timing: हर वाक्य की खिड़की में whisper + script alignment। अंक शब्दों में मिलाए जाते हैं। जो हिस्सा बोला ही नहीं गया, वह caption में नहीं।
+  - अंत में 3 s का "पूरी video देखें" card।
+- **Reel covers:** UPPSC v4 format (`promo/covers.py`); हर cover की theme photo और props कहानी के हिसाब से अलग।
+
 ## 8. Shoot
 - Phone edit-app की virtual green screen, landscape। File ghumi aati hai → `transpose=2`।
 - Key colour 0x16A64F (`keyer.py`)।
