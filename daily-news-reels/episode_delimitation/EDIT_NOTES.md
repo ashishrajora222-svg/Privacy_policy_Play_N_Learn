@@ -24,3 +24,10 @@ Pipeline
 - One speaking pace for the whole video (`recut.py`): constant syllable rate, speed 1.0–1.45, pauses padded by 0.07 s per side.
 - Background: same gradient with the lines removed; UP heritage skyline (vidIQ AI illustration, 12 credits) along the bottom (`final/theme2.py`).
 - Music is 6 dB lower and ducks harder under the voice. Footage gets a news-style headline bar with its source; there is one LIKE pop-up.
+
+## Final video v3
+- Dropped the wrong first take "विपक्ष के 9 दल्ले" (r2 466.8–469.3); only the retake at 469.4 stays (`recut4.py`).
+- Pace: max speed 1.32 (was 1.45), each speed averaged with its neighbours, pauses padded 0.10 s per side.
+- Balance: about 29% anchor alone, 25% anchor + card side by side (UP share, Commission, Assam, आगे का रास्ता, map), 46% full-screen.
+- Map zoom on "Editor साहब…Ballia तक": UP district map from Wikimedia Commons (User:Haros, CC BY-SA), credited on screen.
+- Music up 3 dB (-20 dB bed) with lighter ducking.
