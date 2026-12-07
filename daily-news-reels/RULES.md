@@ -2,6 +2,11 @@
 
 Naye niyam yahan jodte raho; scheduled task ka prompt badalne ki zaroorat nahi.
 
+## 8 Dec 2026 – VIDEO STYLE LIBRARY (chairperson)
+- Approved formats `styles/` mein save hote hain: `styles/README.md` mein index + naming convention (`CB-STY-<nn>_<naam>.md`).
+- Chairperson "<style naam> mein banao" bolein to us spec ko pura follow karo. "What styles we have?" puchhein to `styles/README.md` ki table dikhao.
+- Pehla style: **CB-STY-01 Sunday Show** (long 16:9 explainer, Delimitation Final v3 se). Naya format approve ho to agla ID do; purana kabhi delete nahi.
+
 ## 7 Dec 2026 – VIRTUAL GREEN SCREEN RECORDING (edit app)
 - Chairperson phone edit-app ki virtual green screen se shoot karenge (asli green screen abhi nahi). File 1080x1920 aati hai par andar landscape 90° ghumi hoti hai: `transpose=2` (90° CCW) se 1920x1080 seedhi.
 - Green ekdam flat: ~RGB(22,166,79) = 0x16A64F; `chromakey=0x16A64F:0.13:0.06,despill=type=green` test mein saaf. Kinaron par app kabhi kaale tukde/kursi headrest chhodta hai: matte cleanup karo.
