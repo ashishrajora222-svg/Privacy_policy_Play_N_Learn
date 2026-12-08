@@ -74,6 +74,7 @@
   - Reels में captions ज़रूरी हैं; long video में नहीं।
   - Caption timing: हर वाक्य की खिड़की में whisper + script alignment। अंक शब्दों में मिलाए जाते हैं। जो हिस्सा बोला ही नहीं गया, वह caption में नहीं।
   - अंत में 3 s का "पूरी video देखें" card।
+- **Viral word Roman में:** thumbnail, covers और Reel tag पर "परिसीमन" की जगह "DELIMITATION" (Roman, Inter Black) लिखें। Chairperson, 8 Dec: "वो वर्ड वायरल है"।
 - **Reel covers:** UPPSC v4 format (`promo/covers.py`); हर cover की theme photo और props कहानी के हिसाब से अलग।
 
 ## 8. Shoot

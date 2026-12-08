@@ -21,13 +21,13 @@ def to_v4(t):                                   # final-v3 time -> rough_edit_v4
     return t - 1.5 if t >= TA + 1.5 else min(t, TA)
 
 R = {
-    "1": dict(a=0.0, b=46.10, sents=[0, 1, 2, 3, 4, 5], text={4: "1 December को Lok Sabha और 3 December को Rajya Sabha ने वो संविधान संशोधन पास किया, जिसके बाद UP की लोकसभा सीटें 80 से करीब 120।"}, tag="परिसीमन · UP",
+    "1": dict(a=0.0, b=46.10, sents=[0, 1, 2, 3, 4, 5], text={4: "1 December को Lok Sabha और 3 December को Rajya Sabha ने वो संविधान संशोधन पास किया, जिसके बाद UP की लोकसभा सीटें 80 से करीब 120।"}, tag="DELIMITATION · UP",
               title=[("अपना Voter ID निकालिए!", YEL), ("2029 तक बदल सकती है आपकी सीट", WHITE)],
               hi=["Voter", "ID", "2029", "लकीर", "80", "120", "403", "605", "घर"]),
     "2": dict(a=440.35, b=497.95, sents=[(63, 64), 65, 66, 67, 68, 69, 70, 71], extra="और Election Commission किसकी है?", extra_t=[51.85, 52.65, 53.0, 53.35, 53.75],
-              tag="परिसीमन · Assam का सबक", title=[("लकीर कौन खींचेगा?", YEL), ("Assam से एक सबक", WHITE)],
+              tag="DELIMITATION · Assam का सबक", title=[("लकीर कौन खींचेगा?", YEL), ("Assam से एक सबक", WHITE)],
               hi=["Assam", "Election", "Commission", "126", "14", "19", "16", "8", "9", "Supreme", "Court", "gerrymandering", "कौन?", "किसकी"]),
-    "3": dict(a=338.2, b=408.2, sents=[52, 53, 54, 55, 56, 57, 58, 59], tag="परिसीमन · UP",
+    "3": dict(a=338.2, b=408.2, sents=[52, 53, 54, 55, 56, 57, 58, 59], tag="DELIMITATION · UP",
               title=[("\"UP बाँटना\" वाला बयान", YEL), ("दो दावे, एक तथ्य", WHITE)],
               hi=["Modi", "Akhilesh", "Article", "170", "500", "650", "605", "तथ्य", "आरोप", "X"]),
 }

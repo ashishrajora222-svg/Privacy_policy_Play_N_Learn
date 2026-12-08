@@ -108,10 +108,11 @@ def build_B():
     img.alpha_composite(a, (-40, H - a.height + 12))
     d = ImageDraw.Draw(img)
     # top tag + huge headline
-    t = "परिसीमन"; n = 230
+    t = "DELIMITATION"; n = 170
+    while tlen(t, INTER, n) > 1060: n -= 4
     Lh = Image.new("RGBA", (W, 400), (0, 0, 0, 0)); ld = ImageDraw.Draw(Lh)
-    text(ld, (1220 + 14, 170 + 14), t, KH, n, (0, 0, 0, 230), "mm", stroke=16, sc=(0, 0, 0))
-    text(ld, (1220, 170), t, KH, n, YEL, "mm", stroke=16, sc=(0, 0, 0))
+    text(ld, (1220 + 14, 175 + 14), t, INTER, n, (0, 0, 0, 230), "mm", stroke=14, sc=(0, 0, 0))
+    text(ld, (1220, 175), t, INTER, n, YEL, "mm", stroke=14, sc=(0, 0, 0))
     img.alpha_composite(Lh.rotate(3, resample=Image.BICUBIC), (0, -20))
     # black brush banner
     parts = [("आपकी सीट पर ", WHITE), ("नई लकीर!", YEL)]; n = 92

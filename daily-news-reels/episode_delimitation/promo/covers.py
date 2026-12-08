@@ -28,11 +28,11 @@ def mtext(d, xy, s, n, fill, anchor="m", stroke=0, sc=INK):
         f = fnt(n, l); d.text((x, xy[1]), t, font=f, fill=fill, anchor="lm", stroke_width=stroke, stroke_fill=sc); x += d.textlength(t, font=f)
 
 C = {
-    "1": dict(top="परिसीमन", big="Voter ID", banner=[("2029 तक ", WHITE), ("आपकी सीट बदलेगी?", YEL)],
-              photo=[(S + "/prop/voter_card_sample_2x.png", 0.5, 0.5)], tag="सांकेतिक (नमूना card)", anchor="a18", props=("ballot", "pin")),
-    "2": dict(top="परिसीमन", big="लकीर कौन खींचेगा?", banner=[("Election Commission ", WHITE), ("किसकी है?", YEL)],
+    "1": dict(top="DELIMITATION", big="Voter ID", banner=[("2029 तक ", WHITE), ("आपकी सीट बदलेगी?", YEL)],
+              photo=[(S + "/prop/voter_card_sample_2x.png", 0.5, 0.5)], tag="सांकेतिक (नमूना card)", anchor="a30", ay=1300, props=("ballot", "pin")),
+    "2": dict(top="DELIMITATION", big="लकीर कौन खींचेगा?", banner=[("Election Commission ", WHITE), ("किसकी है?", YEL)],
               photo=[(S + "/reels_delim/th_ai1.jpg", 0.5, 0.45)], tag="सांकेतिक", anchor="a13", props=("bat", "stumps")),
-    "3": dict(top="परिसीमन", big="\"UP बाँटना\"?", banner=[("दो दावे, ", WHITE), ("एक तथ्य", YEL)],
+    "3": dict(top="DELIMITATION", big="\"UP बाँटना\"?", banner=[("दो दावे, ", WHITE), ("एक तथ्य", YEL)],
               photo=[(S + "/reels_delim/th_modi.jpg", 0.5, 0.25), (S + "/footage/R6_akhilesh_hindi.jpg", 0.5, 0.42)],
               tag="DNA · X: @yadavakhilesh", anchor="a24", props=("scales", "bubbles")),
 }
@@ -151,10 +151,12 @@ def build(k):
     lp, rp = c["props"]
     img.alpha_composite(PROPS[lp]().resize((300, 343), Image.LANCZOS), (18, 1290))
     img.alpha_composite(PROPS[rp]().resize((300, 343), Image.LANCZOS), (W - 318, 1290))
-    img.alpha_composite(a, ((W - a.width) // 2, 1300))
+    img.alpha_composite(a, ((W - a.width) // 2, c.get("ay", 1300)))
     headline(img, c["big"], 570)
     banner(img, c["banner"], 790)
-    d = ImageDraw.Draw(img); n = 104; t = c["top"]; w = tw(t, n)
+    d = ImageDraw.Draw(img); n = 150; t = c["top"]
+    while tw(t, n) > 700: n -= 4
+    w = tw(t, n)
     d.rounded_rectangle((W / 2 - w / 2 - 40, 236, W / 2 + w / 2 + 40, 366), 18, fill=(200, 15, 25), outline=YEL, width=7)
     mtext(d, (W / 2, 302), t, n, WHITE, stroke=5)
     n = 36; t = "UP की सीटें · Sunday Show".replace(" · Sunday Show", ""); w = tw(t, n)
