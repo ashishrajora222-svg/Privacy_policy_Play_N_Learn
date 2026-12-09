@@ -2,6 +2,12 @@
 
 Naye niyam yahan jodte raho; scheduled task ka prompt badalne ki zaroorat nahi.
 
+## 9 Dec 2026 – SCRIPT PEHLE, BAAKI BAAD MEIN + LIKHNE KA NAYA TAREEKA (chairperson)
+- Har naye video ka pehla deliverable sirf **writer script** (bola jaane wala text): GFX/SFX/footage ke cue nahi. Chairperson padhenge, discussion hoga, uske baad hi visuals/shoot/edit.
+- Likhawat: **ek behti kahani**, aam aadmi ki bhasha mein (reference: chairperson ki bheji Delimitation clip, 9 Dec). "5 सवाल/पड़ाव/मोटा-माटी N बातें" jaise gine hue tukde NAHI. Mudda = kya hai -> kaise kaam karta hai (bolkar dikhao, desi misaal) -> fayde/sarkar ka daava -> nuksaan/hakeekat (har daave ke peeche "backing" udaharan) -> samadhan -> dono paksh -> seedha nichod.
+- Hook + punches zaroori; kataksh **maryadit** (neeti aur nateejon par, vyakti par nahi; "कुकर्म" jaise shabd nahi). Viral channels se technique seekho, lines copy nahi.
+- Script ke saath ek fact sheet (har tathya + source link) do.
+
 ## 8 Dec 2026 – VIDEO STYLE LIBRARY (chairperson)
 - Approved formats `styles/` mein save hote hain: `styles/README.md` mein index + naming convention (`CB-STY-<nn>_<naam>.md`).
 - Chairperson "<style naam> mein banao" bolein to us spec ko pura follow karo. "What styles we have?" puchhein to `styles/README.md` ki table dikhao.
