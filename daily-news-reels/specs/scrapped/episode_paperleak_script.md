@@ -1,5 +1,7 @@
 # Paper Leak और भर्ती का खेल · Writer Script v1 (सिर्फ़ बोलने वाला text)
 
+> **SCRAPPED (10 Dec 2026, chairperson):** "पुरानी खबर है"। NEET लीक May 2026 का है, CJP आंदोलन और मंत्री का इस्तीफ़ा July 2026 में हुए। इस script पर आगे काम नहीं होगा। सिर्फ़ रिकॉर्ड के लिए रखी है।
+
 **Status:** draft, chairperson के पढ़ने के लिए · 9 Dec 2026
 **Format:** Sunday Show (CB-STY-01), ~13 मिनट
 **Style:** chairperson का नया तरीका: बहती कहानी, आम भाषा, मर्यादित कटाक्ष, कोई गिने हुए "सवाल" नहीं
