@@ -2,6 +2,11 @@
 
 Naye niyam yahan jodte raho; scheduled task ka prompt badalne ki zaroorat nahi.
 
+## 10 Dec 2026 – "COCKROACH" NAAM AUR CJP (chairperson ne board ki salah maani)
+- Naam "Cockroach Biceps" hi rahega; arth: "कॉकरोच = आम जनता जो टिकी रहती है; Biceps = सवाल पूछने की ताक़त"।
+- Channel kisi dal/andolan (Cockroach Janta Party samet) se juda nahi dikhega: About/banner/description mein non-affiliation line; CJP ka logo/naare/anthem nahi; CJP/Dipke ke tags sirf views ke liye nahi (YouTube spam niti).
+- CJI ki "cockroach" tippani ka zikr samman se; mazaak nahi (contempt ka jokhim). CJP par khabar usi jaanch-parakh se jaise kisi aur dal par.
+
 ## 9 Dec 2026 – SCRIPT PEHLE, BAAKI BAAD MEIN + LIKHNE KA NAYA TAREEKA (chairperson)
 - Har naye video ka pehla deliverable sirf **writer script** (bola jaane wala text): GFX/SFX/footage ke cue nahi. Chairperson padhenge, discussion hoga, uske baad hi visuals/shoot/edit.
 - Likhawat: **ek behti kahani**, aam aadmi ki bhasha mein (reference: chairperson ki bheji Delimitation clip, 9 Dec). "5 सवाल/पड़ाव/मोटा-माटी N बातें" jaise gine hue tukde NAHI. Mudda = kya hai -> kaise kaam karta hai (bolkar dikhao, desi misaal) -> fayde/sarkar ka daava -> nuksaan/hakeekat (har daave ke peeche "backing" udaharan) -> samadhan -> dono paksh -> seedha nichod.
