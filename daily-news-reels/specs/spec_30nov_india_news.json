@@ -1,0 +1,415 @@
+{
+ "duration": 156.5,
+ "date": "30 नवंबर 2026",
+ "editor": "Ashish Rajora",
+ "editor_role": "Editor  |  Cockroach Biceps",
+ "intro_style": "collage",
+ "montage_cut": 0.436,
+ "montage_repeat": 1,
+ "hook_words": [
+  [
+   "क्या",
+   0.1
+  ],
+  [
+   "कल",
+   0.29
+  ],
+  [
+   "बदल",
+   0.65
+  ],
+  [
+   "जाएगा",
+   1.17
+  ],
+  [
+   "देश",
+   1.51
+  ],
+  [
+   "का",
+   1.77
+  ],
+  [
+   "चुनावी",
+   1.95
+  ],
+  [
+   "नक्शा?",
+   2.31
+  ]
+ ],
+ "segment": "India News",
+ "top_title": "India News",
+ "collage_title": "बड़ी खबरें",
+ "image_tag": "सांकेतिक तस्वीर (AI)",
+ "comment_sticker": "परिसीमन बिल पास हो? comment करें",
+ "montage_images": [
+  [
+   "mont/1.jpg",
+   "परिसीमन"
+  ],
+  [
+   "mont/2.jpg",
+   "Sensex +1,682"
+  ],
+  [
+   "mont/3.jpg",
+   "GDP 7.9%"
+  ],
+  [
+   "mont/4.jpg",
+   "418 का लक्ष्य"
+  ],
+  [
+   "mont/5.jpg",
+   "Gukesh"
+  ],
+  [
+   "mont/6.jpg",
+   "Delhi AQI"
+  ],
+  [
+   "mont/7.jpg",
+   "13 की मौत"
+  ],
+  [
+   "mont/8.jpg",
+   "भूकंप"
+  ]
+ ],
+ "ticker": "  India News  •  Delhi-NCR  •  Business  •  Politics  •  Cockroach Biceps  •  Follow करें @cockroachbiceps  ",
+ "outro_start": 152.01,
+ "lower_thirds": [
+  [
+   6.3,
+   9.1
+  ]
+ ],
+ "tile_highlights": [
+  [
+   3.9,
+   4.08
+  ],
+  [
+   4.08,
+   4.26
+  ],
+  [
+   4.26,
+   4.44
+  ],
+  [
+   4.4399999999999995,
+   4.62
+  ],
+  [
+   4.62,
+   4.8
+  ],
+  [
+   4.8,
+   4.98
+  ],
+  [
+   4.98,
+   5.16
+  ],
+  [
+   5.16,
+   5.34
+  ],
+  [
+   5.34,
+   5.52
+  ],
+  [
+   5.52,
+   5.7
+  ]
+ ],
+ "cards": [
+  {
+   "place": "Politics",
+   "banner": "परिसीमन बिल पर बहस",
+   "tile": "परिसीमन बहस",
+   "video": "vid/g3.mp4",
+   "image_tag": "सांकेतिक वीडियो (AI)",
+   "headline": [
+    "Special Session"
+   ],
+   "stats": [
+    {
+     "text": "+50%",
+     "size": 120,
+     "label": "लोकसभा सीटें बढ़ाने का प्रस्ताव"
+    }
+   ],
+   "sub": "33% महिला आरक्षण • voting मंगलवार",
+   "start": 5.85,
+   "end": 19.34,
+   "num": "01"
+  },
+  {
+   "place": "Business",
+   "banner": "Sensex 1,682 अंक उछला",
+   "tile": "Sensex +1,682",
+   "video": "vid/m02.mp4",
+   "image_tag": "stock video",
+   "headline": [
+    "बाज़ार में तेज़ी"
+   ],
+   "stats": [
+    {
+     "text": "85,021",
+     "size": 110,
+     "label": "Sensex (+1,682)"
+    },
+    {
+     "text": "26,150",
+     "size": 100,
+     "label": "Nifty (+543)"
+    }
+   ],
+   "sub": "11 महीने बाद Nifty 26,000 पार",
+   "start": 19.29,
+   "end": 38.36,
+   "num": "02"
+  },
+  {
+   "place": "Business",
+   "banner": "GDP 7.9%",
+   "tile": "GDP 7.9%",
+   "video": "vid/m03.mp4",
+   "image_tag": "stock video",
+   "headline": [
+    "अनुमान से तेज़"
+   ],
+   "stats": [
+    {
+     "text": "7.9%",
+     "size": 130,
+     "label": "GDP growth (जुलाई-सितंबर)"
+    }
+   ],
+   "sub": "अनुमान था ~7.6%",
+   "start": 38.31,
+   "end": 54.71,
+   "num": "03"
+  },
+  {
+   "place": "Politics",
+   "banner": "SIR पर हंगामा",
+   "tile": "SIR हंगामा",
+   "image": "img/n04.jpg",
+   "image_tag": "ग्राफ़िक",
+   "headline": [
+    "Lok Sabha स्थगित"
+   ],
+   "stats": [
+    {
+     "text": "12 बजे",
+     "latin": false,
+     "size": 110,
+     "label": "तक कार्यवाही स्थगित"
+    }
+   ],
+   "sub": "DMK, NCP(SP) बिल के साथ",
+   "start": 54.660000000000004,
+   "end": 69.55,
+   "num": "04"
+  },
+  {
+   "place": "Desh",
+   "banner": "Jharkhand हादसा, 13 की मौत",
+   "tile": "Jharkhand हादसा",
+   "image": "img/n05.jpg",
+   "headline": [
+    "Ranchi-Patna highway"
+   ],
+   "stats": [
+    {
+     "text": "13",
+     "size": 130,
+     "label": "एक ही परिवार के लोग"
+    }
+   ],
+   "sub": "PM: 2-2 लाख की मदद",
+   "start": 69.5,
+   "end": 84.51,
+   "num": "05"
+  },
+  {
+   "place": "Sports",
+   "banner": "India को 418 का लक्ष्य",
+   "tile": "418 का लक्ष्य",
+   "video": "vid/g2.mp4",
+   "image_tag": "सांकेतिक वीडियो (AI)",
+   "headline": [
+    "Christchurch Test"
+   ],
+   "stats": [
+    {
+     "text": "115/1",
+     "size": 120,
+     "label": "चौथे दिन का खेल खत्म"
+    }
+   ],
+   "sub": "आखिरी दिन 303 रन चाहिए",
+   "start": 84.46000000000001,
+   "end": 100.87,
+   "num": "06"
+  },
+  {
+   "place": "Sports",
+   "banner": "Gukesh game 5 हारे",
+   "tile": "Gukesh",
+   "video": "vid/m07.mp4",
+   "image_tag": "stock video",
+   "headline": [
+    "World Chess Championship"
+   ],
+   "stats": [
+    {
+     "text": "3-2",
+     "size": 130,
+     "label": "Sindarov आगे"
+    }
+   ],
+   "sub": "छठा game आज",
+   "start": 100.82000000000001,
+   "end": 113.78,
+   "num": "07"
+  },
+  {
+   "place": "Delhi-NCR",
+   "banner": "Delhi AQI 'खराब'",
+   "tile": "Delhi AQI",
+   "video": "vid/g1.mp4",
+   "image_tag": "सांकेतिक वीडियो (AI)",
+   "headline": [
+    "Delhi की हवा"
+   ],
+   "stats": [
+    {
+     "text": "286",
+     "size": 130,
+     "label": "AQI (Gurugram 269)"
+    }
+   ],
+   "sub": "कमज़ोर हवा, बढ़ती ठंड",
+   "start": 113.73,
+   "end": 125.85,
+   "num": "08"
+  },
+  {
+   "place": "Business",
+   "banner": "OPEC+: उत्पादन स्थिर",
+   "tile": "OPEC+",
+   "image": "img/n09.jpg",
+   "headline": [
+    "कच्चा तेल"
+   ],
+   "stats": [
+    {
+     "text": "$95",
+     "size": 130,
+     "label": "Brent crude / barrel"
+    }
+   ],
+   "sub": "2027 Q1 में उत्पादन नहीं बदलेगा (reports)",
+   "start": 125.8,
+   "end": 139.97,
+   "num": "09"
+  },
+  {
+   "place": "Duniya",
+   "banner": "California में भूकंप",
+   "tile": "California भूकंप",
+   "video": "vid/m10.mp4",
+   "image_tag": "stock video",
+   "headline": [
+    "Manhattan Beach"
+   ],
+   "stats": [
+    {
+     "text": "5.0",
+     "size": 130,
+     "label": "तीव्रता, कोई घायल नहीं"
+    }
+   ],
+   "sub": "2014 के बाद सबसे बड़ा",
+   "start": 139.92,
+   "end": 152.01,
+   "num": "10"
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.1,
+   "end": 2.75,
+   "text": "क्या कल बदल जाएगा देश का चुनावी नक्शा?"
+  },
+  {
+   "start": 2.9,
+   "end": 4.45,
+   "text": "देश की 10 बड़ी खबरें…"
+  },
+  {
+   "start": 6.0,
+   "end": 19.24,
+   "text": "Parliament के special session में आज Lok Sabha में परिसीमन और 33 प्रतिशत महिला आरक्षण से जुड़े बिलों पर बहस शुरू हुई। प्रस्ताव में लोकसभा की सीटें 50 प्रतिशत बढ़ाने की बात है। बिल पर voting मंगलवार को होनी है।"
+  },
+  {
+   "start": 19.49,
+   "end": 38.26,
+   "text": "शेयर बाज़ार में आज ज़बरदस्त तेज़ी रही। Sensex 1,682 अंक उछलकर 85,021 पर, और Nifty 543 अंक चढ़कर 26,150 पर बंद हुआ। Nifty करीब 11 महीने बाद 26,000 के ऊपर बंद हुआ। Banks और IT सबसे आगे रहे।"
+  },
+  {
+   "start": 38.51,
+   "end": 54.61,
+   "text": "देश की economy ने उम्मीद से तेज़ रफ्तार पकड़ी। जुलाई-सितंबर तिमाही में GDP 7.9 प्रतिशत बढ़ी, जबकि अनुमान करीब 7.6 प्रतिशत था। Manufacturing 9.3 प्रतिशत और construction 9.8 प्रतिशत बढ़ा।"
+  },
+  {
+   "start": 54.86,
+   "end": 69.45,
+   "text": "SIR पर विपक्ष के हंगामे के बाद Lok Sabha दोपहर 12 बजे तक स्थगित रही। विपक्षी नेता सहयोगियों को मनाने Chennai और Mumbai पहुंचे, लेकिन DMK प्रमुख Stalin और NCP(SP) प्रमुख Sharad Pawar बिल के समर्थन में बने हुए हैं।"
+  },
+  {
+   "start": 69.7,
+   "end": 84.41000000000001,
+   "text": "Jharkhand के Ramgarh में Ranchi-Patna highway पर तेज़ रफ्तार SUV भारी वाहन से टकरा गई। हादसे में Bihar के Nalanda के एक ही परिवार के 13 लोगों की मौत हुई। PM Modi ने 2-2 लाख रुपये की मदद का ऐलान किया।"
+  },
+  {
+   "start": 84.66000000000001,
+   "end": 100.77000000000001,
+   "text": "Christchurch Test में New Zealand ने India को जीत के लिए 418 रन का लक्ष्य दिया है। चौथे दिन का खेल खत्म होने तक India ने 1 विकेट पर 115 रन बना लिए हैं, और KL Rahul 50 पर नाबाद हैं। आखिरी दिन 303 रन और चाहिए।"
+  },
+  {
+   "start": 101.02000000000001,
+   "end": 113.68,
+   "text": "World Chess Championship के पांचवें game में D Gukesh को Javokhir Sindarov ने हरा दिया। पहले चार games draw रहे थे। अब Sindarov 3-2 से आगे हैं, और छठा game आज खेला जा रहा है।"
+  },
+  {
+   "start": 113.93,
+   "end": 125.75,
+   "text": "Delhi की हवा फिर 'खराब' श्रेणी में है। आज सुबह AQI करीब 286 रहा, और Gurugram में 269। कमज़ोर हवाओं से प्रदूषण फंसा हुआ है, और ठंड भी बढ़ रही है।"
+  },
+  {
+   "start": 126.0,
+   "end": 139.87,
+   "text": "OPEC+ देशों की बैठक के बाद reports हैं कि वे 2027 की पहली तिमाही में तेल उत्पादन नहीं बदलेंगे। Brent crude करीब 95 dollar प्रति barrel पर है। तेल के दाम का असर पेट्रोल-डीज़ल पर पड़ता है।"
+  },
+  {
+   "start": 140.12,
+   "end": 151.91,
+   "text": "America के California में 5 तीव्रता का भूकंप आया। Manhattan Beach के पास आए इस भूकंप में किसी के घायल होने की खबर नहीं है। ये 2014 के बाद इलाके का सबसे बड़ा भूकंप है।"
+  },
+  {
+   "start": 152.1,
+   "end": 155.1,
+   "text": "ऐसी ही खबरों के लिए follow करें Cockroach Biceps।"
+  }
+ ]
+}

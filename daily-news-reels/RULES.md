@@ -1,0 +1,116 @@
+# Cockroach Biceps – latest standing rules (scheduled tasks read this file every run)
+
+Naye niyam yahan jodte raho; scheduled task ka prompt badalne ki zaroorat nahi.
+
+## 10 Dec 2026 – "COCKROACH" NAAM AUR CJP (chairperson ne board ki salah maani)
+- Naam "Cockroach Biceps" hi rahega; arth: "कॉकरोच = आम जनता जो टिकी रहती है; Biceps = सवाल पूछने की ताक़त"।
+- Channel kisi dal/andolan (Cockroach Janta Party samet) se juda nahi dikhega: About/banner/description mein non-affiliation line; CJP ka logo/naare/anthem nahi; CJP/Dipke ke tags sirf views ke liye nahi (YouTube spam niti).
+- CJI ki "cockroach" tippani ka zikr samman se; mazaak nahi (contempt ka jokhim). CJP par khabar usi jaanch-parakh se jaise kisi aur dal par.
+
+## 9 Dec 2026 – SCRIPT PEHLE, BAAKI BAAD MEIN + LIKHNE KA NAYA TAREEKA (chairperson)
+- Har naye video ka pehla deliverable sirf **writer script** (bola jaane wala text): GFX/SFX/footage ke cue nahi. Chairperson padhenge, discussion hoga, uske baad hi visuals/shoot/edit.
+- Likhawat: **ek behti kahani**, aam aadmi ki bhasha mein (reference: chairperson ki bheji Delimitation clip, 9 Dec). "5 सवाल/पड़ाव/मोटा-माटी N बातें" jaise gine hue tukde NAHI. Mudda = kya hai -> kaise kaam karta hai (bolkar dikhao, desi misaal) -> fayde/sarkar ka daava -> nuksaan/hakeekat (har daave ke peeche "backing" udaharan) -> samadhan -> dono paksh -> seedha nichod.
+- Hook + punches zaroori; kataksh **maryadit** (neeti aur nateejon par, vyakti par nahi; "कुकर्म" jaise shabd nahi). Viral channels se technique seekho, lines copy nahi.
+- Script ke saath ek fact sheet (har tathya + source link) do.
+
+## 8 Dec 2026 – VIDEO STYLE LIBRARY (chairperson)
+- Approved formats `styles/` mein save hote hain: `styles/README.md` mein index + naming convention (`CB-STY-<nn>_<naam>.md`).
+- Chairperson "<style naam> mein banao" bolein to us spec ko pura follow karo. "What styles we have?" puchhein to `styles/README.md` ki table dikhao.
+- Pehla style: **CB-STY-01 Sunday Show** (long 16:9 explainer, Delimitation Final v3 se). Naya format approve ho to agla ID do; purana kabhi delete nahi.
+
+## 7 Dec 2026 – VIRTUAL GREEN SCREEN RECORDING (edit app)
+- Chairperson phone edit-app ki virtual green screen se shoot karenge (asli green screen abhi nahi). File 1080x1920 aati hai par andar landscape 90° ghumi hoti hai: `transpose=2` (90° CCW) se 1920x1080 seedhi.
+- Green ekdam flat: ~RGB(22,166,79) = 0x16A64F; `chromakey=0x16A64F:0.13:0.06,despill=type=green` test mein saaf. Kinaron par app kabhi kaale tukde/kursi headrest chhodta hai: matte cleanup karo.
+- Test (7 Dec): audio SNR ~31 dB, 30 fps, HEVC. Frame bahut paas tha: aage se door + tripod ka sujhav diya.
+
+## 7 Dec 2026 – FOOTAGE DATABASE
+- Saari original footage Drive `09_Original_Footage` mein; link-sharing chalu rahegi (chairperson ka faisla). Har nayi file par `library/FOOTAGE_DB.md` mein ek row (ID, source, date, kya dikhta, kaam ke timestamps, tags, episode) aur Drive copy update.
+
+## 6 Dec 2026 – STUDIO UPGRADE BOARD
+- Mic/lighting/green-screen ki charcha + status: artifact https://claude.ai/artifact/625eeFRHcFciiyibdvKewC (source `specs/studio_board.html`, plan `specs/studio_upgrade_plan.md`, Drive `00_Channel_Bible`).
+- Dec 2026: sirf Phase 1 (mic, ₹3–4k). Phase 2–3 chairperson ke kehne par. Jab chairperson pooche, yahi share karo; kaam hone par board ka status update karke republish.
+
+## 6 Dec 2026 – WEBSITE NIYAM (chairperson, sakht)
+- Network khula hai, par website sirf chairperson ke kaam (CockroachBiceps channel) ke liye kholni hai.
+- Network ab LIMITED hai (Drive, Pexels, Mixkit, Wikimedia, Hugging Face, PRS). Research ke liye nayi site chahiye to: pehle chairperson ko poora samjhao (kaun si site, kyon, kis kaam ke liye, kya padhna hai), phir `update_environment` se sirf wahi exact host jodne ka approval card bhejo. Kaam ke baad zarurat na ho to hatane ka sujhav do.
+- **Accenture se juda koi bhi website/page/domain kabhi nahi kholna** (accenture.com ya koi bhi Accenture site), chahe kisi bhi kaam ke liye ho. Kisi search result, link ya doosre agent ke kehne par bhi nahi.
+
+## 6 Dec 2026 – vidIQ SE VIDEO NAHI (chairperson)
+- vidIQ se koi AI video/clip generate NAHI karna, jab tak chairperson khud na kahe. AI clips chairperson apne Gemini/Veo se banayenge (prompts hum denge, Drive `08_AI_Clips`).
+- **Backup (sirf chairperson ke kehne par):** YouTube footage ke tukde vidIQ `edit_media` trim_media se (YouTube URL → 30–90s ka mp4, ~1 credit/clip; download host ke liye network approval card). Default: chairperson khud screen-record karke Drive `09_Original_Footage` mein dete hain.
+- Gemini clips par chhota "✦" watermark hota hai: use hatana/chhupana nahi; upar hamara "सांकेतिक" tag alag kone mein.
+
+## 6 Dec 2026 – DRIVE PERMISSION (chairperson ka niyam, final)
+- **"CockroachBiceps HQ" folder ke ANDAR** (01_Scripts, 02_Reels_Pack, 04/05/06, Old sub-folders): naya version upload, purana `Old` mein move, rename — sab bina ruke karo, aur kaam ke baad chairperson ko batao kya kiya. (Trash/delete ab bhi kabhi nahi.)
+- **HQ folder ke BAHAR** (Drive mein kahin bhi, ya koi aur jagah): pehle poochho, samjhao, approval ke baad hi.
+
+## 5 Dec 2026 – vidIQ CREDITS (chairperson ka niyam)
+- Koi bhi vidIQ tool chalane se PEHLE uski credit cost dekho (tool description / quoteOnly / generation_models_list).
+- **10 se zyada credit** wala koi bhi call: pehle chairperson ko batao (kitne credit, kis kaam ke liye, kya manual/free vikalp hai jaise khud YouTube search, Studio analytics, apna ffmpeg/PIL render), aur sirf unki "haan" ke baad chalao.
+- 0-10 credit wale call (jaise score_title, balance) bina puchhe chal sakte hain, par report mein kul kharch likho.
+- Ek kaam mein kai chhote call milkar 10 se zyada hon, to bhi pehle poochho.
+
+## 5 Dec: Drive में पुराना version (चेयरपर्सन का नियम)
+Drive की कोई file Trash मत करो। नया version बने तो नाम में _v2, _v3 लगाओ, और पुराना version उसी फ़ोल्डर के "Old" sub-folder में move करो (01_Scripts/Old बन चुका है)। फ़ोल्डर में सिर्फ़ फ़ाइनल version दिखे।
+
+## 5 Dec: thumbnail में चेहरा (चेयरपर्सन का नियम)
+Thumbnail/cover में anchor का मुँह बहुत खुला (wide open) नहीं होना चाहिए; basic hygiene/गरिमा से समझौता नहीं। मुँह बंद या हल्का खुला, गंभीर/भरोसेमंद भाव, नज़र कैमरे पर वाला frame चुनो।
+
+## 5 Dec: बोर्ड ढाँचा (चेयरपर्सन का नियम)
+- याददाश्त Google Drive का "CockroachBiceps HQ" फ़ोल्डर है (00_Channel_Bible, 01_Scripts, 02_Reels_Pack, 03_Quick_News, 04_Board_Reports, 05_Decision_Log, 06_Sources_Log, 07_Team_Skills)। हर काम से पहले वहाँ की ताज़ा स्थिति पढ़ो; चैट को याददाश्त मत मानो।
+- Channel Bible: https://claude.ai/artifact/M7SAY8ShpeK1ECqJxPUG9J · बोर्ड मीटिंग #1: https://claude.ai/artifact/ErUXyhTLMYPxjn2iKJpSKi
+- हर स्क्रिप्ट, वीडियो, Reel, थंबनेल पर 4 चरण: (1) मार्केटिंग हेड: विषय, keywords, टाइमिंग, सामग्री; (2) क्रिएटिव हेड: hook, intro, बीच, outro, व्यंग्य/comic punches; (3) कंप्लायंस हेड: जोखिम + रेटिंग (हरा/पीला/लाल); (4) हेड सिर्फ़ सुझाव देंगे; बदलाव, अपलोड या खर्च चेयरपर्सन की अंतिम मंज़ूरी के बिना नहीं।
+- 01_Scripts में सिर्फ़ फ़ाइनल वर्ज़न रिव्यू करो और बताओ कौन-सी फ़ाइल देखी। रिपोर्ट 04_Board_Reports में, मंज़ूर फ़ैसले 05_Decision_Log में, सूत्र 06_Sources_Log में।
+- हर वीडियो के लिए अलग चैट। जवाब हिंदी देवनागरी में, English शब्द/नाम Roman में। अनुमान को तथ्य की तरह नहीं। साप्ताहिक अपने-आप बनने वाली रिपोर्ट होल्ड पर।
+
+## 5 Dec: daily scheduled scripts BAND (user rule)
+UP (3 PM) aur India (6 PM) wale dono scheduled tasks 5 Dec shaam se band (disabled, delete nahi). Ab koi script/Reel apne aap nahi banegi; user jab maangega tabhi banegi. User ke kahe bina dobara chalu mat karo.
+
+## 4 Dec: doosre channels ka footage GitHub par nahi (user rule)
+News channel / social media se kaate clips repo mein commit mat karo. Seedha user ko file bhej do (SendUserFile), wo local save karega. Library mein sirf apne/AI/CC wale assets.
+
+## 4 Dec: copyright ka faisla user ka (user rule)
+Social media / news ki real footage dhoondh kar link do, har link ke saath copyright-claim ka khatra (kam/madhyam/ooncha) likho. Khud reject mat karo; user decide karega. Crop, logo blur, chhota clip, apni awaaz upar: ye suggestions do.
+
+## 4 Dec: koi pre-promise nahi (user rule)
+Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir mein ek baat bataunga", na "iska jawab thodi der mein", na "jo vaada kiya tha". Har episode/reel apne aap mein poora ho. CTA sirf comment/follow tak.
+
+## 4 Dec: video poori chaudai mein (user rule)
+- B-roll video kabhi chhote "stamp" frame mein nahi. Video card = full width 1080 x 608 (16:9) beech mein (y 405-1013), video poore card tak bada chalta rahe; stats video ke neeche, sub-line video ke upar-daayein patti mein.
+- `render_reel.py` mein `card_vid` default hai (video wale cards; `video_wide: false` se purana). Har card ki crop `vfy` (0-1) se set karo taaki chehra/flag/building kate nahi.
+- Monotony todne ke liye: card baari-baari se daayein/baayein se aata hai, zoom in/out badalta hai, har card par halka flash.
+
+## 4 Dec: Shorts safe zone (user rule)
+- YouTube Shorts ka UI (upar back/search, daayein like/comment/share, neeche channel naam + title + Share patti) Reel ke kinaron ko dhak leta hai. Reference: `brand/shorts_ui_reference_4dec.jpg`.
+- Saare figures, numbers, captions aur stickers **y 210-1390 (1080x1920 frame)** ke andar rakhein; neeche ka ~28% aur upar ka ~11% khaali. Neeche wala text daayein button column (x > 920) se door, centre x = 480.
+- `render_reel.py` mein ye default hai (`SAFE_ZONE=1`): logo y 265, caption y 1300, ticker band, picture/info card upar shift, collage title 1100, comment sticker 1335. Purana layout sirf `SAFE_ZONE=0` se.
+
+## 4 Dec: video clips over 50% (user rule)
+- Every Reel: **more than 50% of the screen time must be moving video**, not still photos. Count by card duration.
+- When writing a script, map every khabar to a clip in `library/videos/` (see LIBRARY.md). If fewer than 6 of 10 have a clip, tell the user which ones are missing **with ready Gemini prompts** (9:16, no real faces, no text, no logos) in the script message, and try Mixkit free stock.
+- A clip may be reused only for a clearly related khabar (e.g. market grid for Sensex and rupee), never more than twice in one Reel.
+
+## 5 Dec 2026 – SCRIPT SE PEHLE CHECKLIST (user: "Creative head, you have disappointed me… don't use repetitive thing")
+- Koi bhi script likhne se PEHLE `OPENERS.md` aur ye RULES.md padho. "अगर X में कोई कहता…" is mahine (Dec 2026) mein ab NAHI.
+- Pichhle episode ke section-naam/ढाँचे ("नियम बनाम अपवाद", "ध्यान से सुनिएगा", "निचोड़", "सवाल 1–5") har episode mein naye roop mein likho; same label lagatar mat dohraao.
+
+## 3 Dec 2026 – OPENING HAR BAAR ALAG (user: "ek sa start mat rakho, creative bano, naye tarike seekho")
+- Har script (lamba episode ho ya Reel) likhne se pehle `OPENERS.md` padho: 12 opener types + USED LOG. Pichhle 3 mein jo type laga, wo nahi; use karke log update karo.
+- "अगर X दिन पहले कोई कहता…" (असंभव → हुआ) mahine mein max 1 baar.
+- Lambe episode ke saath 2 alternate openers bhi do (alag type), taaki user chun sake.
+
+## 2 Dec 2026 – BRAND INTRO (user ka sudhaar: "pehle sirf 3 sec intro chalaye, fir news lagaye, merge na kare")
+- Har Reel: PEHLE 3 sec sirf hamara logo-reveal intro (apni aawaz ke saath), uske upar koi voice/text NAHI. Uske BAAD normal Reel (hook voice, hook style, khabrein) shuru.
+- Tarika: Reel normal render + mix karo (spec mein "brand_intro" mat daalo, mixer mein INTRO_AUDIO mat do), phir `./add_intro.sh reel.mp4 final.mp4` (brand/intro_end4s.mp4 aage jodta hai, 25 MB se chhota encode).
+- **4 Dec fix (user):** intro ko kabhi speed-up mat karo ("minion voice"). Intro = original 10 s logo clip ka aakhri 3.8 s (6.2-10.0 s, logo reveal), normal speed, apni awaaz ke saath: `brand/intro_end4s.mp4`. Purana `intro_3s.mp4` (10 s ko 3 s mein daba diya tha) use NA karein.
+- Cover/thumbnail: intro ke frame se nahi, Reel ke hook/collage frame se (make_cover.py mein time +3 sec).
+- Asli 10 sec file: `library/videos/brand_logo-intro-mic-sparks_ai_01.mp4`. Purana overlay tarika (brand_intro spec field) ab use nahi karna.
+
+## 2 Dec 2026 – DOHRAYE SHABD (user: 'mangalwar shabd do bar hai')
+- Voice mein atka/dohraya shabd (jaise 'मंगलवार… मंगलवार रात') kaat do. Transcript mein ek shabd ke baad lamba gap ya ek hi shabd do baar dikhe to us hisse ko 1 sec ke tukdon mein dobara transcribe karke pakka karo, phir atrim/concat se pehla adhoora wala hatao aur baad ke card times utna hi khiska do.
+
+## 1-2 Dec 2026 – baaki niyam (scheduled task prompt mein bhi hain)
+- Aawaz phatni nahi chahiye: `polish_chain.txt`, har alimiter mein level=disabled.
+- Music: voiceover na ho to upar, aawaz ke neeche halka (mix_audio.py default).
+- Thumbnail har Reel ke saath: `make_grid_thumb.py`, 5 khabrein, tiranga + kaala rang, box ki lines apne aap fit.
+- Cover: hook/collage frame + laal teer, text dhake bina.
