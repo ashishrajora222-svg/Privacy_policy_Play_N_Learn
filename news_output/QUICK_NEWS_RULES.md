@@ -7,3 +7,13 @@
 - "Like · Share · Subscribe" appears only as on-screen GFX at the end.
 - Captions and GFX stay out of the Shorts red zone (bottom ~30%, right-side buttons).
 - Real leader clips: bring them and flag compliance issues; the chairperson decides what stays.
+
+## Framing and safe zones (9:16, 1080×1920), from chairperson's feedback, 14 Dec 2026
+- Anchor in the **middle** of the frame: top of head ~520 px, **eyes at 760–820 px (~40%)**, chin ~1050 px. No large empty space above the head.
+- Edit: scale the keyed anchor ~1.2× and move up; fill the gap below with a news-desk strip or studio background (it sits inside the red zone).
+- **Red zone: below 1330 px**, plus the right 160 px from 1000 px down (channel name, title, Share, like/comment buttons). No captions, text or important visuals there.
+- Top band 0–250 px: logo and chip. Keyword cards or titles: 280–560 px, small, above the head.
+- Captions: **1100–1300 px**, over the chest, right margin 160 px.
+- Clip box: about 330–940 px; clip captions 1000–1250 px.
+- Gyaan (educational) reels follow the same zones: captions and key visuals stay above 1330 px.
+- Recording tip: phone slightly lower or sit further back, so the eyes are ~35–40% from the top with some space below the shoulders.
