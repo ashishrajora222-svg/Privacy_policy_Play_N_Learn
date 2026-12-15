@@ -17,3 +17,8 @@
 - Clip box: about 330–940 px; clip captions 1000–1250 px.
 - Gyaan (educational) reels follow the same zones: captions and key visuals stay above 1330 px.
 - Recording tip: phone slightly lower or sit further back, so the eyes are ~35–40% from the top with some space below the shoulders.
+
+## Captions and cards, from chairperson's feedback, 15 Dec 2026
+- **Running captions** (default): 2–3 words at a time, one line, current word in yellow, at ~1252–1330 px (on the chest, below the chin). They must never touch the face.
+- Top cards (keyword, amount, quote, comparison) are small and stay at 250–520 px, above the head.
+- Captions in Roman Hinglish.
