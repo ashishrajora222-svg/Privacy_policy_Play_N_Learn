@@ -30,3 +30,7 @@
 - A real news photo in the middle with a thick white border.
 - Two sticker cards left and right (e.g. amount, "SOLD?", "PASS", "OPEN"), slightly tilted.
 - Anchor cutout at the bottom centre with a white glow.
+
+## Logo (from 15 Dec 2026)
+- Use only the official logo v2: `news_output/assets/CockroachBiceps_Logo_v2_OFFICIAL.png` (Drive: CockroachBiceps HQ → 00_Channel_Bible). Never redraw or modify it.
+- Applies to all new reels, thumbnails, intros/outros and watermarks (Quick News and Gyaan). Already published videos and thumbnails stay as they are.
