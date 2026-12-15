@@ -22,3 +22,11 @@
 - **Running captions** (default): 2–3 words at a time, one line, current word in yellow, at ~1252–1330 px (on the chest, below the chin). They must never touch the face.
 - Top cards (keyword, amount, quote, comparison) are small and stay at 250–520 px, above the head.
 - Captions in Roman Hinglish.
+
+## Thumbnail format (chairperson's choice, same as the UPPSC thumbnail)
+- Red sun-ray background; small black tag at the top; channel logo top-right.
+- One huge yellow number/word with a thick black outline (e.g. "₹40,000!", "5,640:").
+- Black torn banner below it with white text and one yellow highlight word.
+- A real news photo in the middle with a thick white border.
+- Two sticker cards left and right (e.g. amount, "SOLD?", "PASS", "OPEN"), slightly tilted.
+- Anchor cutout at the bottom centre with a white glow.
