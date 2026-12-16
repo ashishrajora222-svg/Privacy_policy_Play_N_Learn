@@ -1,0 +1,136 @@
+<title>Upload Kit – Channel Ad</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+/* VOICE work: a newsroom handoff sheet
+   IDEA the producer's packaging card that travels with a story
+   PICTURE the two thumbnails, full size, side by side
+   COLOUR brand black/white, CockroachBiceps orange, tricolour green for "copied"
+   TYPE Mukta 800 + Mukta
+   LAYOUT thumbnails band on top, three platform columns below (stack on phone) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0d0c);--ink:light-dark(#141210,#f4f1ec);--mute:light-dark(#5d5850,#a9a39a);--line:light-dark(#e6e1da,#2a2724);--panel:light-dark(#faf8f5,#171513);--acc:#ff5a14;--ok:#1f8a3c;--band:light-dark(#141210,#000)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#fff}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+h1 span{color:var(--acc)}
+.lede{color:#cfc9c0;margin:0;max-width:56ch}
+.thumbs{display:grid;grid-template-columns:minmax(0,360px);gap:18px;margin-top:26px;align-items:end}
+figure{margin:0}
+figure img{display:block;width:100%;border-radius:12px;border:1px solid #2f2b27}
+figcaption{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#bdb6ac;margin-top:8px}
+figcaption b{color:#fff;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.plat{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:20px}
+.plat h2{margin:0 0 4px;font-size:26px;line-height:1.15;font-weight:800;display:flex;align-items:center;gap:10px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.plat>p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.f{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.fh h3{margin:0;font-size:16px;font-weight:800}
+.cnt{font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cnt.over{color:#d33}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px;margin:0}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;margin-bottom:8px}
+.opt .txt{font-weight:600}
+button{font:600 15px Mukta,system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--acc)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.full{margin-top:8px;width:100%}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:14px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.check{margin:0;padding-left:20px}
+.check li{margin-bottom:6px}
+.note{font-size:14px;color:var(--mute);margin:18px 0 0}
+@media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.hd{grid-template-columns:minmax(0,1fr)}.thumbs{grid-template-columns:minmax(0,0.42fr) minmax(0,1fr);gap:10px}}
+</style>
+
+<section class="band top">
+  <div class="wrap">
+    <div class="hd">
+      <div>
+        <h1>Mudda aapka, <span>awaaz hamari</span></h1>
+        <p class="lede">CockroachBiceps channel ad (37 sec, 9:16) · promotion sirf isi video par. Thumbnail, title, description aur tags ek jagah. Har box ke saath Copy button hai.</p>
+      </div>
+    </div>
+    <div class="thumbs">
+      <figure><img src="thumb_vertical.jpg" alt="9:16 thumbnail: आपका शहर! सबसे बड़ा मुद्दा क्या? Comment करिए"><figcaption><b>Shorts · Reels · Story</b><span>1080×1920</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cols" id="cols"></div>
+  <div class="wrap">
+    <div class="plat" style="margin-top:22px">
+      <h2><span class="dot" style="background:var(--acc)"></span>Post karne se pehle</h2>
+      <ol class="check">
+        <li>YouTube Shorts: upload ke baad app mein "Thumbnail" se 9:16 wali image chunein.</li>
+        <li>Ad mein koi neta, party ya khabar ka dava nahi hai, isliye ye political ad nahi banta. Promotion settings mein category "News & Politics" ki jagah "People & Blogs" ya "Education" rakhein.</li>
+        <li>Stock footage Pexels (free license) aur Wikimedia Commons (CC BY-SA 4.0) se hai. Credits description mein hain, unhe hatayein nahi.</li>
+        <li>Pinned comment zaroor lagayein. Har hafte ek reel comment wale mudde par banegi, aur usme commenter ka shahar/naam lenge ("vaada nibhana").</li>
+        <li>Test: 30 Dec tak ka budget aadha purane ad par, aadha is par (7 din). Nape: cost per subscriber, comments, aur subscriber feed se views.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const K=[
+{name:'YouTube',color:'#e8231b',sub:'Shorts ke liye. Title 100 characters tak.',fields:[
+ {h:'Title (3 options)',type:'opts',max:100,items:[
+  'Aapke shahar ka sabse bada mudda kya hai? 👇 Comment karein | CockroachBiceps',
+  'Khabrein din bhar… samajh kuch nahi? 2 minute mein poori baat | CockroachBiceps',
+  'Mudda aapka, awaaz hamari 📢 Agli reel aapke comment par! #Shorts']},
+ {h:'Description',type:'text',max:5000,text:`Khabrein din bhar dekhi… par asli baat samajh aayi? 🤔
+CockroachBiceps par har din desh ki badi khabar — sirf 2 minute mein. Tathya poore, thoda vyangya, koi shor nahi. 📰
+
+Aur ye channel sirf hamara nahi, aapka bhi hai!
+👇 Aapke shahar ka sabse bada mudda kya hai — sadak, paani, naukri, bhrashtachar ya mehngai? Comment mein likhiye. Har hafte ek reel aapke comment wale mudde par banegi.
+
+Mudda aapka, awaaz hamari. 📢
+CockroachBiceps — Samvaad se Samadhaan tak
+
+Footage credits: Pexels — Tima Miroshnichenko, MART PRODUCTION, Ivan S, Polina Tankilevitch, Thirdman, md Jahangir alam, Artem Podrez, Havvanur Akın, RDNE Stock project, cottonbro studio, Ron Lach, RAHULKUMAR R · Wikimedia Commons — "Broken Roads in India's Capital New Delhi" (CC BY-SA 4.0)
+#CockroachBiceps #AapkaMudda #HindiNews #Shorts`},
+ {h:'Tags',type:'tags',max:500,items:['cockroachbiceps','aapka mudda','hindi news','2 minute news','news in hindi','shahar ki samasya','sadak paani naukri','mehngai','bhrashtachar','samvaad se samadhaan tak','quick news','hindi shorts']},
+ {h:'Pinned comment',type:'text',max:500,text:'👇 Apne shahar ka naam + sabse bada mudda yahan likhiye. Har hafte ek reel aapke comment par banegi — aapka naam aur shahar ke saath! 📢'}]},
+{name:'Facebook',color:'#1877f2',sub:'Reel ya video post ke saath.',fields:[
+ {h:'Post text',type:'text',max:2200,text:`Khabrein din bhar… samajh kuch nahi? 🤔
+📰 CockroachBiceps: har din badi khabar, sirf 2 minute mein
+✅ Tathya poore · 😏 Thoda vyangya · 🔇 Koi shor nahi
+👇 Aapke shahar ka sabse bada mudda? Comment karein — agli reel usi par!
+#CockroachBiceps #AapkaMudda`}]},
+{name:'Instagram',color:'#c13584',sub:'Reel caption 2,200 characters tak, hashtags 3–5.',fields:[
+ {h:'Reel title',type:'opts',max:100,items:['Aapke shahar ka sabse bada mudda? 👇']},
+ {h:'Caption',type:'text',max:2200,text:`Khabrein din bhar… samajh kuch nahi? 🤔
+2 minute mein poori baat — tathya poore, thoda vyangya, no shor 📰
+🛣️ Sadak · 💧 Paani · 💼 Naukri · ⚖️ Bhrashtachar · 💸 Mehngai
+👇 Apne shahar ka mudda comment karo — agli reel usi par!
+Mudda aapka, awaaz hamari 📢
+#CockroachBiceps #AapkaMudda #HindiNews #Reels`},
+ {h:'Cover text (Reel grid)',type:'opts',max:60,items:['Aapka shahar! Sabse bada mudda?']},
+ {h:'Story sticker / Poll',type:'opts',max:100,items:['Aapke shahar ka sabse bada mudda?  Sadak 🛣️ / Paani 💧']}]}];
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const store=[];const put=t=>{store.push(t);return store.length-1};
+const len=t=>[...t].length;
+const cnt=(n,max)=>`<span class="cnt${n>max?' over':''}">${n} / ${max}</span>`;
+const field=f=>{
+ if(f.type==='opts')return `<div class="f"><div class="fh"><h3>${esc(f.h)}</h3></div>${f.items.map(t=>`<div class="opt"><p class="txt">${esc(t)}</p><button type="button" data-i="${put(t)}">Copy</button></div><div class="fh" style="justify-content:flex-end;margin:-4px 0 8px">${cnt(len(t),f.max)}</div>`).join('')}</div>`;
+ if(f.type==='tags'){const all=f.items.join(', ');return `<div class="f"><div class="fh"><h3>${esc(f.h)}</h3>${cnt(len(all),f.max)}</div><div class="tags">${f.items.map(t=>`<span>${esc(t)}</span>`).join('')}</div><button type="button" class="full" data-i="${put(all)}">Copy all tags</button></div>`}
+ return `<div class="f"><div class="fh"><h3>${esc(f.h)}</h3>${cnt(len(f.text),f.max)}</div><p class="txt">${esc(f.text)}</p><button type="button" class="full" data-i="${put(f.text)}">Copy</button></div>`};
+document.getElementById('cols').innerHTML=K.map(p=>`<div class="plat"><h2><span class="dot" style="background:${p.color}"></span>${esc(p.name)}</h2><p>${esc(p.sub)}</p>${p.fields.map(field).join('')}</div>`).join('');
+document.getElementById('cols').addEventListener('click',async e=>{const b=e.target.closest('button[data-i]');if(!b)return;const label=b.textContent;
+ try{await navigator.clipboard.writeText(store[+b.dataset.i]);b.textContent='✓ Copied';b.classList.add('done')}catch(err){b.textContent='Copy nahi hua – text select karein'}
+ setTimeout(()=>{b.textContent=label;b.classList.remove('done')},1600)});
+}
+</script>
