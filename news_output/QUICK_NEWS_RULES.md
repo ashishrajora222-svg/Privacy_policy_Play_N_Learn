@@ -42,3 +42,7 @@
 ## Aspect ratio (chairperson rule, 16 Dec 2026)
 - Quick News सिर्फ Reels/Shorts के लिए है: video और thumbnail दोनों **केवल 9:16** में।
 - 16:9 thumbnail या video तभी बनाना है जब chairperson ख़ुद माँगें। Upload kit में भी सिर्फ 9:16 thumbnail दिखेगा।
+
+## Captions (chairperson rule, 16 Dec 2026)
+- Quick News reels में **कोई caption/subtitle नहीं** (running captions भी नहीं)। सिर्फ play-cards और keywords चलेंगे।
+- Captions तभी लगाने हैं जब chairperson ख़ुद माँगें। (पुराना "running captions" वाला नियम इससे बदल गया है।)
