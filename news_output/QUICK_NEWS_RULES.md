@@ -63,5 +63,6 @@
 
 ## SFX, music, anchor brightness (chairperson rule, 16 Dec 2026)
 - **"Shh / radio-disturbance" जैसे noise वाले transition SFX (whoosh, swish, scratch) कभी नहीं** — किसी भी reel/ad में। उनकी जगह soft tonal SFX: soft pluck (marimba जैसा), soft rise, soft bell। आकर्षित करे, irritate न करे।
-- हर reel/ad में हल्का supporting background music रहे (soothing piano/pad), आवाज़ के नीचे ~10 dB, voice पर auto-duck।
+- हर reel/ad में बहुत हल्का supporting background music रहे — कोई भी soothing instrument (pad/ambient/piano), बिल्कुल background में, attention न खींचे; आवाज़ से ~15 dB नीचे, voice पर auto-duck।
+- Noise वाले whoosh/"shh" transition SFX कभी नहीं — ये irritate करते हैं और topic से ध्यान हटाते हैं (chairperson, दोबारा पुष्टि 16 Dec)।
 - Anchor की green-screen footage को थोड़ा brighten करें (gamma ~1.2, हल्का warmth/sharpen) ताकि real footage और graphics के मुकाबले काली न लगे।
