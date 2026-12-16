@@ -47,7 +47,16 @@
 - Quick News reels में **कोई caption/subtitle नहीं** (running captions भी नहीं)। सिर्फ play-cards और keywords चलेंगे।
 - Captions तभी लगाने हैं जब chairperson ख़ुद माँगें। (पुराना "running captions" वाला नियम इससे बदल गया है।)
 
-## Tags / metadata (chairperson rule, 16 Dec 2026)
-- वीडियो में जिन चर्चित नेताओं का नाम/clip/बात आती है (जैसे Rahul Gandhi, Narendra Modi, Amit Shah, Yogi Adityanath, Akhilesh Yadav), उनके नाम **tags, title (जहाँ फिट हो), description और hashtags** में ज़रूर डालें — Hindi और English दोनों spelling (राहुल गांधी / Rahul Gandhi)।
-- सिर्फ़ वही नाम जो वीडियो में सच में हैं — असंबंधित नेता के नाम डालना YouTube की misleading-metadata नीति का उल्लंघन है।
-- Format: 2–3 मिनट के दो format — Gyaan और News। लंबे वीडियो फ़िलहाल बंद (chairperson, 16 Dec 2026)।
+## Tags / Metadata में नेताओं के नाम (chairperson rule, 16 Dec 2026)
+1. **कसौटी:** किसी नेता या पार्टी का नाम तभी डालें जब वीडियो में उनकी, उनकी पार्टी की या उनकी सरकार की भूमिका की बात आती हो। सरकार के ख़िलाफ़ वीडियो में Modi / BJP या Rahul Gandhi का नाम भी तभी डालें जब उनका मुद्दे से असली संबंध हो। बिना संबंध के नाम नहीं डालने हैं।
+2. **कहाँ डालें:**
+   - Tags और description में: संबंधित नेताओं के नाम खुलकर डालें।
+   - Title और thumbnail में: सिर्फ़ वही नाम जो वीडियो में दिखते या बोले जाते हैं।
+3. **दोनों spelling:** Hindi और English दोनों में लिखें, जैसे राहुल गांधी / Rahul Gandhi, नरेंद्र मोदी / Narendra Modi।
+4. **संबंध पक्का करें:** जिस नेता का नाम डालना है, उसका ज़िक्र वीडियो में एक line या card में ज़रूर हो, जैसे "केंद्र में भी BJP सरकार" या "Rahul Gandhi ने कहा…"।
+5. **Description में संदर्भ:** एक line लिखें कि नेता का नाम क्यों है, जैसे "Rahul Gandhi ने इस मुद्दे पर सरकार को घेरा"।
+6. **सीमा:** हर वीडियो में संबंध वाले सिर्फ़ 2–4 नाम। हर बार सारे बड़े नाम न भरें, YouTube इसे spam मान सकता है।
+7. **कारण:** बिना संबंध के नाम डालना YouTube की misleading-metadata नीति के ख़िलाफ़ है, और इससे वीडियो दबाया जा सकता है।
+
+## Format (chairperson rule, 16 Dec 2026)
+- 2–3 मिनट के दो format — Gyaan और News। लंबे वीडियो फ़िलहाल बंद।
