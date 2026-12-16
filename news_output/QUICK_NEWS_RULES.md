@@ -38,3 +38,7 @@
 ## Upload kit & thumbnail delivery (chairperson rule, 16 Dec 2026)
 - Upload kit हमेशा artifact page के format में ही बनेगा (KAMAL / CG kit वाला layout: ऊपर दोनों thumbnails, नीचे YouTube / Facebook / Instagram कॉलम, हर box पर Copy button, सबसे नीचे "Post karne se pehle" checklist)। सादी .md/text file में नहीं।
 - Thumbnails (9:16 और 16:9, full-resolution PNG) हमेशा **chat में अलग से file के रूप में** भेजने हैं, क्योंकि upload kit से download नहीं होते।
+
+## Aspect ratio (chairperson rule, 16 Dec 2026)
+- Quick News सिर्फ Reels/Shorts के लिए है: video और thumbnail दोनों **केवल 9:16** में।
+- 16:9 thumbnail या video तभी बनाना है जब chairperson ख़ुद माँगें। Upload kit में भी सिर्फ 9:16 thumbnail दिखेगा।
