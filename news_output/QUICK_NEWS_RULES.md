@@ -60,3 +60,8 @@
 
 ## Format (chairperson rule, 16 Dec 2026)
 - 2–3 मिनट के दो format — Gyaan और News। लंबे वीडियो फ़िलहाल बंद।
+
+## SFX, music, anchor brightness (chairperson rule, 16 Dec 2026)
+- **"Shh / radio-disturbance" जैसे noise वाले transition SFX (whoosh, swish, scratch) कभी नहीं** — किसी भी reel/ad में। उनकी जगह soft tonal SFX: soft pluck (marimba जैसा), soft rise, soft bell। आकर्षित करे, irritate न करे।
+- हर reel/ad में हल्का supporting background music रहे (soothing piano/pad), आवाज़ के नीचे ~10 dB, voice पर auto-duck।
+- Anchor की green-screen footage को थोड़ा brighten करें (gamma ~1.2, हल्का warmth/sharpen) ताकि real footage और graphics के मुकाबले काली न लगे।
