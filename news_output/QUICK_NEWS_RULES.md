@@ -34,3 +34,7 @@
 ## Logo (from 15 Dec 2026)
 - Use only the official logo v2: `news_output/assets/CockroachBiceps_Logo_v2_OFFICIAL.png` (Drive: CockroachBiceps HQ → 00_Channel_Bible). Never redraw or modify it.
 - Applies to all new reels, thumbnails, intros/outros and watermarks (Quick News and Gyaan). Already published videos and thumbnails stay as they are.
+
+## Upload kit & thumbnail delivery (chairperson rule, 16 Dec 2026)
+- Upload kit हमेशा artifact page के format में ही बनेगा (KAMAL / CG kit वाला layout: ऊपर दोनों thumbnails, नीचे YouTube / Facebook / Instagram कॉलम, हर box पर Copy button, सबसे नीचे "Post karne se pehle" checklist)। सादी .md/text file में नहीं।
+- Thumbnails (9:16 और 16:9, full-resolution PNG) हमेशा **chat में अलग से file के रूप में** भेजने हैं, क्योंकि upload kit से download नहीं होते।
