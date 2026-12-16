@@ -46,3 +46,8 @@
 ## Captions (chairperson rule, 16 Dec 2026)
 - Quick News reels में **कोई caption/subtitle नहीं** (running captions भी नहीं)। सिर्फ play-cards और keywords चलेंगे।
 - Captions तभी लगाने हैं जब chairperson ख़ुद माँगें। (पुराना "running captions" वाला नियम इससे बदल गया है।)
+
+## Tags / metadata (chairperson rule, 16 Dec 2026)
+- वीडियो में जिन चर्चित नेताओं का नाम/clip/बात आती है (जैसे Rahul Gandhi, Narendra Modi, Amit Shah, Yogi Adityanath, Akhilesh Yadav), उनके नाम **tags, title (जहाँ फिट हो), description और hashtags** में ज़रूर डालें — Hindi और English दोनों spelling (राहुल गांधी / Rahul Gandhi)।
+- सिर्फ़ वही नाम जो वीडियो में सच में हैं — असंबंधित नेता के नाम डालना YouTube की misleading-metadata नीति का उल्लंघन है।
+- Format: 2–3 मिनट के दो format — Gyaan और News। लंबे वीडियो फ़िलहाल बंद (chairperson, 16 Dec 2026)।
