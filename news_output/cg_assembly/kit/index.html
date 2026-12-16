@@ -1,0 +1,143 @@
+<title>Upload Kit – CG Vidhan Sabha Gherao</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+/* VOICE work: a newsroom handoff sheet
+   IDEA the producer's packaging card that travels with a story
+   PICTURE the two thumbnails, full size, side by side
+   COLOUR brand black/white, CockroachBiceps orange, tricolour green for "copied"
+   TYPE Mukta 800 + Mukta
+   LAYOUT thumbnails band on top, three platform columns below (stack on phone) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0d0c);--ink:light-dark(#141210,#f4f1ec);--mute:light-dark(#5d5850,#a9a39a);--line:light-dark(#e6e1da,#2a2724);--panel:light-dark(#faf8f5,#171513);--acc:#ff5a14;--ok:#1f8a3c;--band:light-dark(#141210,#000)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#fff}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+h1 span{color:var(--acc)}
+.lede{color:#cfc9c0;margin:0;max-width:56ch}
+.thumbs{display:grid;grid-template-columns:minmax(0,0.42fr) minmax(0,1fr);gap:18px;margin-top:26px;align-items:end}
+figure{margin:0}
+figure img{display:block;width:100%;border-radius:12px;border:1px solid #2f2b27}
+figcaption{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#bdb6ac;margin-top:8px}
+figcaption b{color:#fff;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.plat{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:20px}
+.plat h2{margin:0 0 4px;font-size:26px;line-height:1.15;font-weight:800;display:flex;align-items:center;gap:10px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.plat>p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.f{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.fh h3{margin:0;font-size:16px;font-weight:800}
+.cnt{font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cnt.over{color:#d33}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px;margin:0}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;margin-bottom:8px}
+.opt .txt{font-weight:600}
+button{font:600 15px Mukta,system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--acc)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.full{margin-top:8px;width:100%}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:14px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.check{margin:0;padding-left:20px}
+.check li{margin-bottom:6px}
+.note{font-size:14px;color:var(--mute);margin:18px 0 0}
+@media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.hd{grid-template-columns:minmax(0,1fr)}.thumbs{grid-template-columns:minmax(0,0.42fr) minmax(0,1fr);gap:10px}}
+</style>
+
+<section class="band top">
+  <div class="wrap">
+    <div class="hd">
+      <div>
+        <h1>Laaton ke bhoot? <span>CG Vidhan Sabha gherao</span></h1>
+        <p class="lede">CockroachBiceps Quick News · Chhattisgarh Vidhan Sabha par adivasi samaj ka aakrosh. Thumbnail, title, description aur tags, sab ek jagah. Har box ke saath Copy button hai.</p>
+      </div>
+    </div>
+    <div class="thumbs">
+      <figure><img src="thumb_vertical.jpg" alt="9:16 thumbnail: आक्रोश! लातों के भूत बातों से नहीं मानते?"><figcaption><b>Shorts · Reels · Story</b><span>1080×1920</span></figcaption></figure>
+      <figure><img src="thumb_youtube.jpg" alt="16:9 thumbnail: आक्रोश! लातों के भूत बातों से नहीं मानते?"><figcaption><b>YouTube · Facebook video</b><span>1280×720</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cols" id="cols"></div>
+  <div class="wrap">
+    <div class="plat" style="margin-top:22px">
+      <h2><span class="dot" style="background:var(--acc)"></span>Post karne se pehle</h2>
+      <ol class="check">
+        <li>YouTube Shorts: upload ke baad app mein "Thumbnail" se 9:16 wali image chunein; long video ke liye 16:9 wali.</li>
+        <li>Instagram: "Edit cover" → "Add from camera roll" se 9:16 thumbnail. Facebook Reels: "Cover" mein 9:16 image.</li>
+        <li>Visuals: Live Hindustan, NDTV MP-CG (logo crop, "Visuals:" credit screen par). Vijay Sharma ka bite News Nation se, ~5 sec, naam-pad aur source screen par (news commentary).</li>
+        <li>Peele gamchhe wale neta ka clip nahi lagaya, kyunki unka naam pata nahi hai.</li>
+        <li>32% bill "reports ke mutabik" Raj Bhavan mein pending hai; abhi 32% SC ke antarim aadesh se chal raha hai. 12,000 pradarshankari / 24 police ghayal wale aankde single-source the, isliye shamil nahi kiye.</li>
+        <li>"Todphod ka raasta sahi nahi" wali line video mein hai, isliye hinsa ka samarthan nahi lagta (YouTube policy).</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const K=[
+{name:'YouTube',color:'#e8231b',sub:'Shorts aur long video dono ke liye. Title 100 characters tak.',fields:[
+ {h:'Title (3 options)',type:'opts',max:100,items:[
+  'Laaton ke bhoot baaton se nahi maante? 🔥 CG Vidhan Sabha gherao #Shorts',
+  '3 saal ka jashn… 2 din baad Vidhan Sabha ka gherao! Sarkar kab sunegi?',
+  'Saalon se atki file ek din mein hil gayi! Chhattisgarh adivasi aakrosh | CockroachBiceps']},
+ {h:'Description',type:'text',max:5000,text:`Jo file saalon se nahi hili… wo ek din ke hangaame mein hil gayi! Aur usi shaam committee bhi ban gayi. 🔥
+
+Is video mein:
+• 13 Dec: Sai sarkar ke 3 saal ka jashn — 15 Dec: Nava Raipur mein Sarva Adivasi Samaj ka Vidhan Sabha gherao
+• 15 maangein: PESA kanoon, van adhikar, zameen ki suraksha
+• 32% aarakshan: 2012 mein mila, 2022 mein HC ne radd kiya, naya bill reports ke mutabik Raj Bhavan mein pending; abhi SC ke antarim aadesh ke sahare
+• Double engine sarkar… par file ka pahiya jaam!
+• Sarkar ka pehla jawab: "Congress ne bhadkaya" — Deputy CM Vijay Sharma
+• Todphod galat hai… par sunne ka raasta band karna bhi utna hi galat
+
+Sarkar pyaar ki bhasha kab samjhegi? Apna sujhav comment mein likhiye 👇
+Visuals: Live Hindustan, NDTV MP-CG, News Nation (news commentary)
+#Chhattisgarh #VidhanSabha #AdivasiAndolan #CockroachBiceps`},
+ {h:'Tags',type:'tags',max:500,items:['chhattisgarh vidhan sabha','cg assembly protest','adivasi andolan raipur','sarva adivasi samaj','nava raipur gherao','pesa act chhattisgarh','32 percent aarakshan','vijay sharma congress','sai sarkar 3 saal','laaton ke bhoot','cockroachbiceps','hindi news','quick news']},
+ {h:'Pinned comment',type:'text',max:500,text:'Sarkar pyaar ki bhasha kab samjhegi? Ya har haq ke liye janta ko sadak se sadan tak aana padega? Apna sujhav likho 👇'}]},
+{name:'Facebook',color:'#1877f2',sub:'Reel ya video post ke saath.',fields:[
+ {h:'Post text',type:'text',max:2200,text:`🔥 Chhattisgarh Vidhan Sabha ka gherao!
+🎉 13 Dec: Sai sarkar ke 3 saal ka jashn
+✊ 15 Dec: janta sadan ke darwaze par
+📜 PESA, van adhikar, 32% — kanoon hai, fursat nahi?
+🫵 Sarkar ka jawab: "Congress ne bhadkaya!"
+Laaton ke bhoot baaton se nahi maante? Apna sujhav comment mein 👇
+#Chhattisgarh #AdivasiAndolan #CockroachBiceps`}]},
+{name:'Instagram',color:'#c13584',sub:'Reel caption 2,200 characters tak, hashtags 3–5.',fields:[
+ {h:'Reel title',type:'opts',max:100,items:['Laaton ke bhoot baaton se nahi maante? 🔥 CG Vidhan Sabha']},
+ {h:'Caption',type:'text',max:2200,text:`Saalon se atki file… ek din mein hil gayi! 🔥
+🎉 13 Dec: 3 saal ka jashn
+✊ 15 Dec: Vidhan Sabha ka gherao
+📜 PESA · van adhikar · 32% — haq udhaar par?
+🔒 Kitne bhi taale laga lo, janta ka gussa nahi rukta
+Sarkar pyaar ki bhasha kab samjhegi? Comment karo 👇 · Save & Share
+#Chhattisgarh #AdivasiAndolan #CockroachBiceps #IndianPolitics #HindiNews`},
+ {h:'Cover text (Reel grid)',type:'opts',max:60,items:['Aakrosh! Laaton ke bhoot…?']},
+ {h:'Story sticker / Poll',type:'opts',max:100,items:['Sarkar ne der se suna?  Haan 😡 / Nahi 🤔']}]}];
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const store=[];const put=t=>{store.push(t);return store.length-1};
+const len=t=>[...t].length;
+const cnt=(n,max)=>`<span class="cnt${n>max?' over':''}">${n} / ${max}</span>`;
+const field=f=>{
+ if(f.type==='opts')return `<div class="f"><div class="fh"><h3>${esc(f.h)}</h3></div>${f.items.map(t=>`<div class="opt"><p class="txt">${esc(t)}</p><button type="button" data-i="${put(t)}">Copy</button></div><div class="fh" style="justify-content:flex-end;margin:-4px 0 8px">${cnt(len(t),f.max)}</div>`).join('')}</div>`;
+ if(f.type==='tags'){const all=f.items.join(', ');return `<div class="f"><div class="fh"><h3>${esc(f.h)}</h3>${cnt(len(all),f.max)}</div><div class="tags">${f.items.map(t=>`<span>${esc(t)}</span>`).join('')}</div><button type="button" class="full" data-i="${put(all)}">Copy all tags</button></div>`}
+ return `<div class="f"><div class="fh"><h3>${esc(f.h)}</h3>${cnt(len(f.text),f.max)}</div><p class="txt">${esc(f.text)}</p><button type="button" class="full" data-i="${put(f.text)}">Copy</button></div>`};
+document.getElementById('cols').innerHTML=K.map(p=>`<div class="plat"><h2><span class="dot" style="background:${p.color}"></span>${esc(p.name)}</h2><p>${esc(p.sub)}</p>${p.fields.map(field).join('')}</div>`).join('');
+document.getElementById('cols').addEventListener('click',async e=>{const b=e.target.closest('button[data-i]');if(!b)return;const label=b.textContent;
+ try{await navigator.clipboard.writeText(store[+b.dataset.i]);b.textContent='✓ Copied';b.classList.add('done')}catch(err){b.textContent='Copy nahi hua – text select karein'}
+ setTimeout(()=>{b.textContent=label;b.classList.remove('done')},1600)});
+}
+</script>
