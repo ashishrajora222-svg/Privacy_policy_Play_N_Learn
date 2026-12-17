@@ -76,7 +76,7 @@ Dec 17, 2026 · @Aashish Rajora
 
 डील Brussels में हुई, / पर डर उत्तर भारत में फैला।
 
-16 December को Chandigarh में **Punjab Congress Bhawan के बाहर** Mohali ज़िला Congress अध्यक्ष **Kamal Kishore Sharma** की गोली मारकर हत्या कर दी गई। वो पार्टी की बैठक से निकले ही थे।
+16 December को Chandigarh में **Punjab Congress Bhawan के बाहर** Mohali ज़िला Congress अध्यक्ष **Kamal Kishore Sharma** की गोली मारकर हत्या कर दी गई। वो पार्टी की बैठक से निकले ही थे। रिपोर्ट्स के मुताबिक़ इसकी ज़िम्मेदारी Lawrence Bishnoi gang ने ली है, और पुलिस जाँच कर रही है।
 
 *\[GFX: Sector 15, Chandigarh का नक्शा और इमारत का still. कोई CCTV या हिंसक दृश्य नहीं\]*
 
@@ -106,6 +106,15 @@ Original clips आपको लाने हैं (मैं YouTube से dow
 | C2 | Akhilesh Yadav का 17 Dec का बयान | Samajwadi Party का official YouTube या X | \~5 सेकंड | जो वाक्य script में है, वही हिस्सा, बिना काटे |
 | C3 | Brussels में दस्तख़त का पल | PM Modi (Narendra Modi) official YouTube, या EU Audiovisual Service (audiovisual.ec.europa.eu, credit के साथ) | \~5 सेकंड | सबसे सुरक्षित स्रोत EU Audiovisual Service है |
 | C4 | Rahul Gandhi का Chandigarh वाला बयान | INC या Rahul Gandhi का official YouTube या X | \~4 सेकंड | AAP का जवाब भी चाहें तो AAP के official handle से |
+
+**Clips के links** (17 Dec को खोजे गए; YouTube और X मेरे network से नहीं खुलते, इसलिए uploader आप link खोलकर पक्का कर लें):
+
+| # | देखने के लिए link | Uploader | Official? |
+| --- | --- | --- | --- |
+| C1 | [Daily Jagran: धरने की ख़बर, ANI और PTI के video embed](https://www.thedailyjagran.com/india/news/uttar-pradesh-lucknow-sanjay-nishad-cabinet-meeting-assembly-gherao-reservation-nishad-party-workers-akhilesh-yadav-latest-updates-10340229) | ANI / PTI | ❌ news agency. Nishad Party का अपना video [YouTube पर खोजें](https://www.youtube.com/results?search_query=Sanjay+Nishad+vidhan+sabha+gherao) या [X पर खोजें](https://x.com/search?q=Sanjay%20Nishad%20gherao&f=video) |
+| C2 | [Daily Jagran: Akhilesh का बयान (watch)](https://www.thedailyjagran.com/india/news/akhilesh-yadav-takes-vote-against-bjp-jibe-at-tearful-up-minister-sanjay-kumar-over-nishad-quota-row-watch-10339762), [ANI: 17 Dec बयान](https://www.aninews.in/news/national/politics/whoever-snatches-away-rights-will-lose-their-chair-akhilesh-yadav-vows-caste-census-amid-nishad-community-protest20261217140340/) | ANI | ❌. SP का अपना video [YouTube पर खोजें](https://www.youtube.com/results?search_query=Akhilesh+Yadav+press+conference+Nishad+17+December) |
+| C3 | [LIVE: India-EU Free Trade Deal Signing](https://www.youtube.com/watch?v=s83TlvywRqg) · [Signing Ceremony](https://www.youtube.com/watch?v=3ydSY370r0U) · [Family Photo](https://www.youtube.com/watch?v=K1GVWySzFyc) | पक्का नहीं | ❓ PM Modi channel पर: [@NarendraModi में खोजें](https://www.youtube.com/@NarendraModi/search?query=Brussels) |
+| C4 | [Outlook: हत्या पर सियासी जंग](https://www.outlookindia.com/national/punjab-congress-leader-murder-aam-aadmi-party-chandigarh-bishnoi-gang-political-storm), [Deccan Chronicle: Rahul का बयान](https://www.deccanchronicle.com/nation/cong-leader-shot-dead-in-chandigarh-rahul-blames-punjab-govt-2014599) | news sites | ❓ [@RahulGandhi में खोजें](https://www.youtube.com/@RahulGandhi/search?query=Chandigarh) · [@INCIndia में खोजें](https://www.youtube.com/@INCIndia/search?query=Kamal%20Kishore) |
 
 **GFX (हम बनाएँगे):**
 
@@ -137,7 +146,7 @@ Original clips आपको लाने हैं (मैं YouTube से dow
 | 16 Dec: Brussels में India-EU FTA पर दस्तख़त; बातचीत 27 Jan 2026 को पूरी; 99% भारतीय निर्यात पर टैक्स कटौती; \~2 अरब लोगों का बाज़ार | [The Wire](https://m.thewire.in/article/trade/india-eu-sign-free-trade-deal), [Deccan Herald](https://www.deccanherald.com/india/pm-modi-in-brussels-to-sign-historic-india-eu-free-trade-pact-4256318) |
 | FTA की बातचीत 2007 में शुरू | [Wikipedia: India–EU FTA](https://en.wikipedia.org/wiki/India%E2%80%93European_Union_Free_Trade_Agreement) |
 | 16 Dec, Chandigarh Sector 15: Kamal Kishore Sharma की हत्या; Rahul Gandhi ने Punjab और Chandigarh प्रशासन को ज़िम्मेदार बताया; CCTV से संदिग्ध; शुरुआती जाँच में निजी रंजिश | [The Tribune](https://www.tribuneindia.com/news/chandigarh/mohali-congress-chief-kamal-kishore-sharma-shot-at-outside-congress-bhawan-in-chandigarh/), [Tribune: chronology](https://tribuneindia.com/news/chandigarh/kamal-kishore-sharma-murder-key-developments-and-chronology-of-events), [Deccan Chronicle](https://www.deccanchronicle.com/nation/cong-leader-shot-dead-in-chandigarh-rahul-blames-punjab-govt-2014599) |
-| AAP ने Amit Shah पर निशाना साधा | [Asianet Newsable](https://newsable.asianetnews.com/india/political-storm-escalates-after-mohali-congress-leader-shot-dead-articleshow-bzpoc9i) |
+| AAP ने Amit Shah पर निशाना साधा; रिपोर्ट्स के मुताबिक़ Lawrence Bishnoi gang ने ज़िम्मेदारी ली ([Outlook](https://www.outlookindia.com/national/punjab-congress-leader-murder-aam-aadmi-party-chandigarh-bishnoi-gang-political-storm)) | [Asianet Newsable](https://newsable.asianetnews.com/india/political-storm-escalates-after-mohali-congress-leader-shot-dead-articleshow-bzpoc9i) |
 
 **Compliance जाँच (रेटिंग: कम जोखिम, नीचे की शर्तों के साथ):**
 
