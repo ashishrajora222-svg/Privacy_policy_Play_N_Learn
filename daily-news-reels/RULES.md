@@ -149,3 +149,8 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 - Har Reel ki pehli 3–4 sec: **hook, bina logo ke**. Hook = video ki sabse teekhi line (anchor ki apni aawaz) + bada GFX text + impact SFX, taaki log rukein. Jaise 17 Dec: "कल साथी, आज सड़क पर!" (card: "कल: NDA का साथी / आज: सड़क पर!").
 - Hook ki line wahi raw take se lo jo video mein hai; kul lambai phir bhi 3:00 se kam.
 - **Edit QC:** gala saaf karna, khansi, saans ki tez aawaz, "phir se" jaise shabd har take mein dhoondh kar hatao (energy dip/burst + whisper word gaps dekho). Doosra take chunne se pehle check karo ki usme aisi aawaz to nahi.
+
+## 17 Dec 2026 · UPLOAD KIT HAMESHA EK HI FORMAT (chairperson)
+- Har video/Reel/Short ka upload kit **ek hi format** mein: template = `deliveries/delimitation/upload_kit.html` (phone-friendly page, Copy buttons, character count).
+- Hissa: (1) "Upload से पहले" checklist: video file, cover/thumbnail, hook, footage + credit, compliance note; (2) har item ke liye format, upload ka samay, kyon; (3) teen platform blocks: **YouTube** (Title, Description [3 ख़बरें/chapters, disclaimer, 📚 स्रोत links, 🎥 Credits, "Cockroach Biceps · संवाद से समाधान तक | Editor: Ashish Rajora", hashtags], Tags, Pinned comment), **Facebook** (Title, Description, Hashtags), **Instagram** (Caption, Hashtags).
+- Naya kit: purana kit copy karo, sirf items aur checklist badlo (jaise `deliveries/2026-12-17/upload_kit.html`). `make_kit_page.py` wala purana format ab nahi.
