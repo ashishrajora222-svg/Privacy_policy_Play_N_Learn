@@ -131,3 +131,8 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 - Intro: `brand/intro_end4s.mp4` (9:16) aur `brand/intro_end4s_16x9.mp4` naye logo ke saath (`brand/make_intro_v2.py`, awaaz purane intro wali). `add_intro.sh` waise hi chalega.
 - Purana logo aur purane intro `brand/old/` mein (delete nahi). `library/videos/brand_logo-intro-mic-sparks_ai_01.mp4` mein PURANA logo hai: naye kaam mein use NAHI.
 - Publish ho chuke purane videos/thumbnails chairperson ke kahe bina nahi badalne.
+
+## 17 Dec 2026 · CLIPS KE EXACT LINKS (chairperson rule)
+- Har script ke saath sirf clip ka topic nahi: **har clip ka exact link** do (YouTube/X/Facebook/official site), jahan chairperson turant dekh sake, aur us **mukhya (major) video ka link + timestamp** jisme se clipping chahiye. Quick News setup jaisa.
+- Link na mile to saaf likho "exact link nahi mila", aur sabse kareebi link (khabar ka page jisme video embed hai, ya channel/search link) do. Kabhi link guess mat karo.
+- Uploader zaroor likho (official handle hai ya news channel); news channel (ANI, Aaj Tak aadi) ka ho to flag karo.
