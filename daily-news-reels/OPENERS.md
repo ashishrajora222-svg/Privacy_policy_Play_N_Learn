@@ -27,6 +27,7 @@ User ka niyam (3 Dec 2026): "Har baar ek-sa start mat rakho ('अगर एक �
 ## USED LOG (naya upar)
 | Date | Content | Opener type |
 |---|---|---|
+| 17 Dec 2026 | Daily News (Sanjay Nishad dharna) | #3 In medias res + #12 Sound first (naare, "Lucknow. सड़क पर लेटा एक आदमी") |
 | 9 Dec 2026 | Paper Leak episode (writer script v1) | #11 Desi misaal (online parcel tracking बनाम पेपर का सफ़र) |
 | 5 Dec 2026 | Delimitation UP episode (v2) | #5 Seedha sawaal (Voter ID card), alt: #10 Quiz, #6 Myth-buster |
 | 5 Dec 2026 | Delimitation UP episode (v1, user ne mana kiya) | असंभव → हुआ (galti: is mahine 3 Dec ko lag chuka tha) |

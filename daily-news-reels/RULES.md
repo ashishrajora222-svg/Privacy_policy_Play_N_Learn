@@ -114,3 +114,14 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 - Music: voiceover na ho to upar, aawaz ke neeche halka (mix_audio.py default).
 - Thumbnail har Reel ke saath: `make_grid_thumb.py`, 5 khabrein, tiranga + kaala rang, box ki lines apne aap fit.
 - Cover: hook/collage frame + laal teer, text dhake bina.
+
+
+## 17 Dec 2026 · DAILY NEWS FORMAT (chairperson ki go-ahead)
+- Roz ka episode: **1 mukhya + 2 chhoti khabrein**, kul 2.5–3 min, **voice-over** (anchor face nahi). Chairperson jab kahein "aaj ki 3 khabrein banao" tabhi banana; scheduled tasks band hi rahenge.
+- Chunav: sansanikhez par sirf rashtriya-star ki khabar; politics ko mukhya weightage. Prathmikta: UP (Agra sahit) → Delhi-NCR → uttar Bharat → rashtriya. Chhoti/zila-star khabar nahi.
+- Har khabar: ek line khabar → desi misaal → punch. Mukhya khabar ~90–100 sec, chhoti ~35–40 sec. Teeno ko jodne wali kadi. Ant mein comment sawaal.
+- Har script ke saath: fact sheet (har tathya ka srot), clip list (official srot + second), GFX/SFX list, compliance jaanch. Claude Doc + teleprompter.
+- **Original clips:** sirf official srot (neta/party ke apne handle, PIB/sarkari, EU Audiovisual, Wikimedia CC). News channels (ANI, Aaj Tak aadi) ke clip NAHI. Film ke drishya/gaane NAHI. Har clip 4–8 sec, upar hamari tippani, kone mein srot. Clips chairperson laayenge (YouTube se download nahi); git mein kabhi nahi.
+- Vyangya neeti/kaam par; sharir, parivaar, jaati, dharm par nahi. Kisi ke munh mein na kahi baat nahi; clip kaat kar matlab nahi badalna. Neta ka AI chehra/aawaaz nahi.
+- Hatya/apraadh par vyangya nahi; peedit ki pehchaan (yaun apraadh, naabaalig) kabhi nahi; hinsak drishya nahi. Adaalati maamlon mein "aarop".
+- Viral/vigyaan/health daave do bharosemand sroton se pakke. Publish sirf chairperson ki haan ke baad.
