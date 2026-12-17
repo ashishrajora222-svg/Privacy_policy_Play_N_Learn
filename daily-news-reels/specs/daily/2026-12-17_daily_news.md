@@ -22,9 +22,9 @@ Dec 17, 2026 · @Aashish Rajora
 
 ## Voice-over script
 
-सादा text बोलना है। *Italic* लाइनें editor के लिए हैं, पढ़नी नहीं। **Bold** शब्दों पर ज़ोर दें। “/” पर छोटा ठहराव। करीब 420 शब्द, यानी लगभग 2:50 मिनट।
+सादा text बोलना है। *Italic* लाइनें editor के लिए हैं, पढ़नी नहीं। **Bold** शब्दों पर ज़ोर दें। “/” पर छोटा ठहराव। करीब 460 शब्द, यानी लगभग 3 मिनट।
 
-### मुख्य ख़बर: मंत्री जी सड़क पर (\~100 सेकंड)
+### मुख्य ख़बर: मंत्री जी सड़क पर (\~115 सेकंड)
 
 *\[SFX: नारे और भीड़ का शोर, 2 सेकंड\]*
 
@@ -36,7 +36,7 @@ Dec 17, 2026 · @Aashish Rajora
 
 17 December को Nishad Party के अध्यक्ष और योगी सरकार में मंत्री **Sanjay Nishad** अपने समर्थकों के साथ Lucknow में मार्च पर निकले। माँग: Nishad समाज को **SC, यानी अनुसूचित जाति** में शामिल किया जाए।
 
-पुलिस ने रोका, तो मंत्री जी सड़क पर लेट गए। रिपोर्ट्स के मुताबिक़ वो रो पड़े, गिर पड़े, और कार्यकर्ताओं ने चेहरे पर पानी छिड़का।
+पुलिस ने रोका और कार्यकर्ताओं को हिरासत में लेना शुरू किया, तो मंत्री जी **सड़क पर लेट गए** और फूट-फूटकर रो पड़े। / और ये पिछले कुछ दिनों में **तीसरी बार** है, जब वो इस मुद्दे पर सबके सामने रोए हैं।
 
 *\[CLIP: धरने का वीडियो, Nishad Party के official handle से, \~6 सेकंड\]*
 
@@ -44,13 +44,13 @@ Dec 17, 2026 · @Aashish Rajora
 
 *\[SFX: “ting”\]*
 
-मंत्री जी का आरोप है कि अफ़सर जनता को गुमराह कर रहे हैं, और मुख्यमंत्री पर दबाव बना रहे हैं। Nishad Party के एक नेता ने तो Chhattisgarh जैसे हालात की चेतावनी भी दे डाली।
+मंत्री जी का आरोप है कि अफ़सर **मुख्यमंत्री को गुमराह** कर रहे हैं। Nishad Party के एक नेता ने तो Chhattisgarh जैसे हालात की चेतावनी भी दे डाली। / और कमाल देखिए: **एक दिन पहले** यही मंत्री जी CM से मिलकर ख़ुद को NDA का मज़बूत साथी बता रहे थे। / कल साथी, आज सड़क पर।
 
 अब **ध्यान से सुनिएगा।** SC सूची में किसी जाति को जोड़ना राज्य के हाथ में नहीं है। ये **संसद का कानून** तय करता है, राज्य सिर्फ़ सिफ़ारिश भेजता है।
 
 *\[GFX: राज्य कैबिनेट → सिफ़ारिश → केंद्र → संसद (Article 341)\]*
 
-तो सवाल ये है: जिस कैबिनेट से सिफ़ारिश जानी है, उसमें तो मंत्री जी ख़ुद बैठते हैं। / धरना **सड़क पर** क्यों, / **cabinet meeting में** क्यों नहीं?
+तो सवाल ये है: जिस कैबिनेट से सिफ़ारिश जानी है, उसमें तो मंत्री जी ख़ुद बैठते हैं। और उसी सुबह वो **cabinet meeting छोड़कर** आए थे। / जहाँ बात रखनी थी, वहाँ से उठ गए, / और जहाँ कोई फ़ैसला नहीं होता, वहाँ लेट गए।
 
 और मौक़ा देखिए। 2027 का चुनाव कुछ ही महीने दूर है। Opposition को मसाला मिल गया। Akhilesh Yadav ने कहा कि जो हक़ छीनेंगे, उनकी कुर्सी जाएगी, और सरकार बनी तो जाति जनगणना कराएंगे।
 
@@ -106,7 +106,7 @@ Original clips आपको लाने हैं (मैं YouTube से dow
 
 | # | Clip | कहाँ से लें (official) | लंबाई | ध्यान रहे |
 | --- | --- | --- | --- | --- |
-| C1 | Sanjay Nishad सड़क पर, धरना और मार्च | Nishad Party या Sanjay Nishad का official X / Facebook handle | \~6 सेकंड | बेहोशी वाला हिस्सा न दिखाएँ, सिर्फ़ धरना और मार्च; चेहरों पर zoom नहीं |
+| C1 | Sanjay Nishad सड़क पर, धरना और मार्च | Nishad Party या Sanjay Nishad का official X / Facebook handle | \~6 सेकंड | सड़क पर लेटने और रोने वाला हिस्सा ठीक है; "बेहोश हुए" वाले viral clips (NewsX, Instagram) नहीं; चेहरों पर zoom नहीं |
 | C2 | Akhilesh Yadav का 17 Dec का बयान | Samajwadi Party का official YouTube या X | \~5 सेकंड | जो वाक्य script में है, वही हिस्सा, बिना काटे |
 | C3 | Brussels में दस्तख़त का पल | PM Modi (Narendra Modi) official YouTube, या EU Audiovisual Service (audiovisual.ec.europa.eu, credit के साथ) | \~5 सेकंड | सबसे सुरक्षित स्रोत EU Audiovisual Service है |
 | C4 | Rahul Gandhi का Chandigarh वाला बयान | INC या Rahul Gandhi का official YouTube या X | \~4 सेकंड | AAP का जवाब भी चाहें तो AAP के official handle से |
@@ -134,7 +134,7 @@ Original clips आपको लाने हैं (मैं YouTube से dow
 
 | Script में तथ्य | स्रोत |
 | --- | --- |
-| 17 Dec, Lucknow: Sanjay Nishad का SC आरक्षण के लिए मार्च; पुलिस ने रोका, सड़क पर लेटे, रो पड़े; अफ़सरों पर गुमराह करने का आरोप | [The Week, 17 Dec](https://www.theweek.in/news/india/2026/12/17/reservation-protest-by-ally-sanjay-nishad-highlights-political-dynamics-in-uttar-pradesh.html) |
+| 17 Dec, Lucknow: Sanjay Nishad का SC आरक्षण के लिए विधानसभा घेराव; पुलिस ने रोका और हिरासत शुरू की; सड़क पर लेटे, रो पड़े (कुछ दिनों में तीसरी बार); सुबह cabinet meeting छोड़ी; अफ़सरों पर CM को गुमराह करने का आरोप; एक दिन पहले CM से मिलकर ख़ुद को NDA का मज़बूत साथी बताया | [The Week, 17 Dec](https://www.theweek.in/news/india/2026/12/17/reservation-protest-by-ally-sanjay-nishad-highlights-political-dynamics-in-uttar-pradesh.html), [The Tribune, 17 Dec](https://www.tribuneindia.com/news/uttar-pradesh/bjp-ally-nishad-party-holds-protests-in-lucknow-seeks-reservation-for-riverine-communities/) |
 | Nishad Party नेता की “Chhattisgarh जैसे हालात” वाली चेतावनी | [The Hawk](https://www.thehawk.in/news/states-and-uts/uttar-pradesh/nishad-party-leader-warns-of-chhattisgarh-like-situation-if-reservation-demand-remains-unaddressed) |
 | Akhilesh: हक़ छीनने वालों की कुर्सी जाएगी; SP सरकार बनी तो जाति जनगणना | [Deccan Herald](https://www.deccanherald.com/india/uttar-pradesh/those-who-snatch-rights-will-lose-their-chairs-akhilesh-targets-bjp-over-nishad-quota-stir-vows-caste-census-if-sp-wins-4257772) |
 | SC सूची में बदलाव संसद के कानून से | संविधान, Article 341(2) |
@@ -145,7 +145,7 @@ Original clips आपको लाने हैं (मैं YouTube से dow
 
 **Compliance जाँच (रेटिंग: कम जोखिम, नीचे की शर्तों के साथ):**
 
-- मंत्री के गिरने की बात अलग-अलग रिपोर्टों में अलग है, इसलिए "रिपोर्ट्स के मुताबिक़" लिखा है। इसे हटाइए मत।
+- "गिर पड़े / बेहोश हुए" वाली बात हटा दी है। The Week और The Tribune दोनों के मुताबिक़ वो विरोध में ख़ुद सड़क पर लेटे थे (चेयरपर्सन ने दोनों स्रोत देखकर पुष्टि की)। NewsX और कुछ social media posts का "बेहोश" वाला दावा script में नहीं है।
 - "आँसू असली या चुनावी" एक सवाल है, आरोप नहीं। मंत्री की सेहत या जाति पर कोई मज़ाक नहीं है।
 - Nishad समाज की माँग का मज़ाक नहीं उड़ाया गया; व्यंग्य सरकार के अंदरूनी विरोधाभास पर है (BNS 196 का ध्यान)।
 - Akhilesh का बयान अप्रत्यक्ष (indirect) रूप में है। Clip C2 मिलने पर उनके असली शब्दों से मिला लेंगे।
