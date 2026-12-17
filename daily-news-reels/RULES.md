@@ -136,3 +136,10 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 - Har script ke saath sirf clip ka topic nahi: **har clip ka exact link** do (YouTube/X/Facebook/official site), jahan chairperson turant dekh sake, aur us **mukhya (major) video ka link + timestamp** jisme se clipping chahiye. Quick News setup jaisa.
 - Link na mile to saaf likho "exact link nahi mila", aur sabse kareebi link (khabar ka page jisme video embed hai, ya channel/search link) do. Kabhi link guess mat karo.
 - Uploader zaroor likho (official handle hai ya news channel); news channel (ANI, Aaj Tak aadi) ka ho to flag karo.
+
+## 17 Dec 2026 · MEDIA HOUSE CLIPS (ANI / Aaj Tak / bade channel) — chairperson ka faisla, HAR GROUP/SESSION par lagu
+1. Pehli pasand: party/neta ke apne official YouTube channel ya X/Facebook handle se clip. Doosri: baaki YouTube channels (unke bhi 3–4 sec, apni aawaz upar).
+2. Behtar hai GFX banao (us pal ki tasveer par apna GFX, ya neta ki aawaz ke saath hamara quote card). ANI, Aaj Tak ya kisi prasiddh channel ka clip lene ki naubat na aaye.
+3. Majboori mein ANI/media house clip: max 3–4 sec; logo NAHI hatana, crop NAHI karna (Copyright Act 65B: rights-management info hatana apraadh); frame zoom/blur-background mein rakho taaki unka package na lage; unki aawaz nahi, upar hamari aawaz; screen par credit nahi, description mein "Visuals: ANI".
+4. News channels (Aaj Tak, Republic aadi) ke clips bilkul nahi (purana niyam).
+5. Yaad rakho: Content ID logo nahi, video/audio pattern pakadta hai; 3–4 sec bhi 100% surakshit nahi (ANI ne 2025 mein chhote clips par strikes di thi).
