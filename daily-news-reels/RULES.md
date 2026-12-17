@@ -125,3 +125,9 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 - Vyangya neeti/kaam par; sharir, parivaar, jaati, dharm par nahi. Kisi ke munh mein na kahi baat nahi; clip kaat kar matlab nahi badalna. Neta ka AI chehra/aawaaz nahi.
 - Hatya/apraadh par vyangya nahi; peedit ki pehchaan (yaun apraadh, naabaalig) kabhi nahi; hinsak drishya nahi. Adaalati maamlon mein "aarop".
 - Viral/vigyaan/health daave do bharosemand sroton se pakke. Publish sirf chairperson ki haan ke baad.
+
+## 17 Dec 2026 · NAYA LOGO v2 (chairperson: "logo badal do, naya logo lagao")
+- Official logo: Drive 00_Channel_Bible → CockroachBiceps_Logo_v2_OFFICIAL.png. Repo mein `brand/logo.png` (494 px, safed gol badge, bahar transparent) aur `brand/logo_v2_1024.png` (hi-res). Logo ko dobara banana/badalna nahi; sirf size aur gol cut.
+- Intro: `brand/intro_end4s.mp4` (9:16) aur `brand/intro_end4s_16x9.mp4` naye logo ke saath (`brand/make_intro_v2.py`, awaaz purane intro wali). `add_intro.sh` waise hi chalega.
+- Purana logo aur purane intro `brand/old/` mein (delete nahi). `library/videos/brand_logo-intro-mic-sparks_ai_01.mp4` mein PURANA logo hai: naye kaam mein use NAHI.
+- Publish ho chuke purane videos/thumbnails chairperson ke kahe bina nahi badalne.
