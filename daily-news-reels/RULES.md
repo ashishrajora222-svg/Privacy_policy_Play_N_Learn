@@ -143,3 +143,9 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 3. Majboori mein ANI/media house clip: max 3–4 sec; logo NAHI hatana, crop NAHI karna (Copyright Act 65B: rights-management info hatana apraadh); frame zoom/blur-background mein rakho taaki unka package na lage; unki aawaz nahi, upar hamari aawaz; screen par credit nahi, description mein "Visuals: ANI".
 4. News channels (Aaj Tak, Republic aadi) ke clips bilkul nahi (purana niyam).
 5. Yaad rakho: Content ID logo nahi, video/audio pattern pakadta hai; 3–4 sec bhi 100% surakshit nahi (ANI ne 2025 mein chhote clips par strikes di thi).
+
+## 17 Dec 2026 · HOOK PEHLE, LOGO INTRO NAHI (chairperson)
+- Reels/Daily News ki shuruaat mein CockroachBiceps logo wala intro (intro_end4s) NAHI lagana. `add_intro.sh` ab daily reels par use nahi.
+- Har Reel ki pehli 3–4 sec: **hook, bina logo ke**. Hook = video ki sabse teekhi line (anchor ki apni aawaz) + bada GFX text + impact SFX, taaki log rukein. Jaise 17 Dec: "कल साथी, आज सड़क पर!" (card: "कल: NDA का साथी / आज: सड़क पर!").
+- Hook ki line wahi raw take se lo jo video mein hai; kul lambai phir bhi 3:00 se kam.
+- **Edit QC:** gala saaf karna, khansi, saans ki tez aawaz, "phir se" jaise shabd har take mein dhoondh kar hatao (energy dip/burst + whisper word gaps dekho). Doosra take chunne se pehle check karo ki usme aisi aawaz to nahi.
