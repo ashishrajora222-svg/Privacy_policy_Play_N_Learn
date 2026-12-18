@@ -154,3 +154,11 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 - Har video/Reel/Short ka upload kit **ek hi format** mein: template = `deliveries/delimitation/upload_kit.html` (phone-friendly page, Copy buttons, character count).
 - Hissa: (1) "Upload से पहले" checklist: video file, cover/thumbnail, hook, footage + credit, compliance note; (2) har item ke liye format, upload ka samay, kyon; (3) teen platform blocks: **YouTube** (Title, Description [3 ख़बरें/chapters, disclaimer, 📚 स्रोत links, 🎥 Credits, "Cockroach Biceps · संवाद से समाधान तक | Editor: Ashish Rajora", hashtags], Tags, Pinned comment), **Facebook** (Title, Description, Hashtags), **Instagram** (Caption, Hashtags).
 - Naya kit: purana kit copy karo, sirf items aur checklist badlo (jaise `deliveries/2026-12-17/upload_kit.html`). `make_kit_page.py` wala purana format ab nahi.
+
+## 18 Dec 2026 · CB-TWS 1.0: SCRIPT AUR TELEPROMPTER KA EK HI FORMAT (chairperson approved, HAR JAGAH LAGU)
+- Poora spec: `styles/CB-TWS-1.0.md`. Teleprompter template: `teleprompter/template_tws.html` (purana plain template ab nahi).
+- Har script (long, Daily News, Reel/Short) isi format mein: pause `/ // ///`, **bold** zor, `[BREATH] [SLOW] [FAST] [LOW] [RISE] [CAMERA] [SMILE] [NEUTRAL]`. Nishan bole nahi jaate.
+- Bhasha: aam bolchaal, ek saans ke vakya (8–18 shabd), chhote paragraph. Samajh aana lambai se zyada zaroori (chairperson: "3/5/10 min ka fayda nahi agar message koi samjhe nahi").
+- **Pause ke second sirf sanketik:** recording mein anchor apne flow se rukega; ghadi dekhkar 0.5/1/2 sec nahi. **Edit mein natural flow**: jahan pause hai wahan pause rahe, lekin lambai kam kar sakte hain.
+- Tathya, naam, tareekh, aankde kabhi nahi badlenge. Aarop wale shabd (jaise "हत्या") par bold nahi.
+- Board ka kaam: sirf compliance nahi, growth ke sujhav khud lekar aana (chairperson, 18 Dec).
