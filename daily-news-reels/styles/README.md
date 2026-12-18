@@ -17,3 +17,4 @@ Video बनाते समय chairperson सिर्फ़ style का न�
 | ID | नाम | Type | Status | पहला episode | Spec |
 |---|---|---|---|---|---|
 | CB-STY-01 | **Sunday Show** | LONG-16x9 | approved (8 Dec 2026) | परिसीमन (UP), Final v3 | [CB-STY-01_sunday-show.md](CB-STY-01_sunday-show.md) |
+| CB-STY-02 | **देशभक्त.1** (खोजी explainer) | LONG-16x9 | draft, chairperson review (18 Dec 2026) | Chinakuri mine blast (script) | [CB-STY-02_deshbhakt1.md](CB-STY-02_deshbhakt1.md) |
