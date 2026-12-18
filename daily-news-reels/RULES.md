@@ -162,3 +162,12 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 - **Pause ke second sirf sanketik:** recording mein anchor apne flow se rukega; ghadi dekhkar 0.5/1/2 sec nahi. **Edit mein natural flow**: jahan pause hai wahan pause rahe, lekin lambai kam kar sakte hain.
 - Tathya, naam, tareekh, aankde kabhi nahi badlenge. Aarop wale shabd (jaise "हत्या") par bold nahi.
 - Board ka kaam: sirf compliance nahi, growth ke sujhav khud lekar aana (chairperson, 18 Dec).
+
+## 18 Dec 2026 · GROWTH FIRST: board ke 6 sujhav MANZOOR (chairperson)
+1. Har long video ke 3 Shorts 48 ghante mein; har Short video ki sabse teekhi line se shuru, pinned comment mein poori video ka link.
+2. Har long video par YouTube "Test & Compare": 2–3 thumbnail/title.
+3. Tay samay: Daily News roz ek hi samay; देशभक्त.1 hafte ka ek tay din.
+4. Retention: pehle 30 sec mein ek adhoora sawaal (open loop); har 60–90 sec mein naya beat (khulasa, aankda, refrain).
+5. Delivery QC: raw recording par har hisse ki raftaar aur aawaz ka utaar-chadhaav jaancho; sapaat hisse retake/edit ke liye batao.
+6. Compliance har risky line ka "teekha lekin surakshit" roop dega, sirf kaatega nahi.
+- Board har review mein bina pooche kam se kam ek growth sujhav dega. Skills ka naya text: `skills_update/` (chairperson upload karenge).
