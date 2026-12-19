@@ -2,7 +2,7 @@
 Layout: anchor always in the lower half (keyed, punch-in cuts), the upper half changes: GFX / card / footage /
 big keyword. First 3 s: hook title + impact. Thin progress bar on top.
 python3 shorts2.py N  -> S/shorts/short_N.mp4"""
-import sys, os, subprocess as sp, numpy as np
+import sys, os, re, subprocess as sp, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 sys.argv, ARGS = ["x"], sys.argv[1:]
 import chk_final as F
@@ -50,70 +50,82 @@ def top_content(t, s, fr):
         return im.crop((900, 110, 1880, 920)).resize((W, int(810 * W / 980)), Image.BILINEAR).convert("RGBA"), "card"
     return None, "face"
 
+_md = open("/tmp/claude-0/-home-user-Privacy-policy-Play-N-Learn/89a2b175-7f72-5ea2-8b12-3d3b62c12b21/scratchpad/chk/v4_tws.md").read()
+BOLD = set(w.strip("।,?!\"“”") for ph in re.findall(r"\*\*(.+?)\*\*", _md) for w in ph.split())
+BOLD |= {"42", "36", "25", "19", "53", "75%", "मिलीभगत", "चाबी", "बाहर", "धमाका", "धमाका!", "रोक"}
+BAND = 1330
+
 def draw_caption(img, tl, sh):
+    """running caption: 1-2 words at a time, yellow if the word was bold in the script; below the face."""
     for a, b, txt in CAPS.get(sh["n"], []):
-        if a <= tl < b:
-            d = ImageDraw.Draw(img); f = fnt(KH, 78)
-            words = txt.split(); lines = []; cur = ""
-            for w_ in words:
-                tt = (cur + " " + w_).strip()
-                if d.textlength(tt, font=f) <= W - 140 or not cur: cur = tt
-                else: lines.append(cur); cur = w_
-            lines.append(cur); lines = lines[:2]
-            y = 1440 - (len(lines) - 1) * 50
-            for i, ln in enumerate(lines):
-                tw_ = d.textlength(ln, font=f)
-                d.rounded_rectangle((W / 2 - tw_ / 2 - 26, y + i * 100 - 52, W / 2 + tw_ / 2 + 26, y + i * 100 + 48), 16, fill=(0, 0, 0, 190))
-                d.text((W / 2, y + i * 100), ln, font=f, fill=YEL if i == len(lines) - 1 and len(lines) > 1 else WHITE, anchor="mm")
-            return
+        if not (a <= tl < b): continue
+        ws = txt.split(); chunks = []; i = 0
+        while i < len(ws):
+            take = 1 if len(ws[i]) > 7 or i + 1 >= len(ws) else 2
+            chunks.append(ws[i:i + take]); i += take
+        wt = [sum(len(w) + 2 for w in c) for c in chunks]; tot = sum(wt); acc = a
+        for c, w_ in zip(chunks, wt):
+            e = acc + (b - a) * w_ / tot
+            if acc <= tl < e:
+                lt = tl - acc; sc = 0.82 + 0.18 * ease(lt / 0.12)
+                d = ImageDraw.Draw(img); n = int(104 * sc); f = fnt(KH, n)
+                parts = [(w, YEL if w.strip("।,?!\"“”()") in BOLD else WHITE) for w in c]
+                full = " ".join(w for w, _ in parts)
+                while d.textlength(full, font=f) > W - 120 and n > 50: n -= 6; f = fnt(KH, n)
+                x = W / 2 - d.textlength(full, font=f) / 2
+                for w, col in parts:
+                    d.text((x, 1455), w, font=f, fill=col, anchor="lm", stroke_width=7, stroke_fill=(0, 0, 0))
+                    x += d.textlength(w + " ", font=f)
+                return
+            acc = e
+        return
 
 def compose(t_long, tl, dur, s, fr, sh, hook_on):
     img = BGV.copy().convert("RGBA")
     top, kind = top_content(t_long, s, fr)
     if kind == "face":
         A = anchor_img(fr, (s or {}).get("zoom", 1.0), True)
-        ax = (W - A.width) // 2 + 10; ay = max(H - A.height, 480)
+        ax = (W - A.width) // 2 + 10; ay = 520 if hook_on else 380
     else:
-        A = anchor_img(fr, 0.86, False)
-        ax = (W - A.width) // 2 + 20; ay = H - A.height + 40
+        A = anchor_img(fr, 0.6, False)
+        ax = (W - A.width) // 2 + 15; ay = 810
     img.alpha_composite(A, (ax, ay))
     d = ImageDraw.Draw(img)
     if top is not None:
-        y0 = 250 if kind == "frame" else 210
+        if top.height > 640: top = top.resize((int(top.width * 640 / top.height), 640), Image.BILINEAR)
+        x0 = (W - top.width) // 2; y0 = 150
         sh_ = Image.new("RGBA", (top.width + 40, top.height + 40), (0, 0, 0, 0))
         ImageDraw.Draw(sh_).rectangle((20, 24, top.width + 20, top.height + 24), fill=(0, 0, 0, 150))
-        img.alpha_composite(sh_.filter(ImageFilter.GaussianBlur(12)), (-20, y0 - 20))
-        img.alpha_composite(top, (0, y0)); d = ImageDraw.Draw(img)
-    else:
-        # face: live keyword boxes, big; otherwise the short's title, small
-        y = 200
-        if not hook_on and not any(a_ <= t_long < b_ for a_, b_, _, _ in (s or {}).get("kws", [])):
-            ctext(d, 215, sh["top"][0], 64, WHITE); ctext(d, 300, sh["top"][1], 74, YEL)
+        img.alpha_composite(sh_.filter(ImageFilter.GaussianBlur(12)), (x0 - 20, y0 - 20))
+        img.alpha_composite(top, (x0, y0)); d = ImageDraw.Draw(img)
+    elif not hook_on:
         kws = [(a, b, txt, st) for a, b, txt, st in (s or {}).get("kws", []) if a <= t_long < b]
-        for a, b, txt, st in kws[:2]:
+        if not kws:
+            ctext(d, 200, sh["top"][0], 60, WHITE); ctext(d, 280, sh["top"][1], 70, YEL)
+        y = 150
+        for a, b, txt, st in kws[:1]:
             L = F.kw_box(txt, st); lt = t_long - a
-            sc = (0.6 + 0.6 * ease(lt / 0.16)) if lt < 0.16 else 1.2 - 0.08 * ease((lt - 0.16) / 0.12)
-            L2 = L.resize((max(2, int(L.width * sc * 1.25)), max(2, int(L.height * sc * 1.25))), Image.BILINEAR)
-            img.alpha_composite(L2, ((W - L2.width) // 2, y)); y += L2.height + 20
+            sc = (0.6 + 0.5 * ease(lt / 0.16)) if lt < 0.16 else 1.1 - 0.06 * ease((lt - 0.16) / 0.12)
+            L2 = L.resize((max(2, int(L.width * sc)), max(2, int(L.height * sc))), Image.BILINEAR)
+            img.alpha_composite(L2, ((W - L2.width) // 2, y))
         d = ImageDraw.Draw(img)
-    # header + progress
+    # bottom band (captions live here, never over the face)
+    L = Image.new("RGBA", (W, H - BAND + 40), (0, 0, 0, 0)); ld = ImageDraw.Draw(L)
+    for yy in range(40): ld.line([(0, yy), (W, yy)], fill=(10, 10, 14, int(235 * yy / 40)))
+    ld.rectangle((0, 40, W, H), fill=(10, 10, 14, 235))
+    img.alpha_composite(L, (0, BAND - 40)); d = ImageDraw.Draw(img)
     d.rectangle((0, 0, W, 10), fill=(40, 40, 50)); d.rectangle((0, 0, int(W * tl / dur), 10), fill=YEL)
-    d.rounded_rectangle((40, 60, W - 40, 118), 12, fill=RED)
-    d.text((W / 2, 89), "देशभक्त.1 · CHINAKURI खदान", font=fnt(MU, 34), fill=WHITE, anchor="mm")
+    d.rounded_rectangle((40, 40, W - 40, 96), 12, fill=RED)
+    d.text((W / 2, 68), "देशभक्त.1 · CHINAKURI खदान", font=fnt(MU, 32), fill=WHITE, anchor="mm")
     if hook_on:
         a = ease(tl / 0.25)
-        L = Image.new("RGBA", (W, 330), (0, 0, 0, 0)); ld = ImageDraw.Draw(L)
-        ld.rectangle((0, 0, W, 330), fill=(0, 0, 0, int(170 * a)))
-        img.alpha_composite(L, (0, 130)); d = ImageDraw.Draw(img)
-        ctext(d, 215, sh["top"][0], int(100 * (0.8 + 0.2 * a)), WHITE)
-        ctext(d, 345, sh["top"][1], int(118 * (0.8 + 0.2 * a)), YEL)
-    img.alpha_composite(LOGO.resize((96, 96), Image.LANCZOS), (W - 130, 140 if not hook_on else 480))
+        ctext(d, 230, sh["top"][0], int(100 * (0.8 + 0.2 * a)), WHITE)
+        ctext(d, 370, sh["top"][1], int(118 * (0.8 + 0.2 * a)), YEL)
+    img.alpha_composite(LOGO.resize((84, 84), Image.LANCZOS), (W - 120, BAND + 10))
     draw_caption(img, tl, sh)
     return img.convert("RGB")
 
-def build(sh):
-    parts = ([sh["hook"]] if sh["hook"] else []) + [sh["main"]]
-    dur = sum(b - a for a, b in parts); HOOK = 3.0
+def make_caps(sh, parts):
     src = getattr(CAP, f"C{sh['n']}", []); caps = []; off = 0.0
     for pa, pb in parts:
         for f, s0, s1, txt in src:
@@ -121,6 +133,11 @@ def build(sh):
             if b_ > pa and a_ < pb: caps.append((max(a_, pa) - pa + off, min(b_ + 0.15, pb) - pa + off, txt))
         off += pb - pa
     CAPS[sh["n"]] = caps
+
+def build(sh):
+    parts = ([sh["hook"]] if sh["hook"] else []) + [sh["main"]]
+    dur = sum(b - a for a, b in parts); HOOK = 3.0
+    make_caps(sh, parts)
     enc = sp.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", OUT + f"v_{sh['n']}.mp4"], stdin=sp.PIPE)
     tl = 0.0; cuts = []; prev = None
@@ -159,6 +176,7 @@ def build(sh):
 if __name__ == "__main__":
     if ARGS and ARGS[0] == "still":
         sh = SH[int(ARGS[1]) - 1]; t = float(ARGS[2]); tl = float(ARGS[3]) if len(ARGS) > 3 else 5.0
+        make_caps(sh, ([sh["hook"]] if sh["hook"] else []) + [sh["main"]])
         fr = sp.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", F.ANCHOR, "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
         fr = np.frombuffer(fr, np.uint8).reshape(1080, 1920, 3)
         compose(t, tl, 80, F.shot_at(t), fr, sh, tl < 3).save(OUT + f"st_{ARGS[1]}_{t}.jpg", quality=88)
