@@ -144,7 +144,9 @@ def card(img, c, lt, dur, box, full=False):
             if a <= 0: continue
             y = top + 70 + i * gap
             col = YEL if (c.get("hi") and i in c["hi"]) else WHITE
-            mtext(d, ((x0 + x1) / 2, y + int((1 - a) * 40)), it, n, col, "mm", stroke=4, sc=INK)
+            ni = n
+            while tw(it, ni) > cw - 100 and ni > 30: ni -= 4
+            mtext(d, ((x0 + x1) / 2, y + int((1 - a) * 40)), it, ni, col, "mm", stroke=4, sc=INK)
         if c.get("stamp") and lt > rev[-1] + 0.4:
             st = c["stamp"]; sw = tw(st, 40) + 50
             L = Image.new("RGBA", (int(sw) + 20, 90), (0, 0, 0, 0)); sd = ImageDraw.Draw(L)

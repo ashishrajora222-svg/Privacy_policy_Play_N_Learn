@@ -1,0 +1,141 @@
+<title>Daily News Upload Kit</title>
+<meta name="claude:search" content="A phone-friendly upload kit for one daily news Short (1 main + 2 short stories). Each item lists ready-to-paste titles, descriptions, tags, pinned comments and captions for YouTube, Facebook and Instagram, each with a Copy button and a character count. A checklist at the top names the files and upload order. Also called a publishing checklist or metadata sheet.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Khand:wght@700&display=swap">
+<style>
+/* VOICE work: a copy-paste desk for upload day
+   IDEA a newsroom slug sheet: one card per upload, platform strips, copy buttons
+   PICTURE the upload order strip at the top (video, then three reels, with times)
+   COLOUR warm paper ground, ink, channel red, YouTube/Facebook/Instagram strips, yellow highlight
+   TYPE Khand for headings, Mukta for text
+   LAYOUT single column 760px; order strip, checklist, then cards */
+:root{color-scheme:light dark;--bg:light-dark(#f7f2f0,#150c0c);--card:light-dark(#fff,#211515);--ink:light-dark(#1d1414,#f5ecea);--muted:light-dark(#6d5a57,#b9a4a0);--line:light-dark(#e8dcd8,#3b2828);--accent:light-dark(#c8141e,#ff4a52);--hi:#ffd21f;--code:light-dark(#faf6f4,#1a1010);--yt:light-dark(#d40000,#ff4d4d);--fb:light-dark(#1877f2,#6aa8ff);--ig:light-dark(#c13584,#f07ac0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Mukta","Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:780px;margin:0 auto;padding-block:20px 56px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+h1{font:700 clamp(32px,6vw,46px)/1.05 "Khand",sans-serif;margin:0;letter-spacing:-.01em}
+h1 b{color:var(--accent)}
+.sub{color:var(--muted);margin:0}
+.order{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:2px}
+.step .n{font:700 28px/1 "Khand",sans-serif;color:var(--accent)}
+.step .w{font-weight:800;line-height:1.25}
+.step .t{color:var(--muted);font-size:.9rem}
+.check{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.check h2{margin:0 0 6px}
+.check ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+code{background:var(--code);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:.88em;overflow-wrap:anywhere}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+h2{font:700 1.5rem/1.1 "Khand",sans-serif;margin:0}
+.meta{color:var(--muted);font-size:.92rem;margin:0}
+.meta b{color:var(--ink)}
+.plat{border-top:3px solid var(--c);padding-top:8px;display:flex;flex-direction:column;gap:10px}
+.plat h3{margin:0;font-size:1rem;color:var(--c);font-weight:800}
+.field{display:flex;flex-direction:column;gap:6px}
+.fhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.flab{font-size:.85rem;color:var(--muted);font-weight:700}
+.cnt{font-weight:400}
+.copy{font:700 .95rem "Mukta",sans-serif;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:6px 16px;cursor:pointer;min-height:40px}
+.copy.done{background:#1d8a3a}
+.copy:focus-visible,a:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.95rem;max-height:340px;overflow:auto}
+.note{border-left:4px solid var(--hi);padding:6px 12px;background:var(--code);border-radius:6px;margin:0;font-size:.95rem}
+</style>
+<div class="wrap">
+<h1>Upload Kit · <b>देशभक्त.1</b> · Chinakuri</h1>
+<p class="sub">Chinakuri खदान धमाका: खोजी explainer (16:9, करीब 12 मिनट)। YouTube video, Facebook video और Instagram (preview reel) के लिए title, description, tags, pinned comment और caption। हर box में Copy button है।</p>
+
+<div class="order" id="order"></div>
+
+<section class="check">
+<h2>Upload से पहले</h2>
+<ul>
+<li><b>Video file:</b> <code>Chinakuri_final.mp4</code> (करीब 12 मिनट, 16:9, 1920×1080), chat में भेजी गई</li>
+<li><b>Thumbnail:</b> <code>Chinakuri_thumb.jpg</code> ("चेतावनी थी! फिर भी 42 मौतें", चिट्ठी पर "अनसुनी" की मुहर), chat में भेजा गया</li>
+<li><b>शुरुआत:</b> सीधे hook "11 December 2026…" (यूनियन की चिट्ठी), logo intro नहीं</li>
+<li><b>Footage:</b> बचाव और गेट के 4 shots (हर एक 6–8 सेकंड) news video से; screen पर किसी channel का नाम या logo नहीं (crop किया)। Credit सिर्फ़ description में। बाक़ी सब हमारे GFX।</li>
+<li><b>Compliance:</b> "हत्या" परिवारों के शब्द; भ्रष्टाचार "हमारी नज़र में", स्वतंत्र जाँच की माँग के साथ; "डंडे मारे" हटाया; मौतों की संख्या 19 Dec तक की रिपोर्टों से।</li>
+</ul>
+</section>
+
+<div id="items"></div>
+</div>
+<script>
+{
+const DISC = `यह वीडियो 19 December 2026 तक की रिपोर्टों पर आधारित है (The Federal, PTI/ThePrint, Indian PSU, The Wire, Business Standard, The Statesman, Al Jazeera, Outlook, ANI, The Week)। मौतों की संख्या बदल रही है। मज़दूरों, परिवारों और नेताओं की बातें उनके आरोप/बयान हैं। "भ्रष्टाचार" हमारी राय है, जो ऊपर दिखाए तथ्यों पर आधारित है; हम स्वतंत्र जाँच की माँग करते हैं।`;
+const SRC = `📚 स्रोत
+The Federal (यूनियन की चिट्ठी, 11 Dec): thefederal.com
+PTI / ThePrint (blasts per shift, ₹500 दिहाड़ी): theprint.in
+Indian PSU (BCCL की रोक, ECL का ठेका, Lok Sabha जवाब): indianpsu.com
+The Wire (₹600 बनाम ₹1,416): thewire.in
+Business Standard (DGMS के ख़ाली पद)
+The Statesman (गिरफ़्तारियाँ)
+Al Jazeera (बचाव, level 13)
+Outlook (₹97 लाख मुआवज़ा): https://www.outlookindia.com/national/suvendu-adhikari-announces-rs-97-lakh-compensation-for-chinakuri-mine-blast-victims
+ANI / The Week (Mamata Banerjee का बयान): https://www.theweek.in/wire-updates/national/2026/12/16/chinakuri-mine-tragedy-mamata-urges-bengal-dgp-chief-secy-to-allow-her-to-visit-victims-families0.html`;
+const items = [
+{id:"v1", name:"देशभक्त.1 · Chinakuri: चेतावनी थी, फिर भी 42 मौतें", fmt:"16:9, ~12 मिनट · thumbnail Chinakuri_thumb.jpg", when:"शाम 7–8 बजे (Shorts उसके 24–48 घंटे में)", why:"ख़बर ताज़ा है; hook पहले 3 सेकंड में",
+ yt:[["Title",`चेतावनी थी, फिर भी 42 मौतें! Chinakuri खदान का सच | रोक वाली कंपनी को ठेका कैसे?`],
+ ["Description",`11 December को यूनियन ने चिट्ठी लिखी: खदान में methane जमा हो रही है, तुरंत जाँच कीजिए। दो दिन बाद, 13 December की शाम, Chinakuri No. 3 में धमाका हुआ। 19 December तक की रिपोर्टों के मुताबिक़ 42 मज़दूरों की जान जा चुकी है।
+
+इस video में 5 सवाल:
+0:00 चिट्ठी के 2 दिन बाद धमाका
+1:09 हादसा या हत्या? आज के 5 सवाल
+1:55 सवाल 1: खदान के अंदर क्या हुआ
+3:10 सवाल 2: चेतावनी क्यों अनसुनी हुई
+4:38 सवाल 3: कुछ ही दिन पुरानी कंपनी को खदान कैसे मिली
+8:10 सवाल 4: ₹500 रोज़ में मौत का काम
+10:08 सवाल 5: अब क्या बदलना चाहिए
+10:54 निचोड़
+
+आपकी राय: क्या देश की सबसे ख़तरनाक खदानें निजी ठेके पर दी जानी चाहिए? हाँ या ना, और क्यों? Comment में लिखिए 👇
+
+${DISC}
+
+${SRC}
+
+🎥 Credits
+Visuals (बचाव और गेट के दृश्य): Republic (R. Digital)
+
+Cockroach Biceps · संवाद से समाधान तक | Editor: Ashish Rajora
+#Chinakuri #CoalMineBlast #Asansol #ECL #DGMS #HindiNews #CockroachBiceps`],
+ ["Tags",`chinakuri mine blast, chinakuri coal mine, asansol mine blast, kulti mine accident, ecl, eastern coalfields, dgms, coal india, bkb transport, innovative mining projects, mdo coal mine, coal mine accident india, methane blast, mine workers wages, bengal news, suvendu adhikari, mamata banerjee, hindi news explainer, cockroach biceps`],
+ ["Pinned comment",`चिट्ठी 11 Dec को आई, धमाका 13 Dec को हुआ। 🤔 आपकी नज़र में ज़िम्मेदार कौन: ठेका देने वाली ECL, निगरानी करने वाला DGMS, या दोनों? 👇 (सभी स्रोत description में)`]],
+ fb:[["Title",`चेतावनी थी, फिर भी 42 मौतें! Chinakuri खदान का सच`],
+ ["Description",`यूनियन ने 11 Dec को चिट्ठी लिखी, 13 Dec को धमाका हुआ। जिस कंपनी पर Coal India की ही एक कंपनी ने रोक लगाई थी, उसी को 25 साल का ठेका मिला। मज़दूरों को सरकार की अपनी सिफ़ारिश से आधे से भी कम दिहाड़ी। पूरी कहानी, सबूतों के साथ।
+
+आपकी राय: ख़तरनाक खदानें निजी ठेके पर? 👇
+
+${DISC}
+Visuals: Republic (R. Digital)
+Cockroach Biceps · संवाद से समाधान तक`],
+ ["Hashtags",`#Chinakuri #CoalMineBlast #Asansol #ECL #HindiNews #CockroachBiceps`]],
+ ig:[["Caption",`चेतावनी थी, फिर भी 42 मौतें! ⛏️
+11 Dec: यूनियन की चिट्ठी, "methane जमा हो रही है"
+13 Dec: Chinakuri No. 3 में धमाका
+रोक वाली कंपनी को 25 साल का ठेका, ₹500 की दिहाड़ी।
+पूरी video YouTube पर (link bio में)। आपकी राय comment में 👇
+Visuals: Republic (R. Digital)`],
+ ["Hashtags",`#chinakuri #coalmine #asansol #minersafety #hindinews #indianpolitics #reelsindia #cockroachbiceps`]]}
+];
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let n = 0;
+const plat = (label, cls, fields) => `<div class="plat" style="--c:var(--${cls})"><h3>${label}</h3>` + fields.map(([lab, val]) => {
+  const id = "f" + (n++);
+  return `<div class="field"><div class="fhead"><span class="flab">${esc(lab)} <span class="cnt">(${[...val].length})</span></span><button type="button" class="copy" data-t="${id}">Copy</button></div><pre id="${id}">${esc(val)}</pre></div>`;
+}).join("") + `</div>`;
+document.getElementById("items").innerHTML = items.map(it => `<section class="item" id="${it.id}"><h2>${esc(it.name)}</h2>
+<p class="meta"><b>${esc(it.fmt)}</b> · Upload: ${esc(it.when)} · ${esc(it.why)}</p>
+${it.note ? `<p class="note">${esc(it.note)}</p>` : ""}
+${plat("YouTube", "yt", it.yt)}${plat("Facebook", "fb", it.fb)}${plat("Instagram", "ig", it.ig)}</section>`).join("");
+document.getElementById("order").innerHTML = items.map((it, i) => `<a class="step" href="#${it.id}"><span class="n">${i + 1}</span><span class="w">${esc(it.name)}</span><span class="t">${esc(it.when)}</span></a>`).join("");
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button.copy"); if (!b) return;
+  const el = document.getElementById(b.dataset.t);
+  try { await navigator.clipboard.writeText(el.textContent); b.textContent = "Copied ✓"; b.classList.add("done"); }
+  catch (_) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; }
+  setTimeout(() => { b.textContent = "Copy"; b.classList.remove("done"); }, 2000);
+});
+}
+</script>
