@@ -1,0 +1,4 @@
+final/p_*.mp4
+final/mix.wav
+final/*.log
+final/__pycache__/
