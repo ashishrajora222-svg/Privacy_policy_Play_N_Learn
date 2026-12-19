@@ -62,18 +62,19 @@ def thumb(s):
     img.alpha_composite(LOGO.resize((130, 130), Image.LANCZOS), (W - 170, 640))
     img.convert("RGB").save(OUT + f"thumb_{s['n']}.jpg", quality=92)
 
-for s in SH:
-    if len(sys.argv) > 1 and str(s["n"]) not in sys.argv[1:]: continue
-    base(s["top"]).convert("RGB").save(OUT + f"base_{s['n']}.png")
-    thumb(s)
-    parts = ([s["hook"]] if s["hook"] else []) + [s["main"]]
-    fc = []; ins = []
-    for k, (a, b) in enumerate(parts):
-        fc.append(f"[0:v]trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS,scale=1080:608[v{k}];[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st={b-a-0.05:.3f}:d=0.05[a{k}]")
-        ins.append(f"[v{k}][a{k}]")
-    fc.append("".join(ins) + f"concat=n={len(parts)}:v=1:a=1[cv][ca]")
-    fc.append("[1:v][cv]overlay=0:560:shortest=1,format=yuv420p[ov]")
-    sp.run(["ffmpeg", "-v", "error", "-y", "-i", LONG, "-loop", "1", "-i", OUT + f"base_{s['n']}.png", "-filter_complex", ";".join(fc),
-            "-map", "[ov]", "-map", "[ca]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-r", "30", "-c:a", "aac", "-b:a", "192k",
-            "-movflags", "+faststart", OUT + f"short_{s['n']}.mp4"], check=True)
-    print("short", s["n"], flush=True)
+if __name__ == "__main__":
+    for s in SH:
+        if len(sys.argv) > 1 and str(s["n"]) not in sys.argv[1:]: continue
+        base(s["top"]).convert("RGB").save(OUT + f"base_{s['n']}.png")
+        thumb(s)
+        parts = ([s["hook"]] if s["hook"] else []) + [s["main"]]
+        fc = []; ins = []
+        for k, (a, b) in enumerate(parts):
+            fc.append(f"[0:v]trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS,scale=1080:608[v{k}];[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st={b-a-0.05:.3f}:d=0.05[a{k}]")
+            ins.append(f"[v{k}][a{k}]")
+        fc.append("".join(ins) + f"concat=n={len(parts)}:v=1:a=1[cv][ca]")
+        fc.append("[1:v][cv]overlay=0:560:shortest=1,format=yuv420p[ov]")
+        sp.run(["ffmpeg", "-v", "error", "-y", "-i", LONG, "-loop", "1", "-i", OUT + f"base_{s['n']}.png", "-filter_complex", ";".join(fc),
+                "-map", "[ov]", "-map", "[ca]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-r", "30", "-c:a", "aac", "-b:a", "192k",
+                "-movflags", "+faststart", OUT + f"short_{s['n']}.mp4"], check=True)
+        print("short", s["n"], flush=True)
