@@ -173,6 +173,14 @@ def build(sh):
     sp.run(["ffmpeg", "-v", "error", "-y"] + inp + ["-filter_complex", ";".join(fc), "-map", "[out]", "-ar", "48000", OUT + f"a_{sh['n']}.wav"], check=True)
     sp.run(["ffmpeg", "-v", "error", "-y", "-i", OUT + f"v_{sh['n']}.mp4", "-i", OUT + f"a_{sh['n']}.wav", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
             "-shortest", "-movflags", "+faststart", OUT + f"short_{sh['n']}.mp4"], check=True)
+    # end card: guide viewers from the Short to the long video (chairperson rule, 19 Dec)
+    sp.run(["python3", HERE + "/endcard.py", OUT + "end.mp4"], check=True)
+    o = OUT + f"short_{sh['n']}.mp4"; tmp = o + ".end.mp4"
+    sp.run(["ffmpeg", "-v", "error", "-y", "-i", o, "-i", OUT + "end.mp4", "-filter_complex",
+            "[0:v]fps=30,format=yuv420p,setsar=1[v0];[1:v]fps=30,format=yuv420p,setsar=1[v1];[0:a]aformat=sample_rates=48000:channel_layouts=stereo[a0];"
+            "[1:a]aformat=sample_rates=48000:channel_layouts=stereo[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]",
+            "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", tmp], check=True)
+    os.replace(tmp, o)
     print("short", sh["n"], round(dur, 1), "cuts", len(cuts), flush=True)
 
 if __name__ == "__main__":
