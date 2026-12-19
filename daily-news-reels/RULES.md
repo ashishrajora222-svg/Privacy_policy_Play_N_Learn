@@ -177,3 +177,7 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 - **Shuruaat ka hook strong:** pehle ~8 sec mein video ki 2 sabse teekhi lines (teaser) tez cuts ke saath, phir cold open. Har chapter/hisse ki shuruaat bhi ek teekhi line ya sawaal se.
 - **Speed:** jahan recording slow hai wahan ~1.10x (max ~1.16), jo hissa pehle se tez hai use mat chhedo (1.0x). Pause rahenge, wo bhi thode tez. Code: `episode_chinakuri/pieces.py` (syllable rate ke hisaab se).
 - Lambe video mein 3–4 point ka recap / "आज के सवाल" list shuru mein, taaki aage dekhne ki utsukta bane.
+
+## 19 Dec 2026 · REELS CAPTIONS (chairperson)
+- Caption kabhi chehre par nahi. Anchor upar, caption neeche wali patti mein.
+- Running caption: ek baar mein 1–2 shabd; jo shabd script mein bold hai wo peela.
