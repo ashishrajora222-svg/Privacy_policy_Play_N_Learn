@@ -1,0 +1,403 @@
+{
+ "duration": 129.6,
+ "date": "1 दिसंबर 2026",
+ "editor": "Ashish Rajora",
+ "editor_role": "Editor  |  Cockroach Biceps",
+ "intro_style": "collage",
+ "montage_cut": 5.6,
+ "montage_repeat": 1,
+ "montage_images": [
+  [
+   "img/n01.jpg",
+   "363"
+  ]
+ ],
+ "cold_open": {
+  "video": "vid/parl.mp4",
+  "headline": "LOK SABHA से पास",
+  "kicker": "BREAKING",
+  "bignum": 363,
+  "sub": "166 विरोध में"
+ },
+ "hook_words": [
+  [
+   "Lok",
+   0.14
+  ],
+  [
+   "Sabha",
+   0.74
+  ],
+  [
+   "में",
+   1.0
+  ],
+  [
+   "363",
+   1.22
+  ],
+  [
+   "वोट…",
+   1.88
+  ],
+  [
+   "अब",
+   2.84
+  ],
+  [
+   "क्या",
+   3.08
+  ],
+  [
+   "बदलेगा?",
+   3.26
+  ]
+ ],
+ "segment": "India News",
+ "top_title": "India News",
+ "collage_title": "बड़ी खबरें",
+ "image_tag": "सांकेतिक तस्वीर (AI)",
+ "comment_sticker": "सीटें 850 करना सही? comment करें",
+ "ticker": "  India News  •  Politics  •  Business  •  Delhi-NCR  •  Sports  •  Cockroach Biceps  •  Follow करें @cockroachbiceps  ",
+ "outro_start": 125.04,
+ "lower_thirds": [
+  [
+   7.2,
+   10.0
+  ]
+ ],
+ "tile_highlights": [
+  [
+   6.4,
+   6.7
+  ],
+  [
+   6.7,
+   7.0
+  ],
+  [
+   7.0,
+   7.3
+  ],
+  [
+   7.3,
+   7.6
+  ],
+  [
+   7.6,
+   7.9
+  ],
+  [
+   7.9,
+   8.2
+  ],
+  [
+   8.2,
+   8.5
+  ],
+  [
+   8.5,
+   8.8
+  ],
+  [
+   8.8,
+   9.1
+  ],
+  [
+   9.1,
+   9.4
+  ]
+ ],
+ "cards": [
+  {
+   "place": "Politics",
+   "banner": "परिसीमन बिल Lok Sabha से पास",
+   "tile": "बिल पास: 363",
+   "video": "vid/parl.mp4",
+   "image_tag": "सांकेतिक वीडियो (AI)",
+   "headline": [
+    "दो-तिहाई बहुमत"
+   ],
+   "stats": [
+    {
+     "text": "363",
+     "size": 130,
+     "label": "पक्ष में, 166 विरोध में"
+    }
+   ],
+   "sub": "सीटें 850 तक, अब Rajya Sabha",
+   "start": 6.65,
+   "end": 21.32,
+   "num": "01"
+  },
+  {
+   "place": "Politics",
+   "banner": "voting से पहले हंगामा",
+   "tile": "Rahul का दावा",
+   "image": "img/n02.jpg",
+   "image_tag": "सांकेतिक तस्वीर (AI)",
+   "people": [
+    {
+     "img": "/home/user/Privacy_policy_Play_N_Learn/daily-news-reels/library/14-Leaders/leader_rahul_01.jpg",
+     "name": "Rahul Gandhi"
+    }
+   ],
+   "headline": [
+    "'सांसदों को धमकाया'"
+   ],
+   "stats": [
+    {
+     "text": "इनकार",
+     "latin": false,
+     "size": 110,
+     "label": "Supriya Sule ने किया"
+    }
+   ],
+   "sub": "सदन स्थगित करना पड़ा",
+   "start": 21.27,
+   "end": 33.72,
+   "num": "02"
+  },
+  {
+   "place": "Business",
+   "banner": "बाज़ार फिसला",
+   "tile": "Sensex -538",
+   "image": "img/n03.jpg",
+   "image_tag": "सांकेतिक तस्वीर",
+   "headline": [
+    "Sensex 84,483"
+   ],
+   "stats": [
+    {
+     "text": "-538",
+     "size": 130,
+     "label": "Sensex अंक"
+    }
+   ],
+   "sub": "Nifty -257 पर 25,893",
+   "start": 33.67,
+   "end": 51.86,
+   "num": "03"
+  },
+  {
+   "place": "Kaam ki khabar",
+   "banner": "Commercial LPG महंगा",
+   "tile": "LPG +₹20",
+   "image": "img/n04.jpg",
+   "image_tag": "ग्राफ़िक",
+   "headline": [
+    "आज से नए दाम"
+   ],
+   "stats": [
+    {
+     "text": "₹2,840",
+     "size": 110,
+     "label": "Delhi, 19 किलो"
+    }
+   ],
+   "sub": "घरेलू cylinder के दाम वही",
+   "start": 51.81,
+   "end": 61.8,
+   "num": "04"
+  },
+  {
+   "place": "Sports",
+   "banner": "Gukesh की दूसरी हार",
+   "tile": "Gukesh 2-4",
+   "image": "img/n05.jpg",
+   "image_tag": "सांकेतिक तस्वीर (AI)",
+   "headline": [
+    "World Chess Championship"
+   ],
+   "stats": [
+    {
+     "text": "4-2",
+     "size": 130,
+     "label": "Sindarov आगे"
+    }
+   ],
+   "sub": "25 चालों में जीत",
+   "start": 61.75,
+   "end": 72.0,
+   "num": "05"
+  },
+  {
+   "place": "Sports",
+   "banner": "Christchurch Test draw",
+   "tile": "Test draw",
+   "video": "vid/cricket.mp4",
+   "image_tag": "सांकेतिक वीडियो (AI)",
+   "headline": [
+    "बारिश ने धोया मैच"
+   ],
+   "stats": [
+    {
+     "text": "0-0",
+     "size": 130,
+     "label": "series बराबर"
+    }
+   ],
+   "sub": "India 150/1 पर था",
+   "start": 71.95,
+   "end": 83.22,
+   "num": "06"
+  },
+  {
+   "place": "Business",
+   "banner": "GST कलेक्शन +27%",
+   "tile": "GST ₹2.16 लाख करोड़",
+   "image": "img/n07.jpg",
+   "image_tag": "ग्राफ़िक",
+   "headline": [
+    "November"
+   ],
+   "stats": [
+    {
+     "text": "+27%",
+     "size": 130,
+     "label": "₹2.16 लाख करोड़"
+    }
+   ],
+   "sub": "Import पर GST +40%",
+   "start": 83.17,
+   "end": 93.0,
+   "num": "07"
+  },
+  {
+   "place": "Delhi-NCR",
+   "banner": "Delhi की हवा 'बहुत खराब'",
+   "tile": "AQI 304",
+   "video": "vid/smog.mp4",
+   "image_tag": "सांकेतिक वीडियो (AI)",
+   "headline": [
+    "प्रदूषण फंसा"
+   ],
+   "stats": [
+    {
+     "text": "304",
+     "size": 130,
+     "label": "24 घंटे का AQI"
+    }
+   ],
+   "sub": "airport पर visibility 1,000 मी.",
+   "start": 92.95,
+   "end": 103.1,
+   "num": "08"
+  },
+  {
+   "place": "Delhi-NCR",
+   "banner": "भीख मांगते बच्चों का database",
+   "tile": "Helpline 1098",
+   "image": "img/n09.jpg",
+   "image_tag": "ग्राफ़िक",
+   "people": [
+    {
+     "img": "/home/user/Privacy_policy_Play_N_Learn/daily-news-reels/library/14-Leaders/leader_rekhagupta_01.jpg",
+     "name": "Rekha Gupta"
+    }
+   ],
+   "headline": [
+    "Delhi सरकार"
+   ],
+   "stats": [
+    {
+     "text": "1098",
+     "size": 130,
+     "label": "Child Helpline"
+    }
+   ],
+   "sub": "3 ज़िलों में pilot",
+   "start": 103.05,
+   "end": 114.98,
+   "num": "09"
+  },
+  {
+   "place": "Business",
+   "banner": "November में गाड़ियों की बिक्री",
+   "tile": "गाड़ी बिक्री",
+   "image": "img/n10.jpg",
+   "image_tag": "सांकेतिक तस्वीर",
+   "headline": [
+    "Maruti 2.35 लाख+"
+   ],
+   "stats": [
+    {
+     "text": "+14%",
+     "size": 130,
+     "label": "Mahindra कुल बिक्री"
+    }
+   ],
+   "sub": "Tata PV +5%",
+   "start": 114.93,
+   "end": 125.04,
+   "num": "10"
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.1,
+   "end": 3.76,
+   "text": "Lok Sabha में 363 वोट… अब क्या बदलेगा?"
+  },
+  {
+   "start": 3.7,
+   "end": 5.8,
+   "text": "देश की 10 बड़ी खबरें…"
+  },
+  {
+   "start": 7.0,
+   "end": 21.42,
+   "text": "Lok Sabha ने परिसीमन और महिला आरक्षण वाला बिल दो-तिहाई बहुमत से पास कर दिया। पक्ष में 363 और विरोध में 166 वोट पड़े। लोकसभा की सीटें 850 तक हो सकती हैं, अब बिल Rajya Sabha जाएगा।"
+  },
+  {
+   "start": 21.62,
+   "end": 33.82,
+   "text": "voting से पहले Lok Sabha में जमकर हंगामा हुआ। Rahul Gandhi ने दावा किया कि सांसदों को धमकाया जा रहा है, और Supriya Sule ने खुद उन्हें ये बताया। Sule ने इससे इनकार किया, और सदन स्थगित करना पड़ा।"
+  },
+  {
+   "start": 34.02,
+   "end": 51.96,
+   "text": "कल की तेज़ी के बाद आज बाज़ार फिसला। Sensex 538 अंक गिरकर 84,483 पर, और Nifty 257 अंक टूटकर 25,893 पर बंद हुआ। कच्चे तेल और bank शेयरों ने दबाव बनाया।"
+  },
+  {
+   "start": 52.16,
+   "end": 61.9,
+   "text": "आज से commercial LPG cylinder 20 रुपये तक महंगा हुआ। Delhi में 19 किलो का cylinder अब 2,840 रुपये का है। घरेलू cylinder के दाम नहीं बदले।"
+  },
+  {
+   "start": 62.1,
+   "end": 72.1,
+   "text": "Chess World Championship में Gukesh को लगातार दूसरी हार मिली। छठे game में Sindarov ने 25 चालों में जीत दर्ज की, और अब वे 4-2 से आगे हैं।"
+  },
+  {
+   "start": 72.3,
+   "end": 83.32,
+   "text": "Christchurch Test बारिश में धुल गया। आखिरी दिन करीब एक घंटे का खेल हुआ, और India 1 विकेट पर 150 रन पर था। मैच draw रहा, series 0-0 से बराबर।"
+  },
+  {
+   "start": 83.52,
+   "end": 93.1,
+   "text": "November में GST कलेक्शन 27 प्रतिशत बढ़कर 2.16 लाख करोड़ रुपये पहुंच गया। Import पर GST में 40 प्रतिशत से ज़्यादा उछाल आया।"
+  },
+  {
+   "start": 93.3,
+   "end": 103.2,
+   "text": "Delhi की हवा फिर 'बहुत खराब' श्रेणी में है। आज 24 घंटे का AQI 304 रहा। सुबह Delhi airport पर visibility सिर्फ 1,000 मीटर थी।"
+  },
+  {
+   "start": 103.4,
+   "end": 115.08,
+   "text": "Delhi सरकार भीख मांगने वाले बच्चों का database बनाएगी। South, South-East और New Delhi ज़िले में pilot शुरू होगा। ऐसा बच्चा दिखे, तो 1098 पर call करें।"
+  },
+  {
+   "start": 115.28,
+   "end": 124.94,
+   "text": "November में Maruti ने 2 लाख 35 हज़ार से ज़्यादा गाड़ियां बेचीं। Tata की passenger गाड़ियों की बिक्री 5 प्रतिशत, और Mahindra की कुल बिक्री 14 प्रतिशत बढ़ी।"
+  },
+  {
+   "start": 125.14,
+   "end": 129.1,
+   "text": "ऐसी ही खबरों के लिए follow करें Cockroach Biceps।"
+  }
+ ]
+}

@@ -1,0 +1,425 @@
+{
+ "duration": 128.3,
+ "date": "1 दिसंबर 2026",
+ "editor": "Ashish Rajora",
+ "editor_role": "Editor  |  Cockroach Biceps",
+ "intro_style": "collage",
+ "montage_cut": 4.5,
+ "montage_repeat": 1,
+ "montage_images": [
+  [
+   "img/n01g.jpg",
+   "PCS"
+  ]
+ ],
+ "cold_open": {
+  "video": "vid/exam.mp4",
+  "headline": "PCS 2024 रद्द!",
+  "kicker": "BREAKING"
+ },
+ "hook_words": [
+  [
+   "क्या",
+   0.1
+  ],
+  [
+   "UP",
+   0.45
+  ],
+  [
+   "PCS",
+   0.8
+  ],
+  [
+   "2024",
+   1.3
+  ],
+  [
+   "की",
+   2.05
+  ],
+  [
+   "पूरी",
+   2.25
+  ],
+  [
+   "भर्ती",
+   2.55
+  ],
+  [
+   "फिर",
+   2.95
+  ],
+  [
+   "से",
+   3.2
+  ],
+  [
+   "होगी?",
+   3.45
+  ]
+ ],
+ "segment": "UP News",
+ "top_title": "UP News",
+ "collage_title": "बड़ी खबरें",
+ "image_tag": "सांकेतिक तस्वीर (AI)",
+ "comment_sticker": "PCS दोबारा होना सही? comment करें",
+ "ticker": "  UP News  •  Agra  •  UP Politics  •  Cockroach Biceps  •  Follow करें @cockroachbiceps  ",
+ "outro_start": 123.74,
+ "lower_thirds": [
+  [
+   8.9,
+   11.7
+  ]
+ ],
+ "tile_highlights": [
+  [
+   5.3,
+   5.6
+  ],
+  [
+   5.6,
+   5.8999999999999995
+  ],
+  [
+   5.8999999999999995,
+   6.199999999999999
+  ],
+  [
+   6.199999999999999,
+   6.5
+  ],
+  [
+   6.5,
+   6.8
+  ],
+  [
+   6.8,
+   7.1
+  ],
+  [
+   7.1,
+   7.3999999999999995
+  ],
+  [
+   7.4,
+   7.699999999999999
+  ],
+  [
+   7.699999999999999,
+   8.0
+  ],
+  [
+   8.0,
+   8.299999999999999
+  ]
+ ],
+ "cards": [
+  {
+   "place": "UP",
+   "banner": "PCS 2024 का result रद्द",
+   "tile": "PCS 2024 रद्द",
+   "image": "img/n01g.jpg",
+   "image_tag": "ग्राफ़िक",
+   "headline": [
+    "High Court का फैसला"
+   ],
+   "stats": [
+    {
+     "text": "रद्द",
+     "latin": false,
+     "size": 120,
+     "label": "PCS 2024 final result"
+    }
+   ],
+   "sub": "नई merit list, mains दोबारा",
+   "start": 8.6,
+   "end": 18.87,
+   "num": "01"
+  },
+  {
+   "place": "Agra",
+   "banner": "बाइक हादसा, 3 की मौत",
+   "tile": "Agra हादसा",
+   "image": "img/n02.jpg",
+   "headline": [
+    "शमसाबाद, Agra"
+   ],
+   "stats": [
+    {
+     "text": "3",
+     "size": 130,
+     "label": "युवकों की मौत, 1 गंभीर"
+    }
+   ],
+   "sub": "एक बाइक पर 4 सवार",
+   "start": 18.82,
+   "end": 27.82,
+   "num": "02"
+  },
+  {
+   "place": "UP Politics",
+   "banner": "Akhilesh का Congress पर तंज",
+   "tile": "SP vs Congress",
+   "image": "img/n03.jpg",
+   "image_tag": "ग्राफ़िक",
+   "people": [
+    {
+     "img": "/home/user/Privacy_policy_Play_N_Learn/daily-news-reels/library/14-Leaders/leader_akhilesh_01.jpg",
+     "name": "Akhilesh Yadav"
+    },
+    {
+     "img": "/home/user/Privacy_policy_Play_N_Learn/daily-news-reels/library/14-Leaders/leader_rahul_01.jpg",
+     "name": "Rahul Gandhi"
+    }
+   ],
+   "headline": [
+    "INDIA गठबंधन में तनाव"
+   ],
+   "stats": [
+    {
+     "text": "सीटें?",
+     "latin": false,
+     "size": 110,
+     "label": "UP 2027: बात अटकी"
+    }
+   ],
+   "sub": "'दोस्ती निभाते तो treasury benches पर होते'",
+   "start": 27.77,
+   "end": 39.94,
+   "num": "03"
+  },
+  {
+   "place": "UP Politics",
+   "banner": "Lok Sabha: Shah vs Akhilesh",
+   "tile": "Shah vs Akhilesh",
+   "video": "vid/parl.mp4",
+   "image_tag": "सांकेतिक वीडियो (AI)",
+   "people": [
+    {
+     "img": "/home/user/Privacy_policy_Play_N_Learn/daily-news-reels/library/14-Leaders/leader_akhilesh_01.jpg",
+     "name": "Akhilesh Yadav"
+    }
+   ],
+   "headline": [
+    "परिसीमन पर बहस"
+   ],
+   "stats": [
+    {
+     "text": "33%",
+     "size": 120,
+     "label": "महिला आरक्षण"
+    }
+   ],
+   "sub": "पुरानी जनगणना पर सवाल",
+   "start": 39.89,
+   "end": 51.06,
+   "num": "04"
+  },
+  {
+   "place": "UP Politics",
+   "banner": "Yogi: UP का बंटवारा नहीं",
+   "tile": "403 से 605",
+   "image": "img/n05.jpg",
+   "image_tag": "ग्राफ़िक",
+   "people": [
+    {
+     "img": "/home/user/Privacy_policy_Play_N_Learn/daily-news-reels/library/14-Leaders/leader_yogi_01.jpg",
+     "name": "Yogi Adityanath"
+    }
+   ],
+   "headline": [
+    "विधानसभा सीटें"
+   ],
+   "stats": [
+    {
+     "text": "605",
+     "size": 130,
+     "label": "अभी 403 सीटें"
+    }
+   ],
+   "sub": "2029 में 33% महिला आरक्षण",
+   "start": 51.010000000000005,
+   "end": 63.08,
+   "num": "05"
+  },
+  {
+   "place": "UP Politics",
+   "banner": "'UP के CM आपको प्यारे नहीं'",
+   "tile": "Akhilesh का तंज",
+   "image": "img/n06.jpg",
+   "image_tag": "ग्राफ़िक",
+   "people": [
+    {
+     "img": "/home/user/Privacy_policy_Play_N_Learn/daily-news-reels/library/14-Leaders/leader_akhilesh_01.jpg",
+     "name": "Akhilesh Yadav"
+    }
+   ],
+   "headline": [
+    "Akhilesh बनाम Shah"
+   ],
+   "stats": [
+    {
+     "text": "1.27 करोड़",
+     "latin": false,
+     "size": 96,
+     "label": "वोटर वाले दावे पर सवाल"
+    }
+   ],
+   "start": 63.03,
+   "end": 75.16,
+   "num": "06"
+  },
+  {
+   "place": "UP",
+   "banner": "UPPSC के 3 नतीजे रद्द",
+   "tile": "3 नतीजे रद्द",
+   "video": "vid/exam.mp4",
+   "image_tag": "सांकेतिक वीडियो (AI)",
+   "headline": [
+    "एक हफ्ते में"
+   ],
+   "stats": [
+    {
+     "text": "3",
+     "size": 130,
+     "label": "परीक्षाओं के नतीजे रद्द"
+    }
+   ],
+   "sub": "PCS 2025 prelims भी",
+   "start": 75.11,
+   "end": 87.66,
+   "num": "07"
+  },
+  {
+   "place": "UP",
+   "banner": "आज से जनगणना सर्वे",
+   "tile": "जनगणना",
+   "image": "img/n08.jpg",
+   "image_tag": "ग्राफ़िक",
+   "headline": [
+    "घर-घर सर्वे"
+   ],
+   "stats": [
+    {
+     "text": "4 Jan",
+     "size": 120,
+     "label": "तक चलेगा"
+    }
+   ],
+   "sub": "online भरा हो तो ID दें",
+   "start": 87.61,
+   "end": 97.65,
+   "num": "08"
+  },
+  {
+   "place": "Agra",
+   "banner": "Agra में शीतलहर",
+   "tile": "Agra ठंड",
+   "image": "img/n09.jpg",
+   "image_tag": "सांकेतिक तस्वीर",
+   "headline": [
+    "मौसम"
+   ],
+   "stats": [
+    {
+     "text": "11°",
+     "size": 130,
+     "label": "सुबह का पारा"
+    }
+   ],
+   "sub": "अगले हफ्ते और गिरेगा",
+   "start": 97.60000000000001,
+   "end": 110.74,
+   "num": "09"
+  },
+  {
+   "place": "Agra",
+   "banner": "कोहरा: 4 ट्रेनें निरस्त",
+   "tile": "4 ट्रेनें निरस्त",
+   "video": "vid/rail.mp4",
+   "image_tag": "सांकेतिक वीडियो (AI)",
+   "headline": [
+    "Agra रेल मंडल"
+   ],
+   "stats": [
+    {
+     "text": "4",
+     "size": 130,
+     "label": "ट्रेनें निरस्त"
+    }
+   ],
+   "sub": "Cantt-Hoshiarpur Exp. 26 Feb तक 3 दिन बंद",
+   "start": 110.69,
+   "end": 123.74,
+   "num": "10"
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.1,
+   "end": 3.9,
+   "text": "क्या UP PCS 2024 की पूरी भर्ती फिर से होगी?"
+  },
+  {
+   "start": 3.95,
+   "end": 5.9,
+   "text": "UP की 10 बड़ी खबरें…"
+  },
+  {
+   "start": 8.75,
+   "end": 18.77,
+   "text": "Allahabad High Court ने UP PCS 2024 का final result रद्द कर दिया है। कोर्ट ने कहा, आरक्षण के नियम गलत तरीके से लागू हुए। अब नई merit list बनेगी और mains दोबारा होगी।"
+  },
+  {
+   "start": 19.02,
+   "end": 27.72,
+   "text": "Agra के शमसाबाद में एक ही बाइक पर सवार चार युवक तेज़ रफ्तार में डिवाइडर से टकरा गए। हादसे में तीन की मौत हो गई, और एक युवक गंभीर रूप से घायल है।"
+  },
+  {
+   "start": 27.97,
+   "end": 39.839999999999996,
+   "text": "Akhilesh Yadav ने सहयोगी Congress पर तंज कसा। उन्होंने कहा, अगर Congress को दोस्ती निभानी आती, तो हम आज treasury benches पर बैठे होते। UP चुनाव के लिए सीटों पर बात अभी अटकी है।"
+  },
+  {
+   "start": 40.089999999999996,
+   "end": 50.96,
+   "text": "Lok Sabha में Amit Shah और Akhilesh Yadav आमने-सामने आए। बहस महिला आरक्षण और UP विधानसभा की सीटें बढ़ाने पर हुई। Akhilesh ने पुरानी जनगणना पर परिसीमन का विरोध किया।"
+  },
+  {
+   "start": 51.21,
+   "end": 62.98,
+   "text": "CM Yogi ने कहा, UP का बंटवारा नहीं होगा। परिसीमन के बाद विधानसभा की सीटें 403 से बढ़कर 605 हो जाएंगी, और 2029 में महिलाओं को 33 प्रतिशत आरक्षण मिलेगा।"
+  },
+  {
+   "start": 63.23,
+   "end": 75.06,
+   "text": "Lok Sabha में Akhilesh ने Amit Shah से कहा, UP के CM आपको प्यारे नहीं हैं। उन्होंने Yogi के उस दावे पर भी सवाल उठाया कि 1.27 करोड़ हिंदू वोटरों के नाम list से गायब हैं।"
+  },
+  {
+   "start": 75.31,
+   "end": 87.56,
+   "text": "High Court ने एक हफ्ते में UPPSC की तीन परीक्षाओं के नतीजे रद्द किए हैं। इनमें PCS 2025 की प्रारंभिक परीक्षा का नतीजा भी शामिल है। वजह फिर आरक्षण नियमों का पालन न होना है।"
+  },
+  {
+   "start": 87.81,
+   "end": 97.55000000000001,
+   "text": "UP में आज से जनगणना का घर-घर सर्वे शुरू हो गया है। गणना करने वाले कर्मचारी 4 January तक हर घर जाएंगे। जिन्होंने online जानकारी भरी है, वे अपनी ID उन्हें दें।"
+  },
+  {
+   "start": 97.80000000000001,
+   "end": 110.64,
+   "text": "Agra में मंगलवार सुबह शीतलहर चली, और पारा 11 डिग्री तक गिरा। मौसम विभाग के मुताबिक इस बार दिसंबर में ठंड थोड़ी कम रहेगी, लेकिन अगले हफ्ते पारा और गिरेगा।"
+  },
+  {
+   "start": 110.89,
+   "end": 123.64,
+   "text": "कोहरे को देखते हुए Agra रेल मंडल की चार ट्रेनें निरस्त की गई हैं। Agra Cantt-Hoshiarpur Express 26 February तक हर सोमवार, बुधवार और शुक्रवार नहीं चलेगी।"
+  },
+  {
+   "start": 123.85,
+   "end": 126.8,
+   "text": "ऐसी ही खबरों के लिए follow करें Cockroach Biceps।"
+  }
+ ]
+}
