@@ -52,6 +52,8 @@ def top_content(t, s, fr):
 
 _md = open("/tmp/claude-0/-home-user-Privacy-policy-Play-N-Learn/89a2b175-7f72-5ea2-8b12-3d3b62c12b21/scratchpad/chk/v4_tws.md").read()
 BOLD = set(w.strip("।,?!\"“”") for ph in re.findall(r"\*\*(.+?)\*\*", _md) for w in ph.split())
+STOP = {"के", "की", "का", "को", "में", "से", "ने", "है", "हैं", "थी", "था", "थे", "ही", "भी", "और", "पर", "ये", "यह", "वो", "इसी", "उसी", "एक", "दो", "हर", "तक", "हो", "जो", "कि", "नहीं", "अपनी", "अपना"}
+BOLD = {w for w in BOLD if w not in STOP and len(w) > 1}
 BOLD |= {"42", "36", "25", "19", "53", "75%", "मिलीभगत", "चाबी", "बाहर", "धमाका", "धमाका!", "रोक"}
 BAND = 1330
 
