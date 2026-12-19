@@ -421,7 +421,7 @@ def run(worker, nw):
     t0 = f0 / FPS
     anc = sp.Popen(["ffmpeg", "-v", "error", "-ss", f"{t0:.4f}", "-i", ANCHOR, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=sp.PIPE)
     enc = sp.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                    "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", HERE + f"/p_{worker}.mp4"], stdin=sp.PIPE)
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", HERE + f"/p_{worker}.mp4"], stdin=sp.PIPE)
     readers = {}; last = None
     for fi in range(f0, f1):
         t = fi / FPS

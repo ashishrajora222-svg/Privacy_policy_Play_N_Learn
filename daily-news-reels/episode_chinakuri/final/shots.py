@@ -6,7 +6,7 @@ from tmap import T
 YEL, RED, WHITE = (255, 210, 31), (230, 30, 45), (255, 255, 255)
 GREY = (200, 200, 210)
 FT = "/tmp/claude-0/-home-user-Privacy-policy-Play-N-Learn/89a2b175-7f72-5ea2-8b12-3d3b62c12b21/scratchpad/chk_ft/"
-CROP = "crop=1066:600:150:118,scale=1920:1080"
+STK = "/tmp/claude-0/-home-user-Privacy-policy-Play-N-Learn/89a2b175-7f72-5ea2-8b12-3d3b62c12b21/scratchpad/stock/"
 REFRAIN = [("चेतावनी ऊपर तक पहुँची थी,", WHITE, 92), ("जवाब नीचे कभी नहीं आया।", YEL, 104)]
 
 def build_shots(MAIN_END):
@@ -27,8 +27,8 @@ def build_shots(MAIN_END):
         "items": [("चिट्ठी → धमाका", "11 Dec", "13 Dec, शाम")], "stamp": "2 दिन", "reveal": [0.6]})
     t0 = A(64.0); add(t0, A(78.2), "side", card={"kind": "big", "title": "धमाके में मौतें", "items": ["42", "19 Dec की रिपोर्टों तक"],
         "size": 150, "gap": 170, "hi": [0], "reveal": [0.5, 1.6]})
-    add(A(55.8), A(63.9), "broll", src=FT + "r1.mp4", ss=34.0, filt=CROP, tag="Asansol · 13 Dec की रात")
-    add(A(78.2), A(85.9), "broll", src=FT + "r2.mp4", ss=5.0, filt=CROP, tag="Chinakuri · 15 Dec")
+    add(A(55.8), A(63.9), "broll", src=STK + "m45321.mp4", ss=1.0, tag="सांकेतिक")
+    add(A(78.2), A(85.9), "face", zoom=1.08)
     add(A(85.9), A(7.4), "gfxbig", big=REFRAIN)
     add(A(7.4), A(93.6), "face", kws=kw([("a", 7.5, "आशीष राजौरा", "y", 2.2)]))
     # ---------- बड़ा सवाल ----------
@@ -54,7 +54,7 @@ def build_shots(MAIN_END):
         "blast": 1.6, "blast_txt": "blasting"})
     t0 = A(227.5); add(t0, A(236.0), "gfx", card={"kind": "mine", "head": "धमाके के बाद", "co": 0.4,
         "levels": [("Level 3", 0.25), ("Level 9", 0.55), ("Level 13: बचाव टीम यहीं अटकी", 0.85)]})
-    add(A(236.0), A(242.5), "broll", src=FT + "r1.mp4", ss=127.0, filt=CROP, tag="बचाव टीमें · Chinakuri")
+    add(A(236.0), A(242.5), "broll", src=STK + "m49157.mp4", ss=0.3, rate=0.95, tag="सांकेतिक")
     # ---------- सवाल 2 ----------
     add(A(242.5), A(245.0), "gfxbig", big=[("सवाल 2", YEL, 70), ("चेतावनी थी, तो सुनी क्यों नहीं?", WHITE, 92)])
     add(A(245.0), A(258.8), "gfx", card={"kind": "letter", "src": "स्रोत: The Federal (ground report)", "date": "11 Dec 2026",
@@ -110,8 +110,7 @@ def build_shots(MAIN_END):
     t0 = B(202.2); add(t0, B(237.6), "gfx", card={"kind": "bars", "eyebrow": "मज़दूरों/लोगों के आरोप: ThePrint, The Wire", "title": "दिहाड़ी: सिफ़ारिश बनाम हक़ीक़त",
         "items": [("मिलते थे (ThePrint)", 500), ("मिलते थे (The Wire)", 600), ("सिफ़ारिश (HPC)", 1416)], "fmt": "₹{}", "hi": 2,
         "reveal": rv(t0, [("b", 205.6), ("b", 222.9), ("b", 218.6)])})
-    add(B(237.6), B(244.6), "broll", src=FT + "r2.mp4", ss=100.0, filt=CROP, tag="Chinakuri · 15 Dec")
-    t0 = B(244.6); add(t0, B(256.4), "side", card={"kind": "big", "eyebrow": "परिवारों का आरोप", "title": "गिनती मेल नहीं खाती",
+    t0 = B(237.6); add(t0, B(256.4), "side", card={"kind": "big", "eyebrow": "परिवारों का आरोप", "title": "गिनती मेल नहीं खाती",
         "items": ["कई नाम", "register में दर्ज ही नहीं"], "size": 70, "gap": 110, "hi": [1], "reveal": rv(t0, [("b", 250.0), ("b", 251.5)])})
     add(B(256.4), B(265.0), "face", zoom=1.1)
     t0 = B(265.0); add(t0, B(284.6), "side", card={"kind": "big", "title": "अब मुआवज़ा", "items": ["₹97 लाख", "+ एक नौकरी"], "size": 100, "gap": 140,
