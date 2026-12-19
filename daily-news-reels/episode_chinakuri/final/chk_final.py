@@ -349,7 +349,7 @@ def anchor_layer(fr, mode, zoom=1.0):
     rgb, a = key(fr)
     A = Image.fromarray(np.dstack([rgb, a]), "RGBA")
     if mode == "side":
-        A = A.resize((int(W * 0.78), int(H * 0.78)), Image.LANCZOS); return A, (int(-W * 0.16), H - A.height)
+        A = A.resize((int(W * 0.78), int(H * 0.78)), Image.LANCZOS); return A, (int(-W * 0.23), H - A.height)
     if zoom != 1.0:
         cx, cy = 1170, 300                                   # keep the head in place
         A = A.resize((int(W * zoom), int(H * zoom)), Image.BILINEAR)
@@ -411,7 +411,7 @@ def frame(t, fr, readers):
         if fr is not None:
             A, pos = anchor_layer(fr, mode, s.get("zoom", 1.0)); img.alpha_composite(A, pos)
         lt = t - s.get("c0", s["t0"]); dur = s.get("cdur", s["t1"] - s["t0"])
-        if typ == "side": card(img, s["card"], lt, dur, (920, 130, 1860, 900))
+        if typ == "side": card(img, s["card"], lt, dur, (1000, 110, 1870, 880))
         if s.get("like"): like_pop(img, lt - 0.6)
     if s and s.get("kws"): keywords(img, s["kws"], t)
     if s and s.get("head") and typ == "broll": headline(img, s["head"][0], s["head"][1], t - s["t0"])

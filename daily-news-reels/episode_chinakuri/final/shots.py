@@ -171,7 +171,8 @@ def split(shots, seg=3.9):
         if typ == "broll":
             cyc = ["broll", "face"]
         elif typ == "gfx":
-            cyc = ["gfx", "face"] if kind in FULL_ONLY else ["gfx", "side", "gfx", "face"]
+            longtxt = kind in ("check", "list", "flow") and max((len(x) for x in c.get("items", []) if isinstance(x, str)), default=0) > 30
+            cyc = ["gfx", "face"] if (kind in FULL_ONLY or longtxt) else ["gfx", "side", "gfx", "face"]
         elif typ == "side":
             cyc = ["side", "face", "side", "gfx"]
         else:
