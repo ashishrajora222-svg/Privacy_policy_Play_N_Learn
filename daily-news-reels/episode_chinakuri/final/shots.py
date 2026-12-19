@@ -115,7 +115,7 @@ def build_shots(MAIN_END):
     # ---------- सवाल 4 ----------
     add(B(199.9), B(202.2), "gfxbig", big=[("सवाल 4", YEL, 70), ("₹500 रोज़ में मौत का काम", WHITE, 96)])
     t0 = B(202.2); add(t0, B(237.6), "gfx", card={"kind": "bars", "eyebrow": "मज़दूरों/लोगों के आरोप: ThePrint, The Wire", "title": "दिहाड़ी: सिफ़ारिश बनाम हक़ीक़त",
-        "items": [("मिलते थे (ThePrint)", 500), ("मिलते थे (The Wire)", 600), ("सिफ़ारिश (HPC)", 1416)], "fmt": "₹{}", "hi": 2,
+        "items": [("मिलते थे (ThePrint)", 500), ("मिलते थे (The Wire)", 600), ("सिफ़ारिश (HPC)", 1416)], "fmt": "₹{:,}", "hi": 2,
         "reveal": rv(t0, [("b", 205.6), ("b", 222.9), ("b", 218.6)])})
     t0 = B(237.6); add(t0, B(256.4), "side", card={"kind": "big", "eyebrow": "परिवारों का आरोप", "title": "गिनती मेल नहीं खाती",
         "items": ["कई नाम", "register में दर्ज ही नहीं"], "size": 70, "gap": 110, "hi": [1], "reveal": rv(t0, [("b", 250.0), ("b", 251.5)])})
@@ -179,7 +179,10 @@ def split(shots, seg=3.9):
         zooms = [1.0, 1.14, 1.06, 1.18]
         for k in range(n):
             m = cyc[k % len(cyc)]
-            if m == "face" and typ not in ("face", "broll") and k == n - 1: m = cyc[0]      # end a card shot on the card
+            if m == "face" and typ not in ("face", "broll") and k == n - 1: m = cyc[0]
+            rv0 = (c or {}).get("reveal")
+            if c and rv0 and m in ("gfx", "side") and min(rv0) > (k + 1) * L - 0.6 and kind not in ("letter", "mine", "meter", "chairs"):
+                m = "face"                      # nothing on the card yet: stay on the anchor      # end a card shot on the card
             p = {kk: vv for kk, vv in s.items()}
             p["t0"] = s["t0"] + k * L; p["t1"] = s["t0"] + (k + 1) * L; p["type"] = m
             p["c0"] = s.get("c0", s["t0"]); p["cdur"] = d

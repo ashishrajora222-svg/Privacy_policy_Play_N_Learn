@@ -209,7 +209,9 @@ def card(img, c, lt, dur, box, full=False):
             mtext(d, (px + r_ + 14, py - 10), "Ballia", 64, YEL, stroke=5, sc=INK, disp=True)
         mtext(d, (bx0, by1 + 32), c.get("credit", ""), 22, (170, 175, 195))
     elif kind == "bars":
-        vals = [v for _, v in items]; mx = max(vals) * 1.1; bw = cw - (640 if full else 420)
+        vals = [v for _, v in items]; mx = max(vals) * 1.1
+        lw = max(tw(lab, 56 if full else 46) for lab, _ in items) + 50
+        bx_ = x0 + 50 + lw; bw = (x1 - 200) - bx_
         for i, (lab, v) in enumerate(items):
             a = ease((lt - rev[i]) / 0.7)
             if a <= 0: continue
@@ -217,7 +219,7 @@ def card(img, c, lt, dur, box, full=False):
             mtext(d, (x0 + 50, y), lab, 56 if full else 46, WHITE)
             L = int(bw * v / mx * a)
             col = YEL if c.get("hi") == i else (120, 170, 255)
-            bh_ = 44 if full else 30; bx_ = x0 + (420 if full else 300)
+            bh_ = 44 if full else 30
             d.rounded_rectangle((bx_, y - bh_, bx_ + max(12, L), y + bh_), 10, fill=col)
             mtext(d, (bx_ + 20 + L, y), c.get("fmt", "{}").format(v), 60 if full else 44, WHITE)
     elif kind == "split":
