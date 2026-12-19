@@ -2,3 +2,5 @@ final/p_*.mp4
 final/mix.wav
 final/*.log
 final/__pycache__/
+final/*.flag
+final/cat.txt
