@@ -2,7 +2,7 @@
 Types: face, side (anchor left + card right), gfx (full-screen card), gfxbig (big text), broll, img.
 Nothing is drawn over the anchor; no subtitles, keyword pop-ups only."""
 import os
-from tmap import T
+from tmap import T, TZ_END
 YEL, RED, WHITE = (255, 210, 31), (230, 30, 45), (255, 255, 255)
 GREY = (200, 200, 210)
 FT = "/tmp/claude-0/-home-user-Privacy-policy-Play-N-Learn/89a2b175-7f72-5ea2-8b12-3d3b62c12b21/scratchpad/chk_ft/"
@@ -18,6 +18,13 @@ def build_shots(MAIN_END):
     def rv(t0, pts): return [max(0.0, T(f, s) - t0) for f, s in pts]
     A = lambda s: T("a", s); B = lambda s: T("b", s); C = lambda s: T("c", s)
 
+    # ---------- teaser hook (first ~8 s): two sharpest lines, a cut every ~1.5 s ----------
+    z1 = TZ_END * 0.53
+    add(0.0, 1.4, "gfxbig", big=[("42 मौतें", (255, 80, 80), 150), ("चिट्ठी के 2 दिन बाद", WHITE, 80)], mn=1.4)
+    add(1.4, 2.9, "broll", src=STK + "m45321.mp4", ss=6.0, tag="सांकेतिक")
+    add(2.9, z1, "face", zoom=1.16, kws=[(2.9, z1, "जाल बुनने वाले बाहर", "r")])
+    add(z1, z1 + 1.9, "face", zoom=1.0, kws=[(z1 + 0.2, z1 + 1.9, "मिलीभगत?", "y")])
+    add(z1 + 1.9, TZ_END, "gfxbig", big=[("हमारी नज़र में", WHITE, 80), ("भ्रष्टाचार", YEL, 150)], mn=0.5)
     # ---------- cold open ----------
     t0 = A(11.0); add(t0, A(49.4), "gfx", card={"kind": "letter", "src": "स्रोत: The Federal · यूनियन की चिट्ठी", "date": "11 Dec 2026",
         "lines": ["Kulti, पश्चिम बंगाल: खदान मज़दूरों की यूनियन ने ECL, DGMS और श्रम अधिकारियों को लिखा",
@@ -145,7 +152,40 @@ def build_shots(MAIN_END):
     for s in P:
         if s["t0"] > cur + 0.05: out.append({"t0": cur, "t1": s["t0"], "type": "face"})
         s["t0"] = max(s["t0"], cur)
-        if s["type"] == "gfxbig" and s["t1"] - s["t0"] < 2.6: s["t1"] = s["t0"] + 2.6
+        if s["type"] == "gfxbig" and s["t1"] - s["t0"] < s.get("mn", 2.6): s["t1"] = s["t0"] + s.get("mn", 2.6)
         if s["t1"] > s["t0"]: out.append(s); cur = s["t1"]
     if cur < MAIN_END: out.append({"t0": cur, "t1": MAIN_END, "type": "face"})
+    return split(out)
+
+FULL_ONLY = {"timeline", "mine", "meter", "chairs", "quote", "bars"}
+def split(shots, seg=3.9):
+    """chairperson rule (19 Dec): the screen changes every 3-5 s. Long shots are cut into ~4 s pieces that
+    alternate full graphic / anchor beside the card / anchor punch-in; the card keeps animating across the cuts."""
+    out = []
+    for s in shots:
+        d = s["t1"] - s["t0"]; typ = s["type"]
+        if d <= 5.2 or typ == "gfxbig":
+            out.append(s); continue
+        n = max(2, round(d / seg)); L = d / n
+        c = s.get("card"); kind = (c or {}).get("kind")
+        if typ == "broll":
+            cyc = ["broll", "face"]
+        elif typ == "gfx":
+            cyc = ["gfx", "face"] if kind in FULL_ONLY else ["gfx", "side", "gfx", "face"]
+        elif typ == "side":
+            cyc = ["side", "face", "side", "gfx"]
+        else:
+            cyc = ["face", "face", "face"]
+        zooms = [1.0, 1.14, 1.06, 1.18]
+        for k in range(n):
+            m = cyc[k % len(cyc)]
+            if m == "face" and typ not in ("face", "broll") and k == n - 1: m = cyc[0]      # end a card shot on the card
+            p = {kk: vv for kk, vv in s.items()}
+            p["t0"] = s["t0"] + k * L; p["t1"] = s["t0"] + (k + 1) * L; p["type"] = m
+            p["c0"] = s.get("c0", s["t0"]); p["cdur"] = d
+            if typ == "broll" and m == "broll": p["ss"] = s.get("ss", 0) + k * L * s.get("rate", 1.0)
+            if m == "face":
+                p["zoom"] = zooms[k % len(zooms)] if typ == "face" else 1.12
+                if typ == "face" and s.get("zoom"): p["zoom"] = max(p["zoom"], s["zoom"]) if k % 2 else s["zoom"]
+            out.append(p)
     return out

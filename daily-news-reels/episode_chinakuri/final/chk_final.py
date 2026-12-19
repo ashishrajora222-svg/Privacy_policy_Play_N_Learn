@@ -10,7 +10,7 @@ from shots import build_shots
 from tmap import MAIN_END as _ME
 W, H, FPS = 1920, 1080, 30
 S = os.path.dirname(HERE)
-ANCHOR = os.environ.get("ANCHOR", "/tmp/claude-0/-home-user-Privacy-policy-Play-N-Learn/89a2b175-7f72-5ea2-8b12-3d3b62c12b21/scratchpad/chk_raw/rough_v2.mp4")
+ANCHOR = os.environ.get("ANCHOR", "/tmp/claude-0/-home-user-Privacy-policy-Play-N-Learn/89a2b175-7f72-5ea2-8b12-3d3b62c12b21/scratchpad/chk_raw/rough_v3.mp4")
 BR = "/home/user/Privacy_policy_Play_N_Learn/daily-news-reels/brand/"
 DEV = S + "/fonts/Mukta.ttf"
 DISP = S + "/fonts/Khand.ttf"
@@ -400,15 +400,15 @@ def frame(t, fr, readers):
             mtext(d, (W / 2, 880), "आपकी राय: खतरनाक खदानें निजी ठेके पर? comment करें", 42, WHITE, "mm")
         return img.convert("RGB")
     elif typ in ("gfx", "gfxbig"):
-        img = Image.fromarray(BGP).convert("RGBA"); lt = t - s["t0"]
-        if typ == "gfx": card(img, s["card"], lt, s["t1"] - s["t0"], (130, 90, 1790, 990), full=True)
+        img = Image.fromarray(BGP).convert("RGBA"); lt = t - s.get("c0", s["t0"])
+        if typ == "gfx": card(img, s["card"], lt, s.get("cdur", s["t1"] - s["t0"]), (130, 90, 1790, 990), full=True)
         else: bigtext(img, s["big"], lt)
     else:
         mode = "side" if typ == "side" else "face"
         img = Image.fromarray(BGL if mode == "side" else BGA).convert("RGBA")
         if fr is not None:
             A, pos = anchor_layer(fr, mode, s.get("zoom", 1.0)); img.alpha_composite(A, pos)
-        lt = t - s["t0"]; dur = s["t1"] - s["t0"]
+        lt = t - s.get("c0", s["t0"]); dur = s.get("cdur", s["t1"] - s["t0"])
         if typ == "side": card(img, s["card"], lt, dur, (920, 130, 1860, 900))
         if s.get("like"): like_pop(img, lt - 0.6)
     if s and s.get("kws"): keywords(img, s["kws"], t)

@@ -4,7 +4,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from tmap import T, MAIN_END
 from shots import build_shots
 S = "/tmp/claude-0/-home-user-Privacy-policy-Play-N-Learn/89a2b175-7f72-5ea2-8b12-3d3b62c12b21/scratchpad"
-ANCHOR = S + "/chk_raw/rough_v2.mp4"; B = "/home/user/Privacy_policy_Play_N_Learn/daily-news-reels/brand"; M = S + "/music/"
+ANCHOR = S + "/chk_raw/rough_v3.mp4"; B = "/home/user/Privacy_policy_Play_N_Learn/daily-news-reels/brand"; M = S + "/music/"
 TOTAL = MAIN_END + 6.0
 SH = build_shots(MAIN_END)
 beds = [("black_thorns", 0, T("a", 131.8)), ("hovering_thoughts", T("a", 131.8), T("a", 358.5)),
@@ -13,7 +13,7 @@ beds = [("black_thorns", 0, T("a", 131.8)), ("hovering_thoughts", T("a", 131.8),
 ev = []; prev = None
 for s in SH:
     ty = s["type"]; c = s.get("card") or {}
-    if ty in ("gfx", "gfxbig") and ty != prev and s["t0"] > 1: ev.append(("whoosh", s["t0"] - 0.12, -24))
+    if ty in ("gfx", "gfxbig") and ty != prev and s["t0"] > 1: ev.append(("whoosh", s["t0"] - 0.12, -28))
     if c.get("stamp"): ev.append(("impact", s["t0"] + (c.get("reveal") or [0])[-1] + 0.6, -21))
     if ty == "gfxbig": ev.append(("impact", s["t0"] + 0.1, -19))
     if c.get("kind") == "mine" and c.get("blast") is not None: ev.append(("boom", s["t0"] + c["blast"], -18))
@@ -21,7 +21,7 @@ for s in SH:
     prev = ty
 ev.sort(key=lambda e: e[1]); ev2 = []
 for e in ev:
-    if ev2 and e[0] == "whoosh" and ev2[-1][0] == "whoosh" and e[1] - ev2[-1][1] < 2.5: continue
+    if ev2 and e[0] == "whoosh" and ev2[-1][0] == "whoosh" and e[1] - ev2[-1][1] < 6.0: continue
     ev2.append(e)
 inp = ["-i", ANCHOR]; fc = [f"[0:a]aformat=sample_rates=48000:channel_layouts=stereo,apad=whole_dur={TOTAL:.3f},asplit=2[v][sc]"]
 mus = []

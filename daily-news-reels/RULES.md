@@ -171,3 +171,9 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 5. Delivery QC: raw recording par har hisse ki raftaar aur aawaz ka utaar-chadhaav jaancho; sapaat hisse retake/edit ke liye batao.
 6. Compliance har risky line ka "teekha lekin surakshit" roop dega, sirf kaatega nahi.
 - Board har review mein bina pooche kam se kam ek growth sujhav dega. Skills ka naya text: `skills_update/` (chairperson upload karenge).
+
+## 19 Dec 2026 · HOOK AUR SCREEN CHANGE (chairperson, Chinakuri v1 feedback) — HAR VIDEO/REEL
+- **Har 3–5 sec mein screen badle**, bhadda na lage: full GFX → anchor + card side mein → anchor punch-in (zoom) → wapas GFX. Ek hi screen 5 sec se zyada nahi (card animation cut ke paar chalta rahe). Code: `episode_chinakuri/final/shots.py` → `split()`.
+- **Shuruaat ka hook strong:** pehle ~8 sec mein video ki 2 sabse teekhi lines (teaser) tez cuts ke saath, phir cold open. Har chapter/hisse ki shuruaat bhi ek teekhi line ya sawaal se.
+- **Speed:** jahan recording slow hai wahan ~1.10x (max ~1.16), jo hissa pehle se tez hai use mat chhedo (1.0x). Pause rahenge, wo bhi thode tez. Code: `episode_chinakuri/pieces.py` (syllable rate ke hisaab se).
+- Lambe video mein 3–4 point ka recap / "आज के सवाल" list shuru mein, taaki aage dekhne ki utsukta bane.
