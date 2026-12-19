@@ -7,7 +7,14 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 sys.argv, ARGS = ["x"], sys.argv[1:]
 import chk_final as F
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-from tmap import T
+from tmap import T, P as TP, CUM as TCUM
+import captions as CAP
+def LT(f, x):
+    if f.startswith("tz"):
+        k = int(f[2:]) - 1; tz = [(p, c) for p, c in zip(TP, TCUM) if p.get("tz")][k]
+        return tz[1] + (x - tz[0]["a"]) / tz[0]["speed"]
+    return T(f, x)
+CAPS = {}
 from shorts import SH, OUT, KH, MU, LOGO, YEL, WHITE, RED
 W, H, FPS = 1080, 1920, 30
 LONG = F.S and "/tmp/claude-0/-home-user-Privacy-policy-Play-N-Learn/89a2b175-7f72-5ea2-8b12-3d3b62c12b21/scratchpad/chk_final/Chinakuri_final.mp4"
@@ -42,6 +49,23 @@ def top_content(t, s, fr):
         im = F.frame(t, None, {})
         return im.crop((900, 110, 1880, 920)).resize((W, int(810 * W / 980)), Image.BILINEAR).convert("RGBA"), "card"
     return None, "face"
+
+def draw_caption(img, tl, sh):
+    for a, b, txt in CAPS.get(sh["n"], []):
+        if a <= tl < b:
+            d = ImageDraw.Draw(img); f = fnt(KH, 78)
+            words = txt.split(); lines = []; cur = ""
+            for w_ in words:
+                tt = (cur + " " + w_).strip()
+                if d.textlength(tt, font=f) <= W - 140 or not cur: cur = tt
+                else: lines.append(cur); cur = w_
+            lines.append(cur); lines = lines[:2]
+            y = 1440 - (len(lines) - 1) * 50
+            for i, ln in enumerate(lines):
+                tw_ = d.textlength(ln, font=f)
+                d.rounded_rectangle((W / 2 - tw_ / 2 - 26, y + i * 100 - 52, W / 2 + tw_ / 2 + 26, y + i * 100 + 48), 16, fill=(0, 0, 0, 190))
+                d.text((W / 2, y + i * 100), ln, font=f, fill=YEL if i == len(lines) - 1 and len(lines) > 1 else WHITE, anchor="mm")
+            return
 
 def compose(t_long, tl, dur, s, fr, sh, hook_on):
     img = BGV.copy().convert("RGBA")
@@ -84,11 +108,19 @@ def compose(t_long, tl, dur, s, fr, sh, hook_on):
         ctext(d, 215, sh["top"][0], int(100 * (0.8 + 0.2 * a)), WHITE)
         ctext(d, 345, sh["top"][1], int(118 * (0.8 + 0.2 * a)), YEL)
     img.alpha_composite(LOGO.resize((96, 96), Image.LANCZOS), (W - 130, 140 if not hook_on else 480))
+    draw_caption(img, tl, sh)
     return img.convert("RGB")
 
 def build(sh):
     parts = ([sh["hook"]] if sh["hook"] else []) + [sh["main"]]
     dur = sum(b - a for a, b in parts); HOOK = 3.0
+    src = getattr(CAP, f"C{sh['n']}", []); caps = []; off = 0.0
+    for pa, pb in parts:
+        for f, s0, s1, txt in src:
+            a_, b_ = LT(f, s0), LT(f, s1)
+            if b_ > pa and a_ < pb: caps.append((max(a_, pa) - pa + off, min(b_ + 0.15, pb) - pa + off, txt))
+        off += pb - pa
+    CAPS[sh["n"]] = caps
     enc = sp.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", OUT + f"v_{sh['n']}.mp4"], stdin=sp.PIPE)
     tl = 0.0; cuts = []; prev = None

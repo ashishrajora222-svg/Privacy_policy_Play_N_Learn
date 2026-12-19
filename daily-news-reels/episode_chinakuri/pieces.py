@@ -44,8 +44,8 @@ for p in P:
     sp_=p['_e']-p['_s']
     p['_r']=syl(''.join(w['w'] for w in ws))/sp_ if sp_>1.0 and ws else None
     if p['_r']: rates.append(p['_r'])
-rates.sort(); med=rates[len(rates)//2]; TGT=med*1.10
-raw=[min(1.16,max(1.0,TGT/p['_r'])) if p['_r'] else 1.08 for p in P]
+rates.sort(); med=rates[len(rates)//2]; TGT=rates[int(0.88*(len(rates)-1))]
+raw=[min(1.22,max(1.0,TGT/p['_r'])) if p['_r'] else 1.12 for p in P]
 for i,p in enumerate(P):
     nb=[raw[j] for j in (i-1,i+1) if 0<=j<len(P)]
     p['speed']=round(0.6*raw[i]+0.4*sum(nb)/len(nb),3)
