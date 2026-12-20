@@ -1,4 +1,4 @@
-"""Chinakuri shot plan (देशभक्त.1). Anchors are source times (file, sec) mapped through pieces.json.
+"""Chinakuri shot plan (long explainer). Anchors are source times (file, sec) mapped through pieces.json.
 Types: face, side (anchor left + card right), gfx (full-screen card), gfxbig (big text), broll, img.
 Nothing is drawn over the anchor; no subtitles, keyword pop-ups only."""
 import os

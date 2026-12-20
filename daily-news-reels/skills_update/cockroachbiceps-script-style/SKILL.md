@@ -7,7 +7,7 @@ description: "Use whenever writing or revising any Hindi/Hinglish video script f
 
 Channel: CockroachBiceps — tagline "Samvaad se Samadhan Tak". Pan-India, Hindi-speaking audience. 20–30 min, anchor face-to-camera on mic, infographics/motion graphics, opinion-based but credible, podcast/educational-explainer feel (not plain news).
 
-Style learned from studying a high-performing long-form Hindi news-analysis video (The Deshbhakt, Nov 2026). Learn the techniques; never copy anyone's lines.
+Style learned from studying a high-performing long-form Hindi news-analysis video (The reference channel, Nov 2026). Learn the techniques; never copy anyone's lines.
 
 ## Hard formatting rules (always)
 1. **Script language:** Hindi in Devanagari. Every English word and every name (people, organisations, cities, countries, things, English months) in **Roman script**. Only pure Hindi words stay in Devanagari.

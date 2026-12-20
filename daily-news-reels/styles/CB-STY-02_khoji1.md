@@ -1,9 +1,9 @@
-# CB-STY-02 "देशभक्त.1" · खोजी explainer (16:9, 10–12 मिनट)
+# CB-STY-02 खोजी.1 · खोजी explainer (16:9, 10–12 मिनट)
 
-> 18 Dec 2026, chairperson के कहने पर reference "Accident or Murder? Chinakuri Mine Blast" (Akash Banerjee feat. Smita Sharma) से सीखी तकनीक। अंदरूनी नाम; public में CockroachBiceps का अपना look। Board report + पहला episode: https://claude.ai/artifact/B75sKMreEJLnpcBSUTzFCG
- "देशभक्त.1" (खोजी explainer, 16:9, 10–12 मिनट)
+> 18 Dec 2026, chairperson के कहने पर reference "Accident or Murder? Chinakuri Mine Blast" (बाहरी reference) से सीखी तकनीक। अंदरूनी नाम; public में CockroachBiceps का अपना look। Board report + पहला episode: https://claude.ai/artifact/B75sKMreEJLnpcBSUTzFCG
+ खोजी.1 (खोजी explainer, 16:9, 10–12 मिनट)
 
-अंदरूनी नाम "देशभक्त.1" है, file का नाम `CB-STY-02`। इसमें reference की तकनीक ली गई है, उसकी lines, look या footage नहीं।
+अंदरूनी नाम खोजी.1 है, file का नाम `CB-STY-02`। इसमें reference की तकनीक ली गई है, उसकी lines, look या footage नहीं।
 
 **ढाँचा (10–11 मिनट):**
 

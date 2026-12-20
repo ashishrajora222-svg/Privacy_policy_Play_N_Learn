@@ -1,10 +1,10 @@
 > Claude Doc (editable): https://claude.ai/artifact/B75sKMreEJLnpcBSUTzFCG
 
-# देशभक्त.1 · Chinakuri episode · Board report और script
+# खोजी.1 · Chinakuri episode · Board report और script
 
 Dec 18, 2026 · @Aashish Rajora
 
-Reference: “Accident or Murder? Who’s Responsible For Chinakuri Mine Blast” (Akash Banerjee feat. Smita Sharma, 26:36)। इस doc में बोर्ड की रिपोर्ट, नई style "देशभक्त.1" और उसी style में हमारे 10–11 मिनट के 16:9 episode की writer script है।
+Reference: “Accident or Murder? Who’s Responsible For Chinakuri Mine Blast” (बाहरी reference, 26:36)। इस doc में बोर्ड की रिपोर्ट, नई style खोजी.1 और उसी style में हमारे 10–11 मिनट के 16:9 episode की writer script है।
 
 ## Board report: reference video से हमने क्या सीखा
 
@@ -56,13 +56,13 @@ Reference: “Accident or Murder? Who’s Responsible For Chinakuri Mine Blast�
 
 **बोर्ड के 3 फ़ैसले, आपकी मंज़ूरी के लिए** (नीचे "आपके फ़ैसले" में भी हैं):
 
-1. Style का नाम "देशभक्त.1" बाहर कहीं नहीं दिखेगा: सिर्फ़ हमारी अंदरूनी file का नाम है। Public में CockroachBiceps का अपना नाम और look रहेगा।
+1. Style का नाम खोजी.1 बाहर कहीं नहीं दिखेगा: सिर्फ़ हमारी अंदरूनी file का नाम है। Public में CockroachBiceps का अपना नाम और look रहेगा।
 2. Ground report के लिए हमारे पास कोई reporter नहीं है। उसकी जगह "चिट्ठी और गवाही" वाले cards रखेंगे, या आप Agra/UP के किसी मज़दूर से फ़ोन पर बात record करें।
 3. Script पहले (सिर्फ़ बोलने वाला text), आपकी मंज़ूरी के बाद production।
 
-## Style CB-STY-02 "देशभक्त.1" (खोजी explainer, 16:9, 10–12 मिनट)
+## Style CB-STY-02 खोजी.1 (खोजी explainer, 16:9, 10–12 मिनट)
 
-अंदरूनी नाम "देशभक्त.1" है, file का नाम `CB-STY-02`। इसमें reference की तकनीक ली गई है, उसकी lines, look या footage नहीं।
+अंदरूनी नाम खोजी.1 है, file का नाम `CB-STY-02`। इसमें reference की तकनीक ली गई है, उसकी lines, look या footage नहीं।
 
 **ढाँचा (10–11 मिनट):**
 
@@ -304,7 +304,7 @@ The Wire से एक मज़दूर ने बताया / कि Coal M
 
 **आपके फ़ैसले:**
 
-- [ ] Board के 3 फ़ैसले (ऊपर): "देशभक्त.1" सिर्फ़ अंदरूनी नाम; ground report की जगह "चिट्ठी और गवाही" वाले cards; script पहले, production बाद में
+- [ ] Board के 3 फ़ैसले (ऊपर): खोजी.1 सिर्फ़ अंदरूनी नाम; ground report की जगह "चिट्ठी और गवाही" वाले cards; script पहले, production बाद में
 - [ ] Script पढ़कर बदलाव के लिए comment करें
 - [ ] मंज़ूरी के बाद: teleprompter, GFX/visual list, और खदान का diagram
 - [ ] Anchor के पीछे का set: green screen पर हमारा अपना स्टूडियो और poster बनाएँ, या Sunday Show (CB-STY-01) वाला background?

@@ -11,7 +11,7 @@ Run a meeting of the CockroachBiceps management team for the chairperson (the ch
 The board exists to grow the channel, not only to keep it safe. In every review, bring at least one concrete growth suggestion without being asked. Compliance is essential, but take calculated risks: the aim is a bigger audience that understands our message. Approved growth rules:
 1. Every long video gets 3 Shorts within 48 hours; each Short opens with the video's sharpest line and links the full video in the pinned comment.
 2. Every long video runs YouTube "Test & Compare" with 2–3 thumbnails/titles.
-3. Fixed slots: Daily News at the same time every day; देशभक्त.1 on a fixed weekday.
+3. Fixed slots: Daily News at the same time every day; खोजी.1 on a fixed weekday.
 4. Retention: an open loop in the first 30 seconds, and a new beat (reveal, number or refrain) every 60–90 seconds.
 5. Delivery QC: on raw recordings, check speaking pace and voice variation per section and flag flat stretches for retake or edit.
 6. Compliance gives a "sharp but safe" rewrite for every risky line instead of only cutting it.

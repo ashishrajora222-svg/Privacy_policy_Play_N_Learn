@@ -195,3 +195,10 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 - "देशभक्त.1" sirf andar ka style naam hai. Video, Reel, thumbnail, title, description, header — kahin bhi public mein nahi likhna. (Doosre channel ka naam jaisa lagta hai.)
 - Reels/Shorts mein upar header patti nahi (platform ka UI upar dhak deta hai). Upar ka content y≈230 se shuru.
 - Captions neeche wale UI (channel naam/title, y≈1300+) se upar: caption y≈1225, chehre ke neeche; neeche halka fade.
+
+## 20 Dec 2026 · MODEL / REFERENCE KA NAAM FINAL PRODUCT MEIN KABHI NAHI (chairperson — board ke liye pakka niyam)
+- Jis channel/creator se technique seekhi (reference ya "model"), uska naam ya ishaara final product mein **kahin bhi nahi**: video ke frame, caption, card, thumbnail, title, description, tags, pinned comment, file ka naam jo upload ho, upload kit ke public fields.
+- "inspiration se li", "jaise X karte hain", "X style" jaisa koi hint bhi nahi.
+- Andar ka style naam bhi neutral: CB-STY-02 ab **खोजी.1** (pehle ka naam hata diya). Ye andar ka naam bhi screen par nahi aata.
+- Har delivery se pehle chalao: `python3 tools/check_public.py <kit.html> <captions/cards/shots/cover files>` — "BLOCKED" aaye to deliver mat karo.
+- Competitor analysis wali andar ki files (specs) mein naam rah sakte hain, final product mein kabhi nahi.

@@ -1,4 +1,4 @@
-# Chinakuri episode (देशभक्त.1) · production plan
+# Chinakuri episode (खोजी.1) · production plan
 
 Raw: Drive "Original footage" folder, 19 Dec uploads
 - `VID_20261218_135809` (6:57): शुरुआत से MDO तक
