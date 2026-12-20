@@ -1,0 +1,127 @@
+<title>Daily news upload kit</title>
+<meta name="claude:search" content="A phone-friendly upload kit for one daily news Short (1 main + 2 short stories). Each item lists ready-to-paste titles, descriptions, tags, pinned comments and captions for YouTube, Facebook and Instagram, each with a Copy button and a character count. A checklist at the top names the files and upload order. Also called a publishing checklist or metadata sheet.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Khand:wght@700&display=swap">
+<style>
+/* VOICE work: a copy-paste desk for upload day
+   IDEA a newsroom slug sheet: one card per upload, platform strips, copy buttons
+   PICTURE the upload order strip at the top (video, then three reels, with times)
+   COLOUR warm paper ground, ink, channel red, YouTube/Facebook/Instagram strips, yellow highlight
+   TYPE Khand for headings, Mukta for text
+   LAYOUT single column 760px; order strip, checklist, then cards */
+:root{color-scheme:light dark;--bg:light-dark(#f7f2f0,#150c0c);--card:light-dark(#fff,#211515);--ink:light-dark(#1d1414,#f5ecea);--muted:light-dark(#6d5a57,#b9a4a0);--line:light-dark(#e8dcd8,#3b2828);--accent:light-dark(#c8141e,#ff4a52);--hi:#ffd21f;--code:light-dark(#faf6f4,#1a1010);--yt:light-dark(#d40000,#ff4d4d);--fb:light-dark(#1877f2,#6aa8ff);--ig:light-dark(#c13584,#f07ac0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Mukta","Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:780px;margin:0 auto;padding-block:20px 56px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+h1{font:700 clamp(32px,6vw,46px)/1.05 "Khand",sans-serif;margin:0;letter-spacing:-.01em}
+h1 b{color:var(--accent)}
+.sub{color:var(--muted);margin:0}
+.order{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:2px}
+.step .n{font:700 28px/1 "Khand",sans-serif;color:var(--accent)}
+.step .w{font-weight:800;line-height:1.25}
+.step .t{color:var(--muted);font-size:.9rem}
+.check{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.check h2{margin:0 0 6px}
+.check ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+code{background:var(--code);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:.88em;overflow-wrap:anywhere}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+h2{font:700 1.5rem/1.1 "Khand",sans-serif;margin:0}
+.meta{color:var(--muted);font-size:.92rem;margin:0}
+.meta b{color:var(--ink)}
+.plat{border-top:3px solid var(--c);padding-top:8px;display:flex;flex-direction:column;gap:10px}
+.plat h3{margin:0;font-size:1rem;color:var(--c);font-weight:800}
+.field{display:flex;flex-direction:column;gap:6px}
+.fhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.flab{font-size:.85rem;color:var(--muted);font-weight:700}
+.cnt{font-weight:400}
+.copy{font:700 .95rem "Mukta",sans-serif;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:6px 16px;cursor:pointer;min-height:40px}
+.copy.done{background:#1d8a3a}
+.copy:focus-visible,a:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.95rem;max-height:340px;overflow:auto}
+.note{border-left:4px solid var(--hi);padding:6px 12px;background:var(--code);border-radius:6px;margin:0;font-size:.95rem}
+</style>
+<div class="wrap">
+<h1>Upload Kit · <b>Daily News</b> · 19 Dec</h1>
+<p class="sub">आज की 3 ख़बरें (1 मुख्य, 2 छोटी) का YouTube Short, Facebook Reel और Instagram Reel: title, description, tags, pinned comment और caption। हर box में Copy button है।</p>
+
+<div class="order" id="order"></div>
+
+<section class="check">
+<h2>Upload से पहले</h2>
+<ul>
+<li><b>Video file:</b> <code>DailyNews_19Dec2026.mp4</code> (2:39, 9:16, 1080×1920), chat में भेजी गई</li>
+<li><b>Cover / thumbnail:</b> <code>DailyNews_19Dec2026_cover.jpg</code> ("Challan ग़लत? पहले आधा पैसा भरो!" + "Sonia Gandhi पर FIR का आदेश"), chat में भेजा गया</li>
+<li><b>शुरुआत:</b> 3 सेकंड का hook ("आपका challan ग़लत कटा है?"), logo intro नहीं; हर ~3 सेकंड पर screen बदलती है; captions चेहरे के नीचे</li>
+<li><b>Footage:</b> वकीलों के प्रदर्शन के 5 छोटे shots (3–6 सेकंड), screen पर किसी channel का नाम या logo नहीं। बाक़ी हमारे GFX।</li>
+<li><b>Compliance:</b> barricade वाली बात "police के मुताबिक़"; DCP की चोट पर किसी को दोषी नहीं ठहराया; Sonia Gandhi: "FIR ≠ दोषी" और उनका पक्ष; Congress-SP के आँकड़े "रिपोर्टों के मुताबिक़"।</li>
+</ul>
+</section>
+
+<div id="items"></div>
+</div>
+<script>
+{
+const DISC = `यह वीडियो 19 December 2026 तक की रिपोर्टों (ETV Bharat, ThePrint, Daily Jagran, ANI, The Week, Deccan Herald, Business Today) पर आधारित है। FIR का आदेश दोष साबित नहीं करता; Sonia Gandhi इस मामले को राजनीति से प्रेरित बता चुकी हैं। सीटों के आँकड़े मीडिया रिपोर्टों के मुताबिक़ हैं।`;
+const items = [
+{id:"r1", name:"Daily News · Challan ग़लत? पहले आधा पैसा भरो! (+ Sonia FIR, Congress-SP)", fmt:"9:16, 2:39 · cover DailyNews_19Dec2026_cover.jpg", when:"आज, शाम 6:30–7:30 बजे", why:"मुख्य ख़बर हर गाड़ी वाले से जुड़ी; hook 0–3 सेकंड",
+ yt:[["Title",`Challan ग़लत? पहले आधा पैसा भरो! 😳 वकील सड़क पर | Sonia Gandhi पर FIR का आदेश | आज की 3 ख़बरें #Shorts`],
+ ["Description",`दिल्ली में traffic challan का नया नियम: challan ग़लत लगे और अफ़सर आपकी बात ठुकरा दे, तो court जाने से पहले 50% रक़म जमा करो! वकीलों ने इसे आम आदमी के रास्ते में पैसे की दीवार बताया और सड़क पर उतर आए। सरकार ने नियम फ़िलहाल रोका है, पर सवाल बाक़ी है: रोका या हटाया?
+
+आज की 3 ख़बरें:
+1. Delhi: challan पर 50% वाला नियम, वकीलों का आंदोलन, DCP घायल
+2. Sonia Gandhi पर FIR का आदेश (1980 voter list मामला)
+3. UP: Congress-SP में सीटों की खींचतान, 26 बनाम 121
+
+आपकी राय: challan पर court जाने से पहले आधा पैसा जमा करवाना सही या ग़लत? Comment में लिखिए 👇
+
+${DISC}
+
+📚 स्रोत
+ETV Bharat (challan नियम रोका): https://www.etvbharat.com/en/state/lawyers-call-off-protest-after-delhi-u-turn-on-traffic-challan-resolution-system-enn26121901044
+ThePrint (DCP घायल): https://theprint.in/india/delhi-dcp-injured-as-lawyers-protest-over-new-traffic-challan-rules-near-karkardooma-court-turns-tense/3131503/
+The Week (Sonia Gandhi FIR आदेश): https://www.theweek.in/news/india/2026/12/19/delhi-court-orders-fir-against-sonia-gandhi-over-alleged-voter-list-entry-before-citizenship.html
+Deccan Herald (Congress-SP): https://www.deccanherald.com/india/uttar-pradesh/congress-hardens-stand-on-seat-sharing-akhilesh-says-india-alliance-strong-4255674
+Business Today (26 बनाम 121): https://www.businesstoday.in/india/story/403-candidates-of-theirs-403-ours-ahead-of-up-election-2027-akhilesh-yadav-reaffirms-samajwadi-party-congress-alliance-574355-2026-12-18
+
+Cockroach Biceps · संवाद से समाधान तक | Editor: Ashish Rajora
+#DelhiNews #TrafficChallan #LawyersProtest #SoniaGandhi #UPPolitics #HindiNews #Shorts`],
+ ["Tags",`delhi traffic challan new rule, challan 50 percent deposit, delhi lawyers protest, karkardooma court protest, rekha gupta, sonia gandhi fir, sonia gandhi voter list case, congress sp seat sharing, akhilesh yadav congress, up election 2027, hindi news, aaj ki 3 khabrein, shorts, cockroach biceps`],
+ ["Pinned comment",`Challan पर court जाने से पहले आधा पैसा जमा करवाना: सही या ग़लत? 🤔 आपकी राय नीचे लिखिए 👇 (सभी स्रोत description में)`]],
+ fb:[["Title",`Challan ग़लत? पहले आधा पैसा भरो! वकील सड़क पर | आज की 3 ख़बरें`],
+ ["Description",`दिल्ली में challan का नया नियम: court जाने से पहले 50% रक़म जमा करो! वकील सड़क पर उतरे, सरकार ने नियम फ़िलहाल रोका।
+साथ में: Sonia Gandhi पर FIR का आदेश, और UP में Congress-SP की सीटों की खींचतान।
+
+आपकी राय: सही या ग़लत? 👇
+
+${DISC}
+Cockroach Biceps · संवाद से समाधान तक`],
+ ["Hashtags",`#DelhiNews #TrafficChallan #LawyersProtest #SoniaGandhi #UPPolitics #HindiNews #CockroachBiceps`]],
+ ig:[["Caption",`Challan ग़लत? पहले आधा पैसा भरो! 😳
+दिल्ली के नए नियम पर वकील सड़क पर, सरकार ने नियम फ़िलहाल रोका।
++ Sonia Gandhi पर FIR का आदेश
++ UP: Congress-SP, 26 बनाम 121 सीटें
+सही या ग़लत? comment में 👇`],
+ ["Hashtags",`#delhinews #trafficchallan #lawyersprotest #soniagandhi #uppolitics #hindinews #reelsindia #cockroachbiceps`]]}
+];
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let n = 0;
+const plat = (label, cls, fields) => `<div class="plat" style="--c:var(--${cls})"><h3>${label}</h3>` + fields.map(([lab, val]) => {
+  const id = "f" + (n++);
+  return `<div class="field"><div class="fhead"><span class="flab">${esc(lab)} <span class="cnt">(${[...val].length})</span></span><button type="button" class="copy" data-t="${id}">Copy</button></div><pre id="${id}">${esc(val)}</pre></div>`;
+}).join("") + `</div>`;
+document.getElementById("items").innerHTML = items.map(it => `<section class="item" id="${it.id}"><h2>${esc(it.name)}</h2>
+<p class="meta"><b>${esc(it.fmt)}</b> · Upload: ${esc(it.when)} · ${esc(it.why)}</p>
+${it.note ? `<p class="note">${esc(it.note)}</p>` : ""}
+${plat("YouTube", "yt", it.yt)}${plat("Facebook", "fb", it.fb)}${plat("Instagram", "ig", it.ig)}</section>`).join("");
+document.getElementById("order").innerHTML = items.map((it, i) => `<a class="step" href="#${it.id}"><span class="n">${i + 1}</span><span class="w">${esc(it.name)}</span><span class="t">${esc(it.when)}</span></a>`).join("");
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button.copy"); if (!b) return;
+  const el = document.getElementById(b.dataset.t);
+  try { await navigator.clipboard.writeText(el.textContent); b.textContent = "Copied ✓"; b.classList.add("done"); }
+  catch (_) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; }
+  setTimeout(() => { b.textContent = "Copy"; b.classList.remove("done"); }, 2000);
+});
+}
+</script>
