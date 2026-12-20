@@ -31,7 +31,7 @@ ease = F.ease
 def anchor_img(fr, zoom, big):
     rgb, a = F.key(fr)
     if big:      # face mode: person fills the width
-        A = Image.fromarray(np.dstack([rgb, a]), "RGBA").crop((760, 0, 1560, 1080)); sc = 1080 / 800 * zoom
+        A = Image.fromarray(np.dstack([rgb, a]), "RGBA").crop((700, 0, 1620, 1080)); sc = 1.15 * zoom
     else:
         A = Image.fromarray(np.dstack([rgb, a]), "RGBA").crop((600, 0, 1740, 1080)); sc = zoom
     return A.resize((int(A.width * sc), int(A.height * sc)), Image.BILINEAR)
@@ -39,6 +39,9 @@ def anchor_img(fr, zoom, big):
 def top_content(t, s, fr):
     """returns (RGBA image for the upper area or None, kind)"""
     typ = s["type"] if s else "face"
+    c = (s or {}).get("card") or {}
+    if typ in ("gfx", "side") and c.get("reveal") and (t - s.get("c0", s["t0"])) < min(c["reveal"]) - 0.1 and c.get("kind") not in ("letter", "mine", "meter", "chairs"):
+        return None, "face"                      # card still empty: show the anchor instead
     if typ in ("gfx", "gfxbig", "broll", "img"):
         readers = {}
         if typ == "broll": readers[id(s)] = F.Reader(s["src"], s.get("ss", 0) + (t - s["t0"]) * s.get("rate", 1.0), s.get("filt", F.FILL))
@@ -55,7 +58,7 @@ BOLD = set(w.strip("।,?!\"“”") for ph in re.findall(r"\*\*(.+?)\*\*", _md)
 STOP = {"के", "की", "का", "को", "में", "से", "ने", "है", "हैं", "थी", "था", "थे", "ही", "भी", "और", "पर", "ये", "यह", "वो", "इसी", "उसी", "एक", "दो", "हर", "तक", "हो", "जो", "कि", "नहीं", "अपनी", "अपना"}
 BOLD = {w for w in BOLD if w not in STOP and len(w) > 1}
 BOLD |= {"42", "36", "25", "19", "53", "75%", "मिलीभगत", "चाबी", "बाहर", "धमाका", "धमाका!", "रोक"}
-BAND = 1330
+BAND = 1500
 
 def draw_caption(img, tl, sh):
     """running caption: 1-2 words at a time, yellow if the word was bold in the script; below the face."""
@@ -76,7 +79,7 @@ def draw_caption(img, tl, sh):
                 while d.textlength(full, font=f) > W - 120 and n > 50: n -= 6; f = fnt(KH, n)
                 x = W / 2 - d.textlength(full, font=f) / 2
                 for w, col in parts:
-                    d.text((x, 1455), w, font=f, fill=col, anchor="lm", stroke_width=7, stroke_fill=(0, 0, 0))
+                    d.text((x, 1600), w, font=f, fill=col, anchor="lm", stroke_width=7, stroke_fill=(0, 0, 0))
                     x += d.textlength(w + " ", font=f)
                 return
             acc = e
@@ -87,7 +90,7 @@ def compose(t_long, tl, dur, s, fr, sh, hook_on):
     top, kind = top_content(t_long, s, fr)
     if kind == "face":
         A = anchor_img(fr, (s or {}).get("zoom", 1.0), True)
-        ax = (W - A.width) // 2 + 10; ay = 520 if hook_on else 380
+        ax = (W - A.width) // 2 + 10; ay = 500 if hook_on else 360
     else:
         A = anchor_img(fr, 0.6, False)
         ax = (W - A.width) // 2 + 15; ay = 810
