@@ -185,3 +185,8 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 ## 19 Dec 2026 · LONG VIDEO SE KATI REELS KA END CARD (chairperson)
 - Long video se kati har Reel/Short ke aakhir mein 3–4 sec ka end card: "Video पसंद आया? पूरी कहानी, सबूतों के साथ हमारे channel पर देखें" + CockroachBiceps + Subscribe. Maqsad: Short se long video par le jaana.
 - (2 minute wali Daily News reels par yeh niyam nahi.) Code: `episode_chinakuri/final/endcard.py`, `shorts2.py` apne aap jodta hai.
+
+## 20 Dec 2026 · REELS LAYOUT/AUDIO (chairperson, Daily News 19 Dec feedback)
+- Saans aur hothon ki "chap" kam karo: adeclick + halka gate (speech ke beech ki aawaz ~10–15 dB neeche), de-esser.
+- Aakhir ka salute/sign-off kabhi mat kaato; recording ke end tak rakho.
+- Hath ke ishare dikhne chahiye: anchor thoda upar, neeche ki kaali patti chhoti (caption patti ~y 1500 se).

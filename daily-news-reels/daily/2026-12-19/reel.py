@@ -77,6 +77,7 @@ def pieces():
         pre = min(0.2, (p["_s"] - P[i - 1]["_e"]) / 2) if i else 0.2
         post = min(0.24, (P[i + 1]["_s"] - p["_e"]) / 2) if i + 1 < len(P) else 0.3
         out.append({"a": round(p["_s"] - pre, 3), "b": round(p["_e"] + post, 3), "speed": round(0.6 * raw[i] + 0.4 * sum(nb) / len(nb), 3)})
+    out[-1]["b"] = 205.45; out[-1]["speed"] = 1.0        # keep the full salute at the end
     json.dump(out, open(S + "pieces.json", "w"), indent=0)
     sp_ = sorted(p["speed"] for p in out)
     print(len(out), "pieces, dur", round(sum((p["b"] - p["a"]) / p["speed"] for p in out), 1), "speed med", sp_[len(sp_) // 2])
@@ -97,7 +98,7 @@ def rough():
     for n, p in enumerate(P):
         out = S + f"pc/{n:03d}.mkv"; lst.append(out); d = p["b"] - p["a"]; s = p["speed"]; od = d / s
         sp.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{p['a']:.3f}", "-t", f"{d:.3f}", "-i", RAW + "d.mp4", "-ss", f"{p['a']:.3f}", "-t", f"{d:.3f}",
-                "-i", RAW + "d.clean.wav", "-filter_complex", f"[0:v]{BEAUTY},setpts=(PTS-STARTPTS)/{s:.4f},fps=30[v];[1:a]atempo={s:.4f},afade=t=in:d=0.015,afade=t=out:st={max(0, od - 0.015):.4f}:d=0.015,apad,atrim=0:{od:.4f}[a]",
+                "-i", RAW + "d.clean2.wav", "-filter_complex", f"[0:v]{BEAUTY},setpts=(PTS-STARTPTS)/{s:.4f},fps=30[v];[1:a]atempo={s:.4f},afade=t=in:d=0.015,afade=t=out:st={max(0, od - 0.015):.4f}:d=0.015,apad,atrim=0:{od:.4f}[a]",
                 "-map", "[v]", "-map", "[a]", "-t", f"{od:.4f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "1", out], check=True)
     open(S + "concat.txt", "w").write("".join(f"file '{x}'\n" for x in lst))
     sp.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", S + "concat.txt", "-c:v", "copy", "-af", "aresample=async=1:first_pts=0,loudnorm=I=-15:TP=-1.5:LRA=9",
@@ -109,12 +110,12 @@ def plan():
     P, cum, END = load_p()
     sh = []
     def add(a, b, typ, **kw): sh.append({"t0": T(a), "t1": T(b), "type": typ, **kw})
-    add(8.3, 14.0, "face", zoom=1.18, hook=True)
+    add(8.3, 14.0, "face", zoom=1.1, hook=True)
     add(14.0, 17.5, "card", src="50pct")
     add(17.5, 20.6, "ft", ss=21.0)
     add(20.6, 24.3, "ft", ss=28.0)
     add(24.3, 30.0, "face", zoom=1.0, kw="नया challan नियम")
-    add(30.0, 36.4, "face", zoom=1.14)
+    add(30.0, 36.4, "face", zoom=1.1)
     add(36.4, 43.5, "card", src="50pct")
     add(43.5, 50.3, "face", zoom=1.06, kw="पैसे की दीवार")
     add(50.3, 57.0, "card", src="court_sdm")
@@ -124,7 +125,7 @@ def plan():
     add(80.5, 84.4, "ft", ss=31.0)
     add(84.4, 90.9, "ft", ss=76.5, tag="DCP घायल")
     add(90.9, 96.6, "card", src="roka_hataya")
-    add(96.6, 106.0, "face", zoom=1.12, kw="हर गाड़ी वाले पर तलवार")
+    add(96.6, 106.0, "face", zoom=1.1, kw="हर गाड़ी वाले पर तलवार")
     add(106.0, 112.1, "card", src="sonia")
     add(112.1, 119.3, "face", zoom=1.0, kw="FIR का आदेश")
     add(119.3, 128.7, "card", src="sonia")
@@ -134,7 +135,7 @@ def plan():
     add(158.0, 165.4, "card", src="deadline")
     add(165.4, 176.0, "card", src="26vs121")
     add(176.0, 182.0, "card", src="akhilesh")
-    add(182.0, 188.3, "face", zoom=1.14, kw="सीटों की खींचतान")
+    add(182.0, 188.3, "face", zoom=1.1, kw="सीटों की खींचतान")
     add(188.3, 197.2, "card", src="poll")
     add(197.2, 204.2, "face", zoom=1.0)
     sh.sort(key=lambda s: s["t0"]); out = []; cur = 0.0
@@ -150,8 +151,8 @@ def plan():
         n = max(2, round(d / 3.2)); L = d / n
         for k in range(n):
             p = dict(s); p["t0"] = s["t0"] + k * L; p["t1"] = s["t0"] + (k + 1) * L
-            if s["type"] in ("card", "ft") and k % 2 == 1 and k != n - 1: p["type"] = "face"; p["zoom"] = 1.12
-            elif s["type"] == "face": p["zoom"] = [1.0, 1.15, 1.06, 1.2][k % 4]
+            if s["type"] in ("card", "ft") and k % 2 == 1 and k != n - 1: p["type"] = "face"; p["zoom"] = 1.08
+            elif s["type"] == "face": p["zoom"] = [1.0, 1.1, 1.04, 1.13][k % 4]
             if s["type"] == "ft" and p["type"] == "ft": p["ss"] = s["ss"] + k * L
             res.append(p)
     return res, END
@@ -164,11 +165,11 @@ _cards = {}
 def card(k):
     if k not in _cards: _cards[k] = Image.open(CARDS + k + ".png").convert("RGBA")
     return _cards[k]
-BAND = 1330
+BAND = 1500
 def anchor(fr, zoom, big):
     rgb, a = key(fr); A = Image.fromarray(np.dstack([rgb, a]), "RGBA")
-    if big: z = 1.05 * zoom; cx, cy = 540, 660            # head centre lands here
-    else: z = 0.6; cx, cy = 540, 1010
+    if big: z = 0.95 * zoom; cx, cy = 540, 560            # head centre lands here; hands stay above the band
+    else: z = 0.58; cx, cy = 540, 980
     A = A.resize((int(W * z), int(H * z)), Image.BILINEAR)
     return A, (int(cx - 540 * z), int(cy - 870 * z))
 
@@ -193,7 +194,7 @@ def caption(img, t, caps):
                 x = W / 2 - d.textlength(full, font=f) / 2
                 for w in c:
                     col = YEL if w.strip("।,?!\"“”()") in BOLD else WHITE
-                    d.text((x, 1455), w, font=f, fill=col, anchor="lm", stroke_width=7, stroke_fill=(0, 0, 0)); x += d.textlength(w + " ", font=f)
+                    d.text((x, 1600), w, font=f, fill=col, anchor="lm", stroke_width=7, stroke_fill=(0, 0, 0)); x += d.textlength(w + " ", font=f)
                 return
             acc = e
         return
