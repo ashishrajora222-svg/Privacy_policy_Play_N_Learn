@@ -190,3 +190,8 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 - Saans aur hothon ki "chap" kam karo: adeclick + halka gate (speech ke beech ki aawaz ~10–15 dB neeche), de-esser.
 - Aakhir ka salute/sign-off kabhi mat kaato; recording ke end tak rakho.
 - Hath ke ishare dikhne chahiye: anchor thoda upar, neeche ki kaali patti chhoti (caption patti ~y 1500 se).
+
+## 20 Dec 2026 · ANDAR KA NAAM KABHI SCREEN PAR NAHI + SHORTS SAFE ZONE (chairperson, bhari chook)
+- "देशभक्त.1" sirf andar ka style naam hai. Video, Reel, thumbnail, title, description, header — kahin bhi public mein nahi likhna. (Doosre channel ka naam jaisa lagta hai.)
+- Reels/Shorts mein upar header patti nahi (platform ka UI upar dhak deta hai). Upar ka content y≈230 se shuru.
+- Captions neeche wale UI (channel naam/title, y≈1300+) se upar: caption y≈1225, chehre ke neeche; neeche halka fade.

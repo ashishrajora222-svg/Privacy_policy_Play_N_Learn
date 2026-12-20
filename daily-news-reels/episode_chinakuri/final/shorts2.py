@@ -31,7 +31,7 @@ ease = F.ease
 def anchor_img(fr, zoom, big):
     rgb, a = F.key(fr)
     if big:      # face mode: person fills the width
-        A = Image.fromarray(np.dstack([rgb, a]), "RGBA").crop((700, 0, 1620, 1080)); sc = 1.15 * zoom
+        A = Image.fromarray(np.dstack([rgb, a]), "RGBA").crop((700, 0, 1620, 1080)); sc = 1.0 * zoom
     else:
         A = Image.fromarray(np.dstack([rgb, a]), "RGBA").crop((600, 0, 1740, 1080)); sc = zoom
     return A.resize((int(A.width * sc), int(A.height * sc)), Image.BILINEAR)
@@ -79,7 +79,7 @@ def draw_caption(img, tl, sh):
                 while d.textlength(full, font=f) > W - 120 and n > 50: n -= 6; f = fnt(KH, n)
                 x = W / 2 - d.textlength(full, font=f) / 2
                 for w, col in parts:
-                    d.text((x, 1600), w, font=f, fill=col, anchor="lm", stroke_width=7, stroke_fill=(0, 0, 0))
+                    d.text((x, 1225), w, font=f, fill=col, anchor="lm", stroke_width=7, stroke_fill=(0, 0, 0))
                     x += d.textlength(w + " ", font=f)
                 return
             acc = e
@@ -91,15 +91,16 @@ def compose(t_long, tl, dur, s, fr, sh, hook_on):
     if hook_on: top, kind = None, "face"          # hook title alone on top, no overlapping graphic
     if kind == "face":
         A = anchor_img(fr, (s or {}).get("zoom", 1.0), True)
-        ax = (W - A.width) // 2 + 10; ay = 500 if hook_on else 360
+        ax = (W - A.width) // 2 + 10; ay = 450 if hook_on else 300
     else:
-        A = anchor_img(fr, 0.6, False)
-        ax = (W - A.width) // 2 + 15; ay = 810
+        A = anchor_img(fr, 0.5, False)
+        ax = (W - A.width) // 2 + 15; ay = 770
     img.alpha_composite(A, (ax, ay))
     d = ImageDraw.Draw(img)
     if top is not None:
-        if top.height > 640: top = top.resize((int(top.width * 640 / top.height), 640), Image.BILINEAR)
-        x0 = (W - top.width) // 2; y0 = 150
+        if top.height > 580: top = top.resize((int(top.width * 580 / top.height), 580), Image.BILINEAR)
+        if top.width > 1000: top = top.resize((1000, int(top.height * 1000 / top.width)), Image.BILINEAR)
+        x0 = (W - top.width) // 2; y0 = 230
         sh_ = Image.new("RGBA", (top.width + 40, top.height + 40), (0, 0, 0, 0))
         ImageDraw.Draw(sh_).rectangle((20, 24, top.width + 20, top.height + 24), fill=(0, 0, 0, 150))
         img.alpha_composite(sh_.filter(ImageFilter.GaussianBlur(12)), (x0 - 20, y0 - 20))
@@ -107,27 +108,22 @@ def compose(t_long, tl, dur, s, fr, sh, hook_on):
     elif not hook_on:
         kws = [(a, b, txt, st) for a, b, txt, st in (s or {}).get("kws", []) if a <= t_long < b]
         if not kws:
-            ctext(d, 200, sh["top"][0], 60, WHITE); ctext(d, 280, sh["top"][1], 70, YEL)
-        y = 150
+            ctext(d, 225, sh["top"][0], 56, WHITE); ctext(d, 290, sh["top"][1], 64, YEL)
+        y = 215
         for a, b, txt, st in kws[:1]:
             L = F.kw_box(txt, st); lt = t_long - a
             sc = (0.6 + 0.5 * ease(lt / 0.16)) if lt < 0.16 else 1.1 - 0.06 * ease((lt - 0.16) / 0.12)
             L2 = L.resize((max(2, int(L.width * sc)), max(2, int(L.height * sc))), Image.BILINEAR)
             img.alpha_composite(L2, ((W - L2.width) // 2, y))
         d = ImageDraw.Draw(img)
-    # bottom band (captions live here, never over the face)
-    L = Image.new("RGBA", (W, H - BAND + 40), (0, 0, 0, 0)); ld = ImageDraw.Draw(L)
-    for yy in range(40): ld.line([(0, yy), (W, yy)], fill=(10, 10, 14, int(235 * yy / 40)))
-    ld.rectangle((0, 40, W, H), fill=(10, 10, 14, 235))
-    img.alpha_composite(L, (0, BAND - 40)); d = ImageDraw.Draw(img)
-    d.rectangle((0, 0, W, 10), fill=(40, 40, 50)); d.rectangle((0, 0, int(W * tl / dur), 10), fill=YEL)
-    d.rounded_rectangle((40, 40, W - 40, 96), 12, fill=RED)
-    d.text((W / 2, 68), "देशभक्त.1 · CHINAKURI खदान", font=fnt(MU, 32), fill=WHITE, anchor="mm")
+    # soft bottom fade for the YouTube/Instagram text overlay (no header: platform UI covers the top)
+    L = Image.new("RGBA", (W, H - 1250), (0, 0, 0, 0)); ld = ImageDraw.Draw(L)
+    for yy in range(H - 1250): ld.line([(0, yy), (W, yy)], fill=(8, 8, 12, int(200 * min(1, yy / 160))))
+    img.alpha_composite(L, (0, 1250)); d = ImageDraw.Draw(img)
     if hook_on:
         a = ease(tl / 0.25)
         ctext(d, 230, sh["top"][0], int(100 * (0.8 + 0.2 * a)), WHITE)
         ctext(d, 370, sh["top"][1], int(118 * (0.8 + 0.2 * a)), YEL)
-    img.alpha_composite(LOGO.resize((84, 84), Image.LANCZOS), (W - 120, BAND + 10))
     draw_caption(img, tl, sh)
     return img.convert("RGB")
 

@@ -33,7 +33,7 @@ def base(top):
     bg = bg.crop(((bg.width - W) // 2, 0, (bg.width - W) // 2 + W, H)).convert("RGBA")
     d = ImageDraw.Draw(bg)
     d.rounded_rectangle((40, 150, W - 40, 190), 10, fill=RED)
-    d.text((W / 2, 170), "देशभक्त.1 · CHINAKURI खदान", font=F(MU, 30), fill=WHITE, anchor="mm")
+    d.text((W / 2, 170), "CHINAKURI खदान", font=F(MU, 30), fill=WHITE, anchor="mm")
     ctext(d, 290, top[0], 96, WHITE); ctext(d, 410, top[1], 110, YEL)
     d.rectangle((0, 552, W, 1176), fill=(0, 0, 0))
     ctext(d, 1290, "पूरी कहानी, सबूतों के साथ:", 54, WHITE, MU, 3)

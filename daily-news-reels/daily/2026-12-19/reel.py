@@ -168,8 +168,8 @@ def card(k):
 BAND = 1500
 def anchor(fr, zoom, big):
     rgb, a = key(fr); A = Image.fromarray(np.dstack([rgb, a]), "RGBA")
-    if big: z = 0.95 * zoom; cx, cy = 540, 560            # head centre lands here; hands stay above the band
-    else: z = 0.58; cx, cy = 540, 980
+    if big: z = 0.92 * zoom; cx, cy = 540, 600            # head centre lands here; hands stay above the band
+    else: z = 0.52; cx, cy = 540, 930
     A = A.resize((int(W * z), int(H * z)), Image.BILINEAR)
     return A, (int(cx - 540 * z), int(cy - 870 * z))
 
@@ -194,7 +194,7 @@ def caption(img, t, caps):
                 x = W / 2 - d.textlength(full, font=f) / 2
                 for w in c:
                     col = YEL if w.strip("।,?!\"“”()") in BOLD else WHITE
-                    d.text((x, 1600), w, font=f, fill=col, anchor="lm", stroke_width=7, stroke_fill=(0, 0, 0)); x += d.textlength(w + " ", font=f)
+                    d.text((x, 1225), w, font=f, fill=col, anchor="lm", stroke_width=7, stroke_fill=(0, 0, 0)); x += d.textlength(w + " ", font=f)
                 return
             acc = e
         return
@@ -218,27 +218,24 @@ def compose(t, s, fr, rd, caps, END):
         top = card(s["src"]) if typ == "card" else (rd.read() if rd else None)
         if top is not None:
             top = top.convert("RGBA"); lt = t - s["t0"]; a = min(1, lt / 0.18)
-            T2 = top.resize((int(top.width * (0.94 + 0.06 * a)), int(top.height * (0.94 + 0.06 * a))), Image.BILINEAR)
+            sc_ = 0.92 * (0.94 + 0.06 * a); T2 = top.resize((int(top.width * sc_), int(top.height * sc_)), Image.BILINEAR)
             sh = Image.new("RGBA", (T2.width + 40, T2.height + 40), (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle((20, 24, T2.width + 20, T2.height + 24), fill=(0, 0, 0, 150))
-            img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12)), ((W - T2.width) // 2 - 20, 150 - 20))
-            img.alpha_composite(T2, ((W - T2.width) // 2, 150))
+            img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12)), ((W - T2.width) // 2 - 20, 230 - 20))
+            img.alpha_composite(T2, ((W - T2.width) // 2, 230))
             if typ == "ft":
                 d = ImageDraw.Draw(img); tg = s.get("tag", "दिल्ली · 19 Dec")
-                d.rounded_rectangle((60, 170, 60 + d.textlength(tg, font=fnt(MU, 34)) + 40, 222), 10, fill=(220, 30, 40, 230)); d.text((80, 196), tg, font=fnt(MU, 34), fill=WHITE, anchor="lm")
+                d.rounded_rectangle((70, 250, 70 + d.textlength(tg, font=fnt(MU, 34)) + 40, 302), 10, fill=(220, 30, 40, 230)); d.text((90, 276), tg, font=fnt(MU, 34), fill=WHITE, anchor="lm")
     d = ImageDraw.Draw(img)
     if typ == "face" and not s.get("hook"):
         if s.get("kw"):
             lt = t - s["t0"]; sc = 0.7 + 0.3 * min(1, lt / 0.15); n = int(84 * sc); f = fnt(KH, n); tw = d.textlength(s["kw"], font=f)
-            d.rounded_rectangle((W / 2 - tw / 2 - 30, 210 - n * 0.62, W / 2 + tw / 2 + 30, 210 + n * 0.62), 16, fill=YEL); d.text((W / 2, 210), s["kw"], font=f, fill=(12, 14, 26), anchor="mm")
+            d.rounded_rectangle((W / 2 - tw / 2 - 30, 260 - n * 0.62, W / 2 + tw / 2 + 30, 260 + n * 0.62), 16, fill=YEL); d.text((W / 2, 260), s["kw"], font=f, fill=(12, 14, 26), anchor="mm")
     if s.get("hook"):
         lt = t - s["t0"]; a = min(1, lt / 0.25)
-        ctext(d, 230, "Challan ग़लत?", int(118 * (0.8 + 0.2 * a)), WHITE); ctext(d, 370, "पहले आधा पैसा भरो!", int(120 * (0.8 + 0.2 * a)), YEL)
-    L = Image.new("RGBA", (W, H - BAND + 40), (0, 0, 0, 0)); ld = ImageDraw.Draw(L)
-    for yy in range(40): ld.line([(0, yy), (W, yy)], fill=(10, 10, 14, int(235 * yy / 40)))
-    ld.rectangle((0, 40, W, H), fill=(10, 10, 14, 235)); img.alpha_composite(L, (0, BAND - 40)); d = ImageDraw.Draw(img)
-    d.rectangle((0, 0, W, 10), fill=(40, 40, 50)); d.rectangle((0, 0, int(W * t / END), 10), fill=YEL)
-    d.rounded_rectangle((40, 40, W - 40, 96), 12, fill=RED); d.text((W / 2, 68), "आज की 3 ख़बरें · CockroachBiceps", font=fnt(MU, 32), fill=WHITE, anchor="mm")
-    img.alpha_composite(LOGO, (W - 120, BAND + 10))
+        ctext(d, 260, "Challan ग़लत?", int(118 * (0.8 + 0.2 * a)), WHITE); ctext(d, 395, "पहले आधा पैसा भरो!", int(120 * (0.8 + 0.2 * a)), YEL)
+    L = Image.new("RGBA", (W, H - 1250), (0, 0, 0, 0)); ld = ImageDraw.Draw(L)
+    for yy in range(H - 1250): ld.line([(0, yy), (W, yy)], fill=(8, 8, 12, int(200 * min(1, yy / 160))))
+    img.alpha_composite(L, (0, 1250)); d = ImageDraw.Draw(img)
     caption(img, t, caps)
     return img.convert("RGB")
 
