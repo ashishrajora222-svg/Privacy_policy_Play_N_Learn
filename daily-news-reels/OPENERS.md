@@ -27,6 +27,7 @@ User ka niyam (3 Dec 2026): "Har baar ek-sa start mat rakho ('अगर एक �
 ## USED LOG (naya upar)
 | Date | Content | Opener type |
 |---|---|---|
+| 21 Dec 2026 | Daily News (Rahul बनाम साथी) | #7 Do aawazein (Rahul का बयान बनाम NCP-SP का जवाब) |
 | 19 Dec 2026 | Daily News (Delhi challan, वकील) | #5 Seedha sawaal ("आपका challan ग़लत कटा है?") |
 | 18 Dec 2026 | Chinakuri episode (खोजी.1, script v1) | #1 Document open (यूनियन की 11 Dec की चिट्ठी) + #8 Countdown ("दो दिन बाद") |
 | 17 Dec 2026 | Daily News (Sanjay Nishad dharna) | #3 In medias res + #12 Sound first (naare, "Lucknow. सड़क पर लेटा एक आदमी") |
