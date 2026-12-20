@@ -88,6 +88,7 @@ def draw_caption(img, tl, sh):
 def compose(t_long, tl, dur, s, fr, sh, hook_on):
     img = BGV.copy().convert("RGBA")
     top, kind = top_content(t_long, s, fr)
+    if hook_on: top, kind = None, "face"          # hook title alone on top, no overlapping graphic
     if kind == "face":
         A = anchor_img(fr, (s or {}).get("zoom", 1.0), True)
         ax = (W - A.width) // 2 + 10; ay = 500 if hook_on else 360
