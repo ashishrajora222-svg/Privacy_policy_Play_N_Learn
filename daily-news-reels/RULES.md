@@ -202,3 +202,7 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 - Andar ka style naam bhi neutral: CB-STY-02 ab **खोजी.1** (pehle ka naam hata diya). Ye andar ka naam bhi screen par nahi aata.
 - Har delivery se pehle chalao: `python3 tools/check_public.py <kit.html> <captions/cards/shots/cover files>` — "BLOCKED" aaye to deliver mat karo.
 - Competitor analysis wali andar ki files (specs) mein naam rah sakte hain, final product mein kabhi nahi.
+
+## 20 Dec 2026 · SUJHAV AAGE KE LIYE HAI, PEECHE KA KAAM DOBARA NAHI (chairperson)
+- Chairperson ka sujhav/niyam aage ke kaam par lagu hota hai. Pehle bheje/upload ho chuke video, reels ya thumbnail apne-aap dobara mat banao, aur bina maange mat bhejo.
+- Purana kaam tabhi theek karna hai jab chairperson saaf kahein ki "ise theek karke bhejo".
