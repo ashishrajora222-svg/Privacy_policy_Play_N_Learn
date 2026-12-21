@@ -11,6 +11,7 @@ sys.path.insert(0, R + "episode_chinakuri/final"); from keyer import key
 KH, MU = R + "episode_chinakuri/fonts/Khand.ttf", R + "episode_chinakuri/fonts/Mukta.ttf"
 LOGO = Image.open(R + "brand/logo.png").convert("RGBA").resize((84, 84), Image.LANCZOS)
 W, H, FPS = 1080, 1920, 30
+SPMIN, SPMAX, MAXDUR = 1.10, 1.15, 180.0     # chairperson 21 Dec: dynamic speed only 1.10-1.15x, reel never over 3:00
 CAPY, TOPY, KWY, FADE, SAFE_BOTTOM = 210, 290, 330, 1330, 1450     # YouTube red zone: y >= 1450 stays blank     # captions on top, then card/footage, then anchor
 RN = "rough_prev.mp4" if os.environ.get("PREV") else "rough.mp4"
 YEL, WHITE, RED = (255, 210, 31), (255, 255, 255), (220, 30, 40)
@@ -75,7 +76,7 @@ def pieces():
         p["_r"] = syl("".join(w["w"] for w in ws)) / sp_ if sp_ > 1.0 and ws else None
         if p["_r"]: rates.append(p["_r"])
     rates.sort(); TGT = rates[int(0.88 * (len(rates) - 1))]
-    raw = [min(1.22, max(1.0, TGT / p["_r"])) if p["_r"] else 1.1 for p in P]
+    raw = [min(SPMAX, max(SPMIN, TGT / p["_r"])) if p["_r"] else SPMIN for p in P]
     out = []
     for i, p in enumerate(P):
         nb = [raw[j] for j in (i - 1, i + 1) if 0 <= j < len(P)]
@@ -85,7 +86,9 @@ def pieces():
         post = min(0.24, (P[i + 1]["_s"] - p["_e"]) / 2) if i + 1 < len(P) else 0.3
         if cut_after: post = 0.0
         out.append({"a": round(p["_s"] - pre, 3), "b": round(p["_e"] + post, 3), "speed": round(0.6 * raw[i] + 0.4 * sum(nb) / len(nb), 3)})
-    out[-1]["b"] = 219.3; out[-1]["speed"] = 1.0        # keep the full salute at the end
+    out[-1]["b"] = 219.3; out[-1]["speed"] = SPMIN        # keep the full salute at the end
+    tot = sum((p["b"] - p["a"]) / p["speed"] for p in out)
+    assert all(SPMIN - 1e-6 <= p["speed"] <= SPMAX + 1e-6 for p in out) and tot <= MAXDUR, ("speed/duration rule broken", tot)
     json.dump(out, open(S + "pieces.json", "w"), indent=0)
     sp_ = sorted(p["speed"] for p in out)
     print(len(out), "pieces, dur", round(sum((p["b"] - p["a"]) / p["speed"] for p in out), 1), "speed med", sp_[len(sp_) // 2])

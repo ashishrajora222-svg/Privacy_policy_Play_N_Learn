@@ -223,3 +223,7 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 - Upar badi headline; bayan ho to kiska hai saaf likho ("Rahul बोले:"), taaki channel ka apna aarop na lage. Neeche laal patti par sawaal (jaise "हिम्मत या ग़लती?"); upar kone mein logo.
 - Photo sirf free/sarkari source (Wikimedia GODL-India/CC, PIB) ya official footage ka frame; AI chehra nahi; credit description mein.
 - Template: `daily/2026-12-21/thumb.py`. Single-topic long explainer par anchor ka chehra rakh sakte hain (chairperson se pooch kar).
+
+## 21 Dec 2026 · SPEED SEEMA (chairperson, pakka niyam; pehle wali 1.0–1.22 seema khatm)
+- Reels/Shorts ki speed **dynamic, sirf 1.10x se 1.15x ke beech**: dheeme hisson par 1.15x tak, tez hisson par 1.10x. Isse upar ya neeche kabhi nahi (sign-off wala aakhri hissa bhi 1.10x).
+- Daily News reel **3:00 se lambi kabhi nahi**. Code (`daily/2026-12-21/reel.py`: SPMIN, SPMAX, MAXDUR) niyam toote to render rok deta hai.
