@@ -11,6 +11,7 @@ sys.path.insert(0, R + "episode_chinakuri/final"); from keyer import key
 KH, MU = R + "episode_chinakuri/fonts/Khand.ttf", R + "episode_chinakuri/fonts/Mukta.ttf"
 LOGO = Image.open(R + "brand/logo.png").convert("RGBA").resize((84, 84), Image.LANCZOS)
 W, H, FPS = 1080, 1920, 30
+CAPY, TOPY, KWY, FADE = 250, 330, 390, 1420     # captions on top, then card/footage, then anchor
 RN = "rough_prev.mp4" if os.environ.get("PREV") else "rough.mp4"
 YEL, WHITE, RED = (255, 210, 31), (255, 255, 255), (220, 30, 40)
 DROP = [(0, 3.7), (16.55, 22.4), (91.12, 91.66)]
@@ -186,8 +187,8 @@ def card(k):
 BAND = 1500
 def anchor(fr, zoom, big):
     rgb, a = key(fr); A = Image.fromarray(np.dstack([rgb, a]), "RGBA")
-    if big: z = 0.92 * zoom; cx, cy = 540, 600            # head centre lands here; hands stay above the band
-    else: z = 0.52; cx, cy = 540, 930
+    if big: z = 0.92 * zoom; cx, cy = 540, 780            # head centre lands here; hands stay above the band
+    else: z = 0.52; cx, cy = 540, 1170
     A = A.resize((int(W * z), int(H * z)), Image.BILINEAR)
     return A, (int(cx - 540 * z), int(cy - 870 * z))
 
@@ -206,13 +207,13 @@ def caption(img, t, caps):
         for c, w_ in zip(ch, wt):
             e = acc + (b - a) * w_ / tot
             if acc <= t < e:
-                d = ImageDraw.Draw(img); lt = t - acc; n = int(104 * (0.82 + 0.18 * min(1, lt / 0.12))); f = fnt(KH, n)
+                d = ImageDraw.Draw(img); lt = t - acc; n = int(74 * (0.82 + 0.18 * min(1, lt / 0.12))); f = fnt(KH, n)
                 full = " ".join(c)
                 while d.textlength(full, font=f) > W - 120 and n > 50: n -= 6; f = fnt(KH, n)
                 x = W / 2 - d.textlength(full, font=f) / 2
                 for w in c:
                     col = YEL if w.strip("।,?!\"“”()") in BOLD else WHITE
-                    d.text((x, 1225), w, font=f, fill=col, anchor="lm", stroke_width=7, stroke_fill=(0, 0, 0)); x += d.textlength(w + " ", font=f)
+                    d.text((x, CAPY), w, font=f, fill=col, anchor="lm", stroke_width=6, stroke_fill=(0, 0, 0)); x += d.textlength(w + " ", font=f)
                 return
             acc = e
         return
@@ -239,25 +240,25 @@ def compose(t, s, fr, rd, caps, END):
             top = top.convert("RGBA"); lt = max(0.0, t - s["t0"]); a = min(1, lt / 0.18)
             sc_ = 0.92 * (0.94 + 0.06 * a); T2 = top.resize((int(top.width * sc_), int(top.height * sc_)), Image.BILINEAR)
             sh = Image.new("RGBA", (T2.width + 40, T2.height + 40), (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle((20, 24, T2.width + 20, T2.height + 24), fill=(0, 0, 0, 150))
-            img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12)), ((W - T2.width) // 2 - 20, 230 - 20))
-            img.alpha_composite(T2, ((W - T2.width) // 2, 230))
+            img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12)), ((W - T2.width) // 2 - 20, TOPY - 20))
+            img.alpha_composite(T2, ((W - T2.width) // 2, TOPY))
             if typ == "ft" and s.get("credit"):
                 d = ImageDraw.Draw(img); cr = s["credit"]; fc_ = fnt(MU, 28)
-                d.text((W / 2 + T2.width / 2 - 16, 230 + T2.height - 14), cr, font=fc_, fill=(235, 235, 235), anchor="rs", stroke_width=3, stroke_fill=(0, 0, 0))
+                d.text((W / 2 + T2.width / 2 - 16, TOPY + T2.height - 14), cr, font=fc_, fill=(235, 235, 235), anchor="rs", stroke_width=3, stroke_fill=(0, 0, 0))
             if typ == "ft" and s.get("tag", FTAG):
                 d = ImageDraw.Draw(img); tg = s.get("tag", FTAG)
-                d.rounded_rectangle((70, 250, 70 + d.textlength(tg, font=fnt(MU, 34)) + 40, 302), 10, fill=(220, 30, 40, 230)); d.text((90, 276), tg, font=fnt(MU, 34), fill=WHITE, anchor="lm")
+                d.rounded_rectangle((70, TOPY + 20, 70 + d.textlength(tg, font=fnt(MU, 34)) + 40, TOPY + 72), 10, fill=(220, 30, 40, 230)); d.text((90, TOPY + 46), tg, font=fnt(MU, 34), fill=WHITE, anchor="lm")
     d = ImageDraw.Draw(img)
     if typ == "face" and not s.get("hook"):
         if s.get("kw"):
             lt = t - s["t0"]; sc = 0.7 + 0.3 * min(1, lt / 0.15); n = int(84 * sc); f = fnt(KH, n); tw = d.textlength(s["kw"], font=f)
-            d.rounded_rectangle((W / 2 - tw / 2 - 30, 260 - n * 0.62, W / 2 + tw / 2 + 30, 260 + n * 0.62), 16, fill=YEL); d.text((W / 2, 260), s["kw"], font=f, fill=(12, 14, 26), anchor="mm")
+            d.rounded_rectangle((W / 2 - tw / 2 - 30, KWY - n * 0.62, W / 2 + tw / 2 + 30, KWY + n * 0.62), 16, fill=YEL); d.text((W / 2, KWY), s["kw"], font=f, fill=(12, 14, 26), anchor="mm")
     if s.get("hook"):
         lt = t - s["t0"]; a = min(1, lt / 0.25)
-        ctext(d, 260, HOOK[0], int(108 * (0.8 + 0.2 * a)), WHITE); ctext(d, 395, HOOK[1], int(112 * (0.8 + 0.2 * a)), YEL)
-    L = Image.new("RGBA", (W, H - 1250), (0, 0, 0, 0)); ld = ImageDraw.Draw(L)
-    for yy in range(H - 1250): ld.line([(0, yy), (W, yy)], fill=(8, 8, 12, int(200 * min(1, yy / 160))))
-    img.alpha_composite(L, (0, 1250)); d = ImageDraw.Draw(img)
+        ctext(d, 390, HOOK[0], int(100 * (0.8 + 0.2 * a)), WHITE); ctext(d, 510, HOOK[1], int(104 * (0.8 + 0.2 * a)), YEL)
+    L = Image.new("RGBA", (W, H - FADE), (0, 0, 0, 0)); ld = ImageDraw.Draw(L)
+    for yy in range(H - FADE): ld.line([(0, yy), (W, yy)], fill=(8, 8, 12, int(200 * min(1, yy / 160))))
+    img.alpha_composite(L, (0, FADE)); d = ImageDraw.Draw(img)
     caption(img, t, caps)
     return img.convert("RGB")
 
