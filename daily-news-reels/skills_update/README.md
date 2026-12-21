@@ -10,5 +10,8 @@
 | cockroachbiceps-compliance-head.zip | Growth-first नियम + "तीखा लेकिन सुरक्षित" rewrite, सिर्फ़ काटना नहीं |
 | cockroachbiceps-marketing-head.zip | Growth-first नियम + 3 Shorts/48 घंटे, Test & Compare, तय समय |
 | cockroachbiceps-board-meeting.zip | हर meeting में हर head का growth सुझाव + CB-TWS check |
+| cockroachbiceps-satire-writer.zip | **नई, draft (21 Dec 2026):** व्यंग एवं Script Writer; chairperson की मंज़ूरी बाक़ी |
+
+21 Dec: board-meeting.zip में नया सदस्य जुड़ा।
 
 कैसे लगाएँ: claude.ai पर Skills वाले page पर हर पुरानी skill हटाकर उसी नाम की नई zip upload करें। उसके बाद शुरू होने वाले हर नए session में नई skill चलेगी।

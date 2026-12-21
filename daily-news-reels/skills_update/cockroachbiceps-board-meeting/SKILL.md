@@ -22,6 +22,7 @@ The board exists to grow the channel, not only to keep it safe. In every review,
 - Digital Marketing Head — skill cockroachbiceps-marketing-head
 - Creative Writing Head — skill cockroachbiceps-creative-head
 - Compliance Head — skill cockroachbiceps-compliance-head
+- व्यंग एवं Script Writer — skill cockroachbiceps-satire-writer (writes and sharpens scripts; the only member who drafts)
 - Chairperson — the user; makes every final decision.
 Later phases (not yet active): Visual/Thumbnail Head, Audience & Community Head, Revenue & Partnerships Head, Operations Head.
 
@@ -34,6 +35,7 @@ Before anything else, read the current state from Google Drive folder "Cockroach
 Save every new report in 04_Board_Reports and every approved decision in 05_Decision_Log.
 
 ## The 4-step rule (applies to every script, video, Reel/Short and thumbnail)
+0. Script Writer: when a script is being written or sharpened, drafts it first, with a punch list (line, रंग, तीखापन, fact). Skip for finished videos.
 1. Marketing Head: topic, keywords, timing and material complete?
 2. Creative Head: hook, intro, body, outro top-notch? Satire and comic punches in the right places?
 3. Compliance Head: risk check and rating.
