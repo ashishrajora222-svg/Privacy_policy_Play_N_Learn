@@ -210,3 +210,16 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 ## 21 Dec 2026 · HAMESHA POOCH KAR KAAM (chairperson ka pakka niyam)
 - Sujhav bina pooche diye ja sakte hain, lekin un par **action tabhi** jab chairperson kahein.
 - Jo kaam kaha gaya hai sirf wahi; koi extra render, search, purane video ka sudhaar ya background task bina poochhe nahi. Limit kam hai, har run soch kar.
+
+## 21 Dec 2026 · REELS/SHORTS LAYOUT + YOUTUBE RED ZONE (chairperson, pakka niyam; 20 Dec ka caption-neeche wala niyam isse badal gaya)
+- 1080×1920 frame. **Red zone kabhi use nahi:** neeche ke 470 px (y ≥ 1450) hamesha khaali/kaala; daayein 180 px (like/comment/share buttons) mein zaroori cheez nahi; upar 144 px mein kuch nahi.
+- Upar se neeche kram: **(1) caption** sabse upar (y≈210, chhota font ~74, 1–2 shabd, bold peela) → **(2) card/footage** uske theek neeche (y≈290 se) → **(3) anchor** card ke theek neeche, beech mein khaali gap nahi; anchor ka shareer y≈1450 se pehle fade hokar khatm.
+- Sirf-anchor wale shots mein bhi chehra aur haath red zone se upar.
+- Har render ke baad stills dekh kar red zone check karo; galat ho to deliver mat karo.
+- Code: `daily/2026-12-21/reel.py` (CAPY, TOPY, KWY, SAFE_BOTTOM).
+
+## 21 Dec 2026 · THUMBNAIL STYLE (chairperson: "aage se aisa hi banaye")
+- Thumbnail par **anchor ki photo nahi**; khabar ke do neta aamne-saamne (baayein/daayein), beech mein laal patti + "VS", naam ke tag.
+- Upar badi headline; bayan ho to kiska hai saaf likho ("Rahul बोले:"), taaki channel ka apna aarop na lage. Neeche laal patti par sawaal (jaise "हिम्मत या ग़लती?"); upar kone mein logo.
+- Photo sirf free/sarkari source (Wikimedia GODL-India/CC, PIB) ya official footage ka frame; AI chehra nahi; credit description mein.
+- Template: `daily/2026-12-21/thumb.py`. Single-topic long explainer par anchor ka chehra rakh sakte hain (chairperson se pooch kar).

@@ -11,7 +11,7 @@ sys.path.insert(0, R + "episode_chinakuri/final"); from keyer import key
 KH, MU = R + "episode_chinakuri/fonts/Khand.ttf", R + "episode_chinakuri/fonts/Mukta.ttf"
 LOGO = Image.open(R + "brand/logo.png").convert("RGBA").resize((84, 84), Image.LANCZOS)
 W, H, FPS = 1080, 1920, 30
-CAPY, TOPY, KWY, FADE = 250, 330, 390, 1420     # captions on top, then card/footage, then anchor
+CAPY, TOPY, KWY, FADE, SAFE_BOTTOM = 210, 290, 330, 1330, 1450     # YouTube red zone: y >= 1450 stays blank     # captions on top, then card/footage, then anchor
 RN = "rough_prev.mp4" if os.environ.get("PREV") else "rough.mp4"
 YEL, WHITE, RED = (255, 210, 31), (255, 255, 255), (220, 30, 40)
 DROP = [(0, 3.7), (16.55, 22.4), (91.12, 91.66)]
@@ -187,8 +187,8 @@ def card(k):
 BAND = 1500
 def anchor(fr, zoom, big):
     rgb, a = key(fr); A = Image.fromarray(np.dstack([rgb, a]), "RGBA")
-    if big: z = 0.92 * zoom; cx, cy = 540, 780            # head centre lands here; hands stay above the band
-    else: z = 0.52; cx, cy = 540, 1170
+    if big: z = 0.92 * zoom; cx, cy = 540, 470            # head centre lands here; hands stay above the band
+    else: z = 0.55; cx, cy = 540, 900
     A = A.resize((int(W * z), int(H * z)), Image.BILINEAR)
     return A, (int(cx - 540 * z), int(cy - 870 * z))
 
@@ -255,9 +255,9 @@ def compose(t, s, fr, rd, caps, END):
             d.rounded_rectangle((W / 2 - tw / 2 - 30, KWY - n * 0.62, W / 2 + tw / 2 + 30, KWY + n * 0.62), 16, fill=YEL); d.text((W / 2, KWY), s["kw"], font=f, fill=(12, 14, 26), anchor="mm")
     if s.get("hook"):
         lt = t - s["t0"]; a = min(1, lt / 0.25)
-        ctext(d, 390, HOOK[0], int(100 * (0.8 + 0.2 * a)), WHITE); ctext(d, 510, HOOK[1], int(104 * (0.8 + 0.2 * a)), YEL)
+        ctext(d, 320, HOOK[0], int(92 * (0.8 + 0.2 * a)), WHITE); ctext(d, 425, HOOK[1], int(96 * (0.8 + 0.2 * a)), YEL)
     L = Image.new("RGBA", (W, H - FADE), (0, 0, 0, 0)); ld = ImageDraw.Draw(L)
-    for yy in range(H - FADE): ld.line([(0, yy), (W, yy)], fill=(8, 8, 12, int(200 * min(1, yy / 160))))
+    for yy in range(H - FADE): ld.line([(0, yy), (W, yy)], fill=(10, 9, 13, int(255 * min(1, yy / (SAFE_BOTTOM - FADE)))))
     img.alpha_composite(L, (0, FADE)); d = ImageDraw.Draw(img)
     caption(img, t, caps)
     return img.convert("RGB")
