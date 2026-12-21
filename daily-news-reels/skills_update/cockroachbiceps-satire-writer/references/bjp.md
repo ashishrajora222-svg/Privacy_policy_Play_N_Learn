@@ -45,7 +45,7 @@
 ## 8. Press conference
 - 17 May 2019: PM के तौर पर पहली press conference; Modi ने सवाल नहीं लिए, ख़ुद को पार्टी का "disciplined soldier" कहा, जवाब Amit Shah ने दिए। [The Wire](https://m.thewire.in/article/politics/narendra-modi-amit-shah-press-conference-questions/amp) · [Outlook](https://www.outlookindia.com/national/india-news-the-narendra-modi-press-conference-that-really-wasnt-news-330509)
 - **सावधानी:** वो interviews देते रहे हैं; "कभी media से बात नहीं की" ग़लत होगा। उसके बाद की स्थिति जाँचो।
-- **चुटकी:** "सवाल Modi जी से, / जवाब Amit Shah जी का। // इसे कहते हैं **double engine**।"
+- **चुटकी:** "सवाल Modi से, / जवाब Amit Shah का। // इसे कहते हैं **double engine**।"
 
 ## 9. "Washing machine"
 - Indian Express, April 2024: जाँच झेल रहे 25 विपक्षी नेता 2014 के बाद BJP या साथी दलों में गए, 23 को राहत मिली। [The Wire](https://thewire.in/politics/25-leaders-facing-corruption-investigation-joined-bjp-since-2014-23-got-reprieve)
@@ -55,6 +55,13 @@
 ## 10. UP: Yogi सरकार
 - Feb 2024: police constable भर्ती परीक्षा paper leak के आरोपों के बाद रद्द; 60,244 पद, क़रीब 48 लाख अभ्यर्थी। [Tribune](https://www.tribuneindia.com/news/uttar-pradesh/up-government-cancels-police-constable-recruitment-exam-orders-re-examination-594134) **पक्ष:** सरकार ने 6 महीने में दोबारा परीक्षा और STF जाँच का आदेश दिया।
 - $1 trillion अर्थव्यवस्था का लक्ष्य; 2026-27 का अनुमान ₹39.80 लाख करोड़। [Statesman](https://www.thestatesman.com/cities/lucknow/ups-economy-grows-from-%E2%82%B912-89-lakh-crore-to-nearly-%E2%82%B940-lakh-crore-under-yogi-government-1503671092.html)
+
+## 11. "56 इंच का सीना"
+- 23 Jan 2014, Gorakhpur: Modi ने Mulayam Singh Yadav से कहा, UP को Gujarat बनाने के लिए 56 इंच का सीना चाहिए। [Millennium Post](https://www.millenniumpost.in/modi-tells-mulayam-that-turning-up-into-gujarat-requires-56-inch-chest-194975)
+- **सावधानी:** चुटकी उनके दावे पर हो, शरीर पर नहीं।
+
+## 12. सांसदों का भत्ता (सभी पार्टियाँ)
+- Register पर दस्तख़त करने पर दैनिक भत्ता, हाल की reports में ₹2,500; रक़म और नियम चलाने से पहले जाँचो। [1954 का क़ानून](https://www.mpa.gov.in/sites/default/files/MSAACT_0.pdf) · [NewsDrum](https://www.newsdrum.in/national/ls-speaker-amends-rules-to-allow-e-signatures-of-mps-to-avail-daily-allowance-8901431)
 
 ## ⚠️ जाल: ये मशहूर lines सीधे मत बोलना
 - **"Modi ने हर साल 2 करोड़ नौकरी का वादा किया था":** Logically Facts ने इसे ग़लत बताया; 2013 का Agra भाषण Congress के 1 करोड़ के वादे पर था। [Logically Facts](https://logicallyfacts.com/en/fact-check/false-narendra-modi-had-promised-2-crore-jobs-during-the-2014-election-campaigns) बेरोज़गारी पर ताज़ा सरकारी आँकड़े से चुटकी लो।
