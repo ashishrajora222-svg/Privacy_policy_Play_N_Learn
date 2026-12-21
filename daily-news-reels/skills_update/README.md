@@ -10,7 +10,7 @@
 | cockroachbiceps-compliance-head.zip | Growth-first नियम + "तीखा लेकिन सुरक्षित" rewrite, सिर्फ़ काटना नहीं |
 | cockroachbiceps-marketing-head.zip | Growth-first नियम + 3 Shorts/48 घंटे, Test & Compare, तय समय |
 | cockroachbiceps-board-meeting.zip | हर meeting में हर head का growth सुझाव + CB-TWS check |
-| cockroachbiceps-satire-writer.zip | **नई, draft (21 Dec 2026):** व्यंग एवं Script Writer; chairperson की मंज़ूरी बाक़ी |
+| cockroachbiceps-satire-writer.zip | **नई, final (21 Dec 2026):** व्यंग एवं Script Writer; निशाने की प्राथमिकता chairperson के अनुसार |
 
 21 Dec: board-meeting.zip में नया सदस्य जुड़ा।
 
