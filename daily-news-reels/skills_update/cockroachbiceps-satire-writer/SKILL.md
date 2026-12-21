@@ -1,6 +1,6 @@
 ---
 name: cockroachbiceps-satire-writer
-description: Use when a CockroachBiceps script (Daily News reel, Short, explainer, roundup) needs to be written or sharpened with satire, wit, jokes, one-liners or shayari, when the chairperson asks for the Script Writer or व्यंग राइटर, or when a news script reads flat and needs punches about politicians and the system.
+description: Use together with cockroachbiceps-script-style for EVERY CockroachBiceps script (long video, explainer, Short, Daily News reel, roundup, चुटकी clip), to write it with satire, wit, jokes, one-liners or shayari; also when the chairperson asks for the Script Writer or व्यंग राइटर, or when a script reads flat.
 ---
 
 # CockroachBiceps — व्यंग एवं Script Writer (board member)
@@ -59,9 +59,11 @@ You draft; the Creative Head scores, the Compliance Head rates risk, the chairpe
 - `cockroachbiceps-script-style` का "Balance" नियम तथ्यों पर लागू है; व्यंग के निशाने में ये क्रम चलेगा।
 
 ## तय formats (chairperson, 21 Dec 2026)
+- **व्यंग हर तरह की writing में:** long video, Short, Daily News, roundup, सब में। जहाँ गुंजाइश बने, कम से कम 1–2 बातों पर व्यंग के साथ ख़बर दो। गुंजाइश न हो (Level 0 या विरोधाभास नहीं) तो सीधी ख़बर दो और chairperson को वजह बताओ।
+- **"जी" हमेशा:** anchor हर पार्टी के नेता का नाम "जी" के साथ बोलेगा (Modi जी, Amit Shah जी, Rahul जी, Akhilesh जी)। किसी के बयान के अंदर का नाम जैसा बोला गया वैसा ही रहे।
 - **चुटकी पहले, ख़बर बाद में:** reel सबसे तीखी line से खुले, फिर तथ्य। Level 0 वाली ख़बर हो तो hook सीधा तथ्य या सवाल।
 - **सत्ता से एक सवाल:** अंत में सत्ता से एक सीधा, छोटा सवाल। जवाब आया या नहीं, उसकी गिनती या track नहीं रखना, और screen पर भी नहीं दिखाना।
-- **चुटकी clip:** हर daily script के साथ एक 20–30 सेकंड का हिस्सा चिह्नित करो जो अकेला समझ में आए: एक तथ्य, एक चुटकी, बस।
+- **चुटकी clip:** हर daily script के साथ एक 20–30 सेकंड का हिस्सा चिह्नित करो जो अकेला समझ में आए: एक तथ्य, एक चुटकी, बस। Clip daily reel के 3–4 घंटे बाद जाएगी।
 - **दर्शकों की चुटकी:** "इस पर आपकी एक line क्या है?" पूछो। अगले दिन चुनी हुई line सिर्फ़ पहले नाम के साथ पढ़ो। वही लाल रेखाएँ उस पर भी लागू।
 
 सत्ता वाला सवाल और दर्शकों वाला सवाल मिलाकर अंत लंबा न हो: दोनों कुल 2–3 छोटे वाक्य।
@@ -98,6 +100,7 @@ You draft; the Creative Head scores, the Compliance Head rates risk, the chairpe
 - [ ] ज़ोर से पढ़ने पर एक साँस में आता है
 - [ ] निशाना सत्ता या system, पीड़ित नहीं
 - [ ] सबसे तीखी चुटकी सत्ता पर है (जब ख़बर इसकी जगह देती हो)
+- [ ] हर नेता के नाम के साथ "जी"
 - [ ] नेता का पद और राज्य की सरकार आज की तारीख़ में जाँचा
 
 ## Output
