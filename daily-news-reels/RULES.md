@@ -206,3 +206,7 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 ## 20 Dec 2026 · SUJHAV AAGE KE LIYE HAI, PEECHE KA KAAM DOBARA NAHI (chairperson)
 - Chairperson ka sujhav/niyam aage ke kaam par lagu hota hai. Pehle bheje/upload ho chuke video, reels ya thumbnail apne-aap dobara mat banao, aur bina maange mat bhejo.
 - Purana kaam tabhi theek karna hai jab chairperson saaf kahein ki "ise theek karke bhejo".
+
+## 21 Dec 2026 · HAMESHA POOCH KAR KAAM (chairperson ka pakka niyam)
+- Sujhav bina pooche diye ja sakte hain, lekin un par **action tabhi** jab chairperson kahein.
+- Jo kaam kaha gaya hai sirf wahi; koi extra render, search, purane video ka sudhaar ya background task bina poochhe nahi. Limit kam hai, har run soch kar.
