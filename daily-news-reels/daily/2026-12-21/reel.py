@@ -5,7 +5,7 @@ import sys, os, json, math, subprocess as sp, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__))
 S = "/tmp/claude-0/-home-user-Privacy-policy-Play-N-Learn/89a2b175-7f72-5ea2-8b12-3d3b62c12b21/scratchpad/daily21/"
-RAW = S + "raw/"; CARDS = S + "cards/"; FTS = {"rahul": (S + "ft/rahul.mp4", "crop=1536:864:192:0"), "ls": (S + "ft/ls.mp4", "crop=840:470:220:82")}
+RAW = S + "raw/"; CARDS = S + "cards/"; FTS = {"rahul": (S + "ft/rahul.mp4", "crop=1536:864:192:0"), "ls": (S + "ft/ls.mp4", "crop=818:460:231:70"), "lsadj": (S + "ft/ls.mp4", "crop=818:460:231:30")}
 R = "/home/user/Privacy_policy_Play_N_Learn/daily-news-reels/"
 sys.path.insert(0, R + "episode_chinakuri/final"); from keyer import key
 KH, MU = R + "episode_chinakuri/fonts/Khand.ttf", R + "episode_chinakuri/fonts/Mukta.ttf"
@@ -22,8 +22,29 @@ CAP = [(3.9, 9.07, "एक तरफ़ Rahul Gandhi ने कहा, Pawar न
  (9.42, 12.6, "दूसरी तरफ़ उन्हीं की साथी पार्टियाँ कह रही हैं"), (13.14, 16.45, "गठबंधन सम्मान से चलता है, एकतरफ़ा फ़ैसलों से नहीं"),
  (22.54, 25.5, "ये तकरार शुरू हुई UP के Saharanpur से"), (26.16, 29.45, "17 December को वहाँ Congress की बड़ी रैली हुई"),
  (30.75, 33.1, "रिपोर्टों के मुताबिक़ Rahul Gandhi ने"), (34.85, 36.9, "अपने ही साथियों पर निशाना साधा"),
- (37.29, 39.7, "Sharad Pawar, DMK, इन पर कहा"), (40.14, 41.55, "इन्होंने चोरी की है"), (41.85, 43.2, "ये खड़े नहीं हो सकते")]
-BOLD = {"Pawar", "चोरी", "सम्मान", "एकतरफ़ा", "Saharanpur", "17", "बड़ी", "रैली", "अपने", "साथियों", "निशाना", "Sharad", "DMK,", "DMK", "Pawar,"}
+ (37.29, 39.7, "Sharad Pawar, DMK, इन पर कहा"), (40.14, 41.55, "इन्होंने चोरी की है"), (41.85, 43.2, "ये खड़े नहीं हो सकते"),
+ (44.28, 46.6, "Owaisi और Chandrashekhar Azad पर भी बोले"), (50.34, 53.0, "कि वो Modi सरकार के सामने टिक नहीं पाए"),
+ (54.59, 60.3, "वजह? इन पार्टियों ने संसद में परिसीमन वाले बिलों के पक्ष में वोट दिया था"), (61.01, 62.4, "अब जवाब भी आने लगे हैं"),
+ (64.69, 67.6, "NCP-SP ने कड़ी आपत्ति जताई"), (68.59, 72.3, "समाजवादी पार्टी के सांसद Virendra Singh ने भी कहा"),
+ (73.19, 75.3, "साथियों पर निजी टिप्पणी न की जाए"), (75.37, 79.3, "और BJP बोली, Congress के साथी अब दूर हो रहे हैं"),
+ (82.77, 84.2, "सबसे दिलचस्प बात?"), (84.69, 86.5, "पूरी रैली में Rahul Gandhi"), (87.25, 89.8, "समाजवादी पार्टी पर एक शब्द नहीं बोले"),
+ (90.74, 91.12, "वही"), (91.66, 93.84, "SP, जिसके साथ UP में सीटों का बँटवारा"), (94.27, 95.3, "अब तक अटका हुआ"),
+ (96.16, 98.1, "बाद में UP Congress अध्यक्ष"), (98.29, 100.1, "Aradhana Misra को कहना पड़ा"), (100.68, 103.2, "गठबंधन क़ायम है, बात चल रही है"),
+ (105.92, 109.2, "यानी दोस्ती भी चल रही है, और ताने भी"), (109.82, 110.9, "अब संसद की बात"), (111.37, 114.0, "Winter Session, 21 से 30 December"),
+ (114.92, 116.2, "और बैठकें सिर्फ़ 7"), (117.11, 121.6, "रिपोर्टों के मुताबिक़ 2004 के बाद का सबसे छोटा Winter Session है"),
+ (122.74, 125.4, "और पहला ही दिन हंगामे में बर्बाद हो गया"),
+ (128.17, 132.9, "विपक्ष ने placards के साथ आदिवासी अधिकार, voter list की SIR, महँगाई"), (132.9, 136.5, "Chinakuri खदान हादसे के मुद्दे उठाए"),
+ (137.28, 139.5, "Lok Sabha दिन भर के लिए स्थगित हो गई"), (143.83, 146.8, "Speaker Om Birla: सदन चलना चाहिए"),
+ (147.17, 148.6, "सरकार का आरोप है"), (149.04, 152.3, "विपक्ष आदिवासी मुद्दे पर राजनीति कर रहा है"),
+ (156.16, 160.0, "यानी 7 में से 1 बैठक गई, बाक़ी बचीं 6"), (160.43, 163.0, "सवाल वही है, बहस कब होगी?"),
+ (166.24, 168.6, "और अब UP की कमल योजना"), (169.34, 176.2, "सरकार की CM KAMAL योजना में 3 करोड़ महिलाओं को आर्थिक मदद और बिना ब्याज के loan का वादा है"),
+ (176.76, 181.5, "सरकार का दावा है, 1 करोड़ से ज़्यादा महिलाएँ registration करा चुकी हैं"), (181.96, 185.4, "लेकिन portal बार-बार बैठ रहा है, और एक"),
+ (186.29, 187.8, "नक़ली website भी निकल आई"), (188.68, 190.9, "Akhilesh Yadav इसे महिलाओं के लिए"),
+ (191.15, 195.5, "कर्ज़ का जाल बता रहे हैं, उनका आरोप है, सरकार मदद नहीं"), (195.95, 197.8, "साहूकार का काम कर रही है"),
+ (199.13, 202.4, "यानी चुनाव से पहले UP में सवाल एक ही है"), (203.42, 205.6, "कमल खिलेगा, या कर्ज़ बनेगा?"),
+ (206.04, 209.9, "Congress का अपने ही साथियों पर हमला: हिम्मत है या ग़लती?"), (210.12, 211.0, "Comment में लिखिएगा"),
+ (211.2, 213.3, "आप देख रहे थे CockroachBiceps"), (213.43, 215.3, "संवाद से समाधान तक")]
+BOLD = {"Pawar", "चोरी", "सम्मान", "एकतरफ़ा", "Saharanpur", "17", "बड़ी", "रैली", "अपने", "साथियों", "निशाना", "Sharad", "DMK,", "DMK", "Pawar,", "Owaisi", "Azad", "परिसीमन", "पक्ष", "कड़ी", "आपत्ति", "निजी", "दूर", "एक", "शब्द", "अटका", "क़ायम", "ताने", "21", "30", "7", "2004", "छोटा", "हंगामे", "बर्बाद", "SIR,", "Chinakuri", "स्थगित", "राजनीति", "6", "बहस", "KAMAL", "3", "करोड़", "1", "बार-बार", "नक़ली", "कर्ज़", "जाल", "साहूकार", "खिलेगा,", "बनेगा?", "हिम्मत", "ग़लती?", "CockroachBiceps"}
 HOOK = ("Rahul: \"Pawar ने चोरी की\"", "साथी बोले: सम्मान दो!")
 FTAG = "Saharanpur · 17 Dec"
 
@@ -63,7 +84,7 @@ def pieces():
         post = min(0.24, (P[i + 1]["_s"] - p["_e"]) / 2) if i + 1 < len(P) else 0.3
         if cut_after: post = 0.0
         out.append({"a": round(p["_s"] - pre, 3), "b": round(p["_e"] + post, 3), "speed": round(0.6 * raw[i] + 0.4 * sum(nb) / len(nb), 3)})
-    out[-1]["b"] = min(out[-1]["b"] + 1.6, 223.7); out[-1]["speed"] = 1.0        # keep the full salute at the end
+    out[-1]["b"] = 219.3; out[-1]["speed"] = 1.0        # keep the full salute at the end
     json.dump(out, open(S + "pieces.json", "w"), indent=0)
     sp_ = sorted(p["speed"] for p in out)
     print(len(out), "pieces, dur", round(sum((p["b"] - p["a"]) / p["speed"] for p in out), 1), "speed med", sp_[len(sp_) // 2])
@@ -107,6 +128,31 @@ def plan():
     add(30.6, 34.7, "face", zoom=1.0, kw="अपने ही साथियों पर निशाना")
     add(34.7, 37.2, "ft", ft="rahul", ss=16.0, tag="Rahul Gandhi · 17 Dec")
     add(37.2, 43.6, "card", src="q_rahul")
+    add(43.6, 53.2, "card", src="q_owaisi")
+    add(53.2, 60.7, "card", src="delim")
+    add(60.7, 64.3, "face", zoom=1.1, kw="अब जवाब")
+    add(64.3, 79.6, "card", src="reactions")
+    add(79.6, 84.5, "face", zoom=1.12, kw="सबसे दिलचस्प बात?")
+    add(84.5, 87.2, "ft", ft="rahul", ss=60.0, tag="Saharanpur · 17 Dec")
+    add(87.2, 95.8, "card", src="sp_silent")
+    add(95.8, 103.6, "card", src="q_aradhana")
+    add(103.6, 109.6, "face", zoom=1.08, kw="दोस्ती भी, ताने भी")
+    add(109.6, 122.4, "card", src="session")
+    add(122.4, 125.8, "ft", ft="ls", ss=2.2, tag="Lok Sabha · 21 Dec", credit="साभार: Sansad TV")
+    add(125.8, 128.0, "face", zoom=1.1, kw="पहला दिन हंगामा")
+    add(128.0, 133.0, "card", src="issues")
+    add(133.0, 136.8, "ft", ft="ls", ss=20.5, tag="Lok Sabha · 21 Dec", credit="साभार: Sansad TV")
+    add(136.8, 140.0, "ft", ft="lsadj", ss=14.0, tag="", credit="साभार: Sansad TV")
+    add(140.0, 147.0, "ft", ft="ls", ss=6.0, tag="Speaker Om Birla", credit="साभार: Sansad TV")
+    add(147.0, 152.8, "card", src="govt")
+    add(152.8, 163.5, "card", src="six")
+    add(163.5, 168.9, "face", zoom=1.1, kw="UP की \"कमल\" योजना")
+    add(168.9, 176.5, "card", src="kamal")
+    add(176.5, 188.2, "card", src="kamal_status")
+    add(188.2, 198.3, "card", src="karz")
+    add(198.3, 205.8, "card", src="kamal_q")
+    add(205.8, 210.0, "card", src="poll")
+    add(210.0, 999, "face", zoom=1.0)
     sh.sort(key=lambda s: s["t0"]); out = []; cur = 0.0
     for s in sh:
         s["t0"] = max(s["t0"], cur)
@@ -118,13 +164,12 @@ def plan():
     res = []
     for s in out:
         d = s["t1"] - s["t0"]
-        if d <= 4.2 or s.get("hook"): res.append(s); continue
-        n = max(2, round(d / 3.2))
-        if n == 2 and d > 4.6 and s["type"] != "face": n = 3
-        L = d / n
+        lim = 4.2 if s["type"] == "face" else 5.6
+        if d <= lim or s.get("hook"): res.append(s); continue
+        n = max(2, round(d / 3.2)); L = d / n
         for k in range(n):
             p = dict(s); p["t0"] = s["t0"] + k * L; p["t1"] = s["t0"] + (k + 1) * L
-            if s["type"] in ("card", "ft") and k % 2 == 1 and k != n - 1: p["type"] = "face"; p["zoom"] = 1.08
+            if s["type"] in ("card", "ft") and k % 2 == 1: p["type"] = "face"; p["zoom"] = 1.08
             elif s["type"] == "face": p["zoom"] = [1.0, 1.1, 1.04, 1.13][k % 4]
             if s["type"] == "ft" and p["type"] == "ft": p["ss"] = s["ss"] + k * L * s.get("rate", 1.0)
             res.append(p)
