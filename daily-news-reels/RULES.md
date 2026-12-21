@@ -227,3 +227,4 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 ## 21 Dec 2026 · SPEED SEEMA (chairperson, pakka niyam; pehle wali 1.0–1.22 seema khatm)
 - Reels/Shorts ki speed **dynamic, sirf 1.10x se 1.15x ke beech**: dheeme hisson par 1.15x tak, tez hisson par 1.10x. Isse upar ya neeche kabhi nahi (sign-off wala aakhri hissa bhi 1.10x).
 - Daily News reel **3:00 se lambi kabhi nahi**. Code (`daily/2026-12-21/reel.py`: SPMIN, SPMAX, MAXDUR) niyam toote to render rok deta hai.
+- (21 Dec, chairperson ki pushti) 1.15x se upar kabhi apne-aap nahi. Agar kisi reel mein 3:00 ki seema ya kisi aur wajah se zaroorat lage, to **pehle chairperson se poochho**.
