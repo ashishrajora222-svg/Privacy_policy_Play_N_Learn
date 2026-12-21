@@ -228,3 +228,9 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 - Reels/Shorts ki speed **dynamic, sirf 1.10x se 1.15x ke beech**: dheeme hisson par 1.15x tak, tez hisson par 1.10x. Isse upar ya neeche kabhi nahi (sign-off wala aakhri hissa bhi 1.10x).
 - Daily News reel **3:00 se lambi kabhi nahi**. Code (`daily/2026-12-21/reel.py`: SPMIN, SPMAX, MAXDUR) niyam toote to render rok deta hai.
 - (21 Dec, chairperson ki pushti) 1.15x se upar kabhi apne-aap nahi. Agar kisi reel mein 3:00 ki seema ya kisi aur wajah se zaroorat lage, to **pehle chairperson se poochho**.
+
+## Script formats और व्यंग (chairperson, 21 Dec 2026)
+- चुटकी पहले, ख़बर बाद में। अंत में सत्ता से एक सवाल; जवाब का track नहीं रखना।
+- हर daily script में 20–30 सेकंड का चुटकी clip वाला हिस्सा चिह्नित हो; दर्शकों से भी उनकी चुटकी माँगें।
+- व्यंग की प्राथमिकता: सबसे ज़्यादा BJP (सत्ता), बीच में बाक़ी पार्टियाँ (SP पर Congress से ज़्यादा), सबसे कम Congress। राज्य की ख़बर में पहला निशाना वहाँ की सत्ता। तथ्य का नियम सबके लिए एक।
+- विस्तार: `skills_update/cockroachbiceps-satire-writer/SKILL.md`
