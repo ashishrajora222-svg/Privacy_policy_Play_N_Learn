@@ -8,13 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0b0b0c;--ink:#f6f4ee;--dim:#8d8a82;--acc:#ffd84a;--bar:#18181b;--fs:80px;--w:none}
+:root{color-scheme:dark;--bg:#0b0b0c;--ink:#f6f4ee;--dim:#8d8a82;--acc:#ffd84a;--bar:#18181b;--fs:56px;--w:min(900px,72vw)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow:hidden}
 #stage{position:fixed;inset:0;overflow-y:auto;scrollbar-width:none;cursor:pointer}
 #stage::-webkit-scrollbar{display:none}
-#text{max-width:var(--w);margin:0 auto;padding:45vh max(9vw,32px) 80vh;font-size:var(--fs);line-height:1.4;font-weight:600;transition:transform .2s}
+#text{max-width:var(--w);margin:0 auto;padding:45vh max(5vw,20px) 80vh;font-size:var(--fs);line-height:1.4;font-weight:600;transition:transform .2s}
 body.mirror #text{transform:scaleX(-1)}
 #text h2{font-size:.42em;font-weight:800;color:var(--acc);margin:1.6em 0 .6em;line-height:1.2}
 #text h2:first-child{margin-top:0}
@@ -53,7 +53,7 @@ select{max-width:260px}
 #time{position:fixed;top:10px;right:14px;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums;pointer-events:none}
 #help{position:fixed;top:10px;left:14px;font-size:13px;color:var(--dim);pointer-events:none}
 body.playing #help{display:none}
-@media(max-width:600px){:root{--fs:44px}#help{display:none}select{max-width:150px}button{padding:0 10px}}
+@media(max-width:600px){:root{--fs:34px;--w:none}#help{display:none}select{max-width:150px}button{padding:0 10px}}
 @media(prefers-reduced-motion:reduce){#bar,#text{transition:none}}
 </style>
 </head>
@@ -84,9 +84,9 @@ const text=document.getElementById('text'),stage=document.getElementById('stage'
 text.innerHTML=S.map((s,i)=>`<h2 id="s${i}">${esc(s[0])}</h2>`+s[1].map(p=>`<p>${fmt(p)}</p>`).join('')).join('')+'<p class="end">— समाप्त —</p>';
 const jump=document.getElementById('jump');
 jump.innerHTML=S.map((s,i)=>`<option value="${i}">${esc(s[0])}</option>`).join('');
-const FS0=innerWidth<600?44:innerWidth<1000?66:80;
+const FS0=innerWidth<600?34:innerWidth<1000?44:56;
 let st={speed:3,fs:FS0,mirror:false};
-try{Object.assign(st,JSON.parse(localStorage.getItem('tp-set')||'{}'));if(st.v!==2){st.fs=FS0;st.v=2}}catch(e){}
+try{Object.assign(st,JSON.parse(localStorage.getItem('tp-set')||'{}'));if(st.v!==3){st.fs=FS0;st.v=3}}catch(e){}
 const save=()=>{try{localStorage.setItem('tp-set',JSON.stringify(st))}catch(e){}};
 const sVal=document.getElementById('sVal'),mir=document.getElementById('mir'),playB=document.getElementById('play');
 const apply=()=>{document.documentElement.style.setProperty('--fs',st.fs+'px');sVal.textContent=st.speed;document.body.classList.toggle('mirror',st.mirror);mir.classList.toggle('on',st.mirror);save()};
