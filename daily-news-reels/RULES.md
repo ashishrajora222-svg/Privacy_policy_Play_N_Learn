@@ -271,3 +271,9 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 - जगह, building और मंज़िल का नाम, अगर ख़बर में पक्का हो।
 - लंबाई घटानी हो तो पूरी line हटाओ, वाक्य को बीच से मत काटो।
 - भेजने से पहले पूरी script ज़ोर से पढ़ने की तरह एक-एक line जाँचो। Chairperson को अधूरी line न पकड़नी पड़े।
+
+## LOGO HAR REEL PAR (Chairperson, 22 Dec 2026)
+- CockroachBiceps logo + naam har reel/Short mein shuru se aakhir tak, OOPAR BAAYEIN kone mein (17 Dec reel jaisa), hook ke dauraan bhi. y ≥ 150 (upar 144 px red zone), captions uske neeche, takraav nahi.
+- 19 aur 21 Dec ki reels mein logo code mein load hua par lagaya nahi gaya: hamari galti. "Hook bina logo ke" ka matlab sirf logo INTRO nahi; kone ka logo rahega. Model/reference channel ka naam hatana alag niyam hai.
+- Render ke baad stills mein logo check karo; na ho to deliver mat karo.
+- Audio-only reel (female voice): chairperson ki ya kisi anchor ki tasveer nahi.

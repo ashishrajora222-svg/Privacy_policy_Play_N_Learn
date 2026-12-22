@@ -14,3 +14,9 @@ Captions ऊपर (red zone नियम वही), y≥1450 और दाय�
 
 Level 0 (हादसे): comic sound, हिलते-उछलते text और meme नहीं। Diagram पर "सांकेतिक" tag.
 F1-F5 = 22 Dec को भेजी footage सूची।
+
+## Chairperson के फ़ैसले (22 Dec)
+- आवाज़ female है: कोई anchor तस्वीर नहीं, कहीं भी नहीं।
+- Music: हादसों में लगभग नहीं, राजनीति में हल्का।
+- Logo + नाम ऊपर बाएँ, पूरी reel।
+- AI clips chairperson बनाएँगे (Drive 08_AI_Clips): A1 bus सड़क, A2 pedal, A3 alarm/sprinkler, A4 सीढ़ी, A5 NOC काग़ज़, A6 phone, A7 mandi, A8 बंद file. हर AI clip पर "सांकेतिक"।
