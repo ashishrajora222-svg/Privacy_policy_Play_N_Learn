@@ -7,7 +7,7 @@ description: "Use whenever writing or revising any Hindi/Hinglish video script f
 
 Channel: CockroachBiceps — tagline "Samvaad se Samadhan Tak". Pan-India, Hindi-speaking audience. 20–30 min, anchor face-to-camera on mic, infographics/motion graphics, opinion-based but credible, podcast/educational-explainer feel (not plain news).
 
-Style learned from studying a high-performing long-form Hindi news-analysis video (The reference channel, Nov 2026). Learn the techniques; never copy anyone's lines.
+Style learned from studying a high-performing long-form Hindi news-analysis video. Learn the techniques; never copy anyone's lines.
 
 ## Hard formatting rules (always)
 1. **Script language:** Hindi in Devanagari. Every English word and every name (people, organisations, cities, countries, things, English months) in **Roman script**. Only pure Hindi words stay in Devanagari.
@@ -58,10 +58,17 @@ Apply a mini version per news item (60–150 sec each):
 - **Rhythm:** a long explanation followed by one short punchy line. Use rule-of-three lines ("वही आदमी, वही कुर्सी, वही अंदाज़").
 - **Talk to the viewer:** "सोचिए…", "आप ख़ुद तय कीजिए", "याद रखिए".
 - **Open loops every 3–4 minutes:** "सबसे दिलचस्प हिस्सा अभी बाकी है", "इसका जवाब थोड़ी देर में".
-- **Satire level:** moderate — sharp but not abusive; criticise actions and decisions, not personal attacks. Keep the podcast/educational credibility. (User can ask to dial it up or down.)
-- **Balance:** apply the same scrutiny to all political sides.
+- **Satire:** follow `cockroachbiceps-satire-writer` for level, targets and red lines (chairperson, 21 Dec 2026: always give the fully sharp draft; the chairperson tones it down). Criticise actions and decisions, never make personal attacks. No jokes on death, accidents or victims.
+- **Balance:** the same fact standard for all political sides; the order of satire targets is in `cockroachbiceps-satire-writer`.
+
+## पूरी ख़बर और शब्द दोहराना नहीं (chairperson, 22 Dec 2026, हर script)
+- **नए दर्शक की नज़र:** मानकर लिखो कि दर्शक ख़बर पहली बार सुन रहा है। Hook और हर ख़बर की पहली line से साफ़ हो: कहाँ, किसके साथ, क्या हुआ, नतीजा क्या। ख़बर छोटी चलेगी, अधूरी नहीं।
+- अधूरा quote अकेला मत छोड़ो ("खड़े नहीं हो सकते" → किसके सामने?); मुश्किल शब्द का मतलब उसी line में।
+- **Source बताने का एक ही phrase दोबारा नहीं** ("के मुताबिक़" बार-बार नहीं): "…का बयान सामने आया है", "…का कहना है", "ख़बर ये भी है कि…", "सूत्र बताते हैं"। शब्द बदले, मतलब नहीं: आरोप आरोप ही रहे।
+- नेताओं के नाम बिना "जी"। जो video अगले दिन जाएगी उसमें "आज" नहीं, तारीख़।
 
 ## Quality checks before delivering
+- A viewer who has never heard the story understands it from the first line of each item; no attribution phrase repeats.
 - Every numbered question from the opening is answered.
 - Numbers consistent throughout (no 400 billion vs 4 billion slips); units and dates checked against sources.
 - India angle appears early AND has its own segment; Samadhan segment present.
