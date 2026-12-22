@@ -30,7 +30,8 @@ DTC बस कर्मचारी union का आरोप है — / ड�
 
 ## 10 सूत्रीय Plan
 22 December को / मुख्यमंत्री **Rekha Gupta** ने विधानसभा में plan रखा — //
-speed governor, / जो school, अस्पताल और signal के पास / बस की रफ़्तार अपने-आप कम करेगा। / Automatic emergency brake। / GPS control room। / ड्राइवरों की training, / हर साल health check, / थकान पर नज़र, / और हर 6 महीने में safety audit। //
+speed governor, / जो school, अस्पताल और signal के पास / बस की रफ़्तार अपने-आप कम करेगा। / Automatic emergency brake। / GPS control room। / ड्राइवरों की training, / हर साल health check, / थकान पर नज़र, / हर बस का fitness test, / हर 6 महीने में safety audit, / ख़तरनाक चौराहों पर ख़ास इंतज़ाम, / और driver, operator, विभाग — / **सबकी जवाबदेही** तय होगी। //
+साथ में परिवहन मंत्री **Pankaj Singh** का कहना है — / भीड़ वाले इलाक़ों में बस की रफ़्तार / **20–25 km/h** तक बाँधने की तैयारी है। //
 [NEUTRAL] Plan अच्छा है। / **इस पर कोई बहस नहीं है।** //
 पर ध्यान से सुनिएगा — / अब तक सामने आई जानकारी में / **न तारीख़ है, न बजट।** ///
 [NEUTRAL] ये वैसा ही है / जैसे घर में चोरी के बाद / ताला ख़रीदने जाओ… / और दुकानदार कहे — / ताला दस point वाला है, / **चाबी कब मिलेगी, पता नहीं।** ///
