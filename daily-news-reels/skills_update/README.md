@@ -13,5 +13,6 @@
 | cockroachbiceps-satire-writer.zip | **नई, final (21 Dec 2026):** व्यंग एवं Script Writer; निशाने की प्राथमिकता chairperson के अनुसार |
 
 21 Dec: board-meeting.zip में नया सदस्य जुड़ा।
+22 Dec: board-meeting और satire-writer की zip ताज़ा: 10 ख़बरों की list, पूरी ख़बर नए दर्शक की नज़र से, शब्द दोहराना नहीं, ads का ताज़ा फ़ैसला।
 
 कैसे लगाएँ: claude.ai पर Skills वाले page पर हर पुरानी skill हटाकर उसी नाम की नई zip upload करें। उसके बाद शुरू होने वाले हर नए session में नई skill चलेगी।

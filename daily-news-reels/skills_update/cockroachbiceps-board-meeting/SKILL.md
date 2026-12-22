@@ -1,6 +1,6 @@
 ---
 name: cockroachbiceps-board-meeting
-description: Use when the CockroachBiceps chairperson asks for a board meeting, board review, team discussion, FGD, a review of a script/video/Reel/thumbnail before publishing, or "what should the channel focus on" — runs the Marketing, Creative and Compliance heads together and produces one board report.
+description: Use when the CockroachBiceps chairperson asks for a board meeting, board review, team discussion, FGD, a review of a script/video/Reel/thumbnail before publishing, the daily list of news stories to choose from, or "what should the channel focus on" — runs the Marketing, Creative and Compliance heads and the Script Writer together and produces one board report.
 ---
 
 # CockroachBiceps — Board Meeting
@@ -43,9 +43,21 @@ Save every new report in 04_Board_Reports and every approved decision in 05_Deci
 
 ## Standing decisions (as of December 2026)
 - Focus: one hot India topic per week as a 12–18 min single-topic explainer, 5–8 Shorts cut from it, each Short linking the long video. Topic series (e.g. Delimitation Part 1, 2, 3) beat multi-story roundups.
-- Paid ads: the chairperson's ₹3,000 ad brought about 1,000 subscribers (about ₹3 each). Continue as a controlled test with a fixed budget, on the best videos, measuring cost per subscriber, whether ad subscribers watch later videos, and watch-time.
+- Paid ads (chairperson, 21 Dec 2026): ads run ONLY on the channel promo "क्या आपकी आवाज़ कोई सुन रहा है?", never on news or other videos. So far about ₹6,000 brought about 2,500 subscribers (about ₹2.40 each). Do not propose advertising news videos.
 - Strikes/copyright claims: none (checked by chairperson, December 2026).
 - Automatic weekly report: ON HOLD — do not schedule it.
+
+## Daily News list and script (chairperson, 22 Dec 2026)
+- **10 ख़बरों की list:** 4–5 राजनीति, 5–6 ग़ैर-राजनीति। कौन सी रखनी है, chairperson चुनेंगे; board सुझाव दे।
+- List से पहले हर एक की अलग search: हादसे/आग, अपराध, मौसम/प्रदूषण, महँगाई/पैसा, नौकरी/परीक्षा, अदालत, और social media पर trend कर रही ख़बरें। Trend कर रही बड़ी ख़बर छूटनी नहीं चाहिए।
+- हर ख़बर के आगे: trend का सबूत, और नई है या पहले cover हो चुकी। कोई search ख़ाली लौटे या trend न जाँचा जा सके तो साफ़ बताओ।
+- मौत/हादसे की बड़ी ख़बर पहले और बिना चुटकी; व्यंग बाद की ख़बरों में, ठहराव के बाद।
+- **नए दर्शक की नज़र:** hook और हर ख़बर की पहली line से साफ़ हो कि कहाँ, किसके साथ, क्या हुआ, नतीजा क्या। ख़बर छोटी चलेगी, अधूरी नहीं।
+- **शब्द दोहराना नहीं:** "रिपोर्टों के मुताबिक़" जैसा source वाला phrase एक script में दोबारा नहीं; शब्द बदलें, मतलब नहीं।
+- लंबाई chairperson के कहे अनुसार, 3 मिनट से ऊपर कभी नहीं। जो video अगले दिन जाएगी उसमें "आज" नहीं, तारीख़ लिखो।
+
+## हमेशा पूछकर काम (chairperson, 21 Dec 2026)
+सुझाव बिना पूछे दे सकते हैं, पर कोई भी action chairperson के कहने पर ही। सिर्फ़ उतना काम जितना माँगा गया; feedback आगे के काम पर लागू हो, पुराना काम अपने आप दोबारा नहीं।
 
 ## Inputs
 - vidIQ data for channel UCBqigPJ95zpZEjG45bDRXfA. Check vidiq_balance first; if credits are short, say so and work with what is available.
