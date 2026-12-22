@@ -46,7 +46,7 @@ speed governor, / जो school, अस्पताल और signal के प�
 ## Close
 [RISE] मुख्यमंत्री Rekha Gupta, / सवाल सीधा है — / ये 10 points / **ज़मीन पर कब उतरेंगे?** //
 और आप बताइए — / आपके शहर की बस में / सफ़र कितना सुरक्षित लगता है? / Comment में ज़रूर लिखिए। //
-आप देख रहे हैं **CockroachBiceps**… / धन्यवाद। ///
+आप देख रहे थे **CockroachBiceps**… / धन्यवाद। ///
 <sub><i>[GFX, बोलना नहीं: Like · Share · Subscribe]</i></sub>
 
 ---
