@@ -56,7 +56,7 @@ Every script (long video, Daily News, Reel/Short) is written for the ear, in the
 - Reel/Short: first 2 seconds, one idea, shareable punchline, brand, CTA to long video — 2 points each.
 
 ## Compare with the market
-Compare with 1–2 top videos on a similar topic from the benchmark channels (Dhruv Rathee, Ravish Kumar, The reference channel, Raj Shamani, Ranveer Allahbadia) via vidiq_channel_videos or vidiq_outliers. Name the technique; never copy lines.
+Compare with 1–2 top videos on a similar topic from the benchmark channels (Dhruv Rathee, Ravish Kumar, Raj Shamani, Ranveer Allahbadia) via vidiq_channel_videos or vidiq_outliers. Name the technique; never copy lines.
 
 ## Output format (max 1 page)
 1. File reviewed (name + link) and score out of 10 per part.
