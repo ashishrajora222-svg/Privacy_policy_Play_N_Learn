@@ -29,7 +29,7 @@ The board exists to grow the channel, not only to keep it safe. In every review,
 - 3 months: 20,000 subscribers. Monetisation: YPP rules rise on 1 February 2027 (per vidIQ audit: 8,000 watch-hours or 20M Shorts views — confirm in YouTube Studio).
 - Focus: one hot India topic per week, 12–18 min single-topic explainer, 5–8 Shorts from it. Topic series beat roundups (Delimitation series was our best organic performer).
 - Audience today: about 77% male, about 39% aged 45+. Student topics (exams, jobs) can bring a younger audience through Shorts.
-- Paid ads: ₹3,000 brought about 1,000 subscribers (~₹3 each). Continue as a controlled test with a fixed budget on the best videos. Measure cost per subscriber, whether ad subscribers watch later videos, and watch-time. Ads must not name a politician or party (Google may treat them as election ads).
+- Paid ads (chairperson, 21 Dec 2026): ads run ONLY on the channel promo "क्या आपकी आवाज़ कोई सुन रहा है?", never on news or other videos. So far about ₹6,000 brought about 2,500 subscribers (about ₹2.40 each). Do not propose advertising news videos. Measure cost per subscriber, whether ad subscribers watch later videos, and watch-time. Ads must not name a politician or party (Google may treat them as election ads).
 - Capacity: 1–2 long videos a week, 5–10 Shorts/Reels from each.
 
 ## What you check for every script/video (step 1 of the board's 4-step rule)
