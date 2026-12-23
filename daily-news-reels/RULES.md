@@ -277,3 +277,7 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 - 19 aur 21 Dec ki reels mein logo code mein load hua par lagaya nahi gaya: hamari galti. "Hook bina logo ke" ka matlab sirf logo INTRO nahi; kone ka logo rahega. Model/reference channel ka naam hatana alag niyam hai.
 - Render ke baad stills mein logo check karo; na ho to deliver mat karo.
 - Audio-only reel (female voice): chairperson ki ya kisi anchor ki tasveer nahi.
+
+## LONG VIDEO: समय की सीमा नहीं (Chairperson, 23 Dec 2026)
+- 3 मिनट की सीमा सिर्फ़ Shorts/Reels पर है। Long video में कोई हिस्सा ज़रूरी है तो video लंबा हो सकता है; लंबाई के लिए ज़रूरी बात नहीं कटेगी।
+- Long video में सिर्फ़ anchor नहीं बोलेगा: नेताओं के असली बयान बीच-बीच में चलेंगे। ढाँचा: anchor की एक line, फिर clip, फिर anchor की प्रतिक्रिया।
