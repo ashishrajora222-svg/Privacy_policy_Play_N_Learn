@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload Kit – DTC Bus Plan</title>
+<meta name="claude:search" content="An upload kit for a short news video: the vertical thumbnail on top, then YouTube, Facebook and Instagram columns with titles, descriptions, tags and captions, each with a Copy button, and a pre-posting checklist at the bottom. Also called a publishing sheet or packaging card.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+/* VOICE work: a newsroom handoff sheet
+   IDEA the producer's packaging card that travels with a story
+   PICTURE the two thumbnails, full size, side by side
+   COLOUR brand black/white, CockroachBiceps orange, tricolour green for "copied"
+   TYPE Mukta 800 + Mukta
+   LAYOUT thumbnails band on top, three platform columns below (stack on phone) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0d0c);--ink:light-dark(#141210,#f4f1ec);--mute:light-dark(#5d5850,#a9a39a);--line:light-dark(#e6e1da,#2a2724);--panel:light-dark(#faf8f5,#171513);--acc:#ff5a14;--ok:#1f8a3c;--band:light-dark(#141210,#000)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#fff}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+h1 span{color:var(--acc)}
+.lede{color:#cfc9c0;margin:0;max-width:56ch}
+.thumbs{display:grid;grid-template-columns:minmax(0,360px);gap:18px;margin-top:26px;align-items:end}
+figure{margin:0}
+figure img{display:block;width:100%;border-radius:12px;border:1px solid #2f2b27}
+figcaption{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#bdb6ac;margin-top:8px}
+figcaption b{color:#fff;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.plat{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:20px}
+.plat h2{margin:0 0 4px;font-size:26px;line-height:1.15;font-weight:800;display:flex;align-items:center;gap:10px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.plat>p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.f{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.fh h3{margin:0;font-size:16px;font-weight:800}
+.cnt{font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cnt.over{color:#d33}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px;margin:0}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;margin-bottom:8px}
+.opt .txt{font-weight:600}
+button{font:600 15px Mukta,system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--acc)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.full{margin-top:8px;width:100%}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:14px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.check{margin:0;padding-left:20px}
+.check li{margin-bottom:6px}
+.note{font-size:14px;color:var(--mute);margin:18px 0 0}
+@media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.hd{grid-template-columns:minmax(0,1fr)}.thumbs{grid-template-columns:minmax(0,0.42fr) minmax(0,1fr);gap:10px}}
+</style>
+
+<section class="band top">
+  <div class="wrap">
+    <div class="hd">
+      <div>
+        <h1>10 Points? <span>DTC bus haadsa aur plan</span></h1>
+        <p class="lede">CockroachBiceps Quick News · Sangam Vihar DTC bus haadse (8 maut) ke baad Delhi sarkar ka 10 sutriya plan: tareekh aur budget kahan? Thumbnail, title, description aur tags, sab ek jagah. Har box ke saath Copy button hai.</p>
+      </div>
+    </div>
+    <div class="thumbs">
+      <figure><img src="thumb_vertical.jpg" alt="9:16 thumbnail: 10 Points? 8 मौतों के बाद Plan… तारीख़ कहाँ है?"><figcaption><b>Shorts · Reels · Story</b><span>1080×1920</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cols" id="cols"></div>
+  <div class="wrap">
+    <div class="plat" style="margin-top:22px">
+      <h2><span class="dot" style="background:var(--acc)"></span>Post karne se pehle</h2>
+      <ol class="check">
+        <li>YouTube Shorts: upload ke baad app mein "Thumbnail" se 9:16 wali image chunein. Instagram: "Edit cover" → "Add from camera roll". Facebook Reels: "Cover" mein 9:16 image.</li>
+        <li>Rekha Gupta ka ~6 sec bite DD News se hai: naam-patti aur "Source: DD News" screen par hai (news commentary). Thumbnail ki photo bhi usi clip ki hai.</li>
+        <li>AI clips par "AI सांकेतिक दृश्य" aur map par "सांकेतिक animation" likha hai. Haadse ki asli footage ya pidit parivar ka chehra nahi dikhaya gaya.</li>
+        <li>Driver ko har jagah "aaropi" kaha gaya hai (mamla court mein hai). ₹860/₹100 wali baat "union ka aarop" ke roop mein hai.</li>
+        <li>"Tareekh aur budget nahi" wali baat "ab tak saamne aayi jaankari mein" ke saath hai. Upload se pehle dekh lein: agar sarkar ne timeline ya muawze ki rashi bata di ho, to title/description badalni hogi.</li>
+        <li>Tags mein sirf 2 naam: Rekha Gupta (video mein bite + sawal) aur AAP (video mein "DEVI" naam wali maang). Dono spelling daali hain.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const K=[
+{name:'YouTube',color:'#e8231b',sub:'Shorts ke liye. Title 100 characters tak.',fields:[
+ {h:'Title (3 options)',type:'opts',max:100,items:[
+  '8 मौतों के बाद 10 Points का Plan… तारीख़ कहाँ है? 🚌 DTC बस हादसा #Shorts',
+  'DTC बस हादसा: Rekha Gupta का 10 सूत्रीय Plan, पर Deadline और Budget? #Shorts',
+  'मोल सिर्फ़ Target का, जान की कोई क़ीमत नहीं? Delhi DTC बस हादसा | CockroachBiceps']},
+ {h:'Description',type:'text',max:5000,text:`21 December को Delhi के संगम विहार में एक बेक़ाबू DTC बस ने 8 लोगों की जान ले ली। अगले ही दिन सरकार 10 सूत्रीय plan लेकर आ गई। सवाल: ये plan 8 मौतों से पहले क्यों नहीं? 🚌
+
+इस वीडियो में:
+• MB Road, Hamdard signal: route 440 की electric बस, 8 मौतें, 36 घायल
+• आरोपी ड्राइवर के तीन बयान, और police की शुरुआती जाँच में CCTV
+• 2019 में भी इसी ड्राइवर पर केस दर्ज था
+• Union का आरोप: ₹860 रोज़ + km target पर ₹100 incentive
+• 20 October तक DTC बसों के 1,271 चालान
+• CM Rekha Gupta का 10 सूत्रीय Bus Road Safety Action Plan, पर तारीख़ और budget?
+• विपक्ष AAP की माँग: "DEVI" बसों का नाम बदलो
+
+Delhi की मुख्यमंत्री Rekha Gupta ने 22 Dec को विधानसभा में ये plan रखा, और AAP ने बसों का नाम बदलने की माँग की; इसलिए दोनों का ज़िक्र है।
+आपके शहर की बस में सफ़र कितना सुरक्षित लगता है? Comment में लिखिए 👇
+Visuals: DD News (news commentary) · कुछ दृश्य AI से बने सांकेतिक दृश्य हैं
+#DTCBus #DelhiNews #RoadSafety #CockroachBiceps`},
+ {h:'Tags',type:'tags',max:500,items:['dtc bus accident','sangam vihar bus accident','delhi bus haadsa','दिल्ली बस हादसा','10 point road safety plan','bus road safety action plan','rekha gupta','रेखा गुप्ता','aap','आम आदमी पार्टी','dtc driver incentive','delhi news','cockroachbiceps','hindi news','quick news']},
+ {h:'Pinned comment',type:'text',max:500,text:'10 points ज़मीन पर कब उतरेंगे? आपके शहर की बस कितनी सुरक्षित है? अपना जवाब लिखो 👇'}]},
+{name:'Facebook',color:'#1877f2',sub:'Reel ya video post ke saath.',fields:[
+ {h:'Post text',type:'text',max:2200,text:`🚌 संगम विहार DTC बस हादसा: 8 मौतें, 36 घायल
+📜 अगले दिन 10 सूत्रीय plan… पर तारीख़? बजट? ❓
+💸 Union का आरोप: ₹860 रोज़, km target पर ₹100
+🧾 20 Oct तक 1,271 चालान… बस दौड़ती रही
+🖌️ विपक्ष की माँग: "DEVI" नाम बदलो
+नाम बदलने से brake नहीं लगते! आपकी राय comment में 👇
+#DTCBus #DelhiNews #CockroachBiceps`}]},
+{name:'Instagram',color:'#c13584',sub:'Reel caption 2,200 characters tak, hashtags 3–5.',fields:[
+ {h:'Reel title',type:'opts',max:100,items:['8 मौतों के बाद 10 Points… तारीख़ कहाँ? 🚌']},
+ {h:'Caption',type:'text',max:2200,text:`8 मौतों के बाद आया 10 सूत्रीय plan… 🚌
+📅 तारीख़? ❓  💰 बजट? ❓
+💸 मोल सिर्फ़ target का, जान की कोई क़ीमत नहीं?
+🧾 1,271 चालान… बस दौड़ती रही
+🖌️ नाम बदलने से brake नहीं लगते
+आपके शहर की बस कितनी सुरक्षित? Comment करो 👇 · Save & Share
+#DTCBus #DelhiNews #RoadSafety #CockroachBiceps #HindiNews`},
+ {h:'Cover text (Reel grid)',type:'opts',max:60,items:['10 Points? तारीख़ कहाँ है?']},
+ {h:'Story sticker / Poll',type:'opts',max:100,items:['आपके शहर की बस सुरक्षित है?  हाँ 🙂 / नहीं 😟']}]}];
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const store=[];const put=t=>{store.push(t);return store.length-1};
+const len=t=>[...t].length;
+const cnt=(n,max)=>`<span class="cnt${n>max?' over':''}">${n} / ${max}</span>`;
+const field=f=>{
+ if(f.type==='opts')return `<div class="f"><div class="fh"><h3>${esc(f.h)}</h3></div>${f.items.map(t=>`<div class="opt"><p class="txt">${esc(t)}</p><button type="button" data-i="${put(t)}">Copy</button></div><div class="fh" style="justify-content:flex-end;margin:-4px 0 8px">${cnt(len(t),f.max)}</div>`).join('')}</div>`;
+ if(f.type==='tags'){const all=f.items.join(', ');return `<div class="f"><div class="fh"><h3>${esc(f.h)}</h3>${cnt(len(all),f.max)}</div><div class="tags">${f.items.map(t=>`<span>${esc(t)}</span>`).join('')}</div><button type="button" class="full" data-i="${put(all)}">Copy all tags</button></div>`}
+ return `<div class="f"><div class="fh"><h3>${esc(f.h)}</h3>${cnt(len(f.text),f.max)}</div><p class="txt">${esc(f.text)}</p><button type="button" class="full" data-i="${put(f.text)}">Copy</button></div>`};
+document.getElementById('cols').innerHTML=K.map(p=>`<div class="plat"><h2><span class="dot" style="background:${p.color}"></span>${esc(p.name)}</h2><p>${esc(p.sub)}</p>${p.fields.map(field).join('')}</div>`).join('');
+document.getElementById('cols').addEventListener('click',async e=>{const b=e.target.closest('button[data-i]');if(!b)return;const label=b.textContent;
+ try{await navigator.clipboard.writeText(store[+b.dataset.i]);b.textContent='✓ Copied';b.classList.add('done')}catch(err){b.textContent='Copy nahi hua – text select karein'}
+ setTimeout(()=>{b.textContent=label;b.classList.remove('done')},1600)});
+}
+</script>
