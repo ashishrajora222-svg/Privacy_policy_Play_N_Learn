@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>गंगाजल से क्या धुलेगा? teleprompter</title>
+<meta name="claude:search" content="A full-screen auto-scrolling teleprompter for a Hindi news satire script. Large white text on black with a yellow reading band, play/pause, speed, font size, mirror mode and section jump controls. Also called a prompter or autocue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--ink:#f6f4ee;--dim:#8d8a82;--acc:#ffd84a;--bar:#18181b;--fs:56px;--w:min(900px,72vw)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;overflow-y:auto;scrollbar-width:none;cursor:pointer}
+#stage::-webkit-scrollbar{display:none}
+#text{max-width:var(--w);margin:0 auto;padding:45vh max(5vw,20px) 80vh;font-size:var(--fs);line-height:1.4;font-weight:600;transition:transform .2s}
+body.mirror #text{transform:scaleX(-1)}
+#text h2{font-size:.42em;font-weight:800;color:var(--acc);margin:1.6em 0 .6em;line-height:1.2}
+#text h2:first-child{margin-top:0}
+#text p{margin:0 0 .75em}
+#text b{color:var(--acc);font-weight:800;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.18em}
+#text .p{font-style:normal;font-weight:800;margin:0 .12em}
+#text .p1{color:#7fb2ff}#text .p2{color:#ff9f43}#text .p3{color:#ff5a5a}
+#text .cue{display:inline-block;vertical-align:.35em;font:800 .34em/1 system-ui,sans-serif;letter-spacing:.06em;padding:.3em .5em;border-radius:.4em;margin-right:.35em;color:#111;background:#bbb}
+.c-CAMERA{background:#3ee0d0!important}.c-SLOW{background:#7fb2ff!important}.c-FAST{background:#ffb86b!important}.c-LOW{background:#c39bff!important}.c-RISE{background:#ff6b6b!important}.c-SMILE{background:#7ee081!important}.c-NEUTRAL{background:#cfcac0!important}.c-BREATH{background:#5ad1ff!important}
+body.nocue #text .cue,body.nocue #text .p{display:none}
+#legend{position:fixed;top:34px;left:14px;font:600 12px/1.7 system-ui,sans-serif;color:var(--dim);pointer-events:none;max-width:60vw}
+#legend .cue{font-size:11px;vertical-align:0;padding:2px 6px}
+#legend .p{font-style:normal;font-weight:800}
+body.playing #legend{display:none}
+@media(max-width:600px){#legend{display:none}}
+
+#text .end{text-align:center;color:var(--dim);font-size:.5em}
+#band{position:fixed;left:0;right:0;top:38%;height:calc(var(--fs) * 1.6);transform:translateY(-35%);pointer-events:none;background:linear-gradient(90deg,rgba(255,216,74,.13),rgba(255,216,74,.06) 50%,rgba(255,216,74,.13));border-top:1px solid rgba(255,216,74,.35);border-bottom:1px solid rgba(255,216,74,.35)}
+#band::before,#band::after{content:"";position:absolute;top:50%;width:0;height:0;border:14px solid transparent;transform:translateY(-50%)}
+#band::before{left:6px;border-left-color:var(--acc)}
+#band::after{right:6px;border-right-color:var(--acc)}
+.fade{position:fixed;left:0;right:0;height:18vh;pointer-events:none}
+.fade.t{top:0;background:linear-gradient(var(--bg),transparent)}
+.fade.b{bottom:0;background:linear-gradient(transparent,var(--bg))}
+#bar{position:fixed;left:0;right:0;margin:0 auto;width:fit-content;bottom:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:var(--bar);border:1px solid #2a2a2e;border-radius:14px;padding:10px;max-width:calc(100vw - 24px);transition:opacity .4s}
+body.playing.idle #bar{opacity:0;pointer-events:none}
+button,select{font:600 16px Mukta,system-ui,sans-serif;color:var(--ink);background:#26262b;border:1px solid #34343a;border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.on{background:var(--acc);color:#111;border-color:var(--acc)}
+#play{min-width:110px;background:var(--acc);color:#111;border-color:var(--acc)}
+.grp{display:flex;align-items:center;gap:6px}
+.lbl{font-size:14px;color:var(--dim);white-space:nowrap}
+.val{min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+select{max-width:260px}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--acc);width:0}
+#time{position:fixed;top:10px;right:14px;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums;pointer-events:none}
+#help{position:fixed;top:10px;left:14px;font-size:13px;color:var(--dim);pointer-events:none}
+body.playing #help{display:none}
+@media(max-width:600px){:root{--fs:34px;--w:none}#help{display:none}select{max-width:150px}button{padding:0 10px}}
+@media(prefers-reduced-motion:reduce){#bar,#text{transition:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="help">Space: चलाएँ/रोकें · ↑↓ speed · ←→ पिछली/अगली खबर · +/− font · M mirror</div>
+<div id="time"></div>
+<div id="legend"><span class="p p1" style="color:#7fb2ff">/</span> 0.5s · <span class="p p2" style="color:#ff9f43">//</span> 1s · <span class="p p3" style="color:#ff5a5a">///</span> 2s · <b style="color:var(--acc)">bold</b> = ज़ोर · निशान बोलने नहीं हैं</div>
+<div id="stage"><div id="text"></div></div>
+<div class="fade t"></div><div class="fade b"></div>
+<div id="band"></div>
+<div id="bar">
+  <button id="play" type="button">▶ शुरू</button>
+  <button id="top" type="button" title="शुरू से">⟲</button>
+  <div class="grp"><span class="lbl">Speed</span><button id="sDown" type="button">−</button><span id="sVal" class="val">3</span><button id="sUp" type="button">+</button></div>
+  <div class="grp"><span class="lbl">Font</span><button id="fDown" type="button">A−</button><button id="fUp" type="button">A+</button></div>
+  <select id="jump" aria-label="Section पर जाएँ"></select>
+  <button id="cue" type="button" class="on" title="निशान दिखाएँ/छुपाएँ">निशान</button>
+  <button id="mir" type="button" title="Glass teleprompter के लिए">Mirror</button>
+  <button id="fs" type="button">Full screen</button>
+</div>
+<script>
+{
+const S=[["शुरुआत: एक सड़क और एक खदान", ["[CAMERA] [SLOW] **23 December 2026.** // West Bengal के Asansol के पास / Niyamatpur की एक सड़क पर / BJP के समर्थक **गंगाजल** छिड़क रहे थे। //", "उस सड़क पर न कोई गंदगी फैली थी, / न कोई पूजा होनी थी। // वहाँ से बस **Rahul Gandhi** का काफ़िला गुज़रा था। ///", "[LOW] Rahul Gandhi वहाँ किसी चुनावी रैली के लिए नहीं गए थे। / वो उन मज़दूरों के परिवारों से मिलने गए थे, / जो **Chinakuri** की कोयला खदान के धमाके में मारे गए। //", "जिस सड़क पर गंगाजल छिड़का गया, / उससे कुछ ही kilometre दूर / कई परिवार अब भी अपने लोगों का **इंतज़ार** कर रहे थे। ///", "[CAMERA] [SLOW] उस दिन सरकार से पूछा गया था / कि मज़दूर क्यों मरे। // और उसके समर्थकों ने जवाब में / **सड़क का शुद्धिकरण** कर दिया। ///"]], ["बड़ा सवाल", ["[NEUTRAL] Rahul Gandhi ने Chinakuri के बारे में लिखा, / \"चिनाकुड़ी में जो हुआ, वो हादसा नहीं, हत्या है।\" //", "ये शब्द **उनके** हैं। / मामले की जाँच चल रही है, / और क़ानूनी फ़ैसला अदालत को करना है। // लेकिन जिन सबूतों पर ये आरोप खड़ा है, / वो आपको ज़रूर देखने चाहिए। //", "[BREATH] इस video में हम **चार सवालों** के जवाब ढूँढेंगे। //", "पहला, Rahul Gandhi ने इन मौतों को हत्या क्यों कहा? / दूसरा, Niyamatpur में गंगाजल क्यों छिड़का गया? / तीसरा, शुद्धिकरण की ये राजनीति कितनी पुरानी है? / और चौथा, असल में **सफ़ाई** किस चीज़ की होनी चाहिए? ///"]], ["सवाल 1: Rahul Gandhi ने इसे हत्या क्यों कहा", ["[LOW] [SLOW] **13 December** की शाम, / क़रीब 7 बजे, / Chinakuri की No. 3 खदान में ज़ोरदार धमाका हुआ। / उस वक़्त अंदर **61 मज़दूर** थे। //", "इस धमाके में **42 मज़दूरों** की जान जा चुकी है। / और कई मज़दूरों की **तलाश** अब भी चल रही है। ///", "[BREATH] [NEUTRAL] ये खदान **ECL** की है, / यानी केंद्र सरकार की कंपनी की। / लेकिन इसे चलाने का काम एक **निजी कंपनी** को दिया गया था। //", "अब Rahul Gandhi का पहला आरोप सुनिए। // उनका कहना है कि यहाँ **4 blast** की इजाज़त थी, / लेकिन **15 से 17 blast** किए गए। / और रविवार को भी blasting हुई, / जबकि उस दिन इसकी इजाज़त नहीं थी। //", "मज़दूर भी इससे मिलती-जुलती बात पहले बता चुके थे। / उन्होंने PTI से कहा था / कि निजी कंपनी के आने के बाद / एक shift में blast **4–5 से बढ़कर 15–16** हो गए। //", "[SLOW] दूसरी बात **चेतावनी** की है। // धमाके से ठीक दो दिन पहले, / **11 December** को, / मज़दूर union ने ECL और DGMS को चिट्ठी लिखी थी। / DGMS वो सरकारी विभाग है, / जो खदानों की सुरक्षा देखता है। //", "उस चिट्ठी में ख़तरा बताया गया था / और **तुरंत जाँच** की माँग की गई थी। ///", "[NEUTRAL] तीसरी बात **निगरानी** की है। // January 2025 के आँकड़ों में / DGMS के जाँच अफ़सरों के **269 पदों** में से / **87 पद ख़ाली** थे। / यानी खदानों की रखवाली करने वाली / लगभग हर **तीसरी कुर्सी** पर कोई बैठा ही नहीं था। //", "[CAMERA] [SLOW] चिट्ठी में चेतावनी थी। / विभाग में कुर्सियाँ ख़ाली थीं। / और खदान में मज़दूर काम पर भेजे जा रहे थे। // इसे हम सरकार की **भारी लापरवाही** कहेंगे। ///", "[LOW] सोचिए, / एक मज़दूर सुबह घर से निकलता है / और कहकर जाता है कि शाम को लौट आएगा। / दस दिन बाद भी उसकी पत्नी को ये पता नहीं / कि वो **इंतज़ार** करे या **अंतिम संस्कार** की तैयारी। ///", "परिवारों ने Rahul Gandhi को यही तकलीफ़ बताई / कि उन्हें बचाव के काम की **पूरी जानकारी** नहीं मिल रही। //"]], ["Rahul Gandhi को रोका गया", ["[NEUTRAL] Rahul Gandhi खदान तक जाना चाहते थे। / Police ने उनका काफ़िला क़रीब **4 kilometre पहले** ही रोक दिया। / इसके लिए BNSS की **धारा 163** के तहत लगी पाबंदी का हवाला दिया गया। //", "मुख्यमंत्री **Suvendu Adhikari** की दलील है / कि खदान के इलाक़े में जाने पर रोक सबके लिए है, / नेताओं के लिए भी। // बचाव का काम चल रहा हो, / तो भीड़ रोकना ग़लत नहीं है। //", "[RISE] लेकिन भीड़ रोकना एक बात है, / और **सवाल रोकना** दूसरी बात। // Rahul Gandhi ने आरोप लगाया / कि police वहाँ पहरा देकर **सच्चाई दबा** रही है। //", "उन्होंने मुआवज़े पर भी सरकार को घेरा। / उनका आरोप है कि परिवारों से **99 लाख रुपये** और सरकारी नौकरी का वादा हुआ था, / और अब सरकार उससे **पीछे हट** रही है। //", "[NEUTRAL] राज्य सरकार **97 लाख रुपये** और हर परिवार को एक नौकरी देने का ऐलान कर चुकी है। // अगर वादा पक्का है, / तो सरकार एक सूची जारी कर दे / कि किस परिवार को **कितना पैसा** मिला और **कौन सी नौकरी** मिली। / विवाद वहीं ख़त्म हो जाएगा। ///", "[CAMERA] विपक्ष के नेता का काम ही यही है / कि जहाँ सरकार चुप हो, / वहाँ जाकर सवाल पूछे। / इस मामले में Rahul Gandhi ने **वही काम** किया। ///"]], ["सवाल 2: गंगाजल क्यों छिड़का गया", ["[BREATH] [NEUTRAL] यहाँ तक बात मज़दूरों की थी। / अब बात उस **राजनीति** की, / जो इसके बाद सड़क पर उतरी। ///", "Rahul Gandhi का काफ़िला Niyamatpur से निकला, / तो BJP के समर्थक गंगाजल लेकर पहुँच गए। / उन्होंने सड़क पर जल छिड़का / और इसे **\"शुद्धिकरण\"** का नाम दिया। //", "BJP की एक समर्थक ने कहा / कि Kulti की मिट्टी **पवित्र** है / और इसे Singur नहीं बनने दिया जाएगा। // ख़बर ये भी है कि वहाँ Rahul Gandhi को **\"virus\"** तक कहा गया। //", "[SMILE] गंगाजल छिड़कने वालों की फुर्ती मानिए। // Union की चिट्ठी दो दिन में किसी को नहीं हिला पाई, / और यहाँ काफ़िला निकलते ही / पूरी team मौक़े पर **हाज़िर** थी। ///", "[NEUTRAL] अब BJP का जवाब भी सुन लीजिए। // स्थानीय नेता **Subhankar Deogharia** ने कहा / कि ये कार्यक्रम पार्टी ने नहीं कराया, / आम लोग ख़ुद आए थे। // BJP सांसद **Samik Bhattacharya** पहले ही कह चुके थे / कि Rahul Gandhi आने के लिए आज़ाद हैं, / बस इस हादसे पर राजनीति न करें। //", "[SMILE] बहुत अच्छी सलाह है। / मज़दूरों की मौत पर **सवाल** पूछना राजनीति है, / और सड़क पर गंगाजल छिड़कना / शायद **नगरपालिका** का काम है। ///", "[CAMERA] [NEUTRAL] अगर पार्टी का इससे कोई लेना-देना नहीं है, / तो BJP का कोई बड़ा नेता खुलकर कह दे / कि ये **ग़लत** था। / इसमें तो गंगाजल भी नहीं लगेगा। ///"]], ["सवाल 3: शुद्धिकरण की राजनीति कितनी पुरानी है", ["[BREATH] Niyamatpur ऐसी पहली घटना नहीं है। / थोड़ा पीछे चलते हैं। //", "**May 2024, Kannauj.** // Akhilesh Yadav ने एक शिव मंदिर में पूजा की। / उनके जाने के बाद BJP के कार्यकर्ताओं ने / मंदिर को **गंगाजल से धोया**। //", "BJP के नगर अध्यक्ष की सफ़ाई थी / कि Akhilesh के साथ आए कुछ लोग जूते पहनकर अंदर गए थे, / और उनमें ग़ैर-सनातनी भी थे। // Samajwadi Party ने इसे **पिछड़ों का अपमान** बताया। //", "**April 2025, Rajasthan का Alwar.** // Congress के दलित नेता **Tikaram Jully** राम मंदिर के एक कार्यक्रम में गए। / वो विधानसभा में **विपक्ष के नेता** हैं। / अगले मोड़ पर BJP नेता **Gyandev Ahuja** ने / उसी मंदिर में गंगाजल छिड़क दिया। //", "Ahuja ने कहा कि उनका विरोध Congress से था, / Jully की जाति से नहीं। // Rahul Gandhi ने तब इसे / BJP की **दलित विरोधी और मनुवादी सोच** बताया था। //", "[CAMERA] [SLOW] अब इस बात को ध्यान से सुनिएगा। // हंगामा बढ़ा, / तो BJP ने Ahuja को पहले **निलंबित** किया / और फिर पार्टी से **निकाल** दिया। //", "यानी BJP ख़ुद मान चुकी है / कि ऐसी हरकत उसे मंज़ूर नहीं। // तो जो Alwar में **ग़लत** था, / वो Niyamatpur में **सही** कैसे हो गया? ///", "[NEUTRAL] ईमानदारी से एक बात और। / 2021 में Uttar Pradesh के Sambhal में / Samajwadi Party के एक युवा नेता ने भी / Yogi Adityanath के दौरे के बाद **गंगाजल छिड़का** था। // तब उन पर मुक़दमा हुआ / और उन्हें **गिरफ़्तार** कर लिया गया। //", "[SMILE] एक ही गंगाजल है, / लेकिन असर अलग-अलग है। // विपक्ष छिड़के तो **FIR** बनती है, / और सत्ता के समर्थक छिड़कें / तो **शुद्धिकरण**। ///"]], ["ये रस्म आई कहाँ से", ["[BREATH] [LOW] अब हँसी एक तरफ़ रखते हैं, / क्योंकि इस रस्म की जड़ में / करोड़ों लोगों का **अपमान** छिपा है। ///", "[SLOW] **20 March 1927.** // Maharashtra के Mahad में / **Dr. Ambedkar** हज़ारों दलितों के साथ / एक सार्वजनिक तालाब पर गए / और वहाँ का पानी पिया। //", "उस तालाब पर जानवर पानी पी सकते थे, / लेकिन **दलित नहीं**। // उनके जाने के बाद / ख़ुद को ऊँची जाति का मानने वालों ने / उस तालाब का **शुद्धिकरण** किया। ///", "**January 1978.** // देश के रक्षा मंत्री **Jagjivan Ram** ने / Varanasi में एक मूर्ति का अनावरण किया। / वो दलित थे। // उनकी बेटी **Meira Kumar** ने बताया है / कि उनके जाने के बाद / उस मूर्ति को **गंगाजल से धोया** गया। ///", "[CAMERA] जो आदमी पूरे देश की **सीमाओं** की रक्षा कर रहा था, / उसके छूने से / एक **पत्थर** अपवित्र मान लिया गया। ///", "[NEUTRAL] उस वक़्त BJP बनी भी नहीं थी। / इसलिए ये बीमारी BJP ने पैदा नहीं की। // लेकिन जब उसके समर्थक आज वही रस्म दोहराते हैं, / तो वो इस बीमारी को **ज़िंदा** रखते हैं। ///", "ये भी साफ़ कर दें / कि Rahul Gandhi दलित नहीं हैं, / और Niyamatpur में किसी ने उनकी जाति की बात की हो, / ऐसी जानकारी हमारे पास नहीं है। //", "[SLOW] लेकिन सोच वही है। / सामने वाला पसंद नहीं, / तो उसे **अपवित्र** कह दो। / उसके सवाल का जवाब न हो, / तो उसके **पैरों के निशान** धो दो। ///", "[CAMERA] जो पार्टी इतने बड़े नेता के साथ ऐसा होने पर भी चुप रहती है, / उससे गाँव का वो **दलित दूल्हा** क्या उम्मीद करे, / जो घोड़ी पर बैठने से पहले / police को अर्ज़ी देता है? ///", "[NEUTRAL] हमारे संविधान का **अनुच्छेद 17** साफ़ कहता है / कि छुआछूत ख़त्म की जाती है, / और किसी भी **रूप** में इसका पालन करना मना है। //", "संविधान ने ये नहीं कहा / कि बोतल में **गंगाजल** हो, / तो छूट मिल जाएगी। ///"]], ["गंगा का अपना हिसाब", ["[BREATH] [NEUTRAL] गंगा करोड़ों लोगों की **आस्था** है। / इसलिए गंगाजल को राजनीति का हथियार बनाना / सबसे पहले गंगा का ही अपमान है। //", "अब उसी गंगा का सरकारी हिसाब देखिए। // 2018 में केंद्रीय मंत्री **Nitin Gadkari** ने उम्मीद जताई थी / कि **March 2020** तक गंगा सौ प्रतिशत साफ़ हो जाएगी। // लेकिन **February 2026** तक भी / 524 में से **355 project** ही पूरे हुए थे। //", "सरकार का कहना है कि प्रदूषण घट रहा है, / और पानी नहाने लायक़ है। //", "[SMILE] यानी गंगा को साफ़ करने का काम अभी **बाक़ी** है, / और उसी के जल से / विपक्ष को साफ़ करने का काम **चालू** है। ///"]], ["सवाल 4: असल सफ़ाई किस चीज़ की होनी चाहिए", ["[CAMERA] [NEUTRAL] अगर शुद्धिकरण करना ही है, / तो सूची हम दे देते हैं। //", "**पहली सफ़ाई ठेके की फ़ाइल की।** / इस खदान को निजी कंपनी को देने की **स्वतंत्र जाँच** हो। / अब तक **8 लोग** गिरफ़्तार हुए हैं, / और कंपनी के दो अधिकारी फ़रार बताए गए हैं। / लेकिन जाँच ठेका देने वाले **बड़े अफ़सरों** तक भी पहुँचनी चाहिए। //", "**दूसरी सफ़ाई DGMS की ख़ाली कुर्सियों की।** / सारे पद भरे जाएँ, / और ख़तरे की हर चिट्ठी पर / **48 घंटे** के अंदर जाँच हो। //", "**तीसरी सफ़ाई वादों की।** / हर परिवार के मुआवज़े और नौकरी की जानकारी / एक **सार्वजनिक सूची** में डाली जाए। //", "**और चौथी सफ़ाई सोच की।** / शुद्धिकरण के नाम पर किसी इंसान को नीचा दिखाने वाले पर / हर पार्टी **कार्रवाई** करे, / चाहे वो उसका अपना कार्यकर्ता ही क्यों न हो। ///", "[NEUTRAL] राष्ट्रीय मानवाधिकार आयोग भी / केंद्र, राज्य सरकार, ECL और DGMS को **notice** भेजकर / एक हफ़्ते में जवाब माँग चुका है। // केंद्रीय कोयला मंत्री G. Kishan Reddy ने भी / दोषियों पर **सख़्त कार्रवाई** का भरोसा दिया है। //", "एक ज़िम्मेदारी Rahul Gandhi की भी है। / Asansol में उठाए सवाल को / उन्हें संसद में **आख़िरी जवाब मिलने तक** उठाना होगा। / दौरा ख़त्म होने से लड़ाई ख़त्म नहीं होनी चाहिए। ///"]], ["निचोड़", ["[SLOW] [CAMERA] **1927** में एक तालाब का शुद्धिकरण हुआ था, / क्योंकि कुछ इंसानों ने वहाँ **पानी** पिया था। // **2026** में एक सड़क का शुद्धिकरण हुआ, / क्योंकि एक नेता वहाँ से **सवाल** पूछने गया था। ///", "[LOW] लगभग सौ साल में देश कहाँ से कहाँ पहुँच गया, / लेकिन कुछ लोग आज भी / उसी **तालाब के किनारे** खड़े हैं। ///", "[CAMERA] [SLOW] गंगाजल से सड़क धुल सकती है। / मज़दूरों के **ख़ून का हिसाब** नहीं धुल सकता। ///", "[NEUTRAL] सत्ता से हमारा एक ही सवाल है। // 11 December की चिट्ठी पढ़कर / अगर उसी दिन खदान रोक दी जाती, / तो क्या वो मज़दूर आज **अपने घर** नहीं होते? ///", "[BREATH] [CAMERA] अब आप बताइए। / किसी के आने-जाने के बाद गंगाजल से शुद्धिकरण करना, / आपकी नज़र में **आस्था** है या **छुआछूत**? / अपना जवाब comment में ज़रूर लिखिए। //", "नमस्कार। / आप देख रहे थे **CockroachBiceps**, / संवाद से समाधान तक।"]]];
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fmt=t=>esc(t).replace(/\/\/\/|\/\/|\//g,m=>`<i class="p p${m.length}">${m}</i>`).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[(CAMERA|SLOW|FAST|LOW|RISE|SMILE|NEUTRAL|BREATH)\]/g,(m,k)=>`<span class="cue c-${k}">${k}</span>`);
+const text=document.getElementById('text'),stage=document.getElementById('stage');
+text.innerHTML=S.map((s,i)=>`<h2 id="s${i}">${esc(s[0])}</h2>`+s[1].map(p=>`<p>${fmt(p)}</p>`).join('')).join('')+'<p class="end">— समाप्त —</p>';
+const jump=document.getElementById('jump');
+jump.innerHTML=S.map((s,i)=>`<option value="${i}">${esc(s[0])}</option>`).join('');
+const FS0=innerWidth<600?34:innerWidth<1000?44:56;
+let st={speed:3,fs:FS0,mirror:false};
+try{Object.assign(st,JSON.parse(localStorage.getItem('tp-set')||'{}'));if(st.v!==3){st.fs=FS0;st.v=3}}catch(e){}
+const save=()=>{try{localStorage.setItem('tp-set',JSON.stringify(st))}catch(e){}};
+const sVal=document.getElementById('sVal'),mir=document.getElementById('mir'),playB=document.getElementById('play');
+const apply=()=>{document.documentElement.style.setProperty('--fs',st.fs+'px');sVal.textContent=st.speed;document.body.classList.toggle('mirror',st.mirror);mir.classList.toggle('on',st.mirror);save()};
+apply();
+let playing=false,last=0,acc=0;
+const pxPerSec=()=>st.speed*st.fs*0.22;
+function tick(t){if(!playing)return;if(last){acc+=pxPerSec()*(t-last)/1000;const w=Math.floor(acc);if(w){stage.scrollTop+=w;acc-=w}}last=t;if(stage.scrollTop+stage.clientHeight>=stage.scrollHeight-2){setPlay(false)}else requestAnimationFrame(tick)}
+function setPlay(p){playing=p;last=0;acc=0;document.body.classList.toggle('playing',p);playB.textContent=p?'❚❚ रोकें':'▶ चलाएँ';if(p)requestAnimationFrame(tick);nudge()}
+playB.onclick=e=>{e.stopPropagation();setPlay(!playing)};
+stage.onclick=()=>setPlay(!playing);
+document.getElementById('top').onclick=()=>{stage.scrollTop=0;setPlay(false)};
+const sp=d=>{st.speed=Math.max(1,Math.min(15,st.speed+d));apply()};
+const fz=d=>{const y=stage.scrollTop/stage.scrollHeight;st.fs=Math.max(24,Math.min(180,st.fs+d));apply();stage.scrollTop=y*stage.scrollHeight};
+document.getElementById('sUp').onclick=()=>sp(1);document.getElementById('sDown').onclick=()=>sp(-1);
+document.getElementById('fUp').onclick=()=>fz(6);document.getElementById('fDown').onclick=()=>fz(-6);
+document.getElementById('cue').onclick=e=>{const b=e.currentTarget;b.classList.toggle('on');document.body.classList.toggle('nocue',!b.classList.contains('on'))};
+mir.onclick=()=>{st.mirror=!st.mirror;apply()};
+document.getElementById('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){}};
+const go=i=>{i=Math.max(0,Math.min(S.length-1,i));const h=document.getElementById('s'+i);stage.scrollTop=h.offsetTop-stage.clientHeight*0.38;jump.value=i};
+jump.onchange=()=>go(+jump.value);
+const cur=()=>{const line=stage.scrollTop+stage.clientHeight*0.38;let c=0;S.forEach((s,i)=>{if(document.getElementById('s'+i).offsetTop<=line+5)c=i});return c};
+addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;const k=e.key;
+  if(k===' '){e.preventDefault();setPlay(!playing)}
+  else if(k==='ArrowUp'){e.preventDefault();sp(1)}
+  else if(k==='ArrowDown'){e.preventDefault();sp(-1)}
+  else if(k==='ArrowRight'){e.preventDefault();go(cur()+1)}
+  else if(k==='ArrowLeft'){e.preventDefault();go(cur()-1)}
+  else if(k==='+'||k==='='){fz(6)}else if(k==='-'){fz(-6)}
+  else if(k==='m'||k==='M'){st.mirror=!st.mirror;apply()}
+  else if(k==='Home'){stage.scrollTop=0}});
+const prog=document.getElementById('prog'),time=document.getElementById('time');
+const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+stage.addEventListener('scroll',()=>{const max=stage.scrollHeight-stage.clientHeight;const f=max>0?stage.scrollTop/max:0;prog.style.width=(f*100)+'%';const left=(max-stage.scrollTop)/pxPerSec();time.textContent=`${Math.round(f*100)}% · बाक़ी ≈ ${mmss(left)}`;if(!playing)jump.value=cur()});
+stage.dispatchEvent(new Event('scroll'));
+let idleT;function nudge(){document.body.classList.remove('idle');clearTimeout(idleT);if(playing)idleT=setTimeout(()=>document.body.classList.add('idle'),2500)}
+addEventListener('mousemove',nudge);addEventListener('touchstart',nudge,{passive:true});
+}
+</script>
+</body>
+</html>
