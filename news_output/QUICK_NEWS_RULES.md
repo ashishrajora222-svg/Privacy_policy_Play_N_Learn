@@ -66,3 +66,10 @@
 - हर reel/ad में बहुत हल्का supporting background music रहे — कोई भी soothing instrument (pad/ambient/piano), बिल्कुल background में, attention न खींचे; आवाज़ से ~15 dB नीचे, voice पर auto-duck।
 - Noise वाले whoosh/"shh" transition SFX कभी नहीं — ये irritate करते हैं और topic से ध्यान हटाते हैं (chairperson, दोबारा पुष्टि 16 Dec)।
 - Anchor की green-screen footage को थोड़ा brighten करें (gamma ~1.2, हल्का warmth/sharpen) ताकि real footage और graphics के मुकाबले काली न लगे।
+
+## Card SFX: soft "टप" (chairperson rule, 23 Dec 2026)
+- Card या keyword बदलने पर अब **सिर्फ़ हल्की "टप"** वाली आवाज़ (`softtap.wav`), जैसे मेज़ पर उँगली का हल्का tap। इसमें कोई सुर नहीं होता।
+- Section बदलने पर बहुत हल्की हवा जैसी आवाज़ (`softair.wav`)।
+- **"टुंग टुंग" जैसी सुर वाली आवाज़ें अब बंद:** soft pluck (marimba जैसी) और soft bell। Soft rise की जगह भी `softair`। (16 Dec वाले नियम में soft pluck/bell की जो बात थी, वो इससे बदल गई।)
+- Level: card SFX anchor की आवाज़ से साफ़ नीचे रहे (पहले से करीब आधा)। Anchor की आवाज़ compress करके ऊपर; background music बहुत धीमा और auto-duck। Final mix –14 LUFS।
+- हादसा या मौत वाले हिस्से में कोई SFX नहीं।
