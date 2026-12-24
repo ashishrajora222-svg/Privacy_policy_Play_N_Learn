@@ -150,6 +150,11 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 - Hook ki line wahi raw take se lo jo video mein hai; kul lambai phir bhi 3:00 se kam.
 - **Edit QC:** gala saaf karna, khansi, saans ki tez aawaz, "phir se" jaise shabd har take mein dhoondh kar hatao (energy dip/burst + whisper word gaps dekho). Doosra take chunne se pehle check karo ki usme aisi aawaz to nahi.
 
+## 24 Dec 2026 · UPLOAD KIT: "DETAILED SHORTS VIDEO" GROUP WALA FORMAT HAR JAGAH (chairperson)
+- Neeche ka 17 Dec wala format ab nahi. Har video, reel aur short ka kit: `tools/upload_kit.py` + `tools/upload_kit_template.html` (namoona: `deliveries/gangajal/make_kit.py`).
+- Upar thumbnail; ek se zyada video hon to upar buttons se chunein. YouTube: 3 title, description (chapters, srot, credits), tags, pinned comment. Facebook: ek post text. Instagram: reel title, caption, cover text, story poll. Ant mein "Post karne se pehle" list.
+- Kit **link (artifact page)** ke roop mein do, file ke roop mein nahi; file viewer mein Copy ruk jata hai. Bhejne se pehle har Copy button paste karke jaancho.
+
 ## 17 Dec 2026 · UPLOAD KIT HAMESHA EK HI FORMAT (chairperson)
 - Har video/Reel/Short ka upload kit **ek hi format** mein: template = `deliveries/delimitation/upload_kit.html` (phone-friendly page, Copy buttons, character count).
 - Hissa: (1) "Upload से पहले" checklist: video file, cover/thumbnail, hook, footage + credit, compliance note; (2) har item ke liye format, upload ka samay, kyon; (3) teen platform blocks: **YouTube** (Title, Description [3 ख़बरें/chapters, disclaimer, 📚 स्रोत links, 🎥 Credits, "Cockroach Biceps · संवाद से समाधान तक | Editor: Ashish Rajora", hashtags], Tags, Pinned comment), **Facebook** (Title, Description, Hashtags), **Instagram** (Caption, Hashtags).
