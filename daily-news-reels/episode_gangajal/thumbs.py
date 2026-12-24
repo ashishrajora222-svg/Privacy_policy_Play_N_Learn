@@ -8,7 +8,7 @@ def cut(name):
     if name=='calm': im=Image.open(Q+'r5.png').convert('RGBA')
     else:
         a=np.array(Image.open(Q+f'c_{name}.png').convert('RGBA')); h,w=a.shape[:2]; k=w/640
-        if name=='f4': y,x=np.mgrid[0:h,0:w]/k; a[...,3][(y<372)&(x>302+np.clip(y-318,0,99)*1.75)&(y>300)]=0; lim=425
+        if name=='f4': y,x=np.mgrid[0:h,0:w]/k; a[...,3][(y<372)&(x>306+np.clip(y-318,0,99)*1.62)&(y>314)]=0; lim=425
         else: lim=425
         a=a[:int(lim*k)]; im=Image.fromarray(a)
     im=im.crop(im.getchannel('A').getbbox()); c=ImageEnhance.Contrast(im.convert('RGB')).enhance(1.1); c=ImageEnhance.Color(c).enhance(1.12).filter(ImageFilter.UnsharpMask(3,70,2)); c.putalpha(im.getchannel('A')); return c
@@ -31,7 +31,7 @@ def T(im,x,y,s,n,col,box=None,mw=9999,mid=False,st=8):
     while fnt(n).getlength(s)+(56 if box else 0)>mw: n-=2
     f=fnt(n); w=f.getlength(s); x=x-w/2 if mid else x+(28 if box else 0); b=f.getbbox(s,anchor='ls')
     if box:
-        d.rounded_rectangle((x-28,y-n*.80,x+w+28,y+n*.26),16,fill=box); d.text((x,y),s,font=f,fill=col,anchor='ls')
+        d.rounded_rectangle((x-28,y-n*(.80 if im.width>im.height else .97),x+w+28,y+n*.26),16,fill=box); d.text((x,y),s,font=f,fill=col,anchor='ls')
     else: d.text((x,y),s,font=f,fill=col,anchor='ls',stroke_width=st,stroke_fill=(0,0,0))
 def logo(im,x,y,n): im.alpha_composite(Image.open(R+'brand/logo_v2_1024.png').convert('RGBA').resize((n,n),Image.LANCZOS),(x,y))
 def shade(im,box,horiz=False):
@@ -45,16 +45,19 @@ im=bg(W,H,'lota.png',(1.25,1.05,.8),330,330); person(im,cut('calm'),690,300,H)
 T(im,600,150,'सड़क तो धो ली,',138,WH,mw=640,st=10); T(im,600,345,'मन का मैल',196,YEL,mw=640,st=12); T(im,600,520,'न धो पाए!',150,WH,RED,mw=450); T(im,600,660,'गंगाजल की राजनीति',70,WH,mw=430,st=8); anchor(im,1170,550,82); logo(im,18,18,90); save(im,'02_Video_16x9_B')
 # ---- 9:16
 W,H=1080,1920
-def cover(n,src,tint,who,h,bot,head,sub,cx=540,side='L'):
-    im=bg(W,H,src,tint,540,900); person(im,cut(who),h,cx,bot)
-    G=Image.new('RGBA',(W,H),(0,0,0,0)); gd=ImageDraw.Draw(G)
-    for y in range(bot-330,H): gd.line((0,y,W,y),fill=(10,8,12,int(255*min(1,max(0,(y-bot+330)/300)))))
+def cover(n,src,tint,who,head,sub,cards=None,h=640,bot=1225,cx=560):
+    im=bg(W,H,src,tint,540,880); person(im,cut(who),h,cx,bot); G=Image.new('RGBA',(W,H),(0,0,0,0)); gd=ImageDraw.Draw(G)
+    for y in range(H): gd.line((0,y,W,y),fill=(10,8,12,int(max(150*min(1,max(0,(560-y)/160)),255*min(1,max(0,(y-bot+170)/170))))))
     im.alpha_composite(G)
-    for a in head: T(im,540,*a,mid=True,mw=980)
-    for a in sub: T(im,540,*a,mid=True,mw=980)
-    anchor(im,150 if side=='L' else 760,1105,96); logo(im,36,150,100); save(im,n)
-cover('03_Reel1_9x16','lota.png',(1.25,1.05,.8),'f5',835,1400,[(335,'सवाल पूछा, तो',120,WH),(487,'सड़क अपवित्र?',150,INK,YEL)],[(1350,'मज़दूरों के ख़ून का हिसाब',104,WH),(1514,'नहीं धुलेगा!',150,WH,RED)],560)
-cover('04_Reel2_9x16','mine.png',(1,.95,.9),'f4',835,1400,[(335,'चेतावनी की चिट्ठी आई थी',108,WH),(487,'फिर भी 42 मौतें!',150,WH,RED)],[(1350,'Rahul Gandhi का आरोप:',92,WH),(1514,'“...हत्या की गई है”',138,INK,YEL)],560)
-cover('05_Reel3_9x16','lota.png',(.8,1,1.2),'calm',835,1400,[(335,'विपक्ष छिड़के तो',112,WH),(487,'FIR!',170,WH,RED)],[(1350,'सत्ता के समर्थक छिड़कें तो',104,WH),(1514,'शुद्धिकरण!',150,INK,YEL)],560)
-cover('06_Reel4_9x16','tank.png',(1.15,1,.8),'f5',835,1400,[(335,'1927: पानी पिया',124,INK,YEL),(490,'2026: सवाल पूछा',124,WH,RED)],[(1350,'सौ साल बाद भी',110,WH),(1514,'वही शुद्धिकरण!',150,YEL)],560)
-cover('07_Reel5_9x16','statue.png',(1,1.05,1),'calm',835,1400,[(335,'सोच पुरानी,',150,WH),(490,'मुखौटा नया!',160,WH,RED)],[(1350,'मन का मैल',130,YEL),(1514,'न धो पाए',130,YEL)],560)
+    for q in head+sub: T(im,540,*q,mid=True,mw=1000)
+    if cards:
+        d=ImageDraw.Draw(im)
+        for x0,c,ls in cards:
+            d.rounded_rectangle((x0,1215,x0+500,1600),26,fill=c,outline=WH,width=5)
+            for y,t,z,col,bx in ls: T(im,x0+250,y,t,z,col,bx,mw=462,mid=True,st=6)
+    anchor(im,140,1080,90); logo(im,36,66,100); save(im,n)
+cover('03_Reel1_9x16','lota.png',(1.25,1.05,.8),'f5',[(285,'Rahul Gandhi सवाल पूछने आए,',92,WH),(390,'BJP समर्थकों ने सड़क',92,WH),(540,'गंगाजल से धो दी!',124,INK,YEL)],[(1310,'सड़क तो धुल जाएगी,',112,WH),(1440,'मज़दूरों के ख़ून का हिसाब',104,YEL),(1595,'नहीं धुलेगा!',140,WH,RED)])
+cover('04_Reel2_9x16','mine.png',(1,.95,.9),'f4',[(285,'11 December: ख़तरे की चिट्ठी',94,INK,YEL),(400,'13 December: खदान में धमाका',88,WH),(540,'42 मज़दूरों की मौत!',122,WH,RED)],[(1320,'Rahul Gandhi का आरोप:',88,WH),(1440,'“...इन लोगों की हत्या की गई है”',98,INK,YEL),(1572,'चिट्ठी के बाद खदान क्यों नहीं रुकी?',92,WH)])
+cover('05_Reel3_9x16','lota.png',(.8,1,1.2),'f5',[(315,'गंगाजल एक ही है,',124,WH),(500,'असर अलग-अलग!',150,INK,YEL)],[],cards=[(28,(18,74,96),[(1300,'विपक्ष',92,YEL,None),(1392,'गंगाजल छिड़के',84,WH,None),(1552,'तो FIR!',124,INK,YEL)]),(552,(120,16,28),[(1300,'सत्ता के समर्थक',84,YEL,None),(1392,'गंगाजल छिड़कें',84,WH,None),(1552,'तो शुद्धिकरण!',100,INK,YEL)])])
+cover('06_Reel4_9x16','tank.png',(1.15,1,.8),'f4',[(280,'1927, Mahad',96,INK,YEL),(398,'दलितों ने तालाब का पानी पिया,',92,WH),(532,'तालाब का “शुद्धिकरण”!',112,WH,RED)],[(1315,'2026, Asansol',96,INK,YEL),(1435,'Rahul Gandhi सवाल पूछने आए,',92,WH),(1572,'सड़क का “शुद्धिकरण”!',112,WH,RED)])
+cover('07_Reel5_9x16','statue.png',(1,1.05,1),'f5',[(285,'1978: दलित रक्षा मंत्री Jagjivan Ram ने',84,WH),(398,'मूर्ति का अनावरण किया,',96,WH),(530,'मूर्ति गंगाजल से धोई गई!',104,INK,YEL)],[(1315,'2026: Rahul Gandhi जहाँ से गुज़रे,',88,WH),(1425,'वो सड़क गंगाजल से धोई गई!',96,YEL),(1575,'सोच पुरानी, मुखौटा नया!',116,WH,RED)])
