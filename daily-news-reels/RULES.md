@@ -300,3 +300,5 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 - Centre position only at a few big moments, reached with a slow one-second glide, never a jump. No sudden zoom change.
 - Every join, including cuts already inside the recording, is blended so it is not visible. Clips fade in and out, start with a sentence and end with it.
 - No unnecessary cut: it breaks the viewer's attention from the message.
+- Approved by the chairperson on the Gangajal video: this flow is the standard for every long video (`episode_gangajal/flow.py`).
+- From now on the chairperson tries to send the full uncut recording, mistakes included; the board chooses the cuts, at places where head and hands match.

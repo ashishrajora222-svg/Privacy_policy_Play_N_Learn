@@ -4,9 +4,9 @@ import os,sys
 A0=sys.argv[1:]; sys.argv=['final.py','none']
 exec(open(os.path.dirname(os.path.abspath(__file__))+'/final.py').read().split("\nif __name__=='__main__':")[0].replace('__file__',repr(os.path.abspath('final.py'))))
 CEN=[82.1,286.7,356.4,596.3,719.5,835.7]      # start of the few shots where the anchor glides to the centre
-DROP=[41.2]                                    # cutaways that only added cuts
+DROP=[41.2,214.7,363.3]                                    # cutaways that only added cuts
 CUT={f:[c for c in json.load(open(D+f+'_cuts.json')) if not(f=='a' and 402<c<404)] for f in 'ab'}   # cuts already inside the recording (tools: raw scan)
-_n=[];SLV=[]
+_n=[];SLV=[];SEG0=SEG
 for p in SEG:   # split a piece at each of them so that they morph like every other join
     if p['k']=='v':
         for c in CUT[p['f']]:
@@ -25,7 +25,7 @@ SH2=[]
 for s in ST:
     s=dict(s)
     if s.get('src')=='ai': s['ss']=max(s['ss'],int(s['ss']/10)*10+.2)
-    if near(s['t0'],DROP): SH2[-1]['t1']=s['t0']; SH2.append({**s,'k':'side','i':[]}); continue
+    if near(s['t0'],DROP): SH2[-1]['t1']=s['t0']; SH2.append({**s,'k':'side'}); continue
     if s['k']=='face' and not near(s['t0'],CEN): s['k']='side'; s['i']=[q[:3] for q in s['i']]
     SH2.append(s)
 for x,y in zip(SH2,SH2[1:]):
@@ -33,7 +33,12 @@ for x,y in zip(SH2,SH2[1:]):
 OV=[s for s in SH2 if s['k'] in('ai','real','say')]; TX=[s for s in SH2 if s['k'] not in('ai','real','say')]; FD=.4
 sm=lambda x:(lambda v:v*v*v*(v*(6*v-15)+10))(min(1,max(0,x)))
 def cpos(t):
-    return max([min(sm((t-s['t0'])/1.1),1-sm((t-s['t1']+1.1)/1.1) if s['t1']<END-.1 else 1) for s in TX if s['k']=='face' and s['t0']<=t<=s['t1']]+[0])
+    v=0
+    for s in TX:
+        if s['k']!='face': continue
+        p=any(abs(o['t1']-s['t0'])<.05 for o in OV); q=any(abs(o['t0']-s['t1'])<.05 for o in OV)      # next to a clip: change place unseen behind it
+        if s['t0']-(FD if p else 0)<=t<=s['t1']+(FD if q else 0): v=max(v,min(1 if p else sm((t-s['t0'])/1.1),1 if q or s['t1']>END-.1 else 1-sm((t-s['t1']+1.1)/1.1)))
+    return v
 @functools.lru_cache(400)
 def nj(oa,ob):   # longer blend where the head moved more
     p=next(q for q in VO if q['o']==oa); d=np.hypot(*(head_xy(one(ob,0))-head_xy(one(oa,round(p['d']*F)-1)))); return 5 if d<40 else 9
@@ -67,6 +72,34 @@ def words(im,s,t):
             a=ease((t-q[0])/.35)
             if q[1]: put(L,lab(q[1],68,'R',150),1110,y,a)
             put(L,lab(q[2],68,'W',660),1215 if q[1] else 1110,y,a); y+=138
+    elif s['k']=='cols':
+        n=max(len(s['L'][2]),len(s['R'][2])); h=150+92*n; y=max(70,500-h-15)
+        for z,c in(('L',(24,74,90)),('R',(120,24,34))):
+            a=ease((t-s[z][0])/.4)
+            if a>0:
+                B=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(B).rounded_rectangle((1160,y,1870,y+h),28,fill=c+(int(230*a),)); L.alpha_composite(B); ctr(L,s[z][1],64,"B",1515,y+18,680,a)
+                for j,x in enumerate(s[z][2]): ctr(L,x,68,"W",1515,y+122+j*92,680,ease((t-s[z][0]-.35-.3*j)/.35))
+            y+=h+30
+    elif s['k']=='chairs':
+        d=ImageDraw.Draw(L); lt=t-s['t0']; ctr(L,'DGMS के जाँच अफ़सर · January 2025',62,'B',1482,60,745,ease(lt/.35))
+        for j in range(12):
+            x=1160+(j%4)*178; y=225+(j//4)*180; e=j%3==2
+            if ease((lt-.5-j*.12)/.4)<=0: continue
+            em=e and t>=s['t'][1]; c=(60,72,84) if em else (70,170,190)
+            d.rounded_rectangle((x,y,x+100,y+80),12,fill=c); d.rounded_rectangle((x-7,y+88,x+107,y+108),7,fill=c); d.line((x+8,y+108,x+2,y+145),fill=c,width=9); d.line((x+92,y+108,x+98,y+145),fill=c,width=9)
+            if not em: d.ellipse((x+31,y-26,x+69,y+12),fill=(235,240,242)); d.pieslice((x+12,y+10,x+88,y+116),180,360,fill=(235,240,242))
+            else: d.line((x+20,y+15,x+80,y+67),fill=RED,width=9); d.line((x+80,y+15,x+20,y+67),fill=RED,width=9)
+        put(L,lab('269 पद',78,'W',360),1140,755,ease((t-s['t'][0])/.35)); put(L,lab('87 ख़ाली',78,'R',400),1450,755,ease((t-s['t'][1])/.35)); ctr(L,'हर तीसरी कुर्सी ख़ाली',74,'Y',1482,875,745,ease((t-s['t'][2])/.35))
+    elif s['k']=='bars':
+        d=ImageDraw.Draw(L); ctr(L,'Rahul Gandhi का आरोप',68,'B',1482,60,745,ease((t-s['t0'])/.35))
+        for cx,h,c,l,n,q in((1290,115,(70,170,190),'इजाज़त','4 blast',s['t'][0]),(1670,460,RED,'हुए','15–17 blast',s['t'][1])):
+            a=ease((t-q)/.7)
+            if a>0: d.rectangle((cx-115,800-h*a,cx+115,800),fill=c); ctr(L,n,68,'W',cx,800-h*a-105,370,a); ctr(L,l,50,'S',cx,805,370,a)
+        ctr(L,'क़रीब 4 गुना',78,'R',1420,890,500,ease((t-s['x4'])/.35))
+    elif s['k']=='prog':
+        d=ImageDraw.Draw(L); a=ease((t-s['t'][2])/1.0); ctr(L,'February 2026 तक',72,'B',1482,170,745,ease((t-s['t'][0])/.35)); d.rounded_rectangle((1110,410,1855,510),26,fill=(36,60,76))
+        if a>.05: d.rounded_rectangle((1110,410,1110+745*355/524*a,510),26,fill=(60,190,210))
+        ctr(L,'355 पूरे',84,'Y',1300,530,370,ease((t-s['t'][2])/.35)); ctr(L,'कुल 524 project',58,'W',1670,548,370,ease((t-s['t'][1])/.35)); ctr(L,'169 अब भी बाक़ी',76,'R',1482,700,745,ease((t-s['t'][2]-1.4)/.35))
     if s.get('chap'): put(L,lab(s['chap'],64,'R',500),70,60,ease((t-s['t0'])/.4))
     if out<1: L.putalpha(L.getchannel('A').point(lambda v:int(v*out)))
     im.alpha_composite(L)
@@ -89,7 +122,7 @@ def render(t0,n,sink):
             if p['k']=='c':
                 q=SEG[i-1] if t<p['o']+p['d']/2 else SEG[i+1]; f=one(q['o'],round(q['d']*F)-1 if q is SEG[i-1] else 0)
             else:
-                l=int(round((t-p['o'])*F)); L=round(p['d']*F)
+                l=min(int(round((t-p['o'])*F)),round(p['d']*F)-1); L=round(p['d']*F)
                 if ai!=i or ar is None:
                     if ar: ar.close()
                     j0=l; b0=math.ceil((p['a']+l/F*p['speed'])*F-.5-1e-3); ar=Rd(['-ss',f"{max(0,p['a']+l/F*p['speed']-.5/F):.4f}",'-i',D+p['f']+'.mp4','-vf','transpose=2'],(720,1280)); ai=i
@@ -114,12 +147,15 @@ def render(t0,n,sink):
             im.alpha_composite(x)
         for s in OV:
             if id(s) in rd and t>s['t1']+.6: rd.pop(id(s))[0].close()
+        if t>=END-.1: q=frame(max(t,END),None,None).convert('RGBA'); q.putalpha(int(255*sm((t-END+.1)/.6))); im.alpha_composite(q)
         sink(im.convert('RGB'),t)
     if ar: ar.close()
 if __name__=='__main__':
     if A0[0]=='joins':
         v=[(SEG[i-1],SEG[i]) for i in range(1,len(SEG)) if SEG[i]['k']==SEG[i-1]['k']=='v']
         d=[np.hypot(*(head_xy(one(b['o'],0))-head_xy(one(a['o'],round(a['d']*F)-1)))) for a,b in v]; d=np.array(d); print(len(d),'median',np.median(d),'>40px',(d>40).sum(),'>100px',(d>100).sum(),[(round(b['o'],1),int(x)) for (a,b),x in zip(v,d) if x>100])
+    elif A0[0]=='audio':   # same voice; whooshes only where a clip still comes in
+        SEG=SEG0; ST=[{**s,'k':'side'} if s['k'] in('list','cols','chairs','prog') else s for s in SH2]; audio()
     elif A0[0]=='slivers': print(len(VO),'pieces, short bits left',SLV)
     elif A0[0]=='still':
         for t in map(float,A0[1:]): render(round(t*F)/F,1,lambda im,_: im.resize((640,360),Image.LANCZOS).save(OUT+f'fl_{t:07.2f}.jpg',quality=88))
