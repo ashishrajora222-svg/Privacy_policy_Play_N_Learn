@@ -182,12 +182,22 @@ document.getElementById("items").innerHTML = items.map(it => `<section class="it
 ${it.note ? `<p class="note">${esc(it.note)}</p>` : ""}
 ${plat("YouTube", "yt", it.yt)}${plat("Facebook", "fb", it.fb)}${plat("Instagram", "ig", it.ig)}</section>`).join("");
 document.getElementById("order").innerHTML = items.map((it, i) => `<a class="step" href="#${it.id}"><span class="n">${i + 1}</span><span class="w">${esc(it.name)}</span><span class="t">${esc(it.when)}</span></a>`).join("");
+// works inside app viewers too, where navigator.clipboard is blocked
+const oldCopy = text => {
+  const t = document.createElement("textarea"); t.value = text; t.readOnly = true;
+  t.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px";
+  document.body.appendChild(t); t.focus({preventScroll:true}); t.select(); t.setSelectionRange(0, text.length);
+  let ok = false; try { ok = document.execCommand("copy"); } catch (_) {}
+  t.remove(); return ok;
+};
 document.addEventListener("click", async e => {
   const b = e.target.closest("button.copy"); if (!b) return;
   const el = document.getElementById(b.dataset.t);
-  try { await navigator.clipboard.writeText(el.textContent); b.textContent = "Copied ✓"; b.classList.add("done"); }
-  catch (_) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; }
-  setTimeout(() => { b.textContent = "Copy"; b.classList.remove("done"); }, 2000);
+  let ok = oldCopy(el.textContent); b.focus({preventScroll:true});
+  if (!ok) try { await navigator.clipboard.writeText(el.textContent); ok = true; } catch (_) {}
+  if (ok) { b.textContent = "Copied ✓"; b.classList.add("done"); }
+  else { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Text दबाकर Copy चुनें"; }
+  setTimeout(() => { b.textContent = "Copy"; b.classList.remove("done"); }, ok ? 2000 : 5000);
 });
 }
 </script>
