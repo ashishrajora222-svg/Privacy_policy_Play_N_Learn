@@ -69,7 +69,7 @@ def clip_reader(s,off):
 def head(im,s,t):
     if s.get('chap'): put(im,lab(s['chap'],64,'R',500),70,60,ease((t-s['t0'])/.4))
 def frame(t,cur,clp):
-    if t>=END:
+    if t>=END-1e-6:
         im=BG.copy(); l=t-END; g=Image.open(R+'brand/logo.png').convert('RGBA').resize((250,250),Image.LANCZOS); im.alpha_composite(g,(W//2-125,110))
         ctr(im,'CockroachBiceps',96,'W',W/2,370,1500,1); ctr(im,'संवाद से समाधान तक',62,'Y',W/2,500,1500,1)
         ctr(im,'Subscribe करें',60,'R',W/2,630,900,ease((l-.6)/.4)); ctr(im,'आस्था या छुआछूत? जवाब comment में लिखिए',50,'W',W/2,760,1600,ease((l-1.1)/.4))

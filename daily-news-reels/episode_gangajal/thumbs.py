@@ -45,19 +45,54 @@ im=bg(W,H,'lota.png',(1.25,1.05,.8),330,330); person(im,cut('calm'),690,300,H)
 T(im,600,150,'सड़क तो धो ली,',138,WH,mw=640,st=10); T(im,600,345,'मन का मैल',196,YEL,mw=640,st=12); T(im,600,520,'न धो पाए!',150,WH,RED,mw=450); T(im,600,660,'गंगाजल की राजनीति',70,WH,mw=430,st=8); anchor(im,1170,550,82); logo(im,18,18,90); save(im,'02_Video_16x9_B')
 # ---- 9:16
 W,H=1080,1920
-def cover(n,src,tint,who,head,sub,cards=None,h=640,bot=1225,cx=560):
-    im=bg(W,H,src,tint,540,880); person(im,cut(who),h,cx,bot); G=Image.new('RGBA',(W,H),(0,0,0,0)); gd=ImageDraw.Draw(G)
-    for y in range(H): gd.line((0,y,W,y),fill=(10,8,12,int(max(150*min(1,max(0,(560-y)/160)),255*min(1,max(0,(y-bot+170)/170))))))
+import math
+def ph(src,box,w,h):   # crop (fractions) -> cover-fit w x h, AI corner mark kept out by the crop
+    im=Image.open(Q+src).convert('RGB'); a,b,c,d=box; im=im.crop((int(a*im.width),int(b*im.height),int(c*im.width),int(d*im.height))); k=max(w/im.width,h/im.height); im=im.resize((math.ceil(im.width*k),math.ceil(im.height*k)),Image.LANCZOS); x,y=(im.width-w)//2,(im.height-h)//2; return im.crop((x,y,x+w,y+h)).convert('RGBA')
+def base(top=560,bot=1200,mid=None):
+    im=Image.new('RGBA',(W,H),(12,10,16,255))
+    if mid: im.alpha_composite(mid,(0,top-90))
+    return im
+def fade(im,y0,y1,up):
+    G=Image.new('RGBA',(W,H),(0,0,0,0)); g=ImageDraw.Draw(G)
+    for y in range(H):
+        a=min(1,max(0,(y1-y)/(y1-y0))) if up else min(1,max(0,(y-y0)/(y1-y0))); g.line((0,y,W,y),fill=(12,10,16,int(255*a)))
     im.alpha_composite(G)
-    for q in head+sub: T(im,540,*q,mid=True,mw=1000)
-    if cards:
-        d=ImageDraw.Draw(im)
-        for x0,c,ls in cards:
-            d.rounded_rectangle((x0,1215,x0+500,1600),26,fill=c,outline=WH,width=5)
-            for y,t,z,col,bx in ls: T(im,x0+250,y,t,z,col,bx,mw=462,mid=True,st=6)
-    anchor(im,140,1080,90); logo(im,36,66,100); save(im,n)
-cover('03_Reel1_9x16','lota.png',(1.25,1.05,.8),'f5',[(285,'Rahul Gandhi सवाल पूछने आए,',92,WH),(390,'BJP समर्थकों ने सड़क',92,WH),(540,'गंगाजल से धो दी!',124,INK,YEL)],[(1310,'सड़क तो धुल जाएगी,',112,WH),(1440,'मज़दूरों के ख़ून का हिसाब',104,YEL),(1595,'नहीं धुलेगा!',140,WH,RED)])
-cover('04_Reel2_9x16','mine.png',(1,.95,.9),'f4',[(285,'11 December: ख़तरे की चिट्ठी',94,INK,YEL),(400,'13 December: खदान में धमाका',88,WH),(540,'42 मज़दूरों की मौत!',122,WH,RED)],[(1320,'Rahul Gandhi का आरोप:',88,WH),(1440,'“...इन लोगों की हत्या की गई है”',98,INK,YEL),(1572,'चिट्ठी के बाद खदान क्यों नहीं रुकी?',92,WH)])
-cover('05_Reel3_9x16','lota.png',(.8,1,1.2),'f5',[(315,'गंगाजल एक ही है,',124,WH),(500,'असर अलग-अलग!',150,INK,YEL)],[],cards=[(28,(18,74,96),[(1300,'विपक्ष',92,YEL,None),(1392,'गंगाजल छिड़के',84,WH,None),(1552,'तो FIR!',124,INK,YEL)]),(552,(120,16,28),[(1300,'सत्ता के समर्थक',84,YEL,None),(1392,'गंगाजल छिड़कें',84,WH,None),(1552,'तो शुद्धिकरण!',100,INK,YEL)])])
-cover('06_Reel4_9x16','tank.png',(1.15,1,.8),'f4',[(280,'1927, Mahad',96,INK,YEL),(398,'दलितों ने तालाब का पानी पिया,',92,WH),(532,'तालाब का “शुद्धिकरण”!',112,WH,RED)],[(1315,'2026, Asansol',96,INK,YEL),(1435,'Rahul Gandhi सवाल पूछने आए,',92,WH),(1572,'सड़क का “शुद्धिकरण”!',112,WH,RED)])
-cover('07_Reel5_9x16','statue.png',(1,1.05,1),'f5',[(285,'1978: दलित रक्षा मंत्री Jagjivan Ram ने',84,WH),(398,'मूर्ति का अनावरण किया,',96,WH),(530,'मूर्ति गंगाजल से धोई गई!',104,INK,YEL)],[(1315,'2026: Rahul Gandhi जहाँ से गुज़रे,',88,WH),(1425,'वो सड़क गंगाजल से धोई गई!',96,YEL),(1575,'सोच पुरानी, मुखौटा नया!',116,WH,RED)])
+def tag(im,x,y,t='सांकेतिक तस्वीर · AI'):
+    d=ImageDraw.Draw(im); f=fnt(30); w=f.getlength(t); d.rounded_rectangle((x-w-24,y,x,y+42),8,fill=(0,0,0,190)); d.text((x-w-12,y+31),t,font=f,fill=WH,anchor='ls')
+def card(im,c,x,y,r,bw=12):
+    k=Image.new('RGBA',(c.width+2*bw,c.height+2*bw),WH+(255,)); k.alpha_composite(c,(bw,bw)); k=k.rotate(r,expand=True,resample=Image.BICUBIC); im.alpha_composite(k,(x,y))
+def lines(im,L):
+    for q in L: T(im,540,*q,mid=True,mw=1000)
+def bjp(im,cx,cy,w,h):   # party flag drawn as a graphic: saffron + green with a lotus
+    f=Image.new('RGBA',(w*2,h*2),(255,130,20,255)); d=ImageDraw.Draw(f); d.rectangle((0,0,w*2//3,h*2),fill=(18,130,50)); x,y=w*2*.66,h*2*.60; r=h*.62
+    for an in(-78,78,-52,52,-26,26,0):
+        p=Image.new('RGBA',f.size,(0,0,0,0)); q=ImageDraw.Draw(p); P=[(x+math.sin(u)*r*.23*(1),y-r*.5+math.cos(u)*r*.5*(1 if math.cos(u)>0 else 1.15)) for u in [j*math.pi/40 for j in range(80)]]; q.polygon(P,fill=WH+(255,)); q.line(P+P[:1],fill=INK,width=7); f.alpha_composite(p.rotate(-an,center=(x,y),resample=Image.BICUBIC))
+    d.line((x,y,x,y+r*.55),fill=INK,width=9); d.arc((x-r*.7,y-r*.1,x+r*.7,y+r*.5),20,160,fill=INK,width=9); f=f.resize((w,h),Image.LANCZOS); a=np.array(f); o=np.zeros((h+40,w,4),np.uint8)
+    for j in range(w):
+        dy=int(20+16*math.sin(j/w*2*math.pi)); o[dy:dy+h,j]=a[:,j]; o[dy:dy+h,j,:3]=np.clip(o[dy:dy+h,j,:3]*(1+.16*math.cos(j/w*2*math.pi)),0,255)
+    im.alpha_composite(Image.fromarray(o),(int(cx-w/2),int(cy-h/2))); ImageDraw.Draw(im).rounded_rectangle((cx-w/2-12,cy-h/2-10,cx-w/2,cy+h/2+190),6,fill=(120,80,40))
+def done(im,n,ax=140,ay=1080): anchor(im,ax,ay,90); logo(im,36,66,100); save(im,n)
+# 1: the road being washed, and the man who asked
+im=base(mid=ph('pour.png',(.02,0,.86,.9),W,860)); fade(im,470,640,True); fade(im,1040,1240,False); person(im,cut('f5'),560,790,1235); fade(im,1120,1240,False); tag(im,1056,600)
+lines(im,[(285,'Rahul Gandhi सवाल पूछने आए,',92,WH),(390,'BJP समर्थकों ने सड़क',92,WH),(540,'गंगाजल से धो दी!',124,INK,YEL),(1320,'सड़क तो धुल जाएगी,',112,WH),(1445,'मज़दूरों के ख़ून का हिसाब',104,YEL),(1600,'नहीं धुलेगा!',140,WH,RED)]); done(im,'03_Reel1_9x16')
+# 2: letter + miners + Rahul Gandhi
+im=base(mid=ph('mine.png',(.05,0,.86,.86),W,860)); fade(im,470,600,True); fade(im,1080,1240,False); card(im,ph('letter.png',(.19,.36,.76,.93),430,330),24,610,5); person(im,cut('f5'),600,760,1235); fade(im,1130,1240,False); tag(im,1056,590)
+lines(im,[(285,'11 December: ख़तरे की चिट्ठी',94,INK,YEL),(400,'13 December: खदान में धमाका',88,WH),(540,'42 मज़दूरों की मौत!',122,WH,RED),(1320,'Rahul Gandhi का आरोप:',88,WH),(1440,'“...इन लोगों की हत्या की गई है”',98,INK,YEL),(1572,'चिट्ठी के बाद खदान क्यों नहीं रुकी?',92,WH)]); done(im,'04_Reel2_9x16')
+# 3: one Gangajal, two results
+im=base(mid=ph('pour.png',(.12,0,.86,.95),W,860)); fade(im,520,640,True); fade(im,1080,1240,False); tag(im,1056,620)
+lines(im,[(315,'गंगाजल एक ही है,',124,WH),(500,'असर अलग-अलग!',150,INK,YEL)]); d=ImageDraw.Draw(im)
+for x0,c,ls in [(28,(18,74,96),[(1250,'विपक्ष',104,YEL,None),(1360,'गंगाजल छिड़के',88,WH,None),(1530,'तो FIR!',136,INK,YEL)]),(552,(120,16,28),[(1250,'सत्ता के समर्थक',90,YEL,None),(1360,'गंगाजल छिड़कें',88,WH,None),(1530,'तो शुद्धिकरण!',104,INK,YEL)])]:
+    d.rounded_rectangle((x0,1130,x0+500,1600),26,fill=c,outline=WH,width=5)
+    for y,t,z,col,bx in ls: T(im,x0+250,y,t,z,col,bx,mw=462,mid=True,st=6)
+done(im,'05_Reel3_9x16',140,1010)
+# 4: Ambedkar 1927 | Rahul Gandhi 2026
+im=base(); L=ph('amb.jpg',(0,0,1,1),534,780); g=np.asarray(L.convert('L'),np.float32)[...,None]/255; L=Image.fromarray(np.clip(np.concatenate([g*255,g*226,g*178],2),0,255).astype(np.uint8)).convert('RGBA'); im.alpha_composite(L,(0,440))
+P=bg(W,H,'pour.png',(1.1,.95,.8),540,800); person(P,cut('f5'),620,545,1220); P=P.crop((250,440,250+534,1220)); im.alpha_composite(P,(546,440)); ImageDraw.Draw(im).rectangle((534,440,546,1220),fill=YEL); fade(im,400,520,True); fade(im,1120,1220,False)
+T(im,540,310,'पानी पिया, तो तालाब अपवित्र!',104,WH,mid=True,mw=1000); T(im,540,430,'सवाल पूछा, तो सड़क अपवित्र!',104,YEL,mid=True,mw=1000); d=ImageDraw.Draw(im)
+for x0,c,ls in [(20,(92,62,30),[(1250,'1927, Mahad',84,INK,YEL),(1345,'Dr. Ambedkar और',74,WH,None),(1425,'दलितों ने पानी पिया',74,WH,None),(1560,'तालाब का “शुद्धिकरण”',84,WH,RED)]),(550,(120,16,28),[(1250,'2026, Asansol',84,INK,YEL),(1345,'Rahul Gandhi ने',74,WH,None),(1425,'सवाल पूछा',74,WH,None),(1560,'सड़क का “शुद्धिकरण”',84,INK,YEL)])]:
+    d.rounded_rectangle((x0,1150,x0+510,1620),26,fill=c,outline=WH,width=5)
+    for y,t,z,col,bx in ls: T(im,x0+255,y,t,z,col,bx,mw=478,mid=True,st=5)
+done(im,'06_Reel4_9x16',540,1050)
+# 5: RSS and BJP, not Rahul Gandhi
+im=base(mid=ph('rss.jpg',(0,.175,1,.645),W,900)); fade(im,470,590,True); fade(im,1120,1250,False); bjp(im,865,745,300,200); T(im,210,760,'RSS',110,INK,YEL,mid=True); T(im,865,960,'BJP',110,INK,YEL,mid=True); tag(im,1056,600)
+lines(im,[(285,'1978: दलित रक्षा मंत्री Jagjivan Ram ने',84,WH),(395,'मूर्ति का अनावरण किया,',96,WH),(530,'मूर्ति गंगाजल से धोई गई!',104,INK,YEL),(1320,'2026: Rahul Gandhi जहाँ से गुज़रे,',88,WH),(1430,'वो सड़क गंगाजल से धोई गई!',96,YEL),(1590,'सोच पुरानी, मुखौटा नया!',116,WH,RED)]); done(im,'07_Reel5_9x16',140,1110)
