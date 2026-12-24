@@ -61,8 +61,8 @@ class Rd:
             s.f=np.frombuffer(b,np.uint8).reshape(s.sh+(3,)); s.k+=1
         return s.f
     def close(s): s.p.stdout.close(); s.p.kill(); s.p.wait()
-CR={'ai':'crop=1670:940:0:0','gj':'crop=830:467:12:300,eq=saturation=1.15:brightness=0.03','police':'crop=1560:878:90:120','kn':'crop=1480:832:100:5'}
-FN={'ai':'ai','gj':'scr1','police':'police','kn':'kannauj'}
+CR={'ai':'crop=1670:940:0:0','gj':'crop=830:467:12:300,eq=saturation=1.15:brightness=0.03','police':'crop=1560:878:90:120','kn':'crop=1480:832:100:5','up':'crop=1670:940:0:0','inc1':'crop=848:477:16:488','inc2':'crop=836:470:0:378'}
+FN={'ai':'ai','gj':'scr1','police':'police','kn':'kannauj','up':'up','inc1':'rg1','inc2':'rg2'}
 def clip_reader(s,off):
     if s['k']=='say': return Rd(['-ss',f"{s['ss']+off:.3f}",'-i',V+'police.mp4','-vf','fps=30,crop=680:690:610:50,scale=880:-2:flags=lanczos,crop=880:890'],(890,880))
     return Rd(['-ss',f"{s['ss']+off:.3f}",'-i',V+FN[s['src']]+'.mp4','-vf',f"fps=30,{CR[s['src']]},scale=1920:1080:flags=lanczos,setsar=1"],(H,W))
@@ -73,7 +73,7 @@ def frame(t,cur,clp):
         im=BG.copy(); l=t-END; g=Image.open(R+'brand/logo.png').convert('RGBA').resize((250,250),Image.LANCZOS); im.alpha_composite(g,(W//2-125,110))
         ctr(im,'CockroachBiceps',96,'W',W/2,370,1500,1); ctr(im,'संवाद से समाधान तक',62,'Y',W/2,500,1500,1)
         ctr(im,'Subscribe करें',60,'R',W/2,630,900,ease((l-.6)/.4)); ctr(im,'आस्था या छुआछूत? जवाब comment में लिखिए',50,'W',W/2,760,1600,ease((l-1.1)/.4))
-        ctr(im,'Video साभार: News18 Bangla · Rajasthan Patrika · हिन्दुस्तान',38,'S',W/2,910,1700,1); return im.convert('RGB')
+        ctr(im,'Video साभार: News18 Bangla · Rajasthan Patrika · हिन्दुस्तान · Indian National Congress',38,'S',W/2,910,1700,1); return im.convert('RGB')
     s=at(t); k=s['k']; lt=t-s['t0']
     if k in('ai','real'):
         im=Image.fromarray(clp).convert('RGBA'); small(im,'सांकेतिक दृश्य · AI' if k=='ai' else 'Video साभार: '+s['cr'],W-60,40,True)
@@ -202,8 +202,10 @@ if __name__=='__main__':
     elif m=='audio': audio()
     elif m=='still':
         for t in map(float,ARG[1:]): run(round(t*F)/F,1,lambda im,t: im.resize((640,360),Image.LANCZOS).save(OUT+f'st_{t:07.2f}.jpg',quality=88))
-    elif m=='video':
-        w,n=int(ARG[1]),int(ARG[2]); N=round(TOT*F); per=math.ceil(N/n); f0,f1=w*per,min(N,(w+1)*per)
+    elif m in('video','part'):   # part <name number> <t0> <t1>
+        w,n=int(ARG[1]),int(ARG[2]) if m=='video' else 0; N=round(TOT*F)
+        if m=='video': per=math.ceil(N/n); f0,f1=w*per,min(N,(w+1)*per)
+        else: f0,f1=round(float(ARG[2])*F),round(float(ARG[3])*F)
         e=sp.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1920x1080','-r','30','-i','-','-c:v','libx264','-threads','1','-preset','veryfast','-crf','17','-g','60','-pix_fmt','yuv420p',OUT+f'v{w:02d}.part.mp4'],stdin=sp.PIPE); c=[0]
         def sink(im,t):
             e.stdin.write(im.tobytes()); c[0]+=1
