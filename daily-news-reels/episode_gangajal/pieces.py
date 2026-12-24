@@ -2,10 +2,21 @@
 import json, numpy as np, soundfile as sf
 D='/tmp/claude-0/-home-user-Privacy-policy-Play-N-Learn/89a2b175-7f72-5ea2-8b12-3d3b62c12b21/scratchpad/gj/raw/'
 DROP={'b':[(0,21.6)],'a':[(40.4,41.2),(114.4,115.36),(469.9,470.6)]}   # handling noise, breaths between lines
+CUT={'b':[],'a':[(341.78,344.82)]}   # chairperson 24 Dec: unsupported '50% youth unemployed' clause out, rest stays
 MAXS=1.15
 def load(f):
     C=sorted(json.load(open(D+f+'0.json'))+json.load(open(D+f+'1.json')),key=lambda c:c['start'])
-    return [c for c in C if not any(a<=c['start'] and c['end']<=b+.05 for a,b in DROP[f])]
+    C=[c for c in C if not any(a<=c['start'] and c['end']<=b+.05 for a,b in DROP[f])]
+    for a,b in CUT[f]:
+        N=[]
+        for c in C:
+            if c['end']<=a or c['start']>=b: N.append(c); continue
+            for s,e in ((c['start'],a),(b,c['end'])):
+                if e-s>.2:
+                    ws=[w for w in c['words'] if s-.05<=(w['s']+w['e'])/2<=e+.05]
+                    N.append({**c,'start':s,'end':e,'words':ws,'text':''.join(w['w'] for w in ws)})
+        C=N
+    return C
 syl=lambda s: sum(ch in "अआइईउऊएऐओऔािीुूेैोौृ" for ch in s)+.5*sum("क"<=ch<="ह" for ch in s)+.6*sum(ch.isascii() and ch.isalpha() for ch in s)+2.2*sum(ch.isdigit() for ch in s)
 P=[]
 for f in 'ba':
@@ -29,6 +40,9 @@ for i,p in enumerate(M):
     gb=p['_s']-pv['_e'] if pv else 1; ga=nx['_s']-p['_e'] if nx else 1
     p['a']=round(max(0,p['_s']-min(.16,gb/2)),3)
     p['b']=round(p['_e']+min(.46 if ga>1.1 else .28,ga/2),3)
+    for a,b in CUT[p['f']]:
+        if abs(p['_e']-a)<.02: p['b']=a
+        if abs(p['_s']-b)<.02: p['a']=b
     p['_r']=p['_w']/max(p['_v'],.3)
 r=sorted(p['_r'] for p in M if p['_v']>1.2); T=r[int(.8*len(r))]
 raw=[min(MAXS,max(1,T/p['_r'])) if p['_v']>1.0 else 1.08 for p in M]
