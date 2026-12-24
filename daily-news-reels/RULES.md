@@ -294,3 +294,9 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 - Pictures follow the context of the line: the people, letter, place or organisation being talked about. One person's photo is never repeated everywhere (example: "सोच पुरानी" → RSS and BJP; "पानी पिया" → Ambedkar and Rahul Gandhi; the mine → letter and workers).
 - Reel covers explain the story in 2–3 full lines, not only a two-word punch.
 - vidIQ credits are not spent on images. If a new AI picture or clip would raise the quality, say so and give the chairperson a ready prompt; the chairperson makes it.
+
+## Long video editing: flow (chairperson, 24 December 2026)
+- Long videos are not cut like reels. The anchor stays on one side (left) for minutes; text and cards come on the right beside the anchor.
+- Centre position only at a few big moments, reached with a slow one-second glide, never a jump. No sudden zoom change.
+- Every join, including cuts already inside the recording, is blended so it is not visible. Clips fade in and out, start with a sentence and end with it.
+- No unnecessary cut: it breaks the viewer's attention from the message.
