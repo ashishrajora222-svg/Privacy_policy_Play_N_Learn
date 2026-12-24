@@ -61,7 +61,7 @@ class Rd:
             s.f=np.frombuffer(b,np.uint8).reshape(s.sh+(3,)); s.k+=1
         return s.f
     def close(s): s.p.stdout.close(); s.p.kill(); s.p.wait()
-CR={'ai':'crop=1670:940:0:0','gj':'crop=830:467:12:300,eq=saturation=1.15:brightness=0.03','police':'crop=1560:878:90:120','kn':'crop=1480:832:100:5','up':'crop=1670:940:0:0','inc1':'crop=848:477:16:488','inc2':'crop=836:470:0:378'}
+CR={'ai':'crop=1670:940:0:0','gj':'crop=830:467:12:300,eq=saturation=1.15:brightness=0.03','police':'crop=1560:878:90:120','kn':'crop=1480:832:100:5','up':'crop=1670:940:0:0','inc1':'crop=848:477:16:488','inc2':'crop=836:470:0:362'}
 FN={'ai':'ai','gj':'scr1','police':'police','kn':'kannauj','up':'up','inc1':'rg1','inc2':'rg2'}
 def clip_reader(s,off):
     if s['k']=='say': return Rd(['-ss',f"{s['ss']+off:.3f}",'-i',V+'police.mp4','-vf','fps=30,crop=680:690:610:50,scale=880:-2:flags=lanczos,crop=880:890'],(890,880))
