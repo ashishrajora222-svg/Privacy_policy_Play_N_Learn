@@ -27,6 +27,7 @@ BG=make_bg()
 def key(f):
     f=f.astype(np.int16); r,g,b=f[...,0],f[...,1],f[...,2]
     a=np.clip((34-(g-np.maximum(r,b)))/22,0,1).astype(np.float32)
+    a*=1-np.clip(np.minimum(g-r-9,(g-b)*1.6-5)/12,0,1)*(g>95)          # leftover pale-green app matte near neck
     n,l,st,_=cv2.connectedComponentsWithStats((a>.5).astype(np.uint8))
     if n>1: a*=cv2.dilate((l==1+np.argmax(st[1:,4])).astype(np.uint8),np.ones((5,5)))
     a=cv2.GaussianBlur(cv2.erode(a,np.ones((3,3))),(0,0),.8)
