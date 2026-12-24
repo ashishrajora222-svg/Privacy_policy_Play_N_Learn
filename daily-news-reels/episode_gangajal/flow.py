@@ -33,7 +33,7 @@ for x,y in zip(SH2,SH2[1:]):
 OV=[s for s in SH2 if s['k'] in('ai','real','say')]; TX=[s for s in SH2 if s['k'] not in('ai','real','say')]; FD=.4
 sm=lambda x:(lambda v:v*v*v*(v*(6*v-15)+10))(min(1,max(0,x)))
 def cpos(t):
-    v=0
+    v=0; t=min(t,END-1e-3)      # stay in place under the end card
     for s in TX:
         if s['k']!='face': continue
         p=any(abs(o['t1']-s['t0'])<.05 for o in OV); q=any(abs(o['t0']-s['t1'])<.05 for o in OV)      # next to a clip: change place unseen behind it
@@ -103,6 +103,11 @@ def words(im,s,t):
     if s.get('chap'): put(L,lab(s['chap'],64,'R',500),70,60,ease((t-s['t0'])/.4))
     if out<1: L.putalpha(L.getchannel('A').point(lambda v:int(v*out)))
     im.alpha_composite(L)
+_cr=clip_reader
+def clip_reader(s,off):   # 'slow': play a short source shot slower instead of running into its next cut
+    v=s.get('slow')
+    if not v: return _cr(s,off)
+    return Rd(['-ss',f"{s['ss']+off*v:.3f}",'-i',V+FN[s['src']]+'.mp4','-vf',f"setpts=PTS/{v},minterpolate=fps=30:mi_mode=blend,{CR[s['src']]},scale=1920:1080:flags=lanczos,setsar=1"],(H,W))
 def full(s,clp,t):
     return frame(max(t,s['t0']),None,clp).convert('RGBA') if s['k']!='say' else say(s,clp,t)
 def over(s,clp,t):
