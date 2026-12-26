@@ -24,7 +24,7 @@
 
 Karwariya ने भी बाद में सफ़ाई दी / कि ये उनकी **निजी राय** है / और वो आरक्षण की समीक्षा चाहते हैं। / लेकिन 2047 वाली बात से वो पीछे नहीं हटे। //
 
-[RISE] अब पार्टी का जवाब सुनिए। / BJP के नेताओं ने इस सम्मेलन को / एक **निजी कार्यक्रम** बताया है। // जबकि अख़बारों में वही कार्यक्रम / BJP के ब्राह्मण सम्मेलन के नाम से छपा है, / और मंच पर पार्टी की सांसद **Medha Kulkarni** भी थीं। //
+[RISE] अब पार्टी का जवाब सुनिए। / BJP के कुछ नेताओं ने इस सम्मेलन को / **निजी कार्यक्रम** बताया। // लेकिन कार्यक्रम में पार्टी की राज्य सह-प्रभारी / और सांसद **Medha Kulkarni** भी मौजूद थीं। // इसलिए सवाल उठता है / कि पार्टी इस आयोजन से अपनी ज़िम्मेदारी को / पूरी तरह अलग **कैसे** कर सकती है? //
 
 [SMILE] ये कमाल का निजी कार्यक्रम है। / नेता पार्टी के, मंच पर सांसद पार्टी की, / बस बयान **पड़ोसी** का निकला। ///
 
@@ -44,7 +44,7 @@ Karwariya ने भी बाद में सफ़ाई दी / कि य�
 
 ## 4. आरक्षण बीमारी है या पट्टी
 
-[LOW] [SLOW] इसी December की बात है। / Madhya Pradesh के **Ujjain** ज़िले के एक गाँव में / एक दलित दूल्हे को घोड़ी पर चढ़ने से रोके जाने की ख़बर आई। / परिवार police के पास गया। / फिर **police के पहरे** में उसकी बारात निकली। ///
+[LOW] [SLOW] इसी December की बात है। / Madhya Pradesh के **Ujjain** ज़िले में Malya नाम का एक गाँव है। // वहाँ एक दलित परिवार ने आरोप लगाया / कि कुछ प्रभावशाली लोगों ने / दूल्हे को घोड़ी पर चढ़ने से रोका। // परिवार ने police से मदद माँगी। / फिर **police के पहरे** में उसकी बारात निकली। ///
 
 सोचिए, / शादी के दिन आदमी को बैंड-बाजा चाहिए। / उसे **थाना** चाहिए था। ///
 
@@ -78,7 +78,7 @@ Karwariya ने भी बाद में सफ़ाई दी / कि य�
 
 [NEUTRAL] अब मज़ाक़ से बाहर आकर सच भी सुनिए। / अध्यादेश कुछ महीनों का अस्थायी क़ानून होता है, / उससे **संविधान** नहीं बदलता। / और हमारे संविधान ने छुआछूत को ख़त्म किया है, / **जाति** को नहीं। ///
 
-[SLOW] ख़तरा भी समझिए। / अगर जाति सिर्फ़ काग़ज़ से मिटी, / तो आरक्षण भी जाएगा / और अत्याचार से बचाने वाला क़ानून भी कमज़ोर पड़ेगा। / लेकिन वो दूल्हा घोड़ी से **फिर** उतारा जाएगा। ///
+[SLOW] ख़तरा भी समझिए। / अगर जाति सिर्फ़ काग़ज़ से मिटी, / तो आरक्षण भी जाएगा / और अत्याचार से बचाने वाला क़ानून भी कमज़ोर पड़ेगा। / लेकिन वो दूल्हा घोड़ी चढ़ने से **फिर** रोका जाएगा। ///
 
 [CAMERA] इसलिए क्रम याद रखिए। // पहले **भेदभाव** ख़त्म हो। / फिर **जाति** ख़त्म हो। / आरक्षण की ज़रूरत उसके बाद / **अपने आप** ख़त्म हो जाएगी। ///
 
@@ -152,11 +152,11 @@ Karwariya ने भी बाद में सफ़ाई दी / कि य�
 | --- | --- | --- |
 | Karwariya का 2047 और 370 वाला बयान, 24 December | [The India Daily](https://www.theindiadaily.com/state/uttar-pradesh/bjp-leader-udaybhan-karwariya-reservation-free-india-controversy-news-138650), [Daily Jagran](https://www.thedailyjagran.com/india/news/up-bjp-leader-reiterates-his-call-to-end-reservations-draws-parallel-with-article-370-abrogation-amid-congressled-outrage-10341394) | मज़बूत; पूरा असली video देखना बाकी |
 | सफ़ाई: निजी राय और समीक्षा | [Outlook](https://www.outlookindia.com/elections/up-polls-2027-udaybhan-karwariya-reservation-free-india-2047-bjp-row-rahul-gandhi-yogi-adityanath) | ठीक |
-| सम्मेलन BJP का था या निजी | [The Federal देश](https://desh.thefederal.com/trending/lucknow-brahmin-conclave-turns-ugly-as-karwariya-and-kulkarni-clash-on-stage-267466), [Particle](https://particle.news/story/bjp-linked-brahmin-meeting-erupts-after-call-to-abolish-reservation) | मतभेद है, script में दोनों बातें हैं |
+| सम्मेलन BJP का था या निजी | [The Federal देश](https://desh.thefederal.com/trending/lucknow-brahmin-conclave-turns-ugly-as-karwariya-and-kulkarni-clash-on-stage-267466), [Particle](https://particle.news/story/bjp-linked-brahmin-meeting-erupts-after-call-to-abolish-reservation) | मतभेद है। Medha Kulkarni का UP सह-प्रभारी होना Aaj Tak और Patrika से पक्का |
 | Amit Shah का 2024 का बयान | [Akashvani News](https://newsonair.gov.in/amit-shah-reiterates-that-his-party-will-not-allow-any-party-to-change-reservation-of-sc-st-and-obcs) | मज़बूत |
 | आरक्षित सीटें 25 January 2030 तक | [Wikipedia: 104वाँ संशोधन](https://en.wikipedia.org/wiki/One_Hundred_and_Fourth_Amendment_of_the_Constitution_of_India) | मज़बूत |
 | 2019 का 10% EWS आरक्षण; अध्यादेश की सीमा; अनुच्छेद 17 | सामान्य संवैधानिक जानकारी, इस बार अलग source नहीं देखा | पक्का मानता हूँ, link जोड़ना बाकी |
-| Ujjain का दलित दूल्हा, December 2026 | [Dainik Jagran MP](https://english.dainikjagranmpcg.com/states/madhya-pradesh/ujjain-dalit-groom%E2%80%99s-wedding-procession-held-under-police-protection-after/article-51837) | एक ही source, जाँचना बाकी |
+| Ujjain का दलित दूल्हा, December 2026 | [Dainik Jagran MP](https://english.dainikjagranmpcg.com/states/madhya-pradesh/ujjain-dalit-groom%E2%80%99s-wedding-procession-held-under-police-protection-after/article-51837) | पक्का: Dainik Jagran, Patrika, Times Now Hindi; Amar Ujala की रिपोर्ट chairperson ने देखी। रोकने की बात परिवार का आरोप है, FIR की ख़बर नहीं |
 | दलितों पर अपराध: 55,698; UP 14,642 | [NCRB 2024](https://www.ncrb.gov.in/uploads/files/2CrimeinIndia2024-VolumeII.pdf) | आँकड़े एक विश्लेषण से मिले, table से मिलाना बाकी |
 | SC/ST Act के 2,87,694 मुक़दमे अटके | [SCC Online](https://www.scconline.com/blog/post/2026/07/31/sc-st-atrocities-act-cases-convictions-ncrb-data-2024/) | ठीक |
 | UP का September 2025 का आदेश | [Akashvani News](https://www.newsonair.gov.in/up-govt-prohibits-caste-based-political-rallies-public-displays-caste-related-markings-in-police-records) | मज़बूत; December 2026 में लागू है या नहीं, पता नहीं चला |
