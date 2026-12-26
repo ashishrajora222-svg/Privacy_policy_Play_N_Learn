@@ -1,0 +1,215 @@
+<title>Delimitation Upload Kit</title>
+<meta name="claude:search" content="A phone-friendly upload kit for one YouTube explainer video and three Reels. Each item lists ready-to-paste titles, descriptions, tags, pinned comments and captions for YouTube, Facebook and Instagram, each with a Copy button and a character count. A checklist at the top names the files and upload order. Also called a publishing checklist or metadata sheet.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Khand:wght@700&display=swap">
+<style>
+/* VOICE work: a copy-paste desk for upload day
+   IDEA a newsroom slug sheet: one card per upload, platform strips, copy buttons
+   PICTURE the upload order strip at the top (video, then three reels, with times)
+   COLOUR warm paper ground, ink, channel red, YouTube/Facebook/Instagram strips, yellow highlight
+   TYPE Khand for headings, Mukta for text
+   LAYOUT single column 760px; order strip, checklist, then cards */
+:root{color-scheme:light dark;--bg:light-dark(#f7f2f0,#150c0c);--card:light-dark(#fff,#211515);--ink:light-dark(#1d1414,#f5ecea);--muted:light-dark(#6d5a57,#b9a4a0);--line:light-dark(#e8dcd8,#3b2828);--accent:light-dark(#c8141e,#ff4a52);--hi:#ffd21f;--code:light-dark(#faf6f4,#1a1010);--yt:light-dark(#d40000,#ff4d4d);--fb:light-dark(#1877f2,#6aa8ff);--ig:light-dark(#c13584,#f07ac0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Mukta","Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:780px;margin:0 auto;padding-block:20px 56px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+h1{font:700 clamp(32px,6vw,46px)/1.05 "Khand",sans-serif;margin:0;letter-spacing:-.01em}
+h1 b{color:var(--accent)}
+.sub{color:var(--muted);margin:0}
+.order{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:2px}
+.step .n{font:700 28px/1 "Khand",sans-serif;color:var(--accent)}
+.step .w{font-weight:800;line-height:1.25}
+.step .t{color:var(--muted);font-size:.9rem}
+.check{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.check h2{margin:0 0 6px}
+.check ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+code{background:var(--code);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:.88em;overflow-wrap:anywhere}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+h2{font:700 1.5rem/1.1 "Khand",sans-serif;margin:0}
+.meta{color:var(--muted);font-size:.92rem;margin:0}
+.meta b{color:var(--ink)}
+.plat{border-top:3px solid var(--c);padding-top:8px;display:flex;flex-direction:column;gap:10px}
+.plat h3{margin:0;font-size:1rem;color:var(--c);font-weight:800}
+.field{display:flex;flex-direction:column;gap:6px}
+.fhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.flab{font-size:.85rem;color:var(--muted);font-weight:700}
+.cnt{font-weight:400}
+.copy{font:700 .95rem "Mukta",sans-serif;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:6px 16px;cursor:pointer;min-height:40px}
+.copy.done{background:#1d8a3a}
+.copy:focus-visible,a:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.95rem;max-height:340px;overflow:auto}
+.note{border-left:4px solid var(--hi);padding:6px 12px;background:var(--code);border-radius:6px;margin:0;font-size:.95rem}
+</style>
+<div class="wrap">
+<h1>Upload Kit · <b>Delimitation</b> (UP)</h1>
+<p class="sub">मेन वीडियो (Sunday Show, 12:00) और 3 Reels के लिए YouTube, Facebook और Instagram का title, description, tags, pinned comment और caption। हर box में Copy button है। <b>[मेन वीडियो का YouTube link]</b> वाली जगह मेन वीडियो upload होने के बाद भरें।</p>
+
+<div class="order" id="order"></div>
+
+<section class="check">
+<h2>Upload से पहले</h2>
+<ul>
+<li><b>Video file:</b> <code>Delimitation_UP_final_v3.mp4</code> (12:00, 1080p)</li>
+<li><b>Thumbnail:</b> A (Sunday Show look, "आपकी सीट बदलेगी?") या B (लाल-पीला, "DELIMITATION")। सुझाव: A लगाएँ, B को YouTube के "Test &amp; Compare" में साथ डालें।</li>
+<li><b>Reels:</b> <code>Reel1_parisiman.mp4</code>, <code>Reel2_parisiman.mp4</code>, <code>Reel3_parisiman.mp4</code>; cover <code>Reel1/2/3_cover.jpg</code></li>
+<li><b>End screen (आख़िरी 6 सेकंड):</b> Subscribe button + UPPSC खोजी रिपोर्ट वाला video।</li>
+<li><b>Card:</b> 9:30 के आसपास ("आगे का रास्ता") पर UPPSC रिपोर्ट का card, या Reel 2 का link।</li>
+<li><b>Copyright (आपका फ़ैसला):</b> Sansad TV, ANI/The Tribune, NDTV, DNA और Northeast Live के छोटे हिस्से, सबके नाम के साथ। Reel 3 और उसके cover में DNA frame + Akhilesh Yadav की X post।</li>
+</ul>
+</section>
+
+<div id="items"></div>
+</div>
+<script>
+{
+const MAIN = "[मेन वीडियो का YouTube link]";
+const DISC = `यह वीडियो 8 December 2026 तक की रिपोर्टों और PRS Legislative Research पर आधारित है। UP की सीटों की संख्या अनुमान है; अंतिम संख्या Delimitation Commission तय करेगा। राजनीतिक दावे बोलने वालों के हैं। Assam में gerrymandering एक आरोप है, अदालत का फ़ैसला नहीं। "सांकेतिक" लिखे दृश्य AI से बने हैं।`;
+const items = [
+{id:"main", name:"मेन वीडियो · Delimitation (UP)", fmt:"16:9, 12:00", when:"10 Dec, सुबह 8–9 बजे", why:"vidIQ title score 83/100 (दूसरा विकल्प 71)",
+ yt:[["Title",`Delimitation Explained: UP में 120 लोकसभा, 605 विधानसभा सीटें? आपकी सीट बदलेगी?`],
+ ["Description",`1 December को Lok Sabha (363–166) और 3 December को Rajya Sabha (177–65) ने परिसीमन (Delimitation) से जुड़ा संविधान संशोधन पास कर दिया। अनुमान के मुताबिक UP की लोकसभा सीटें 80 से करीब 120 और विधानसभा सीटें 403 से करीब 605 हो सकती हैं। लेकिन असली सवाल गिनती का नहीं, लकीर का है: आपकी सीट का नक्शा कौन खींचेगा?
+
+इस वीडियो में: कानून की 4 बातें, Article 170 का पेच, UP का हिस्सा बढ़ेगा या नहीं (quiz), PM Modi और Akhilesh Yadav का "UP बाँटना" वाला विवाद, नया Delimitation Commission, Assam 2023 का सबक, gerrymandering cricket की भाषा में, आगे का रास्ता और समाधान।
+
+⏱️ Chapters
+0:00 अपना Voter ID निकालिए
+0:57 आज के 5 पड़ाव
+1:33 April से December: बिल गिरा, फिर पास
+2:16 DMK का यू-टर्न
+2:48 कानून की 4 बातें
+3:28 UP के लिए: 80 → 120, 403 → 605
+3:47 Article 170 का पेच
+4:09 Quiz: UP का हिस्सा बढ़ेगा या घटेगा?
+4:40 1 सांसद = कितने लोग?
+5:18 असली दाँव: गिनती नहीं, लकीर
+5:38 "UP बाँटना": दो दावे, एक तथ्य
+6:48 लकीर कौन खींचेगा?
+7:25 Assam 2023 का सबक
+8:17 Gerrymandering, cricket से समझिए
+9:09 आगे का रास्ता
+9:43 समाधान: 4 बातें
+10:49 दोनों पक्षों की दलील
+11:28 निचोड़
+
+${DISC}
+
+📚 स्रोत
+PRS: Constitution (132nd Amendment) Bill 2026: https://prsindia.org/billtrack/the-constitution-132nd-amendment-bill-2026
+PRS: Delimitation (Second) Bill 2026: https://prsindia.org/billtrack/the-delimitation-second-bill-2026
+SCC Online (मुख्य प्रावधान): https://www.scconline.com/blog/post/2026/12/02/lok-sabha-passes-delimitation-second-bill-2026/
+The Week (Rajya Sabha 177–65): https://www.theweek.in/news/india/2026/12/03/rajya-sabha-passes-landmark-delimitation-bills-177-ayes-to-65-noes.html
+ThePrint (UP, 500 की सीमा): https://theprint.in/india/special-provision-for-up-to-break-500-seat-assembly-ceiling-as-state-wont-be-bifurcated/3111383/
+Deccan Herald (UP विधानसभा +50%): https://www.deccanherald.com/india/centre-revises-delimitation-bill-to-accommodate-50-increase-in-up-assembly-seats-4233990
+Open Magazine (Stalin, DMK): https://openthemagazine.com/politics/tamil-nadu-first-mk-stalin-defends-dmks-delimitation-vote-amid-india-bloc-criticism
+WION (PM Modi का बयान): https://www.wionews.com/india-news/pm-modi-targets-akhilesh-yadav-says-sp-wants-to-divide-uttar-pradesh-1796312339398
+Akhilesh Yadav, X (3 Dec): https://x.com/yadavakhilesh/status/2128519561901449390
+Scroll (Assam विश्लेषण): https://scroll.in/article/1055228/why-redrawn-electoral-boundaries-in-assam-has-confirmed-muslim-legislators-worst-fears
+Business Standard (Assam, विपक्ष): https://www.business-standard.com/politics/assam-delimitation-oppn-cries-foul-cm-says-some-request-for-changes-met-123081100820_1.html
+
+🎥 Credits
+Footage: Sansad TV, India Today, ANI / The Tribune, NDTV, DNA, Northeast Live (हर clip पर नाम लिखा है)
+नक्शा: "Uttar Pradesh district location map Ballia", Wikimedia Commons, User: Haros, CC BY-SA 3.0
+
+Cockroach Biceps · संवाद से समाधान तक | Editor: Ashish Rajora
+#Delimitation #परिसीमन #UttarPradesh`],
+ ["Tags",`delimitation, delimitation 2026, delimitation bill 2026, delimitation explained, delimitation in hindi, parisiman, परिसीमन, up lok sabha seats 120, up vidhan sabha 605 seats, article 170, delimitation commission, 132nd amendment bill, lok sabha 850 seats, gerrymandering, assam delimitation 2023, akhilesh yadav modi up divide, women reservation 2029, up news, hindi explainer, cockroach biceps`],
+ ["Pinned comment",`आपके हिसाब से नई सीटों का नक्शा बनाने से पहले नियम और data सबके सामने आने चाहिए? हाँ या ना, और अपने ज़िले का नाम comment में लिखिए 👇 (सभी स्रोत description में)`]],
+ fb:[["Title",`Delimitation: UP की 80 सीटें 120? आपकी सीट की लकीर कौन खींचेगा?`],
+ ["Description",`संसद ने परिसीमन (Delimitation) वाला संविधान संशोधन पास कर दिया। अनुमान: UP लोकसभा 80 से करीब 120, विधानसभा 403 से करीब 605।
+पर असली सवाल: आपकी सीट का नक्शा कौन बनाएगा? Assam 2023 से सबक, "UP बाँटना" वाला विवाद, और समाधान की 4 बातें, 12 मिनट में।
+
+आपकी राय: नियम और data पहले सामने आएँ? हाँ या ना 👇
+
+${DISC}
+Cockroach Biceps · संवाद से समाधान तक`],
+ ["Hashtags",`#Delimitation #परिसीमन #UttarPradesh #LokSabha #Article170 #UPNews #CockroachBiceps`]],
+ ig:[["Caption",`Delimitation: UP की 80 लोकसभा सीटें → करीब 120 😳
+विधानसभा 403 → करीब 605. पर असली सवाल: आपकी सीट की लकीर कौन खींचेगा?
+पूरी 12 मिनट की बात YouTube पर (link bio में) 👆
+अपने ज़िले का नाम comment में लिखिए 👇`],
+ ["Hashtags",`#delimitation #परिसीमन #uttarpradesh #loksabha #upnews #hindinews #explained #indianpolitics #cockroachbiceps`]]},
+
+{id:"r1", name:"Reel 1 · Voter ID hook", fmt:"9:16, 0:49 · cover Reel1_cover.jpg", when:"मेन वीडियो के 1–2 घंटे बाद", why:"vidIQ title score 80/100 (पुराना विकल्प \"Voter ID निकालिए!…\" 67)",
+ yt:[["Title",`UP की 80 सीटें 120 होंगी? अपना Voter ID देखिए | Delimitation #Shorts`],
+ ["Description",`आपके Voter ID पर लिखा विधानसभा क्षेत्र का नाम और नंबर, और उसके पीछे की लकीर, 2029 तक तीनों बदल सकते हैं। अनुमान: UP लोकसभा 80 से करीब 120।
+
+पूरी वीडियो: ${MAIN}
+8 Dec 2026 तक की रिपोर्टों पर आधारित; अंतिम संख्या Delimitation Commission तय करेगा। Voter card नमूना है।
+
+#Delimitation #परिसीमन #Shorts`],
+ ["Tags",`delimitation, delimitation 2026, voter id, up lok sabha seats, parisiman, up news, shorts, cockroach biceps`],
+ ["Pinned comment",`आपका विधानसभा क्षेत्र कौन सा है? comment में लिखिए 👇 पूरी वीडियो: ${MAIN}`]],
+ fb:[["Title",`अपना Voter ID निकालिए! 2029 तक बदल सकती है आपकी सीट`],
+ ["Description",`Delimitation के बाद UP की लोकसभा सीटें 80 से करीब 120 हो सकती हैं (अनुमान)। लकीर आपके घर से होकर गुज़रेगी।
+पूरी वीडियो: ${MAIN}`],
+ ["Hashtags",`#Delimitation #VoterID #UttarPradesh #CockroachBiceps`]],
+ ig:[["Caption",`अपना Voter ID निकालिए 🪪
+2029 तक आपके विधानसभा क्षेत्र का नाम, नंबर और लकीर, तीनों बदल सकते हैं।
+UP: 80 → करीब 120 लोकसभा सीटें (अनुमान)
+अपने क्षेत्र का नाम comment में 👇 | पूरी वीडियो YouTube पर (link bio में)`],
+ ["Hashtags",`#delimitation #voterid #uttarpradesh #upnews #election2029 #hindinews #reelsindia #cockroachbiceps`]]},
+
+{id:"r2", name:"Reel 2 · लकीर कौन खींचेगा? (Assam)", fmt:"9:16, 1:01 · cover Reel2_cover.jpg", when:"उसी दिन शाम 6–8 बजे", why:"vidIQ title score 80/100",
+ yt:[["Title",`Delimitation: लकीर कौन खींचेगा? Assam 2023 का सबक #Shorts`],
+ ["Description",`नया Delimitation Commission सुनने में ठीक लगता है। फिर चिंता किस बात की? जवाब Assam 2023 में है: कुल सीटें वही, पर 19 सीटों के नाम बदले, ST सीटें 16 से 19, SC 8 से 9। विपक्ष के 9 दलों ने Supreme Court में चुनौती दी; BJP ने कहा ये काम Election Commission का था।
+
+Assam में gerrymandering एक आरोप है, अदालत का फ़ैसला नहीं।
+पूरी वीडियो: ${MAIN}
+
+#Delimitation #Assam #Shorts`],
+ ["Tags",`delimitation, assam delimitation 2023, delimitation commission, election commission, gerrymandering, supreme court, parisiman, shorts, cockroach biceps`],
+ ["Pinned comment",`नक्शा खींचने से पहले नियम सबके सामने आएँ, क्या आप सहमत हैं? हाँ या ना 👇 पूरी वीडियो: ${MAIN}`]],
+ fb:[["Title",`लकीर कौन खींचेगा? Assam 2023 से एक सबक | Delimitation`],
+ ["Description",`Assam 2023: कुल सीटें वही, पर नक्शा नया। 19 सीटों के नाम बदले, आरक्षित सीटें बदलीं, 9 दल Supreme Court पहुँचे।
+और Election Commission किसकी है? 🤔
+पूरी वीडियो: ${MAIN}`],
+ ["Hashtags",`#Delimitation #Assam #ElectionCommission #CockroachBiceps`]],
+ ig:[["Caption",`लकीर कौन खींचेगा? ✏️
+Assam 2023: सीटें उतनी ही, पर नक्शा नया।
+और Election Commission किसकी है? 🤔
+आपकी राय comment में 👇 | पूरी वीडियो YouTube पर (link bio में)`],
+ ["Hashtags",`#delimitation #assam #electioncommission #gerrymandering #indianpolitics #hindinews #reelsindia #cockroachbiceps`]]},
+
+{id:"r3", name:"Reel 3 · \"UP बाँटना\": दो दावे, एक तथ्य", fmt:"9:16, 1:13 · cover Reel3_cover.jpg", when:"अगले दिन (11 Dec) शाम", why:"vidIQ title score 91/100 · राजनीतिक Reel: upload से पहले Compliance review सुझाया",
+ yt:[["Title",`"UP बाँटना": PM Modi vs Akhilesh Yadav, तथ्य क्या है? | Delimitation #Shorts`],
+ ["Description",`3 December को PM Modi ने कहा कि Samajwadi Party UP को बाँटना चाहती है; Akhilesh Yadav ने X पर जवाब दिया। तथ्य: 605 सीटों के लिए Article 170 की 500 वाली सीमा बढ़ानी ही पड़ती। "विरोध का मतलब प्रदेश बाँटना" एक राजनीतिक आरोप है, साबित तथ्य नहीं।
+
+दोनों बयान अपने-अपने नेता के हैं। Footage: DNA · X: @yadavakhilesh
+पूरी वीडियो: ${MAIN}
+
+#Delimitation #UttarPradesh #Shorts`],
+ ["Tags",`delimitation, pm modi, akhilesh yadav, up divide, article 170, up vidhan sabha 605, samajwadi party, parisiman, shorts, cockroach biceps`],
+ ["Pinned comment",`दोनों दावे सुने, अब आप बताइए: सीमा 650 करना ज़रूरी था या नहीं? 👇 पूरी वीडियो: ${MAIN}`]],
+ fb:[["Title",`"UP बाँटना" वाला बयान: दो दावे, एक तथ्य`],
+ ["Description",`PM Modi: सीमा 500 से 650 करके UP को बँटने से बचाया। विपक्ष: विरोध सीमा पर नहीं, जल्दबाज़ी, पुराने आंकड़ों और नक्शे के तरीके पर था।
+तथ्य: 605 सीटों के लिए Article 170 की सीमा बढ़ानी ही पड़ती।
+पूरी वीडियो: ${MAIN}`],
+ ["Hashtags",`#Delimitation #UttarPradesh #Article170 #CockroachBiceps`]],
+ ig:[["Caption",`"UP बाँटना"? ⚖️
+PM Modi का दावा, Akhilesh Yadav का जवाब, और बीच में एक तथ्य: Article 170।
+दोनों बयान अपने-अपने नेता के हैं; तथ्य आप तय कीजिए 👇
+पूरी वीडियो YouTube पर (link bio में)`],
+ ["Hashtags",`#delimitation #uttarpradesh #article170 #upnews #indianpolitics #hindinews #reelsindia #cockroachbiceps`]]}
+];
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let n = 0;
+const plat = (label, cls, fields) => `<div class="plat" style="--c:var(--${cls})"><h3>${label}</h3>` + fields.map(([lab, val]) => {
+  const id = "f" + (n++);
+  return `<div class="field"><div class="fhead"><span class="flab">${esc(lab)} <span class="cnt">(${[...val].length})</span></span><button type="button" class="copy" data-t="${id}">Copy</button></div><pre id="${id}">${esc(val)}</pre></div>`;
+}).join("") + `</div>`;
+document.getElementById("items").innerHTML = items.map(it => `<section class="item" id="${it.id}"><h2>${esc(it.name)}</h2>
+<p class="meta"><b>${esc(it.fmt)}</b> · Upload: ${esc(it.when)} · ${esc(it.why)}</p>
+${it.id === "r3" ? `<p class="note">इसमें PM Modi का DNA frame और Akhilesh Yadav की post है। Copyright का फ़ैसला आपका है।</p>` : ""}
+${plat("YouTube", "yt", it.yt)}${plat("Facebook", "fb", it.fb)}${plat("Instagram", "ig", it.ig)}</section>`).join("");
+document.getElementById("order").innerHTML = items.map((it, i) => `<a class="step" href="#${it.id}"><span class="n">${i + 1}</span><span class="w">${esc(it.name)}</span><span class="t">${esc(it.when)}</span></a>`).join("");
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button.copy"); if (!b) return;
+  const el = document.getElementById(b.dataset.t);
+  try { await navigator.clipboard.writeText(el.textContent); b.textContent = "Copied ✓"; b.classList.add("done"); }
+  catch (_) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; }
+  setTimeout(() => { b.textContent = "Copy"; b.classList.remove("done"); }, 2000);
+});
+}
+</script>

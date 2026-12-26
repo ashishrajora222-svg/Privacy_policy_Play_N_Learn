@@ -1,0 +1,140 @@
+<title>Daily news upload kit</title>
+<meta name="claude:search" content="A phone-friendly upload kit for one daily news Short. Each item lists ready-to-paste titles, descriptions, tags, pinned comments and captions for YouTube, Facebook and Instagram, each with a Copy button and a character count. A checklist at the top names the files and upload order. Also called a publishing checklist or metadata sheet.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Khand:wght@700&display=swap">
+<style>
+/* VOICE work: a copy-paste desk for upload day
+   IDEA a newsroom slug sheet: one card per upload, platform strips, copy buttons
+   PICTURE the upload order strip at the top (video, then three reels, with times)
+   COLOUR warm paper ground, ink, channel red, YouTube/Facebook/Instagram strips, yellow highlight
+   TYPE Khand for headings, Mukta for text
+   LAYOUT single column 760px; order strip, checklist, then cards */
+:root{color-scheme:light dark;--bg:light-dark(#f7f2f0,#150c0c);--card:light-dark(#fff,#211515);--ink:light-dark(#1d1414,#f5ecea);--muted:light-dark(#6d5a57,#b9a4a0);--line:light-dark(#e8dcd8,#3b2828);--accent:light-dark(#c8141e,#ff4a52);--hi:#ffd21f;--code:light-dark(#faf6f4,#1a1010);--yt:light-dark(#d40000,#ff4d4d);--fb:light-dark(#1877f2,#6aa8ff);--ig:light-dark(#c13584,#f07ac0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Mukta","Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:780px;margin:0 auto;padding-block:20px 56px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+h1{font:700 clamp(32px,6vw,46px)/1.05 "Khand",sans-serif;margin:0;letter-spacing:-.01em}
+h1 b{color:var(--accent)}
+.sub{color:var(--muted);margin:0}
+.order{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:2px}
+.step .n{font:700 28px/1 "Khand",sans-serif;color:var(--accent)}
+.step .w{font-weight:800;line-height:1.25}
+.step .t{color:var(--muted);font-size:.9rem}
+.check{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.check h2{margin:0 0 6px}
+.check ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+code{background:var(--code);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:.88em;overflow-wrap:anywhere}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+h2{font:700 1.5rem/1.1 "Khand",sans-serif;margin:0}
+.meta{color:var(--muted);font-size:.92rem;margin:0}
+.meta b{color:var(--ink)}
+.plat{border-top:3px solid var(--c);padding-top:8px;display:flex;flex-direction:column;gap:10px}
+.plat h3{margin:0;font-size:1rem;color:var(--c);font-weight:800}
+.field{display:flex;flex-direction:column;gap:6px}
+.fhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.flab{font-size:.85rem;color:var(--muted);font-weight:700}
+.cnt{font-weight:400}
+.copy{font:700 .95rem "Mukta",sans-serif;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:6px 16px;cursor:pointer;min-height:40px}
+.copy.done{background:#1d8a3a}
+.copy:focus-visible,a:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.95rem;max-height:340px;overflow:auto}
+.note{border-left:4px solid var(--hi);padding:6px 12px;background:var(--code);border-radius:6px;margin:0;font-size:.95rem}
+</style>
+<div class="wrap">
+<h1>Upload Kit · <b>Daily News</b> · 23 Dec</h1>
+<p class="sub">Delhi bus हादसा, Gurugram की आग और UP की राजनीति वाली reel का YouTube Short, Facebook Reel और Instagram Reel: title, description, tags, pinned comment और caption। हर box में Copy button है।</p>
+
+<div class="order" id="order"></div>
+
+<section class="check">
+<h2>Upload से पहले</h2>
+<ul>
+<li><b>Video file:</b> <code>DailyNews_23Dec2026_final_v2.mp4</code> (2:54, 9:16, 1080×1920, speed 1.11–1.15x)। यही upload करें; <code>_light</code> वाली copy सिर्फ़ देखने के लिए है।</li>
+<li><b>Cover / thumbnail:</b> <code>DailyNews_23Dec2026_cover.jpg</code> (पाँच नेता file के पीछे से झाँकते हुए, सबके चेहरे पूरे)</li>
+<li><b>शुरुआत:</b> hook पहले सेकंड से; logo ऊपर बाएँ, नाम उसके नीचे; नीचे का red zone खाली</li>
+<li><b>आख़िरी जाँच:</b> 22 December की रिपोर्टों में bus हादसे में 8 मौतें और 36 घायल हैं; SP-Congress की सीटों की संख्या का ऐलान नहीं मिला। Upload से ठीक पहले दोनों फिर देख लें।</li>
+<li><b>AI clips:</b> bus, brake, alarm, सीढ़ी, phone, file और mandi के दृश्य AI से बने हैं और screen पर "सांकेतिक दृश्य · AI" लिखा है। Upload करते समय YouTube, Facebook और Instagram पर AI/altered content वाला label चालू करें।</li>
+<li><b>Footage:</b> CM KAMAL कार्यक्रम के 2 छोटे shots Prasar Bharati (PB-SHABD) के हैं; credit description में है।</li>
+<li><b>Compliance:</b> alarm और sprinkler वाली बात "आरोप" के रूप में है; society के अधिकारी "हिरासत में" लिखे हैं; builder का नाम नहीं; पीड़ितों का नाम या चेहरा नहीं; क़रीब 80 सीटें "India Today के सूत्र" के हवाले से।</li>
+<li><b>Ad:</b> इस reel पर paid promotion नहीं।</li>
+</ul>
+</section>
+
+<div id="items"></div>
+</div>
+<script>
+{
+const DISC = `यह वीडियो 22 December 2026 तक की मीडिया रिपोर्टों पर आधारित है। हादसों की जाँच जारी है; fire alarm और sprinkler न चलने की बात लोगों का आरोप है। सीटों की संख्या रिपोर्टों और सूत्रों के मुताबिक़ है, दोनों पार्टियों ने आधिकारिक संख्या नहीं बताई है। "सांकेतिक दृश्य · AI" वाले दृश्य AI से बने हैं, असली घटना के नहीं। Thumbnail एक graphic collage है।
+
+📚 स्रोत
+Delhi bus हादसा: https://www.tribuneindia.com/news/delhi/8-dead-as-dtc-bus-rams-vehicles-at-delhis-sangam-vihar-red-light-driver-arrested/
+Gurugram आग: https://www.tribuneindia.com/news/gurugram/gurugram-high-rise-fire-estate-manager-agm-arrested-74-flats-vacated
+SP-Congress: https://theprint.in/politics/congress-indicates-alliance-with-sp-in-up-done-deal-priyanka-gandhi-calls-meeting-positive/3133411/
+
+🎥 Footage / photo साभार
+CM KAMAL योजना कार्यक्रम: Prasar Bharati (PB-SHABD), https://www.youtube.com/watch?v=UodPwrFiL8g
+Akhilesh Yadav और Priyanka Gandhi की मुलाक़ात की तस्वीर: Indian National Congress (X)
+Lucknow विधान भवन: Mohammad Azahar, Wikimedia Commons (CC BY-SA 4.0)
+Thumbnail: Narendra Modi (PMO), Yogi Adityanath (UP CMO) और Rahul Gandhi, Wikimedia Commons, GODL-India; Akhilesh Yadav: Prateek Dubey, CC BY 3.0; Priyanka Gandhi Vadra: The Times of India, Wikimedia Commons, CC BY 3.0. तस्वीरें काटकर collage में लगाई गई हैं।
+
+Cockroach Biceps · संवाद से समाधान तक`;
+const items = [
+{id:"r1", name:"Daily News · सब इसी file में बंद है (+ Delhi bus हादसा, Gurugram की आग, CM KAMAL योजना)", fmt:"9:16, 2:54 · cover DailyNews_23Dec2026_cover.jpg", when:"23 December, शाम 6:30–7:30 बजे", why:"पूरी reel का एक सवाल: लोगों की सुरक्षा किसकी ज़िम्मेदारी है?",
+ yt:[["Title",`"सब इसी file में बंद है" 😳 UP की सीटें तो बंद, जनता के मुद्दे कहाँ? | Delhi Bus | Gurugram #Shorts`],
+ ["Description",`चुनाव की किस्त सात दिन में पहुँच सकती है, तो आग बुझाने वाली सीढ़ी वक़्त पर क्यों नहीं पहुँच सकती?
+
+इस वीडियो में:
+1. Delhi के Sangam Vihar में DTC की बेक़ाबू बस, 8 लोगों की मौत
+2. Gurugram की ILD Grand society में आग, एक महिला की मौत, क़रीब 74 flat ख़ाली
+3. UP में CM KAMAL योजना की पहली किस्त, और voter list से बाहर 1 करोड़ से ज़्यादा लोग
+4. Congress और SP की सीटों पर Akhilesh Yadav बोले: "सब इसी file में बंद है"
+
+क्या आपकी building में fire alarm आख़िरी बार जाँचा गया था? कब? Comment में बताइए 👇
+
+${DISC}
+
+#Shorts #UPElection2027 #HindiNews`],
+ ["Tags",`up election 2027, akhilesh yadav, priyanka gandhi, congress sp alliance, samajwadi party, seat sharing, cm kamal yojana, narendra modi, yogi adityanath, voter list, delhi bus accident, sangam vihar, dtc bus, gurugram fire, ild grand, fire safety, hindi news, daily news hindi, shorts, cockroach biceps`],
+ ["Pinned comment",`आपकी building में fire alarm आख़िरी बार कब जाँचा गया था? 🔥 शहर का नाम और जवाब नीचे लिखिए 👇`]],
+ fb:[["Title",`"सब इसी file में बंद है" | जनता के मुद्दे किस file में हैं?`],
+ ["Description",`Delhi में बेक़ाबू बस, Gurugram में आग, और UP में सीटों का मोलभाव।
+चुनाव की किस्त सात दिन में पहुँच सकती है, तो आग बुझाने वाली सीढ़ी वक़्त पर क्यों नहीं?
+
+आपकी building में fire alarm कब जाँचा गया था? Comment में बताइए 👇
+
+${DISC}`],
+ ["Hashtags",`#UPElection2027 #AkhileshYadav #PriyankaGandhi #CMKamalYojana #DelhiBusAccident #GurugramFire #HindiNews #CockroachBiceps`]],
+ ig:[["Caption",`"सब इसी file में बंद है" 📁
+सीटें तो file में बंद हैं, जनता के मुद्दे किस file में हैं?
+
+• Delhi: बेक़ाबू बस, 8 लोगों की मौत
+• Gurugram: आग लगी, ऊँची मंज़िल वाली गाड़ी दो घंटे बाद आई
+• UP: सात दिन में किस्त, पर 1 करोड़ से ज़्यादा लोग voter list से बाहर
+
+आपकी building में fire alarm कब जाँचा गया था? comment में बताइए 👇
+
+"सांकेतिक दृश्य" AI से बने हैं। Footage/photo साभार: Prasar Bharati, Indian National Congress, Wikimedia Commons (Prateek Dubey CC BY 3.0, The Times of India CC BY 3.0, Mohammad Azahar CC BY-SA 4.0, PMO, UP CMO और Rahul Gandhi: GODL-India)`],
+ ["Hashtags",`#upelection2027 #akhileshyadav #priyankagandhi #cmkamalyojana #delhinews #gurugram #firesafety #hindinews #reelsindia #cockroachbiceps`]]}
+];
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let n = 0;
+const plat = (label, cls, fields) => `<div class="plat" style="--c:var(--${cls})"><h3>${label}</h3>` + fields.map(([lab, val]) => {
+  const id = "f" + (n++);
+  return `<div class="field"><div class="fhead"><span class="flab">${esc(lab)} <span class="cnt">(${[...val].length})</span></span><button type="button" class="copy" data-t="${id}">Copy</button></div><pre id="${id}">${esc(val)}</pre></div>`;
+}).join("") + `</div>`;
+document.getElementById("items").innerHTML = items.map(it => `<section class="item" id="${it.id}"><h2>${esc(it.name)}</h2>
+<p class="meta"><b>${esc(it.fmt)}</b> · Upload: ${esc(it.when)} · ${esc(it.why)}</p>
+${it.note ? `<p class="note">${esc(it.note)}</p>` : ""}
+${plat("YouTube", "yt", it.yt)}${plat("Facebook", "fb", it.fb)}${plat("Instagram", "ig", it.ig)}</section>`).join("");
+document.getElementById("order").innerHTML = items.map((it, i) => `<a class="step" href="#${it.id}"><span class="n">${i + 1}</span><span class="w">${esc(it.name)}</span><span class="t">${esc(it.when)}</span></a>`).join("");
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button.copy"); if (!b) return;
+  const el = document.getElementById(b.dataset.t);
+  try { await navigator.clipboard.writeText(el.textContent); b.textContent = "Copied ✓"; b.classList.add("done"); }
+  catch (_) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; }
+  setTimeout(() => { b.textContent = "Copy"; b.classList.remove("done"); }, 2000);
+});
+}
+</script>
