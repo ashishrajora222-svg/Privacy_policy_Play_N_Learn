@@ -27,6 +27,7 @@ User ka niyam (3 Dec 2026): "Har baar ek-sa start mat rakho ('अगर एक �
 ## USED LOG (naya upar)
 | Date | Content | Opener type |
 |---|---|---|
+| 26 Dec 2026 | Bank cyber हमला + Rajasthan websites (long, script v1) | #2 Bada number (17 मिनट); alt: #6 Myth-buster, #11 Desi misaal |
 | 23 Dec 2026 | Asansol गंगाजल episode (script v1) | #3 In medias res (Niyamatpur की सड़क) |
 | 21 Dec 2026 | Daily News (Rahul बनाम साथी) | #7 Do aawazein (Rahul का बयान बनाम NCP-SP का जवाब) |
 | 19 Dec 2026 | Daily News (Delhi challan, वकील) | #5 Seedha sawaal ("आपका challan ग़लत कटा है?") |
