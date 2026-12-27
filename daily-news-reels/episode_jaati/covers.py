@@ -20,13 +20,19 @@ def base(p,y0,y1,br=1.15,edge=90,top=False):
     m=np.clip(np.minimum(np.arange(h),np.arange(h)[::-1])/edge,0,1)[:,None]*np.ones((1,W)); im=Image.new('RGBA',(W,H),(10,8,16,255)); im.paste(p,(0,y0),Image.fromarray((m*255).astype(np.uint8))); return im
 def anchor(im,x,y,n=200):
     z=3; h=560; q=np.asarray(c,np.float32); al=(a if a.ndim==3 else a[...,None]); q=q*al+np.array([24,86,104])*(1-al); q=Image.fromarray(q.clip(0,255).astype(np.uint8)).crop((cx-h//2,r-55,cx+h//2,r-55+h)).resize((n*z,n*z),Image.LANCZOS); m=Image.new('L',(n*z,n*z),0); ImageDraw.Draw(m).ellipse((0,0,n*z-1,n*z-1),fill=255); o=Image.new('RGBA',(n*z,n*z),(0,0,0,0)); o.paste(q,(0,0),m); ImageDraw.Draw(o).ellipse((6,6,n*z-7,n*z-7),outline=YL,width=8*z); im.alpha_composite(o.resize((n,n),Image.LANCZOS),(x,y))
+def cutout(im,x,bot,h,span=700,x0=0,x1=W):   # head and shoulders with a white outline: head centre x, bottom edge, height; span = source rows shown
+    z=h/span; w=round((x1-x0)/z); al=(a if a.ndim==2 else a[...,0]).astype(np.float32); M=np.float32([[z,0,x-x0-cx*z],[0,z,-(r-14)*z]]); n=(x1-x0,h)
+    q=cv2.warpAffine(np.asarray(c).astype(np.uint8),M,n,flags=cv2.INTER_AREA if z<1 else cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); m=cv2.warpAffine(al,M,n,flags=cv2.INTER_LINEAR); m=np.clip((m-.25)/.6,0,1)
+    k,lb,st,_=cv2.connectedComponentsWithStats((m>.3).astype(np.uint8)); m=m*(lb==1+st[1:,4].argmax()) if k>1 else m
+    o=cv2.GaussianBlur(cv2.dilate(m,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(17,17))),(0,0),1.2); q=q.astype(np.float32); q=q*m[...,None]+255*(1-m[...,None])
+    f=np.clip((h-np.arange(h))/46,0,1)[:,None]; sh=Image.fromarray((cv2.GaussianBlur(o,(0,0),12)*150*f).astype(np.uint8)); im.paste((0,0,0),(x0+6,bot-h+6),sh); im.paste(Image.fromarray(q.clip(0,255).astype(np.uint8)),(x0,bot-h),Image.fromarray((o*f*255).clip(0,255).astype(np.uint8)))
 def fin(im,n,ai=None):
     im.alpha_composite(Image.open(RT+'brand/logo_v2_1024.png').convert('RGBA').resize((104,104),Image.LANCZOS),(40,150))
     if ai: d=ImageDraw.Draw(im); g=fo(30); t='सांकेतिक तस्वीर · AI'; w=g.getlength(t); d.rounded_rectangle((W-w-46,ai,W-18,ai+44),8,fill=(0,0,0,200)); d.text((W-w-32,ai+32),t,font=g,fill=WT,anchor='ls')
     im.convert('RGB').save(O+f'Cover_Short{n}.jpg',quality=95)
-# cover 1: anchor 3x (600 px) on the left, Karwariya on the right
+# cover 1: anchor cut-out on the left, Karwariya on the right
 im=base(Image.new('RGB',(1080,620),(62,22,74)),500,1120,1.0,40); q=ImageEnhance.Color(ImageEnhance.Brightness(grab(FT+'s1226.mp4',41.4,'crop=436:434:616:14')).enhance(1.28)).enhance(1.12).resize((623,620),Image.LANCZOS).filter(ImageFilter.UnsharpMask(3,60,2)); m=np.clip(np.arange(623)/120,0,1)[None,:]*np.clip(np.minimum(np.arange(620),np.arange(620)[::-1])/40,0,1)[:,None]; im.paste(q,(457,500),Image.fromarray((m*255).astype(np.uint8)))
-anchor(im,12,508,600); T(im,'BJP के पूर्व विधायक बोले:',340,84); T(im,'2047 तक आरक्षण ख़त्म हो!',456,104,IK,YL); T(im,'Udaybhan Karwariya',1084,52,WT,(20,20,28),cx=846,mw=440); T(im,'तो फिर इस देश से',1222,100); T(im,'जाति किस दिन हटेगी?',1362,128,WT,RD); fin(im,1)
+cutout(im,262,1120,560,760,0,800); T(im,'BJP के पूर्व विधायक बोले:',340,84); T(im,'2047 तक आरक्षण ख़त्म हो!',456,104,IK,YL); T(im,'Udaybhan Karwariya',1084,52,WT,(20,20,28),cx=846,mw=440); T(im,'तो फिर इस देश से',1222,100); T(im,'जाति किस दिन हटेगी?',1362,128,WT,RD); fin(im,1)
 if os.environ.get('ONLY1'): sys.exit()
 im=base(grab(FT+'../ai/asansol.mp4',74,'crop=1500:940:80:0'),500,1140,1.2)
 T(im,'दलित दूल्हे की बारात',350,112); T(im,'police के पहरे में!',480,116,IK,YL); anchor(im,40,930); T(im,'शादी के दिन बैंड-बाजा नहीं,',1212,92); T(im,'थाने के चक्कर!',1360,140,WT,RD); fin(im,2,560)
