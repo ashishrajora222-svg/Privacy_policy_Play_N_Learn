@@ -48,7 +48,7 @@ def mix(A_,B_,u,far=130):
     g=[cv2.cvtColor(cv2.resize(x,(640,360),interpolation=cv2.INTER_AREA),cv2.COLOR_RGB2GRAY) for x in(A_,B_)]
     f1,f2=[cv2.GaussianBlur(f,(0,0),1.6)*FW for f in(DIS.calc(g[0],g[1],None),DIS.calc(g[1],g[0],None))]
     X_,Y_=GX,GY; U=[cv2.resize(f,(W,H)) for f in(f1,f2)]
-    wa=cv2.remap(A_,X_-U[0][...,0]*u,Y_-U[0][...,1]*u,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); wb=cv2.remap(B_,X_-U[1][...,0]*(1-u),Y_-U[1][...,1]*(1-u),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+    wa=cv2.remap(A_,X_-U[0][...,0]*u,Y_-U[0][...,1]*u,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); wb=cv2.remap(B_,X_-U[1][...,0]*(1-u),Y_-U[1][...,1]*(1-u),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
     sm=lambda i:cv2.resize(i,(640,360),interpolation=cv2.INTER_AREA); e=cv2.GaussianBlur(sm(cv2.absdiff(wa,wb).max(2)).astype(np.float32),(0,0),2.4)
     m=np.maximum(np.hypot(f1[...,0],f1[...,1]),np.hypot(f2[...,0],f2[...,1]))/SC
     c=np.clip((44-e)/16,0,1)*np.clip((far-m)/30,0,1); c=cv2.resize(cv2.GaussianBlur(cv2.erode(c.astype(np.float32),np.ones((5,5))),(0,0),2),(W,H))[...,None]
@@ -93,8 +93,8 @@ def render(f0,n,sink):
         f=shot(src(p,l))
         if i+1 in JO and l>=Ln-J: f=morph(f,shot(src(SEG[i+1],0)),(l-(Ln-J)+.5)/(2*J))
         elif i in JO and l<J: f=morph(shot(src(SEG[i-1],round(SEG[i-1]['d']*F)-1)),f,(l+J+.5)/(2*J))
-        c,a=key(f); c=look(c); a=tidy(a); q=int(-DXs)
-        im=BGS.copy(); al=a[:,q:,None].astype(np.float32); im[:,:W-q]=c[:,q:]*al+im[:,:W-q]*(1-al)
+        c,a=key(f); a=tidy(a); q=int(-DXs); c=look(c[:,q:])
+        im=BGS.copy(); al=a[:,q:,None].astype(np.float32); im[:,:W-q]=c*al+im[:,:W-q]*(1-al)
         if lay is None or mov(t) or key_: key_=mov(t); lay=lines(t)
         im=(im*lay[1]+lay[0]).clip(0,255).astype(np.uint8); sink(Image.fromarray(im),t)
 def audio():
@@ -126,5 +126,5 @@ if __name__=='__main__':
         for t in map(float,ARG[1:]): render(round(t*F),1,lambda im,_:im.resize((960,540),Image.LANCZOS).save(D+f'fs_{t:07.2f}.jpg',quality=88))
     elif m=='part':
         n,a,b=ARG[1],round(float(ARG[2])*F),min(round(float(ARG[3])*F),round(TOT*F))
-        e=sp.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w_}x{h_}','-r','30','-i','-','-c:v','libx264','-threads','1','-preset','veryfast','-crf','19','-g','60','-pix_fmt','yuv420p',D+f'full{n}.tmp.mp4'],stdin=sp.PIPE)
+        e=sp.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w_}x{h_}','-r','30','-i','-','-c:v','libx264','-threads','1','-preset','veryfast','-crf','12','-g','60','-pix_fmt','yuv420p',D+f'full{n}.tmp.mp4'],stdin=sp.PIPE)
         render(a,b-a,lambda im,_:e.stdin.write(im.tobytes())); e.stdin.close(); assert e.wait()==0; os.replace(D+f'full{n}.tmp.mp4',D+f'full{n}.mp4')
