@@ -315,3 +315,4 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 
 ## 27 Dec 2026 · SHORTS KE SAATH COVER HAMESHA (chairperson)
 - Shorts/Reels dete samay har ek ka 9:16 cover (thumbnail) saath mein do, alag se maangne ka intezaar nahi. Builder: `episode_jaati/covers.py`.
+- Cover mein anchor ka photo: circle nahi, kandhon samet **cutout** (safed outline), baayin taraf, bada (2 chehre wale cover mein ~540–560 px, scene wale mein ~430–440 px); mukhya vyakti/drishya dhake nahi.
