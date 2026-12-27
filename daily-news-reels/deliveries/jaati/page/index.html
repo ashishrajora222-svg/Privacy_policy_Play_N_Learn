@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload Kit – जाति किस दिन हटेगी?</title>
+<meta name="claude:search" content="An upload kit for news videos: pick the video or a reel at the top, see its thumbnail, then copy titles, description, tags and captions for YouTube, Facebook and Instagram, with a checklist at the bottom. Also called a publishing sheet or packaging card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0d0c);--ink:light-dark(#141210,#f4f1ec);--mute:light-dark(#5d5850,#a9a39a);--line:light-dark(#e6e1da,#2a2724);--panel:light-dark(#faf8f5,#171513);--acc:#ff5a14;--ok:#1f8a3c;--band:light-dark(#141210,#000)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#fff}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+h1 span{color:var(--acc)}
+.lede{color:#cfc9c0;margin:0;max-width:56ch}
+.thumbs{display:grid;grid-template-columns:minmax(0,360px);gap:18px;margin-top:26px;align-items:end}
+figure{margin:0}
+figure img{display:block;width:100%;border-radius:12px;border:1px solid #2f2b27}
+figcaption{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#bdb6ac;margin-top:8px}
+figcaption b{color:#fff;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.plat{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:20px}
+.plat h2{margin:0 0 4px;font-size:26px;line-height:1.15;font-weight:800;display:flex;align-items:center;gap:10px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.plat>p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.f{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.fh h3{margin:0;font-size:16px;font-weight:800}
+.cnt{font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cnt.over{color:#d33}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px;margin:0}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;margin-bottom:8px}
+.opt .txt{font-weight:600}
+button{font:600 15px Mukta,system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--acc)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.full{margin-top:8px;width:100%}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:14px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.check{margin:0;padding-left:20px}
+.check li{margin-bottom:6px}
+.note{font-size:14px;color:var(--mute);margin:18px 0 0}
+@media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.hd{grid-template-columns:minmax(0,1fr)}.thumbs{grid-template-columns:minmax(0,0.42fr) minmax(0,1fr);gap:10px}}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pick button{background:transparent;color:#fff;border-color:#4a443e;min-height:44px}
+.pick button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#141210}
+.thumbs{grid-template-columns:none;display:flex;flex-wrap:wrap;gap:14px;align-items:end}
+.thumbs .v{width:min(42%,230px)}.thumbs .h{width:min(100%,460px)}
+figcaption{flex-wrap:wrap}
+.when{margin:18px 0 0;color:#cfc9c0}.when b{color:#fff}
+</style></head><body>
+<section class="band top"><div class="wrap">
+<h1>जाति किस दिन हटेगी?</h1><p class="lede">आरक्षण 2047 वाले बयान पर पूरा video और 4 Shorts। नीचे video या Short चुनें, हर box के साथ Copy button है।</p>
+<div class="pick" id="pick"></div><p class="when" id="when"></p><div class="thumbs" id="thumbs"></div>
+</div></section>
+<section class="band"><div class="wrap cols" id="cols"></div>
+<div class="wrap"><div class="plat" style="margin-top:22px"><h2><span class="dot" style="background:var(--acc)"></span>Post करने से पहले</h2><ol class="check"><li>पूरा video, Short 1 और Short 4 पहले Unlisted upload करें। Copyright check साफ़ आए, तभी Public करें। इनमें दूसरों के छोटे clips हैं, इसलिए claim न आने की गारंटी नहीं है।</li><li>YouTube में “Altered or synthetic content” पर पूरे video, Short 2 और Short 3 के लिए Yes चुनें, क्योंकि इनमें AI से बने दृश्य हैं।</li><li>2047 वाली बात Karwariya का बयान है, BJP का फ़ैसला नहीं। Title बदलें तो ये फ़र्क़ बना रहे।</li><li>Ujjain में “परिवार का आरोप” शब्द रहने दें। FIR की ख़बर नहीं मिली है।</li><li>NCRB के 55,698 और 14,642 वाले आँकड़े एक विश्लेषण से लिए हैं। Public करने से पहले NCRB की table से मिला लें।</li><li>पूरा video Public होने के बाद Shorts में [पूरे video का YouTube link] की जगह असली link डालें, और “Related video” चुनें।</li><li>Thumbnail A मुख्य रखें। B को Test &amp; Compare में लगाएँ।</li></ol></div></div></section>
+<script>
+{
+const ITEMS=[
+ {
+  "id": "video",
+  "tab": "पूरा video",
+  "name": "पूरा video · जाति किस दिन हटेगी?",
+  "when": "Unlisted में copyright check साफ़ आने के बाद, शाम 7–9 बजे",
+  "thumbs": [
+   {
+    "src": "Thumbnail_A.jpg",
+    "cap": "A: मुख्य thumbnail",
+    "size": "1280×720"
+   },
+   {
+    "src": "Thumbnail_B.jpg",
+    "cap": "B: Test & Compare के लिए",
+    "size": "1280×720"
+   }
+  ],
+  "k": [
+   {
+    "name": "YouTube",
+    "color": "#e8231b",
+    "sub": "पूरा video। Title 100 characters तक।",
+    "fields": [
+     {
+      "h": "Title (3 options)",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "2047 तक आरक्षण हटाओ, और जाति किस दिन हटेगी? | BJP के पूर्व विधायक Karwariya का बयान",
+       "आरक्षण हटाने की तारीख़ बता दी, जाति हटाने की कब? | Udaybhan Karwariya | Reservation 2047",
+       "“आरक्षण सिर्फ़ 10 साल के लिए था”: आधा सच और पूरा सवाल | जाति किस दिन हटेगी?"
+      ]
+     },
+     {
+      "h": "Description",
+      "type": "text",
+      "max": 5000,
+      "text": "Lucknow के एक ब्राह्मण सम्मेलन में BJP के पूर्व विधायक Udaybhan Karwariya ने कहा कि आज़ादी के सौ साल पूरे होने तक, यानी 2047 तक, देश को आरक्षण मुक्त हो जाना चाहिए। हमारा सवाल सीधा है: आरक्षण हटाने की तारीख़ बता दी, जाति किस दिन हटेगी?\n\nइस video में: “सिर्फ़ 10 साल” वाली बात का सच, 2019 का 10% आरक्षण, police के पहरे में निकली एक बारात, BJP और विपक्ष दोनों से सवाल, और समाधान के तीन काम।\n\n⏱️ Chapters\n0:00 आरक्षण हटाने की तारीख़ 2047?\n0:27 Karwariya का बयान, उन्हीं की आवाज़ में\n0:59 संसद में bill आया है क्या?\n1:26 BJP का जवाब और अधूरे सवाल\n2:10 “आरक्षण सिर्फ़ 10 साल के लिए था”: सच क्या है?\n2:35 2019 का 10% आरक्षण\n2:58 Ujjain: police के पहरे में बारात\n3:25 दलितों पर अपराध के आँकड़े\n4:12 UP सरकार का आदेश और ब्राह्मण सम्मेलन\n4:45 2027 की जनगणना में जाति\n4:59 विपक्ष से भी सवाल\n5:28 हमारी चुनौती: जाति हटाने का अध्यादेश\n5:57 क्या अध्यादेश से जाति हट सकती है?\n6:45 दूसरे पक्ष की दलील और उसका जवाब\n8:01 समाधान: तीन काम\n8:40 Dr. Ambedkar ने जातियों को क्या कहा था?\n9:03 सत्ता से एक सवाल, एक सवाल आपसे\n\nअगर सारी जातियाँ सच में ख़त्म हो जाएँ, तो क्या आप अपने बच्चों की शादी किसी भी घर में करा देंगे? हाँ या नहीं, ईमानदारी से लिखिए 👇\n\nयह video 26 December 2026 तक की ख़बरों पर आधारित है। 2047 वाली बात Udaybhan Karwariya का बयान है; उन्होंने बाद में इसे अपनी निजी राय बताया। आरक्षण ख़त्म करने का कोई bill संसद में नहीं आया है। Ujjain के मामले में घोड़ी पर चढ़ने से रोकने की बात दलित परिवार का आरोप है। “सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n\n🎥 Video साभार: UP Tak, TV9 भारतवर्ष, DD News, Rajasthan Patrika, ISV News\n📷 तस्वीर: Dr. B. R. Ambedkar (Wikimedia Commons)\n\n📚 स्रोत\nKarwariya का बयान: https://www.theindiadaily.com/state/uttar-pradesh/bjp-leader-udaybhan-karwariya-reservation-free-india-controversy-news-138650\nउनकी सफ़ाई: https://www.outlookindia.com/elections/up-polls-2027-udaybhan-karwariya-reservation-free-india-2047-bjp-row-rahul-gandhi-yogi-adityanath\nLucknow का सम्मेलन: https://desh.thefederal.com/trending/lucknow-brahmin-conclave-turns-ugly-as-karwariya-and-kulkarni-clash-on-stage-267466\nAmit Shah, 2024: https://newsonair.gov.in/amit-shah-reiterates-that-his-party-will-not-allow-any-party-to-change-reservation-of-sc-st-and-obcs\nआरक्षित सीटों की सीमा: https://en.wikipedia.org/wiki/One_Hundred_and_Fourth_Amendment_of_the_Constitution_of_India\nUjjain की बारात: https://english.dainikjagranmpcg.com/states/madhya-pradesh/ujjain-dalit-groom%E2%80%99s-wedding-procession-held-under-police-protection-after/article-51837\nNCRB 2024: https://www.ncrb.gov.in/uploads/files/2CrimeinIndia2024-VolumeII.pdf\nSC/ST Act के मुक़दमे: https://www.scconline.com/blog/post/2026/07/31/sc-st-atrocities-act-cases-convictions-ncrb-data-2024/\nUP का आदेश, September 2025: https://www.newsonair.gov.in/up-govt-prohibits-caste-based-political-rallies-public-displays-caste-related-markings-in-police-records\n2027 की जनगणना: https://ddnews.gov.in/en/census-2027-centre-notifies-40-questions-caste-enumeration-included-for-first-time-since-independence/\nSP का सम्मेलन: https://www.aninews.in/news/national/general-news/samajwadi-party-keeps-changing-colours-like-chameleon-mayawati-targets-akhilesh-yadav-over-pandit-in-pda20260808093524/\nMohan Bhagwat: https://www.socialnews.xyz/2026/08/06/quota-should-continue-as-long-as-social-inequality-persists-mohan-bhagwat/\nDr. Ambedkar, 25 November 1949: https://www.scobserver.in/journal/the-doctors-wise-words-on-25-november-1949/amp/\n\nCockroach Biceps · संवाद से समाधान तक | Editor: Ashish Rajora\n#Reservation #Aarakshan #CasteSystem #UdaybhanKarwariya #HindiNews #CockroachBiceps"
+     },
+     {
+      "h": "Tags",
+      "type": "tags",
+      "max": 500,
+      "items": [
+       "aarakshan",
+       "reservation",
+       "reservation 2047",
+       "udaybhan karwariya",
+       "karwariya reservation statement",
+       "aarakshan mukt bharat",
+       "brahmin sammelan lucknow",
+       "bjp reservation",
+       "caste system in india",
+       "jati kab hategi",
+       "sc st act",
+       "ews 10 percent reservation",
+       "ujjain dalit groom",
+       "dalit baraat police",
+       "caste census 2027",
+       "mohan bhagwat reservation",
+       "akhilesh yadav pda",
+       "dr ambedkar",
+       "आरक्षण",
+       "आरक्षण 2047",
+       "जाति व्यवस्था",
+       "hindi news explainer",
+       "cockroach biceps"
+      ]
+     },
+     {
+      "h": "Pinned comment",
+      "type": "text",
+      "max": 500,
+      "text": "आरक्षण हटाने की तारीख़ तो बता दी, जाति हटाने की तारीख़ कब बताएँगे?\n\nअगर सारी जातियाँ सच में ख़त्म हो जाएँ, तो क्या आप अपने बच्चों की शादी किसी भी घर में करा देंगे? हाँ या नहीं, ईमानदारी से लिखिए 👇\n\nVideo साभार: UP Tak, TV9 भारतवर्ष, DD News, Rajasthan Patrika, ISV News (सभी स्रोत description में)"
+     }
+    ]
+   },
+   {
+    "name": "Facebook",
+    "color": "#1877f2",
+    "sub": "Video या Reel post के साथ।",
+    "fields": [
+     {
+      "h": "Post text",
+      "type": "text",
+      "max": 2200,
+      "text": "आरक्षण हटाने की तारीख़ बता दी, जाति किस दिन हटेगी?\n\nLucknow के एक ब्राह्मण सम्मेलन में BJP के पूर्व विधायक Udaybhan Karwariya ने कहा कि आज़ादी के सौ साल पूरे होने तक, यानी 2047 तक, देश को आरक्षण मुक्त हो जाना चाहिए। हमारा सवाल सीधा है: आरक्षण हटाने की तारीख़ बता दी, जाति किस दिन हटेगी?\n\nअगर सारी जातियाँ सच में ख़त्म हो जाएँ, तो क्या आप अपने बच्चों की शादी किसी भी घर में करा देंगे? हाँ या नहीं, ईमानदारी से लिखिए 👇\n\nयह video 26 December 2026 तक की ख़बरों पर आधारित है। 2047 वाली बात Udaybhan Karwariya का बयान है; उन्होंने बाद में इसे अपनी निजी राय बताया। आरक्षण ख़त्म करने का कोई bill संसद में नहीं आया है। Ujjain के मामले में घोड़ी पर चढ़ने से रोकने की बात दलित परिवार का आरोप है। “सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n\n🎥 Video साभार: UP Tak, TV9 भारतवर्ष, DD News, Rajasthan Patrika, ISV News\n📷 तस्वीर: Dr. B. R. Ambedkar (Wikimedia Commons)\n\nCockroach Biceps · संवाद से समाधान तक\n#Reservation #Aarakshan #CasteSystem #HindiNews #CockroachBiceps"
+     }
+    ]
+   },
+   {
+    "name": "Instagram",
+    "color": "#c13584",
+    "sub": "Caption 2,200 characters तक, hashtags 3–5।",
+    "fields": [
+     {
+      "h": "Reel title",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "आरक्षण की तारीख़ है, जाति की कब?"
+      ]
+     },
+     {
+      "h": "Caption",
+      "type": "text",
+      "max": 2200,
+      "text": "Lucknow के एक ब्राह्मण सम्मेलन में BJP के पूर्व विधायक Udaybhan Karwariya ने कहा कि आज़ादी के सौ साल पूरे होने तक, यानी 2047 तक, देश को आरक्षण मुक्त हो जाना चाहिए। हमारा सवाल सीधा है: आरक्षण हटाने की तारीख़ बता दी, जाति किस दिन हटेगी?\n\nपूरा video CockroachBiceps YouTube channel पर देखें (link bio में)।\n\nअगर सारी जातियाँ सच में ख़त्म हो जाएँ, तो क्या आप अपने बच्चों की शादी किसी भी घर में करा देंगे? हाँ या नहीं, ईमानदारी से लिखिए 👇\n\n🎥 Video साभार: UP Tak, TV9 भारतवर्ष, DD News, Rajasthan Patrika, ISV News\n📷 तस्वीर: Dr. B. R. Ambedkar (Wikimedia Commons)\n#reservation #aarakshan #castesystem #hindinews #cockroachbiceps"
+     },
+     {
+      "h": "Cover text (Reel grid)",
+      "type": "opts",
+      "max": 60,
+      "items": [
+       "जाति किस दिन हटेगी?"
+      ]
+     },
+     {
+      "h": "Story sticker / Poll",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "पहले क्या हटना चाहिए? जाति / आरक्षण"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "short-1",
+  "tab": "Short 1",
+  "name": "Short 1 · आरक्षण की तारीख़ है, जाति की कब?",
+  "when": "पूरा video आने के 2–3 घंटे बाद",
+  "thumbs": [
+   {
+    "src": "Short1.jpg",
+    "cap": "Short का शुरुआती दृश्य",
+    "size": "1080×1920",
+    "v": 1
+   }
+  ],
+  "k": [
+   {
+    "name": "YouTube",
+    "color": "#e8231b",
+    "sub": "Shorts के लिए। Title 100 characters तक।",
+    "fields": [
+     {
+      "h": "Title (3 options)",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "आरक्षण हटाने की तारीख़ 2047, जाति हटाने की कब? | Karwariya का बयान #Shorts",
+       "370 हट सकता है तो आरक्षण क्यों नहीं? BJP के पूर्व विधायक से एक सवाल #Shorts",
+       "ना पंडित, ना ठाकुर, ना यादव, सिर्फ़ हिंदुस्तानी: है किसी पार्टी में दम? #Shorts"
+      ]
+     },
+     {
+      "h": "Description",
+      "type": "text",
+      "max": 5000,
+      "text": "BJP के पूर्व विधायक Udaybhan Karwariya ने कहा कि 2047 तक देश को आरक्षण मुक्त हो जाना चाहिए। एक तारीख़ बता दी, तो दूसरी भी बता दीजिए: इस देश से जाति किस दिन हटेगी?\n\nपूरा video: [पूरे video का YouTube link]\n\nपहले क्या हटना चाहिए, आरक्षण या जाति? 👇\n\nVideo साभार: UP Tak\nCockroach Biceps · संवाद से समाधान तक\n#Reservation #CasteSystem #HindiNews #Shorts"
+     },
+     {
+      "h": "Tags",
+      "type": "tags",
+      "max": 500,
+      "items": [
+       "aarakshan",
+       "reservation",
+       "caste system",
+       "jati",
+       "hindi news",
+       "shorts",
+       "cockroach biceps",
+       "udaybhan karwariya",
+       "reservation 2047",
+       "article 370",
+       "brahmin sammelan"
+      ]
+     },
+     {
+      "h": "Pinned comment",
+      "type": "text",
+      "max": 500,
+      "text": "पहले क्या हटना चाहिए, आरक्षण या जाति? 👇\nपूरा video CockroachBiceps channel पर देखें।"
+     }
+    ]
+   },
+   {
+    "name": "Facebook",
+    "color": "#1877f2",
+    "sub": "Video या Reel post के साथ।",
+    "fields": [
+     {
+      "h": "Post text",
+      "type": "text",
+      "max": 2200,
+      "text": "आरक्षण हटाने की तारीख़ 2047, जाति हटाने की कब? | Karwariya का बयान\n\nBJP के पूर्व विधायक Udaybhan Karwariya ने कहा कि 2047 तक देश को आरक्षण मुक्त हो जाना चाहिए। एक तारीख़ बता दी, तो दूसरी भी बता दीजिए: इस देश से जाति किस दिन हटेगी?\n\nपूरा video देखने के लिए CockroachBiceps channel देखें।\n\nपहले क्या हटना चाहिए, आरक्षण या जाति? 👇\n\nVideo साभार: UP Tak\n#Reservation #CasteSystem #HindiNews #CockroachBiceps"
+     }
+    ]
+   },
+   {
+    "name": "Instagram",
+    "color": "#c13584",
+    "sub": "Caption 2,200 characters तक, hashtags 3–5।",
+    "fields": [
+     {
+      "h": "Reel title",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "आरक्षण की तारीख़ है, जाति की कब?"
+      ]
+     },
+     {
+      "h": "Caption",
+      "type": "text",
+      "max": 2200,
+      "text": "BJP के पूर्व विधायक Udaybhan Karwariya ने कहा कि 2047 तक देश को आरक्षण मुक्त हो जाना चाहिए। एक तारीख़ बता दी, तो दूसरी भी बता दीजिए: इस देश से जाति किस दिन हटेगी?\n\nपूरा video CockroachBiceps YouTube channel पर देखें (link bio में)।\n\nपहले क्या हटना चाहिए, आरक्षण या जाति? 👇\n\nVideo साभार: UP Tak\n#reservation #castesystem #hindinews #cockroachbiceps"
+     },
+     {
+      "h": "Cover text (Reel grid)",
+      "type": "opts",
+      "max": 60,
+      "items": [
+       "जाति किस दिन हटेगी?"
+      ]
+     },
+     {
+      "h": "Story sticker / Poll",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "पहले क्या हटे? जाति / आरक्षण"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "short-2",
+  "tab": "Short 2",
+  "name": "Short 2 · police के पहरे में बारात",
+  "when": "अगले दिन सुबह 9–10 बजे",
+  "thumbs": [
+   {
+    "src": "Short2.jpg",
+    "cap": "Short का शुरुआती दृश्य",
+    "size": "1080×1920",
+    "v": 1
+   }
+  ],
+  "k": [
+   {
+    "name": "YouTube",
+    "color": "#e8231b",
+    "sub": "Shorts के लिए। Title 100 characters तक।",
+    "fields": [
+     {
+      "h": "Title (3 options)",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "दलित दूल्हे की बारात police के पहरे में! | Ujjain, Madhya Pradesh #Shorts",
+       "शादी में बैंड-बाजा नहीं, police का पहरा: December 2026 का हाल #Shorts",
+       "हर दिन 150 से ज़्यादा मामले: दलितों पर अपराध के सरकारी आँकड़े #Shorts"
+      ]
+     },
+     {
+      "h": "Description",
+      "type": "text",
+      "max": 5000,
+      "text": "Ujjain ज़िले के Malya गाँव में दलित परिवार ने आरोप लगाया कि कुछ प्रभावशाली लोगों ने दूल्हे को घोड़ी पर चढ़ने से मना किया। परिवार ने police से मदद माँगी, फिर बारात police के पहरे में निकली। सरकारी आँकड़ों में 2024 में दलितों पर अपराध के 55,698 मामले दर्ज हुए, सबसे ज़्यादा 14,642 Uttar Pradesh में।\n\nपूरा video: [पूरे video का YouTube link]\n\nबारात को police की ज़रूरत क्यों पड़ रही है? 👇\n\n“सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\nCockroach Biceps · संवाद से समाधान तक\n#Reservation #CasteSystem #HindiNews #Shorts"
+     },
+     {
+      "h": "Tags",
+      "type": "tags",
+      "max": 500,
+      "items": [
+       "aarakshan",
+       "reservation",
+       "caste system",
+       "jati",
+       "hindi news",
+       "shorts",
+       "cockroach biceps",
+       "ujjain dalit groom",
+       "dalit baraat",
+       "ncrb 2024",
+       "uttar pradesh"
+      ]
+     },
+     {
+      "h": "Pinned comment",
+      "type": "text",
+      "max": 500,
+      "text": "बारात को police की ज़रूरत क्यों पड़ रही है? 👇\nपूरा video CockroachBiceps channel पर देखें।"
+     }
+    ]
+   },
+   {
+    "name": "Facebook",
+    "color": "#1877f2",
+    "sub": "Video या Reel post के साथ।",
+    "fields": [
+     {
+      "h": "Post text",
+      "type": "text",
+      "max": 2200,
+      "text": "दलित दूल्हे की बारात police के पहरे में! | Ujjain, Madhya Pradesh\n\nUjjain ज़िले के Malya गाँव में दलित परिवार ने आरोप लगाया कि कुछ प्रभावशाली लोगों ने दूल्हे को घोड़ी पर चढ़ने से मना किया। परिवार ने police से मदद माँगी, फिर बारात police के पहरे में निकली। सरकारी आँकड़ों में 2024 में दलितों पर अपराध के 55,698 मामले दर्ज हुए, सबसे ज़्यादा 14,642 Uttar Pradesh में।\n\nपूरा video देखने के लिए CockroachBiceps channel देखें।\n\nबारात को police की ज़रूरत क्यों पड़ रही है? 👇\n\n“सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n#Reservation #CasteSystem #HindiNews #CockroachBiceps"
+     }
+    ]
+   },
+   {
+    "name": "Instagram",
+    "color": "#c13584",
+    "sub": "Caption 2,200 characters तक, hashtags 3–5।",
+    "fields": [
+     {
+      "h": "Reel title",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "बारात निकली police के पहरे में"
+      ]
+     },
+     {
+      "h": "Caption",
+      "type": "text",
+      "max": 2200,
+      "text": "Ujjain ज़िले के Malya गाँव में दलित परिवार ने आरोप लगाया कि कुछ प्रभावशाली लोगों ने दूल्हे को घोड़ी पर चढ़ने से मना किया। परिवार ने police से मदद माँगी, फिर बारात police के पहरे में निकली। सरकारी आँकड़ों में 2024 में दलितों पर अपराध के 55,698 मामले दर्ज हुए, सबसे ज़्यादा 14,642 Uttar Pradesh में।\n\nपूरा video CockroachBiceps YouTube channel पर देखें (link bio में)।\n\nबारात को police की ज़रूरत क्यों पड़ रही है? 👇\n\n“सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n#reservation #castesystem #hindinews #cockroachbiceps"
+     },
+     {
+      "h": "Cover text (Reel grid)",
+      "type": "opts",
+      "max": 60,
+      "items": [
+       "police के पहरे में बारात!"
+      ]
+     },
+     {
+      "h": "Story sticker / Poll",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "जाति सिर्फ़ काग़ज़ पर है? हाँ / नहीं"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "short-3",
+  "tab": "Short 3",
+  "name": "Short 3 · खुली चुनौती: जाति हटाने का अध्यादेश",
+  "when": "अगले दिन शाम 7–8 बजे",
+  "thumbs": [
+   {
+    "src": "Short3.jpg",
+    "cap": "Short का शुरुआती दृश्य",
+    "size": "1080×1920",
+    "v": 1
+   }
+  ],
+  "k": [
+   {
+    "name": "YouTube",
+    "color": "#e8231b",
+    "sub": "Shorts के लिए। Title 100 characters तक।",
+    "fields": [
+     {
+      "h": "Title (3 options)",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "जाति हटाने का अध्यादेश आया, तो पार्टियों के दफ़्तर में मातम! | खुली चुनौती #Shorts",
+       "नोट रातों-रात बंद हो सकते हैं, तो जाति क्यों नहीं? सब पार्टियों को चुनौती #Shorts",
+       "ब्राह्मण सम्मेलन नहीं, बेरोज़गार सम्मेलन कीजिए! #Shorts"
+      ]
+     },
+     {
+      "h": "Description",
+      "type": "text",
+      "max": 5000,
+      "text": "सोचिए, सुबह अध्यादेश आया कि देश में अब कोई जाति नहीं होगी, और दोपहर तक पार्टियों के दफ़्तर में मातम हो गया। ticket किस आधार पर बाँटें? मंत्री किस आधार पर बनाएँ? बेचारों को पहली बार उम्मीदवार का काम देखना पड़ेगा!\n\nपूरा video: [पूरे video का YouTube link]\n\nticket जाति देखकर मिलना चाहिए या काम देखकर? 👇\n\n“सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\nCockroach Biceps · संवाद से समाधान तक\n#Reservation #CasteSystem #HindiNews #Shorts"
+     },
+     {
+      "h": "Tags",
+      "type": "tags",
+      "max": 500,
+      "items": [
+       "aarakshan",
+       "reservation",
+       "caste system",
+       "jati",
+       "hindi news",
+       "shorts",
+       "cockroach biceps",
+       "caste politics",
+       "berozgar",
+       "election ticket",
+       "political satire"
+      ]
+     },
+     {
+      "h": "Pinned comment",
+      "type": "text",
+      "max": 500,
+      "text": "ticket जाति देखकर मिलना चाहिए या काम देखकर? 👇\nपूरा video CockroachBiceps channel पर देखें।"
+     }
+    ]
+   },
+   {
+    "name": "Facebook",
+    "color": "#1877f2",
+    "sub": "Video या Reel post के साथ।",
+    "fields": [
+     {
+      "h": "Post text",
+      "type": "text",
+      "max": 2200,
+      "text": "जाति हटाने का अध्यादेश आया, तो पार्टियों के दफ़्तर में मातम! | खुली चुनौती\n\nसोचिए, सुबह अध्यादेश आया कि देश में अब कोई जाति नहीं होगी, और दोपहर तक पार्टियों के दफ़्तर में मातम हो गया। ticket किस आधार पर बाँटें? मंत्री किस आधार पर बनाएँ? बेचारों को पहली बार उम्मीदवार का काम देखना पड़ेगा!\n\nपूरा video देखने के लिए CockroachBiceps channel देखें।\n\nticket जाति देखकर मिलना चाहिए या काम देखकर? 👇\n\n“सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n#Reservation #CasteSystem #HindiNews #CockroachBiceps"
+     }
+    ]
+   },
+   {
+    "name": "Instagram",
+    "color": "#c13584",
+    "sub": "Caption 2,200 characters तक, hashtags 3–5।",
+    "fields": [
+     {
+      "h": "Reel title",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "सुबह अध्यादेश, दोपहर तक मातम"
+      ]
+     },
+     {
+      "h": "Caption",
+      "type": "text",
+      "max": 2200,
+      "text": "सोचिए, सुबह अध्यादेश आया कि देश में अब कोई जाति नहीं होगी, और दोपहर तक पार्टियों के दफ़्तर में मातम हो गया। ticket किस आधार पर बाँटें? मंत्री किस आधार पर बनाएँ? बेचारों को पहली बार उम्मीदवार का काम देखना पड़ेगा!\n\nपूरा video CockroachBiceps YouTube channel पर देखें (link bio में)।\n\nticket जाति देखकर मिलना चाहिए या काम देखकर? 👇\n\n“सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n#reservation #castesystem #hindinews #cockroachbiceps"
+     },
+     {
+      "h": "Cover text (Reel grid)",
+      "type": "opts",
+      "max": 60,
+      "items": [
+       "जाति हटी, पार्टियाँ परेशान!"
+      ]
+     },
+     {
+      "h": "Story sticker / Poll",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "ticket किस पर? जाति / काम"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "short-4",
+  "tab": "Short 4",
+  "name": "Short 4 · “आरक्षण सिर्फ़ 10 साल के लिए था?”",
+  "when": "दो दिन बाद शाम 7–8 बजे",
+  "thumbs": [
+   {
+    "src": "Short4.jpg",
+    "cap": "Short का शुरुआती दृश्य",
+    "size": "1080×1920",
+    "v": 1
+   }
+  ],
+  "k": [
+   {
+    "name": "YouTube",
+    "color": "#e8231b",
+    "sub": "Shorts के लिए। Title 100 characters तक।",
+    "fields": [
+     {
+      "h": "Title (3 options)",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "“आरक्षण सिर्फ़ 10 साल के लिए था”: आधी हक़ीक़त, आधा फ़साना #Shorts",
+       "10 साल की सीमा किस आरक्षण पर थी? पूरा सच 45 सेकंड में #Shorts",
+       "2019 का 10% आरक्षण भी 2047 में जाएगा? Karwariya से सवाल #Shorts"
+      ]
+     },
+     {
+      "h": "Description",
+      "type": "text",
+      "max": 5000,
+      "text": "संविधान में 10 साल की सीमा लोकसभा और विधानसभा की आरक्षित सीटों के लिए थी, जिसे संसद बढ़ाती रही है। अभी ये 25 January 2030 तक है। नौकरी और पढ़ाई के आरक्षण पर संविधान में कोई आख़िरी तारीख़ नहीं लिखी है। और January 2019 में Modi सरकार ने ख़ुद 10% का नया आरक्षण दिया था।\n\nपूरा video: [पूरे video का YouTube link]\n\nआपको ये पूरा सच पहले पता था? 👇\n\nVideo साभार: UP Tak\nCockroach Biceps · संवाद से समाधान तक\n#Reservation #CasteSystem #HindiNews #Shorts"
+     },
+     {
+      "h": "Tags",
+      "type": "tags",
+      "max": 500,
+      "items": [
+       "aarakshan",
+       "reservation",
+       "caste system",
+       "jati",
+       "hindi news",
+       "shorts",
+       "cockroach biceps",
+       "ews reservation",
+       "10 percent reservation",
+       "article 334",
+       "constitution of india"
+      ]
+     },
+     {
+      "h": "Pinned comment",
+      "type": "text",
+      "max": 500,
+      "text": "आपको ये पूरा सच पहले पता था? 👇\nपूरा video CockroachBiceps channel पर देखें।"
+     }
+    ]
+   },
+   {
+    "name": "Facebook",
+    "color": "#1877f2",
+    "sub": "Video या Reel post के साथ।",
+    "fields": [
+     {
+      "h": "Post text",
+      "type": "text",
+      "max": 2200,
+      "text": "“आरक्षण सिर्फ़ 10 साल के लिए था”: आधी हक़ीक़त, आधा फ़साना\n\nसंविधान में 10 साल की सीमा लोकसभा और विधानसभा की आरक्षित सीटों के लिए थी, जिसे संसद बढ़ाती रही है। अभी ये 25 January 2030 तक है। नौकरी और पढ़ाई के आरक्षण पर संविधान में कोई आख़िरी तारीख़ नहीं लिखी है। और January 2019 में Modi सरकार ने ख़ुद 10% का नया आरक्षण दिया था।\n\nपूरा video देखने के लिए CockroachBiceps channel देखें।\n\nआपको ये पूरा सच पहले पता था? 👇\n\nVideo साभार: UP Tak\n#Reservation #CasteSystem #HindiNews #CockroachBiceps"
+     }
+    ]
+   },
+   {
+    "name": "Instagram",
+    "color": "#c13584",
+    "sub": "Caption 2,200 characters तक, hashtags 3–5।",
+    "fields": [
+     {
+      "h": "Reel title",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "“सिर्फ़ 10 साल” वाली बात का सच"
+      ]
+     },
+     {
+      "h": "Caption",
+      "type": "text",
+      "max": 2200,
+      "text": "संविधान में 10 साल की सीमा लोकसभा और विधानसभा की आरक्षित सीटों के लिए थी, जिसे संसद बढ़ाती रही है। अभी ये 25 January 2030 तक है। नौकरी और पढ़ाई के आरक्षण पर संविधान में कोई आख़िरी तारीख़ नहीं लिखी है। और January 2019 में Modi सरकार ने ख़ुद 10% का नया आरक्षण दिया था।\n\nपूरा video CockroachBiceps YouTube channel पर देखें (link bio में)।\n\nआपको ये पूरा सच पहले पता था? 👇\n\nVideo साभार: UP Tak\n#reservation #castesystem #hindinews #cockroachbiceps"
+     },
+     {
+      "h": "Cover text (Reel grid)",
+      "type": "opts",
+      "max": 60,
+      "items": [
+       "आधी हक़ीक़त, आधा फ़साना"
+      ]
+     },
+     {
+      "h": "Story sticker / Poll",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "आपको ये सच पता था? हाँ / नहीं"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+];
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+let store=[];const put=t=>{store.push(t);return store.length-1};
+const len=t=>[...t].length;
+const cnt=(n,max)=>`<span class="cnt${n>max?' over':''}">${n} / ${max}</span>`;
+const field=f=>{
+ if(f.type==='opts')return `<div class="f"><div class="fh"><h3>${esc(f.h)}</h3></div>${f.items.map(t=>`<div class="opt"><p class="txt">${esc(t)}</p><button type="button" data-i="${put(t)}">Copy</button></div><div class="fh" style="justify-content:flex-end;margin:-4px 0 8px">${cnt(len(t),f.max)}</div>`).join('')}</div>`;
+ if(f.type==='tags'){const all=f.items.join(', ');return `<div class="f"><div class="fh"><h3>${esc(f.h)}</h3>${cnt(len(all),f.max)}</div><div class="tags">${f.items.map(t=>`<span>${esc(t)}</span>`).join('')}</div><button type="button" class="full" data-i="${put(all)}">Copy all tags</button></div>`}
+ return `<div class="f"><div class="fh"><h3>${esc(f.h)}</h3>${cnt(len(f.text),f.max)}</div><p class="txt">${esc(f.text)}</p><button type="button" class="full" data-i="${put(f.text)}">Copy</button></div>`};
+const $=i=>document.getElementById(i);
+const show=id=>{const it=ITEMS.find(x=>x.id===id)||ITEMS[0];store=[];
+ $('pick').innerHTML=ITEMS.map(x=>`<button type="button" data-id="${x.id}" aria-pressed="${x===it}">${esc(x.tab)}</button>`).join('');
+ $('when').innerHTML=`<b>${esc(it.name)}</b><br>कब: ${esc(it.when)}`;
+ $('thumbs').innerHTML=it.thumbs.map(t=>`<figure class="${t.v?'v':'h'}"><img src="${t.src}" alt="${esc(t.cap)}"><figcaption><b>${esc(t.cap)}</b><span>${t.size}</span></figcaption></figure>`).join('');
+ $('cols').innerHTML=it.k.map(p=>`<div class="plat"><h2><span class="dot" style="background:${p.color}"></span>${esc(p.name)}</h2><p>${esc(p.sub)}</p>${p.fields.map(field).join('')}</div>`).join('')};
+$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(b.dataset.id);try{history.replaceState(null,'','#'+b.dataset.id)}catch(_){}});
+const oldCopy=text=>{const t=document.createElement('textarea');t.value=text;t.readOnly=true;t.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';document.body.appendChild(t);t.focus({preventScroll:true});t.select();t.setSelectionRange(0,text.length);let ok=false;try{ok=document.execCommand('copy')}catch(_){}t.remove();return ok};
+$('cols').addEventListener('click',async e=>{const b=e.target.closest('button[data-i]');if(!b||b.dataset.busy)return;const label=b.textContent,text=store[+b.dataset.i];b.dataset.busy=1;
+ let ok=oldCopy(text);b.focus({preventScroll:true});if(!ok)try{await navigator.clipboard.writeText(text);ok=true}catch(_){}
+ b.textContent=ok?'✓ Copied':'Copy नहीं हुआ, text दबाकर चुनें';b.classList.toggle('done',ok);
+ setTimeout(()=>{b.textContent=label;b.classList.remove('done');delete b.dataset.busy},1600)});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));show(location.hash.slice(1));
+}
+</script></body></html>
