@@ -16,8 +16,9 @@ def tiny(k):
 NAT=.92
 def plan():
     SEG=[];a=P0[0][0]-.12;o=0;Q=[]
-    for i,(s,e,v,g) in enumerate(P0):
+    for i,(s,e,v,g,*tight) in enumerate(P0):
         if i+1==len(P0): b,n=e+g*v,0
+        elif tight: b,n=e+.03,P0[i+1][0]-max(.08,g*v-.03); Q.append((round(o),-1))
         elif 0<=P0[i+1][0]-e<=NAT: b=(e+P0[i+1][0])/2; n=b
         else: m,b,n=best(e,P0[i+1][0],g*v); Q.append((round(o),round(float(m),1)))
         d=round((b-a)/v*F)/F; SEG.append(dict(a=float(a),b=float(b),v=v,o=o,d=d)); o+=d; a=n
@@ -79,6 +80,12 @@ def words(im,t):
         if t0<=t<t1: put(im,lab(s,52,'R',820),70,50,min(ease((t-t0)/.4),(t1-t)/.3))
     im.alpha_composite(LOGO,(1920-128,1080-128))
 DXs=DX*SC
+_r=np.clip((W-1-np.arange(W))/(110*SC),0,1).astype(np.float32); FADE=(_r*_r*(3-2*_r))[None]      # the camera frame ends here: soft, not a straight line
+def tidy(a):       # only the anchor: a hand the app cut off from the arm does not float
+    s=cv2.resize(a.astype(np.float32),(480,270),interpolation=cv2.INTER_AREA); n,l,st,_=cv2.connectedComponentsWithStats((s>.3).astype(np.uint8))
+    if n>2:
+        m=(l==1+np.argmax(st[1:,4])).astype(np.uint8); m=cv2.dilate(m,np.ones((5,5),np.uint8)).astype(np.float32); a=a*cv2.resize(m,(W,H))
+    return a*FADE
 def render(f0,n,sink):
     lay=None; key_=None; mov=lambda t:any(-1/F<=t-e<.95 for e in EV) or any(-.35<=t-e<=.05 for e in EV) or any(-.05<=t-T(a)<4.6 and not .6<t-T(a)<4.1 for a,_,_ in CHAP)
     for j in range(f0,f0+n):
@@ -86,7 +93,7 @@ def render(f0,n,sink):
         f=shot(src(p,l))
         if i+1 in JO and l>=Ln-J: f=morph(f,shot(src(SEG[i+1],0)),(l-(Ln-J)+.5)/(2*J))
         elif i in JO and l<J: f=morph(shot(src(SEG[i-1],round(SEG[i-1]['d']*F)-1)),f,(l+J+.5)/(2*J))
-        c,a=key(f); c=look(c); M=np.float32([[1,0,DXs],[0,1,0]]); q=int(-DXs)
+        c,a=key(f); c=look(c); a=tidy(a); q=int(-DXs)
         im=BGS.copy(); al=a[:,q:,None].astype(np.float32); im[:,:W-q]=c[:,q:]*al+im[:,:W-q]*(1-al)
         if lay is None or mov(t) or key_: key_=mov(t); lay=lines(t)
         im=(im*lay[1]+lay[0]).clip(0,255).astype(np.uint8); sink(Image.fromarray(im),t)
@@ -113,6 +120,8 @@ if __name__=='__main__':
     m=ARG[0]
     if m=='plan': print('total',round(TOT/60,2),'min; joins',len(JO),'pictures',len(K)); print('joins with a big change',[q for q in Q if q[1]>14])
     elif m=='audio': audio()
+    elif m=='times': print(' '.join(f'{(T(b) if b<5000 else TOT-.5)-.4:.2f}' for a,b,r in CARDS))
+    elif m=='jt': print(' '.join(f"{SEG[i]['o']+k/F:.3f}" for i in JO for k in(-6,-1,0,6)))
     elif m=='still':
         for t in map(float,ARG[1:]): render(round(t*F),1,lambda im,_:im.resize((960,540),Image.LANCZOS).save(D+f'fs_{t:07.2f}.jpg',quality=88))
     elif m=='part':
