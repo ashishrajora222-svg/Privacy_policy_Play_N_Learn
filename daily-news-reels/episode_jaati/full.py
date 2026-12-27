@@ -110,12 +110,13 @@ def audio():
         z,a=('A',p['a']-1000) if p['a']>=1000 else ('B',p['a']); x=S_[z][int(a*48000):int((a+p['b']-p['a'])*48000)]
         r=sp.run(['ffmpeg','-v','error','-f','f32le','-ar','48000','-ac','1','-i','-','-af',f"atempo={p['v']}",'-f','f32le','-'],input=x.tobytes(),capture_output=True,check=True).stdout
         y=np.frombuffer(r,np.float32).copy(); n=min(len(y),round(p['d']*48000)); y=y[:n]; k=480; y[:k]*=np.linspace(0,1,k); y[-k:]*=np.linspace(1,0,k); o=round(p['o']*48000); out[o:o+n]+=y
-    sf.write(D+'vo.wav',out[:N],48000)
+    sf.write(D+'vo.wav',out[:N],48000); mixdown(D+'vo.wav',D+'full.wav',TOT,T)
+def mixdown(vo,res,TOT,T):
     ev=[('impact',T(30.43)-.05,-14)]+[('pop',T(s),-20) for s,_ in CASTE]+[('ding',T(74.8),-22)]+[('whoosh',T(a)-.1,-22) for a,_,_ in CHAP]
-    inp=['-i',D+'vo.wav','-stream_loop','-1','-i',R+'brand/music.mp3']; fc=['[0:a]loudnorm=I=-15:TP=-1.5:LRA=8,aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[v][sc]',f'[1:a]atrim=0:{TOT},volume=-19dB,aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=1,afade=t=out:st={TOT-2.5}:d=2.5[m]','[m][sc]sidechaincompress=threshold=0.02:ratio=5:attack=30:release=500[md]']
+    inp=['-i',vo,'-stream_loop','-1','-i',R+'brand/music.mp3']; fc=['[0:a]loudnorm=I=-15:TP=-1.5:LRA=8,aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[v][sc]',f'[1:a]atrim=0:{TOT},volume=-19dB,aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=1,afade=t=out:st={TOT-2.5}:d=2.5[m]','[m][sc]sidechaincompress=threshold=0.02:ratio=5:attack=30:release=500[md]']
     for j,(s,at_,gn) in enumerate(ev): inp+=['-i',R+('episode_chinakuri/final/pop.wav' if s=='pop' else f'brand/{s}.wav')]; fc.append(f'[{2+j}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={gn}dB,adelay={int(max(0,at_)*1000)}:all=1[x{j}]')
     fc.append('[v][md]'+''.join(f'[x{j}]' for j in range(len(ev)))+f'amix=inputs={2+len(ev)}:normalize=0:duration=first,atrim=0:{TOT},alimiter=limit=0.84:level=disabled[o]')
-    sp.run(['ffmpeg','-v','error','-y']+inp+['-filter_complex',';'.join(fc),'-map','[o]','-ar','48000',D+'full.wav'],check=True)
+    sp.run(['ffmpeg','-v','error','-y']+inp+['-filter_complex',';'.join(fc),'-map','[o]','-ar','48000',res],check=True)
 if __name__=='__main__':
     m=ARG[0]
     if m=='plan': print('total',round(TOT/60,2),'min; joins',len(JO),'pictures',len(K)); print('joins with a big change',[q for q in Q if q[1]>14])

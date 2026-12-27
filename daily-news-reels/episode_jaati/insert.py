@@ -11,7 +11,6 @@ ASN=AI+'asansol.mp4'; FF='File footage · '
 # (from, to, kind, file, second, crop, credit / note, [(time, text, style, size)])
 C=[
 (38.75,42.2,'real',KR[0],39.0,KR[1],UT,[(39.0,'Udaybhan Karwariya','B',80)]),
-(48.7,52.5,'real',KR[0],17.0,KR[1],UT,[(50.4,'“370 हट सकता है, तो आरक्षण?”','R',72)]),
 (102.45,106.2,'real',FT+'shah.mp4',300.0,'crop=768:500:448:86',FF+DD,[(102.6,'Amit Shah','B',80)]),
 (112.3,115.9,'real',KR[0],42.3,KR[1],UT,[(113.0,'बाद में सफ़ाई: “ये मेरी निजी राय है”','W',80)]),
 (144.0,149.4,'real',KR[0],51.0,'crop=950:676:496:20',UT,[(144.4,'Lucknow का वही कार्यक्रम','B',76)]),
@@ -39,6 +38,11 @@ CL=[]
 for a,b,k,f,ss,cr,nt,tx in C:
     t0,t1=round(T(a)*F),round(T(b)*F); CL.append(dict(f0=t0,f1=t1,k=k,f=f,ss=ss,cr=cr,nt=nt,tx=[(T(q[0])*F,)+q[1:] for q in tx]))
 CL.sort(key=lambda c:c['f0']); XF=6
+# his own voice, between two of the anchor's phrases: base frame G0, HN frames, original sound
+G0=next(p['o'] for p in SEG if p['a']>=54.5 or p['o']>27.6); G0=round(G0*F); SAY=(17.27,24.16); HN=round((SAY[1]-SAY[0])*F)
+sy=lambda s:G0+(s-SAY[0])*F
+SC_=dict(f0=G0,f1=G0+HN,k='real',f=KR[0],ss=SAY[0],cr=KR[1],nt=UT,tx=[(sy(17.0),'“हम धारा 370 को कश्मीर से हटा सकते हैं,','W',72),(sy(21.1),'लेकिन क्या भारत से आरक्षण को नहीं हटा सकते?”','R',72)])
+TS=lambda x:T(x)+(HN/F if T(x)>=G0/F-1e-3 else 0)
 def frames(c,skip=0):
     n=c['f1']-c['f0']; blur='scale=480:270:force_original_aspect_ratio=increase,crop=480:270,gblur=14,scale=1920:1080,eq=brightness=-0.22:saturation=0.8'
     crop='' if c['cr'] in('','auto') else c['cr']+','
@@ -63,6 +67,10 @@ def chunk(n,t0,t1):
     e=sp.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1920x1080','-r','30','-i','-','-c:v','libx264','-threads','2','-preset','ultrafast','-crf','5','-g','60','-pix_fmt','yuv420p',out+'.tmp.mp4'],stdin=sp.PIPE); cur=gen=None
     for g in range(a,b):
         x=r.stdout.read(1920*1080*3); assert len(x)==1920*1080*3,(n,g)
+        if g==G0:
+            for j,y in enumerate(frames(SC_)):
+                y=dress(y,SC_,G0+j); u=min(1,(j+1)/XF,(HN-j)/XF); u=u*u*(3-2*u); e.stdin.write((y if u>=1 else cv2.addWeighted(y,u,np.frombuffer(last if j<HN/2 else x,np.uint8).reshape(1080,1920,3),1-u,0)).tobytes())
+        last=x
         c=next((c for c in CL if c['f0']<=g<c['f1']),None)
         if c:
             if c is not cur: cur=c; gen=frames(c,g-c['f0'])
@@ -73,6 +81,7 @@ def chunk(n,t0,t1):
 if __name__=='__main__':
     m=ARG2[0]
     if m=='list':
+        print('own voice at',G0/F,HN/F)
         for i,c in enumerate(CL): print(i,f"{c['f0']/F:.1f}-{c['f1']/F:.1f} {(c['f1']-c['f0'])/F:.1f}s",c['k'],os.path.basename(c['f']),c['ss'],TAG(c),[(round(q[0]/F-c['f0']/F,1),q[1]) for q in c['tx']])
         bad=[(p['f1'],q['f0']) for p,q in zip(CL,CL[1:]) if q['f0']-p['f1']<30]; print('too close',bad)
     elif m=='still':
@@ -83,6 +92,8 @@ if __name__=='__main__':
     elif m=='chunk': chunk(int(ARG2[1]),float(ARG2[2]),float(ARG2[3]))
     elif m=='sfx':
         import soundfile as sf
-        x,_=sf.read(D+'full.wav',dtype='float32'); w=np.frombuffer(sp.run(['ffmpeg','-v','error','-i',R+'brand/whoosh.wav','-f','f32le','-ac','2','-ar','48000','-'],capture_output=True).stdout,np.float32).reshape(-1,2)*10**(-26/20)
-        for c in CL: i=int((c['f0']/F-.1)*48000); y=w[:len(x)-i]; x[i:i+len(y)]+=y
+        v,_=sf.read(D+'vo.wav',dtype='float32'); z=np.frombuffer(sp.run(['ffmpeg','-v','error','-ss',str(SAY[0]),'-t',f'{HN/F:.4f}','-i',KR[0],'-af','highpass=f=90,apad','-t',f'{HN/F:.4f}','-f','f32le','-ac','1','-ar','48000','-'],capture_output=True).stdout,np.float32).copy()
+        lv=lambda q:np.sqrt((q[np.abs(q)>.02]**2).mean()); z*=lv(v[:48000*60])/lv(z); q=2400; z[:q]*=np.linspace(0,1,q); z[-q:]*=np.linspace(1,0,q); g=G0*1600; sf.write(D+'vo2.wav',np.concatenate([v[:g],z.clip(-.95,.95),v[g:]]),48000)
+        mixdown(D+'vo2.wav',D+'full2.wav',TOT+HN/F,TS); x,_=sf.read(D+'full2.wav',dtype='float32'); w=np.frombuffer(sp.run(['ffmpeg','-v','error','-i',R+'brand/whoosh.wav','-f','f32le','-ac','2','-ar','48000','-'],capture_output=True).stdout,np.float32).reshape(-1,2)*10**(-26/20)
+        for c in CL: i=int(((c['f0']+(HN if c['f0']>=G0 else 0))/F-.1)*48000); y=w[:len(x)-i]; x[i:i+len(y)]+=y
         sf.write(D+'final.wav',x*min(1,.87/abs(x).max()),48000); print('peak',abs(x).max())
