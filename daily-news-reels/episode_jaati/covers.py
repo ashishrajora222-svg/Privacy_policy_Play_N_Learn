@@ -24,8 +24,10 @@ def fin(im,n,ai=None):
     im.alpha_composite(Image.open(RT+'brand/logo_v2_1024.png').convert('RGBA').resize((104,104),Image.LANCZOS),(40,150))
     if ai: d=ImageDraw.Draw(im); g=fo(30); t='सांकेतिक तस्वीर · AI'; w=g.getlength(t); d.rounded_rectangle((W-w-46,ai,W-18,ai+44),8,fill=(0,0,0,200)); d.text((W-w-32,ai+32),t,font=g,fill=WT,anchor='ls')
     im.convert('RGB').save(O+f'Cover_Short{n}.jpg',quality=95)
-im=base(grab(FT+'s1226.mp4',41.4,'crop=760:446:520:14'),530,1100,1.28,30,True)
-T(im,'BJP के पूर्व विधायक बोले:',340,84); T(im,'2047 तक आरक्षण ख़त्म हो!',456,104,IK,YL); T(im,'Udaybhan Karwariya',1076,56,WT,(20,20,28),cx=700); anchor(im,60,900); T(im,'तो फिर इस देश से',1212,100); T(im,'जाति किस दिन हटेगी?',1356,128,WT,RD); fin(im,1)
+# cover 1: anchor 3x (600 px) on the left, Karwariya on the right
+im=base(Image.new('RGB',(1080,620),(62,22,74)),500,1120,1.0,40); q=ImageEnhance.Color(ImageEnhance.Brightness(grab(FT+'s1226.mp4',41.4,'crop=436:434:616:14')).enhance(1.28)).enhance(1.12).resize((623,620),Image.LANCZOS).filter(ImageFilter.UnsharpMask(3,60,2)); m=np.clip(np.arange(623)/120,0,1)[None,:]*np.clip(np.minimum(np.arange(620),np.arange(620)[::-1])/40,0,1)[:,None]; im.paste(q,(457,500),Image.fromarray((m*255).astype(np.uint8)))
+anchor(im,12,508,600); T(im,'BJP के पूर्व विधायक बोले:',340,84); T(im,'2047 तक आरक्षण ख़त्म हो!',456,104,IK,YL); T(im,'Udaybhan Karwariya',1084,52,WT,(20,20,28),cx=846,mw=440); T(im,'तो फिर इस देश से',1222,100); T(im,'जाति किस दिन हटेगी?',1362,128,WT,RD); fin(im,1)
+if os.environ.get('ONLY1'): sys.exit()
 im=base(grab(FT+'../ai/asansol.mp4',74,'crop=1500:940:80:0'),500,1140,1.2)
 T(im,'दलित दूल्हे की बारात',350,112); T(im,'police के पहरे में!',480,116,IK,YL); anchor(im,40,930); T(im,'शादी के दिन बैंड-बाजा नहीं,',1212,92); T(im,'थाने के चक्कर!',1360,140,WT,RD); fin(im,2,560)
 im=base(grab(FT+'ai6.mp4',9,'crop=1500:940:170:0'),530,1130,1.05)
