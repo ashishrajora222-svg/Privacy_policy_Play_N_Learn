@@ -307,3 +307,8 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 - No unnecessary cut: it breaks the viewer's attention from the message.
 - Approved by the chairperson on the Gangajal video: this flow is the standard for every long video (`episode_gangajal/flow.py`).
 - From now on the chairperson tries to send the full uncut recording, mistakes included; the board chooses the cuts, at places where head and hands match.
+
+## Two files with every video (chairperson, 27 Dec 2026)
+- **VIEW:** a light 720p copy (about 1 Mbps, faststart), only for reviewing in the app. If it still stutters, make it lighter.
+- **FULL:** always the best quality the source allows, for download and upload. Render parts near-lossless (crf 12) and compress for delivery only once.
+- One file sent in chat can be 400 MiB at most. Say so if the FULL file had to be compressed to fit.
