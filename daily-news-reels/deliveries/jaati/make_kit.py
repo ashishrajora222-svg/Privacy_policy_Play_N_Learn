@@ -83,7 +83,7 @@ IT=[U.item('video','पूरा video','पूरा video · जाति क�
 #reservation #aarakshan #castesystem #hindinews #cockroachbiceps''','जाति किस दिन हटेगी?','पहले क्या हटना चाहिए? जाति / आरक्षण',long=True)]
 def sh(n,name,when,titles,body,q,cr,tag,ig,cover,poll,ai=True):
     x='\n'.join(([f'Video साभार: {cr}'] if cr else [])+([AI] if ai else [])); x=x+'\n' if x else ''
-    IT.append(U.item(f'short-{n}',f'Short {n}',f'Short {n} · {name}',when,[dict(src=f'Short{n}.jpg',cap='Short का शुरुआती दृश्य',size='1080×1920',v=1)],[t+' #Shorts' for t in titles],
+    IT.append(U.item(f'short-{n}',f'Short {n}',f'Short {n} · {name}',when,[dict(src=f'Cover_Short{n}.jpg',cap='Shorts · Reels · Story का cover',size='1080×1920',v=1)],[t+' #Shorts' for t in titles],
      f'{body}\n\nपूरा video: [पूरे video का YouTube link]\n\n{q} 👇\n\n{x}{SIGN}\n#Reservation #CasteSystem #HindiNews #Shorts',
      'aarakshan, reservation, caste system, jati, hindi news, shorts, cockroach biceps, '+tag,f'{q} 👇\nपूरा video CockroachBiceps channel पर देखें।',
      f'{titles[0]}\n\n{body}\n\nपूरा video देखने के लिए CockroachBiceps channel देखें।\n\n{q} 👇\n\n{x}#Reservation #CasteSystem #HindiNews #CockroachBiceps',ig,
@@ -102,5 +102,6 @@ CK=['पूरा video, Short 1 और Short 4 पहले Unlisted upload क
 'Ujjain में “परिवार का आरोप” शब्द रहने दें। FIR की ख़बर नहीं मिली है।',
 'NCRB के 55,698 और 14,642 वाले आँकड़े एक विश्लेषण से लिए हैं। Public करने से पहले NCRB की table से मिला लें।',
 'पूरा video Public होने के बाद Shorts में [पूरे video का YouTube link] की जगह असली link डालें, और “Related video” चुनें।',
+'YouTube Shorts: app में “Thumbnail” से 9:16 cover चुनें। Instagram: “Edit cover”, फिर “Add from camera roll”। Facebook Reels: “Cover”।',
 'Thumbnail A मुख्य रखें। B को Test & Compare में लगाएँ।']
 U.build(P+'page','Upload Kit – जाति किस दिन हटेगी?','जाति किस दिन हटेगी?','आरक्षण 2047 वाले बयान पर पूरा video और 4 Shorts। नीचे video या Short चुनें, हर box के साथ Copy button है।',CK,IT)

@@ -312,3 +312,6 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 - **VIEW:** a light 720p copy (about 1 Mbps, faststart), only for reviewing in the app. If it still stutters, make it lighter.
 - **FULL:** always the best quality the source allows, for download and upload. Render parts near-lossless (crf 12) and compress for delivery only once.
 - One file sent in chat can be 400 MiB at most. Say so if the FULL file had to be compressed to fit.
+
+## 27 Dec 2026 · SHORTS KE SAATH COVER HAMESHA (chairperson)
+- Shorts/Reels dete samay har ek ka 9:16 cover (thumbnail) saath mein do, alag se maangne ka intezaar nahi. Builder: `episode_jaati/covers.py`.
