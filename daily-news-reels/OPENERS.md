@@ -27,6 +27,7 @@ User ka niyam (3 Dec 2026): "Har baar ek-sa start mat rakho ('अगर एक �
 ## USED LOG (naya upar)
 | Date | Content | Opener type |
 |---|---|---|
+| 28 Dec 2026 | आदिवासी या वनवासी (reel, script v1) | #9 End-first (नाम पर 13 घंटे, ज़मीन अगली तारीख़ पर) |
 | 28 Dec 2026 | "AI: वरदान या विनाश?" (long, script v1) | #11 Desi misaal (कर्मचारी जो कभी थकता नहीं); alt: #7 Do aawazein, नानी का डिब्बा |
 | 26 Dec 2026 | "जाति किस दिन हटेगी" 2047 आरक्षण (long, script v1) | #5 Seedha sawaal (सत्ता से दूसरी तारीख़); alt: #5 दर्शक से सवाल, #6 Myth-buster |
 | 26 Dec 2026 | Bank cyber हमला + Rajasthan websites (long, script v1) | #2 Bada number (17 मिनट); alt: #6 Myth-buster, #11 Desi misaal |
