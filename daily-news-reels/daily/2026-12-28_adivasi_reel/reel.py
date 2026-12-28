@@ -13,6 +13,8 @@ _s=open(__file__).read().replace("exec(_f.replace(","exec(_f.replace('NAT=.92','
 exec(_s.rsplit("m=AR[0]",1)[0])
 w9,h9,PT,PH=1080,1920,390,540; E9=T(e_+.12)
 ALL=[w for g in json.load(open(D+'E_0.json')) for w in g['w']]
+for a,b,x in FIX: ALL=[w for w in ALL if not a<=w[0]<b]+[(float(q[0]),float(q[1]),q[2]) for q in (z.split() for z in x.split('|'))]
+ALL.sort(key=lambda w:w[0])
 def cues(a,b,txt):      # caption pieces at the time the words are really spoken
     ws=txt.split(); W_=[w for w in ALL if w[0]>=a-.15 and w[1]<=b+.25] or [[a,b,'x']]; tot=sum(len(w[2]) for w in W_); X_=[0];Y_=[max(a,W_[0][0])]
     for w in W_: X_.append(X_[-1]+len(w[2])/tot); Y_.append(min(b,w[1]))
