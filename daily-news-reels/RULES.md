@@ -316,3 +316,8 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 ## 27 Dec 2026 · SHORTS KE SAATH COVER HAMESHA (chairperson)
 - Shorts/Reels dete samay har ek ka 9:16 cover (thumbnail) saath mein do, alag se maangne ka intezaar nahi. Builder: `episode_jaati/covers.py`.
 - Cover mein anchor ka photo: circle nahi, kandhon samet **cutout** (safed outline), baayin taraf, bada (2 chehre wale cover mein ~540–560 px, scene wale mein ~430–440 px); mukhya vyakti/drishya dhake nahi.
+
+## 28 Dec 2026 · ENDING LINE (chairperson) — har nayi script par
+- Mauzooda ending: "[SMILE] मिलते हैं आपसे अगले video में। / तब तक **सवाल** पूछते रहिए, / **जागरूक** रहिए। // आप देख रहे थे **CockroachBiceps**, / संवाद से समाधान तक। / धन्यवाद।"
+- Purani "नमस्कार। आप देख रहे थे…" wali ending ab nahi. Purani scripts mein badlaav nahi.
+- Samay-samay par badalni hai taaki repetition na lage: naya sujhaav chairperson ko do, badlo sirf unki haan par. "CockroachBiceps, संवाद से समाधान तक" hamesha rahe.
