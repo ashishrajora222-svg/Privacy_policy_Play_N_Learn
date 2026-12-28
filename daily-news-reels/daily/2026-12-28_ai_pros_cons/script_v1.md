@@ -22,6 +22,8 @@ December 2026 में India के **कम से कम आठ बैंक�
 
 सरकारी बैंक **Bank of Maharashtra** से / 14 से 17 December के बीच / **92 करोड़ 54 लाख रुपये** निकल गए। / 1,113 बार पैसा भेजा गया, / 57 अलग-अलग बैंकों के खातों में। //
 
+28 December तक / police **चार** लोगों को गिरफ़्तार कर चुकी है। //
+
 24 December को **Bank of India** को / online पैसा भेजना रोकना पड़ा। / 27 December को **Axis Bank** और **Saraswat Bank** ने भी / cyber गड़बड़ी की जानकारी दी। / Saraswat Bank ने तो mobile और internet banking ही बंद कर दी। / उसका कहना है कि किसी ग्राहक के खाते पर असर नहीं पड़ा। ///
 
 &#91;CAMERA\] अब एक बात बहुत ध्यान से सुनिएगा। // Bank of Maharashtra की चोरी **AI ने की**, / ये police ने अब तक **नहीं** कहा है। / ये सारे हमले एक ही गिरोह के हैं, / इसका भी कोई सबूत सामने नहीं आया है। ///
@@ -30,7 +32,7 @@ December 2026 में India के **कम से कम आठ बैंक�
 
 और Bank of Maharashtra पर हमले में इस्तेमाल हुए / कुछ computer पतों की पहचान भी / **एक महीना पहले** हो चुकी थी। //
 
-&#91;SMILE\] यानी बाज़ का नाम पता था, / उसका पता भी पता था। / बस हमारा पहरेदार / अभी **file** ढूँढ रहा था। ///
+&#91;SMILE\] यानी चेतावनी भी आ चुकी थी, / और कुछ पते भी **पता** थे। / बस हमारा पहरेदार / अभी **file** ढूँढ रहा था। ///
 
 &#91;BREATH\] \[NEUTRAL\] अब दुनिया का हाल देखिए। // **Group-IB** नाम की एक cyber सुरक्षा company है। / उसकी December की report कहती है / कि 2026 के पहले छह महीनों में / AI वाले हमले का **एक** मामला मिला था। / August से December की शुरुआत तक / ऐसे मामले **54** हो गए। //
 
@@ -109,6 +111,8 @@ America ने दस्तख़त नहीं किए। / China ने �
 November 2025 में G20 के मंच से / प्रधानमंत्री **Narendra Modi** ने कहा था / कि AI के ग़लत इस्तेमाल को रोकने के लिए / दुनिया एक **वैश्विक समझौता** करे, / और AI पर इंसान की निगरानी रहे। / बात बिल्कुल सही थी। //
 
 दस महीने बाद जब Finland और Norway वाली अपील आई, / तो शुरुआती दस्तख़त करने वालों में / **India का नाम नहीं था**। / सरकार ने इसकी वजह क्या बताई, / वो हमें कहीं **नहीं** मिली। ///
+
+December में UN में / **36 देशों** ने माँग की / कि सबसे ताक़तवर AI की जाँच अनिवार्य हो। / India का नाम उसमें भी **नहीं** था। ///
 
 &#91;SMILE\] ये वही बात हुई / कि शादी का card सबसे पहले हमने बाँटा, / और बारात के दिन / हमारा phone **switched off** मिला। ///
 
@@ -283,7 +287,7 @@ Script मंज़ूर होने पर AI clips के prompts और अ
 | AI की दवा को मंज़ूरी नहीं | [Daily Pioneer](https://dailypioneer.com/technology/when-machines-learn-the-language-of-life-effective-implementation-of-ai) | एक ही source |
 | Hinton, 10 से 20% | [Irish Examiner](https://www.irishexaminer.com/world/arid-41544136.html) | मज़बूत; September 2026 में उन्होंने 10 साल में 10% को भी "ग़लत नहीं" कहा |
 | LeCun की असहमति | [Fortune](https://fortune.com/2026/10/01/ai-godfather-yann-lecun-has-zero-concerns-about-human-extinction-says-anthropic-ceo-dario-amodei-is-deuded/) | मज़बूत |
-| 100 विशेषज्ञों की report 1930 और 11,158 करोड़: [PIB](https://pib.gov.in/PressReleasePage.aspx?PRID=2290377), सरकारी दावा | [arXiv](https://arxiv.org/pdf/2602.21012) | मज़बूत |
+| 100 विशेषज्ञों की report 36 देशों की सूची: [Fox News](https://www.foxnews.com/live-news/ai-news-models-safety-openai-anthropic-12-15-26); चार गिरफ़्तारियाँ, recording के दिन गिनती फिर जाँचनी है: [Bhaskar Live](https://bhaskarlive.in/national/bank-of-maharashtra-cyber-fraud-two-more-arrested-in-pune-total-arrests-rise-to-four-2184453); 1930 और 11,158 करोड़: [PIB](https://pib.gov.in/PressReleasePage.aspx?PRID=2290377), सरकारी दावा | [arXiv](https://arxiv.org/pdf/2602.21012) | मज़बूत |
 
 ## जो script में जानबूझकर नहीं रखा
 
