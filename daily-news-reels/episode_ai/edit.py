@@ -7,13 +7,13 @@ _p=open(HJ+'/preview1.py').read().split("if __name__=='__main__'")[0].replace('_
 sys.argv=['x','none']; exec(_p); H_=HA; sys.path[:0]=[HA]
 _f=open(HJ+'/full.py').read().rsplit("if __name__=='__main__'",1)[0]
 _f=_f[_f.index('SC=float'):]
-from script_full import P0,CARDS,EV as SFX
-ARG=AR; CASTE=[]; CT=(-1,-1); CHAP=[]
+from script_full import P0,CARDS,CHAP,EV as SFX
+ARG=AR; CASTE=[]; CT=(-1,-1)
 FL='BDCA'                                    # file of each 1000 s block, 30000 pictures apart
 def path(k): return D+f'{FL[k//30000]}_u/{k%30000}.jpg'
 _a,_b=_f.index('K=sorted'),_f.index('@functools.lru_cache(60)')
 _f=_f[:_a]+"K=sorted(set(30000*n+i for n,z in enumerate(FL) for q in glob.glob(D+z+'_u/k*.json') for i in json.load(open(q))))\n"+_f[_b:]
-exec(_f.replace("'planf.json'","'plan_ai.json'").replace('from script_full import','from script_full import').split('def audio():')[0])
+exec(_f.replace("'planf.json'","'plan_ai.json'").replace('elif tight: b','elif tight and tight[0]==2: b,n=e,P0[i+1][0]; Q.append((round(o),-2))\n        elif tight: b').replace('import P0,CARDS,CASTE,CT,CHAP','import P0,CARDS,CHAP').split('def audio():')[0])
 _look=look
 W,H=1920,1080
 def make_bg():
@@ -81,12 +81,15 @@ def words(im,t):
         for q,l,h in zip(rows,Ls,hs): put(L,l,X,y,ease((t-T(q[0]))/.35)); y+=h
         if out<1: L.putalpha(L.getchannel('A').point(lambda v:int(v*out)))
         im.alpha_composite(L)
+    for a,_,s in CHAP:
+        t0=T(a)
+        if t0<=t<t0+4.5: put(im,lab(s,54,'R',900),70,56,min(ease((t-t0)/.4),(t0+4.5-t)/.3))
     im.alpha_composite(LOGO,(1920-128,1080-128))
 EV=sorted({T(q[0]) for c in CARDS for q in c[2]}|{T(c[0]) for c in CARDS}|{T(c[1]) if c[1]<9000 else TOT+1 for c in CARDS}); PT=[(T(c[0]),T(c[1])) for c in CARDS if len(c)>3]
 def lines(t):
     L=Image.new('RGBA',(1920,1080),(0,0,0,0)); words(L,t); a=np.asarray(L).astype(np.float32); al=a[...,3:]/255; return a[...,:3]*al,1-al
 def render(f0,n,sink):
-    lay=None; key_=None; mov=lambda t:any(-1/F<=t-e<.95 for e in EV) or any(-.35<=t-e<=.05 for e in EV) or any(a<=t<=b for a,b in PT)
+    lay=None; key_=None; mov=lambda t:any(-1/F<=t-e<.95 for e in EV) or any(-.35<=t-e<=.05 for e in EV) or any(a<=t<=b for a,b in PT) or any(-.05<=t-T(a)<4.6 and not .6<t-T(a)<4.1 for a,_,_ in CHAP)
     for j in range(f0,f0+n):
         t=j/F+1e-6; i=max(0,bisect.bisect_right(OO,t+1e-5)-1); p=SEG[i]; l=int(round((t-p['o'])*F)); Ln=round(p['d']*F); l=min(l,Ln-1); J=4; f=shot(src(p,l))
         if i+1 in JO and l>=Ln-J: f=morph(f,shot(src(SEG[i+1],0)),(l-(Ln-J)+.5)/(2*J))
