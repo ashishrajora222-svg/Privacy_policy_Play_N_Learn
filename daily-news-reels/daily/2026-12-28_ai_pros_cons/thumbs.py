@@ -31,7 +31,7 @@ yy=(np.arange(H)/H)[:,None]*np.ones((1,W)); xx=(np.arange(W)/W)[None]*np.ones((H
 im=crop(0,0,1672); shade(im,np.clip((yy-.60)/.24,0,1)*.88)
 T(im,30,676,'AI वरदान है',160,YEL,mw=600,glow=(120,80,0)); T(im,1250,664,'या विनाश?',160,WH,RED,mw=560,a='r'); logo(im,436,2,74); save(im,'Thumb_A')
 # B: text on the left, robot on the right
-im=crop(0,0,1672); im2=Image.new('RGBA',(W,H),(4,5,12,255)); im2.paste(im,(228*K,0)); im=im2; shade(im,np.maximum(np.clip((.60-xx)/.10,0,1),np.clip((.59-xx)/.025,0,1)*np.clip((.40-yy)/.06,0,1)))
+im=crop(0,0,1672); im2=Image.new('RGBA',(W,H),(4,5,12,255)); im2.paste(im,(228*K,0)); im=im2; shade(im,np.maximum(np.clip((.60-xx)/.10,0,1),np.clip((.595-xx)/.035,0,1)*np.clip((.56-yy)/.24,0,1)))
 T(im,40,232,'AI',250,WH,mw=560,glow=(230,20,30)); T(im,36,430,'वरदान है',190,YEL,mw=600); T(im,36,640,'या विनाश?',190,WH,RED,mw=640); logo(im,616,10,92); save(im,'Thumb_B')
 # C: bank attack line, then the question
 im=crop(0,0,1672); shade(im,np.clip((yy-.56)/.22,0,1)*.93)
