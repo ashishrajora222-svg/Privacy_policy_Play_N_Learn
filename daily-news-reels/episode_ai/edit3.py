@@ -1,7 +1,7 @@
 """Long video, third version: whole neck and fingers, steady edges, joins on matching poses, logo + name at the top left.
 RAW=<dir> python3 edit3.py plan | audio | need | cache <i> <of> | still <t..> | part <n> <t0> <t1>
 Every used picture is cut out once (matte.py), compared with its neighbours and kept in RAW/v3/c; the video is made from those."""
-import os,sys
+import os,sys; os.environ['LONG3']='1'
 H3=os.path.dirname(os.path.abspath(__file__)); A3=sys.argv[1:]; sys.path.insert(0,H3)
 sys.argv=['edit.py','plan' if A3 and A3[0]=='plan' else 'none']; __file__=H3+'/edit.py'
 _s=open(__file__).read().rsplit("m=AR[0]",1)[0]

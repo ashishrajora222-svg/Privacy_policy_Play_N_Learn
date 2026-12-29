@@ -28,6 +28,7 @@ A 302.1 306.5 .4|A 307.1 309.95 .7 P|A 312.3 313.35 1.1 P|A 315.05 321.15 .5|A 3
 KEEP=[(q[0],float(q[1]),float(q[2]),float(q[3]))+tuple(q[4:]) for l in K.split('\n') for q in [r.split() for r in l.split('|')]]
 P0=OPEN+build(KEEP,dict(B=0,D=1000,C=2000,A=3000),os.environ['RAW'])
 P0=[(1450.03,)+q[1:] if abs(q[0]-1450.55)<.1 else q for q in P0]      # a soft "ab" the cutter missed
+if os.environ.get('LONG3'): P0=[q[:2]+(min(1.15,round(q[2]+(.07 if q[2]<=1.03 else .05),2)),)+q[3:] for q in P0]     # chairperson, 29 Dec: a little quicker everywhere, slow places a touch more, never above 1.15
 MUTE=[(283.2,284.0),(1194.66,1195.2),(2045.85,2046.15),(2378.75,2379.1)]      # breath and mouth clicks inside kept pauses
 CHAP=[(151.8,0,'सवाल 1 · बैंकों पर हमले क्यों'),(381.9,0,'सवाल 2 · AI इतना ख़तरनाक क्यों'),(1109.4,0,'सवाल 3 · ताक़तवर देश डरे क्यों'),(1450.5,0,'India कहाँ खड़ा है'),
 (2193.9,0,'सवाल 4 · क्या AI से फ़ायदा भी है'),(2380.2,0,'सवाल 5 · क्या क़यामत आ रही है'),(3060.3,0,'समाधान क्या है'),(3278.35,0,'आख़िरी बात')]
