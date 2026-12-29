@@ -32,7 +32,7 @@ def best(e,s,g):
 '''
 _s=_s.replace("'plan_ai.json'","'plan_ai3.json'").replace("exec(_f.replace(","exec(_f.replace('NAT=.92\\n','NAT=.92\\n'+BEST).replace(",1)
 exec(_s)
-from script_full import MUTE; from matte import cut,small,fuse
+from script_full import MUTE; from matte import cut,small,fuse,nearface
 AR=A3; V3=D+'v3/'; os.makedirs(V3+'c',exist_ok=True); X0,X1,Y0,Y1=524,1744,104,1064; Y1=1080
 def src(p,l): return p['a']+l/F*p['v']
 def pair(x):      # the two recorded pictures around source time x and how far between them
@@ -52,7 +52,7 @@ def raw(k): c,a=cut(rd(k)); return c,a,small(c,a)
 def cache(k):
     q=V3+f'c/{k}'
     if os.path.exists(q+'.png'): return
-    i=KI[k]; o=[K[j] for j in(i-2,i-1,i+1,i+2) if 0<=j<len(K) and abs(K[j]-k)<=12]; me=raw(k); c,a=fuse(me,[raw(j) for j in o]); c=look(c)
+    i=KI[k]; o=[K[j] for j in(i-2,i-1,i+1,i+2) if 0<=j<len(K) and abs(K[j]-k)<=12]; me=raw(k); c,a=fuse(me,[raw(j) for j in o]); c,a=nearface(look(c).clip(0,255).astype(np.uint8),(a*255).round().astype(np.uint8)); a=a/255.
     m=cv2.dilate((a>.004).astype(np.uint8),np.ones((11,11),np.uint8)); c=c*m[...,None]
     cv2.imwrite(q+'.jpg',c[...,::-1],[cv2.IMWRITE_JPEG_QUALITY,96]); cv2.imwrite(q+'.t.png',(a*255).round().astype(np.uint8),[cv2.IMWRITE_PNG_COMPRESSION,1]); os.replace(q+'.t.png',q+'.png')
 @functools.lru_cache(8)

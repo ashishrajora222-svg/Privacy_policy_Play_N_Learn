@@ -55,3 +55,16 @@ def fuse(me,others):    # me, others: (colour, alpha, small)
     if len(A)<3: return c,a
     m=np.median(np.stack(A),0) if len(A)%2 else np.sort(np.stack(A),0)[len(A)//2-1:len(A)//2+1].mean(0); mean=np.mean(np.stack(A),0); m=np.clip(.6*m+.4*mean,np.minimum(a,m),np.maximum(a,m)).astype(np.float32); cf=c.astype(np.float32); skin=(cf[...,0]>cf[...,1]+6)&(cf[...,0]>cf[...,2]+8); m=np.where(((a>.99)&(m>.8))|skin,np.maximum(a,m),m).astype(np.float32)   # skin is never thinned
     n=np.clip((m-a-.04)/.25,0,1)[...,None]; return (c*(1-n)+Cc/(Cw[...,None]+1e-6)*n).clip(0,255).astype(np.uint8),m
+
+def nearface(c,a):      # c RGB, a 0..255: green towel left between a raised hand and the face (skips the head itself and the T-shirt)
+    q=np.where((a>100).sum(1)>40)[0]
+    if not len(q): return c,a
+    d=c.astype(np.int16); r,g,b=d[...,0],d[...,1],d[...,2]; on=a>100; y=q[0]; xs=np.where(on[y:y+60].sum(0)>20)[0]
+    if not len(xs): return c,a
+    x=g-np.maximum(r,b); s=((x>8)&(g>52)&on).astype(np.uint8); s[:y+150]=0; s[y+370:]=0; s=cv2.morphologyEx(s,cv2.MORPH_OPEN,E5)
+    n,l,st,ce=cv2.connectedComponentsWithStats(s); ok=(st[:,4]>=60)&(np.abs(ce[:,0]-xs.mean())>60); ok[0]=False
+    if not ok.any(): return c,a
+    E=lambda k:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(k,k)); s=ok[l].astype(np.uint8)
+    m=((cv2.dilate(s,E(31))>0)&(x>2)&(g>38)&(r<g)).astype(np.uint8)|s; m=cv2.dilate(cv2.morphologyEx(m,cv2.MORPH_CLOSE,E(7)),E5)
+    f=cv2.GaussianBlur(m.astype(np.float32),(0,0),1.6); z=cv2.dilate(m,E(21))>0; c=c.copy(); c[...,1]=np.where(z,np.minimum(c[...,1],np.maximum(c[...,0],c[...,2])),c[...,1])
+    return c,(a*(1-np.clip(f*1.15,0,1))).astype(np.uint8)
