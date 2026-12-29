@@ -13,6 +13,14 @@ def comp(m,least,near=None):
     if near is not None: t=np.zeros(n,bool); t[np.unique(l[near&(l>0)])]=True; ok&=t
     return ok[l]
 E5=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(5,5)); E9=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9))
+def gaps(r,g,b,bg):
+    """Wall or towel seen between raised fingers: greenish patches away from the face and the T-shirt."""
+    on=~bg; q=np.where(on.sum(1)>40)[0]
+    if not len(q): return np.zeros(r.shape,bool)
+    x=np.where(on[q[0]:q[0]+60].sum(0)>20)[0]; hx=x.mean() if len(x) else r.shape[1]/3
+    m=((g-np.maximum(r,b)>5)&(g>78)&on).astype(np.uint8); m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((3,3),np.uint8)); n,l,st,ce=cv2.connectedComponentsWithStats(m)
+    ok=(st[:,4]>=30)&(np.abs(ce[:,0]-hx)>150)&(st[:,4]<9000); ok[0]=False
+    return cv2.dilate(ok[l].astype(np.uint8),np.ones((3,3),np.uint8))>0 if ok.any() else np.zeros(r.shape,bool)
 def cut(rgb):
     f=rgb.astype(np.float32); r,g,b=f[...,0],f[...,1],f[...,2]
     flat=np.abs(f-GRN).max(2)<26; flat=comp(flat,140)
@@ -21,6 +29,7 @@ def cut(rgb):
     pale=(r<g+4)&(b>r-6)&(f.min(2)>112)&(cv2.dilate(mint.astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(17,17)))>0); mint|=pale
     ring=cv2.dilate(comp((b>g+14)&(b>r+30)&(b>90),25).astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(31,31)))>0; mint&=~ring          # the blue ring and its silver are his
     lime=(g-np.maximum(r,b)>12)&(g-b>32)&(g>70)&(cv2.dilate(flat.astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(29,29)))>0); mint|=lime     # wall light caught between hair and background
+    mint|=gaps(r,g,b,flat|mint)&~ring
     bg=flat|mint; bg=cv2.morphologyEx(bg.astype(np.uint8),cv2.MORPH_CLOSE,E5)>0; bg&=~((r>g+6)|(g-np.maximum(r,b)<4)&~mint)|flat|mint
     body=comp(~bg,4000); n,l,st,_=cv2.connectedComponentsWithStats(body.astype(np.uint8))
     if n<2: return rgb,np.zeros(r.shape,np.float32)
