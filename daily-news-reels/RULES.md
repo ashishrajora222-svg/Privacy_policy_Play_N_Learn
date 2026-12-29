@@ -323,3 +323,9 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 - Purani "नमस्कार। आप देख रहे थे…" wali ending ab nahi. Purani scripts mein badlaav nahi.
 - Samay-samay par badalni hai taaki repetition na lage: naya sujhaav chairperson ko do, badlo sirf unki haan par. "CockroachBiceps, संवाद से समाधान तक" hamesha rahe.
 - **Short/Reel** ki ending (samay kam hota hai): "[SMILE] आप देख रहे थे **CockroachBiceps**, / संवाद से समाधान तक।" Bas itna hi.
+
+## 29 Dec 2026 · LONG VIDEO: logo, cut-out, sound (chairperson, permanent)
+- Logo har long video mein **top left**, uske **neeche "CockroachBiceps"** likha hua, Short reels jaisa (clips ke upar bhi). Bottom right wala purana logo band. Chapter heading logo ke daayein se shuru.
+- Green screen: gardan, ungliyan, angoothi kabhi nahi kaatni. Kursi/towel hatane ke liye body ke kinare ko phailakar mat mitao; `episode_ai/matte.py` + `edit3.py` use karo (har tasveer ko pados ki tasveeron se milao).
+- Jod (cut): milte-julte pose par, aur beech ki harkat asli jaisi (neural in-between). "Shape shift" jaisa morph nahi, zoom nahi.
+- Delivery se pehle awaaz ki alag jaanch: gala saaf karna, khaansi, click, saans, do baar bole shabd, atke shabd. Silence cutter zor ki awaaz ko bhasha samajh leta hai, us par bharosa nahi.

@@ -1,7 +1,7 @@
-"""Puts the AI and original clips over the finished anchor parts (part00..15.mp4, 78 s each).
+"""Puts the AI and original clips over the finished anchor parts (v3/part00..15.mp4, 78 s each).
 RAW=<dir> python3 insert.py list | still <out.jpg> | chunk <n> | sfx      Times are recording times, as in script_full.py."""
-import sys; ARG2=sys.argv[1:]; sys.argv=['edit.py','none']
-import os; H0=os.path.dirname(os.path.abspath(__file__)); __file__=H0+'/edit.py'; exec(open(__file__).read())
+import sys; ARG2=sys.argv[1:]; sys.argv=['edit3.py','none']
+import os; H0=os.path.dirname(os.path.abspath(__file__)); __file__=H0+'/edit3.py'; exec(open(__file__).read())
 LV=R+'library/videos/'; N9=D+'../aiv/clips.mp4'; AI=D+'../ai/'; OR=D+'../aiv/'; EC='crop=1380:735:272:0'; G='crop=1670:940:0:0'; PL=78
 # (from, to, kind ai|real, file, second, crop, credit, [(time, text, style, size)])
 C=[
@@ -43,11 +43,11 @@ TAG=lambda c:'सांकेतिक दृश्य · AI' if c['k']=='ai' el
 def dress(im,c,g):
     im=Image.fromarray(im).convert('RGBA'); l=lab(TAG(c),32,'S',1100); l=l.crop(l.getbbox()); im.alpha_composite(Image.new('RGBA',(l.width+36,54),(0,0,0,160)),(1920-l.width-70,34)); im.alpha_composite(l,(1920-l.width-52,61-l.height//2)); y=1000
     for q in reversed(c['tx']): l=lab(q[1],q[3],q[2],1500); y-=l.height+6; put(im,l,80,y,ease((g-q[0])/F/.35))
-    im.alpha_composite(LOGO,(1920-128,1080-128)); return np.asarray(im.convert('RGB'))
+    im.alpha_composite(BUG,(BX,BY_)); return np.asarray(im.convert('RGB'))
 def chunk(n):
-    a,b=n*PL*F,min((n+1)*PL*F,round(TOT*F)); out=D+f'ins{n:02d}.mp4'; N=1920*1080*3; gen=cur=None
+    a,b=n*PL*F,min((n+1)*PL*F,round(TOT*F)); out=V3+f'ins{n:02d}.mp4'; N=1920*1080*3; gen=cur=None
     if not any(c['f0']<b and c['f1']>a for c in CL): print('no clip in',n); return
-    r=sp.Popen(['ffmpeg','-v','error','-i',D+f'part{n:02d}.mp4','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=sp.PIPE,bufsize=1<<24)
+    r=sp.Popen(['ffmpeg','-v','error','-i',V3+f'part{n:02d}.mp4','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=sp.PIPE,bufsize=1<<24)
     e=sp.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1920x1080','-r','30','-i','-','-c:v','libx264','-threads','2','-preset','ultrafast','-crf','8','-g','60','-pix_fmt','yuv420p',out+'.tmp.mp4'],stdin=sp.PIPE)
     for g in range(a,b):
         x=r.stdout.read(N); assert len(x)==N,(n,g); c=next((c for c in CL if c['f0']<=g<c['f1']),None)
