@@ -329,3 +329,15 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 - Green screen: gardan, ungliyan, angoothi kabhi nahi kaatni. Kursi/towel hatane ke liye body ke kinare ko phailakar mat mitao; `episode_ai/matte.py` + `edit3.py` use karo (har tasveer ko pados ki tasveeron se milao).
 - Jod (cut): milte-julte pose par, aur beech ki harkat asli jaisi (neural in-between). "Shape shift" jaisa morph nahi, zoom nahi.
 - Delivery se pehle awaaz ki alag jaanch: gala saaf karna, khaansi, click, saans, do baar bole shabd, atke shabd. Silence cutter zor ki awaaz ko bhasha samajh leta hai, us par bharosa nahi.
+
+## 29 Dec 2026 · EK BAAR MEIN SAHI (chairperson, pakka niyam, HAR VIDEO)
+Chairperson: 2-3 baar banane se timeline chhoot-ti hai aur news ka impact khatm ho jaata hai. **Poora render shuru karne se PEHLE** ye sab poora ho:
+1. Naya edit pichhle SABSE NAYE tools se shuru ho (cut-out: `episode_ai/matte.py` + `edit3.py`), purane se nahi.
+2. Awaaz: poori recording suno/scan karo: gala, khaansi, click, saans, do baar bole ya atke shabd. Sab kaato, phir jode hue audio ko dobara jaancho.
+3. Cut-out: POORI recording ke cut-out ka scan (sirf preview ka nahi), sabse kharab tasveerein aankh se dekho: gardan, ungliyan, angoothi, ungliyon ke beech hara, baalon ka kinara.
+4. Layout: logo + naam ki jagah, GFX anchor par nahi, Shorts ka safe zone, credits, "AI" tag, kahin model/andar ka naam nahi.
+5. Speed 1.15x tak; dheemi jagah alag se sudhaaro.
+6. 1 minute ka preview: sabse MUSHKIL hisse bhi ho (tez haath, jod, clip), sirf shuruaat nahi. Usi mein look, speed, logo sab ek saath manzoor karao.
+7. Render job shuru karke 1 minute mein dekho ki sach mein chal raha hai. Samay ka andaza asli raftaar naap kar do, aur der ho to turant batao.
+8. Bhejne se pehle: frame ginti, awaaz ka milaan, contact sheet, `tools/check_public.py`. Video, cover, thumbnail, upload kit EK SAATH.
+Samay kam ho to news wali video ka chhota/seedha roop pehle; bhaari sajawat news ke impact se upar nahi.
