@@ -49,7 +49,7 @@ def fr(t,cur):
         im=Image.fromarray(B9.clip(0,255).astype(np.uint8)).convert('RGBA'); l=t-E9; im.alpha_composite(LGb,(w9//2-165,400))
         for s,k,st,y,d in [('CockroachBiceps',124,'R',790,.1),('Follow कीजिए',104,'B',1010,.35),('संवाद से समाधान तक',56,'W',1200,.6)]: ctr(im,s,k,st,y,880,ease((l-d)/.35))
         return im.convert('RGB')
-    x=next(x for x in reversed(S9) if t>=x[0]-1e-5); k=x[1]; base=person(cur,k!='card',90 if k=='hook' else 0)
+    x=next(x for x in reversed(S9) if t>=x[0]-1e-5); k=x[1]; base=person(cur,k!='card',150 if k=='hook' else 0)
     im=Image.fromarray((base*(1-FD)+DK*FD).clip(0,255).astype(np.uint8)).convert('RGBA'); d=ImageDraw.Draw(im); rows=x[2]
     if k=='card':
         d.rounded_rectangle((36,PT,w9-36,PT+PH),30,fill=(9,20,46),outline=(255,210,31),width=4); z_=1.
