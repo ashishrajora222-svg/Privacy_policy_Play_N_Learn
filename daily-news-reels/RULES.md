@@ -222,6 +222,7 @@ Script mein aage ka vaada mat karo: na "agle episode mein dekhenge", na "aakhir 
 - Sirf-anchor wale shots mein bhi chehra aur haath red zone se upar.
 - Har render ke baad stills dekh kar red zone check karo; galat ho to deliver mat karo.
 - Code: `daily/2026-12-21/reel.py` (CAPY, TOPY, KWY, SAFE_BOTTOM).
+- **29 Dec 2026, chairperson ka sudhaar (ab se har reel):** anchor bada aur upar dikhe, neeche chhota sa nahi. Channel ka naam logo ke **neeche**, daayein nahi; caption logo ke bagal mein; card chhota (y 300 se 592 tak), chaar lines ho to do-do saath. Sir ki line y≈624, size har shot mein ek jaisa (card aane par chhota nahi hota), haath bhi dikhein, y 1450 ke neeche khaali. Code: `daily/2026-12-28_adivasi_reel/reel.py` (ZM, TY, BY, PT, PH, LX, CX).
 
 ## 21 Dec 2026 · THUMBNAIL STYLE (chairperson: "aage se aisa hi banaye")
 - Thumbnail par **anchor ki photo nahi**; khabar ke do neta aamne-saamne (baayein/daayein), beech mein laal patti + "VS", naam ke tag.
