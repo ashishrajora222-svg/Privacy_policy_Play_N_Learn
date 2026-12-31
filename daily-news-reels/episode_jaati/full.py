@@ -63,7 +63,8 @@ def words(im,t):
         if not t0<=t<t1: continue
         out=min(1,(t1-t)/.25); L=Image.new('RGBA',(1920,1080),(0,0,0,0))
         Ls=[lab(q[3],q[2],q[1]) for q in rows]; hs=[l.height+(12 if q[1] in BOX else -16) for l,q in zip(Ls,rows)]; y=max(80,425-sum(hs)//2)
-        ImageDraw.Draw(L).rectangle((X-32,y,X-24,y+int(sum(h*ease((t-T(q[0]))/.45) for q,h in zip(rows,hs)))),fill=YEL)
+        bh=int(sum(h*ease((t-T(q[0]))/.45) for q,h in zip(rows,hs)))
+        if bh>2: ImageDraw.Draw(L).rectangle((X-32,y,X-24,y+bh),fill=YEL)       # no stray dash before the first line shows
         for q,l,h in zip(rows,Ls,hs): put(L,l,X,y,ease((t-T(q[0]))/.35)); y+=h
         if out<1: L.putalpha(L.getchannel('A').point(lambda v:int(v*out)))
         im.alpha_composite(L)
