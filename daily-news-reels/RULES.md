@@ -358,3 +358,4 @@ Script writer ke liye. Yantrik tarike se laagu mat karo, common sense se tay kar
 - Jahan jaankari sarkar ne di hi nahi, wahan baat waise hi dikhe ("iska poora hisaab pata nahi"), jaise kami hamari khoj ki na lage. "Hamein nahi mila / nahi pata" kahin-kahin theek hai. Bina saboot "hisaab hai hi nahi" mat kaho.
 - Poora vaakya maayne rakhta hai: karta aur kriya dono hon. Headline jaise tukde ("Police ka, 50 hazaar", "gir gaya", "matlab kya?") sunne mein adhoore lagte hain. Chhota vaakya bhi poora ho.
 - Bhejne se pehle poori script ek baar anchor ki tarah padho aur adhoore vaakya khud pakdo, taaki chairperson ka review time ghate.
+- Anchor poori CockroachBiceps team ka pratinidhi hai: channel ki baat "hamne kaha / hamne dikhaya" se. "Main" sirf wahan jahan anchor ki apni bhaavna ya awaaz ki baat ho.
