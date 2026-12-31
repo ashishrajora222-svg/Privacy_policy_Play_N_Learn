@@ -27,6 +27,7 @@ User ka niyam (3 Dec 2026): "Har baar ek-sa start mat rakho ('अगर एक �
 ## USED LOG (naya upar)
 | Date | Content | Opener type |
 |---|---|---|
+| 31 Dec 2026 | "2026: 12 महीने, 12 सुर्ख़ियाँ" (long, script v2) | Teen adhoore sach + open loop (NEET chargesheet, Noida, Nepal), phir sher; v1 (sher + calendar) dheema tha, chairperson ne kasne ko kaha |
 | 28 Dec 2026 | आदिवासी या वनवासी (reel, script v1) | #9 End-first (नाम पर 13 घंटे, ज़मीन अगली तारीख़ पर) |
 | 28 Dec 2026 | "AI: वरदान या विनाश?" (long, script v1) | #11 Desi misaal (कर्मचारी जो कभी थकता नहीं); alt: #7 Do aawazein, नानी का डिब्बा |
 | 26 Dec 2026 | "जाति किस दिन हटेगी" 2047 आरक्षण (long, script v1) | #5 Seedha sawaal (सत्ता से दूसरी तारीख़); alt: #5 दर्शक से सवाल, #6 Myth-buster |

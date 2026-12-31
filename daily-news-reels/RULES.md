@@ -341,3 +341,14 @@ Chairperson: 2-3 baar banane se timeline chhoot-ti hai aur news ka impact khatm 
 7. Render job shuru karke 1 minute mein dekho ki sach mein chal raha hai. Samay ka andaza asli raftaar naap kar do, aur der ho to turant batao.
 8. Bhejne se pehle: frame ginti, awaaz ka milaan, contact sheet, `tools/check_public.py`. Video, cover, thumbnail, upload kit EK SAATH.
 Samay kam ho to news wali video ka chhota/seedha roop pehle; bhaari sajawat news ke impact se upar nahi.
+
+## 31 Dec 2026 · SCRIPT KI KASAUTI (chairperson, HAR SCRIPT, long aur Short)
+Satire/Script Writer chairperson ko dene se PEHLE har script khud is kasauti par kase; ek bhi "nahi" ho to dobara likho:
+1. **Pehle 30 sec** mein sabse badi chot + ek adhoora sawaal jiska jawab video mein mile. Namaskar, sher, bhoomika chot ke baad.
+2. **Pehle 3 minute** sabse mazboot: har 20-30 sec par nayi baat. (Data: long videos mein ausat darshak ~2:15-2:50 par chala jaata hai.)
+3. **Bandhan:** har hissa agle ki bhookh jagaye; shuru mein kahi baat baad mein lautkar aaye.
+4. **Dhaancha na dohrao:** har kahani alag tarah se khule aur band ho; ek hi sawaal/phrase baar-baar nahi.
+5. **Har vaakya:** chhota, poora, zor se padhkar jaancha; sabse zordaar shabd ant mein; punch ke baad safai nahi. Hata dene se kuch kam na ho to hata do.
+6. Kasne ke chakkar mein tathya, source, sarkar ka jawab ya aarop ka "aarop" kabhi nahi hatega.
+7. Long video abhi 20 min ke andar (chairperson, 31 Dec).
+8. Ads: promo sirf alag ad video par chalta hai; news video par nahi chal sakta. Aisi salah dobara mat do.
