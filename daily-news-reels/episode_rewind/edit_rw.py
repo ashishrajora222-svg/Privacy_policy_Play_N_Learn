@@ -10,6 +10,14 @@ AISRC={'NEW':D+'../vq/','ST':D+'../stock/','AI':D+'../ai/','LV':R+'library/video
 def fp(s): a,b=s.split('/',1); return AISRC[a]+b+('' if b.endswith('.mp4') else '.mp4')
 # ---------- words
 CARDS=PL_.CARDS; YELL=(255,210,31); TT=functools.lru_cache(None)(T)
+def _early(c):      # the last words of a card come a little earlier when they would be on screen for less than 1.3 s
+    a,b,rows=c; rows=[list(q) for q in rows]; lim=TT(b)-1.3
+    for i in range(len(rows)-1,-1,-1):
+        k=0
+        while TT(rows[i][0])>lim and rows[i][0]>a+.1 and k<30: rows[i][0]-=.05; k+=1
+        lim=TT(rows[i][0])-.25
+    return a,b,[tuple(q) for q in rows]
+if PN=='plan_full': CARDS=[_early(c) for c in CARDS]
 def cnt(s,p):
     n=int(re.sub(r'\D','',s)); v=str(round(n*(1-(1-p)**3))); 
     if len(v)>3: h_,l=v[:-3],v[-3:]; g=[]; 
@@ -132,8 +140,15 @@ def mix():
     sf.write(D+'pre.wav',o,48000); sp.run(['ffmpeg','-nostdin','-v','error','-y','-i',D+'pre.wav','-af','alimiter=limit=0.84:level=disabled',D+PN+'.wav'],check=True)
 m=ARGR[0]
 if m=='plan': print('total',round(TOT,2),'joins',len(JO)); print([q for q in Q]); print([(round(TT(c[0]),1),c[2][0][3]) for c in CARDS])
-elif m=='need': json.dump(need(),open(V3+PN+'_need.json','w')); print(len(need()))
-elif m=='cache': r_=json.load(open(V3+PN+'_need.json')); i,n=int(ARGR[1]),int(ARGR[2]); [cache(k) for k in r_[i::n]]
+def seen():       # recorded pictures that are really shown (not those under a full-screen clip)
+    r=set(); cov=np.zeros(round(TOT*F)+9,bool)
+    for c in CLP: cov[c['f0']+(0 if c['a'] else XF):c['f1']-(0 if c['b'] else XF)]=True
+    for j in range(round(TOT*F)):
+        i,p,l,Ln=frame_src(j)
+        if not cov[max(0,j-9):j+10].all(): r|=set(pair(src(p,l))[:2])
+    return sorted(r)
+if m=='need': json.dump(seen(),open(V3+PN+'_need.json','w')); print(len(need()))
+elif m=='cache': r_=json.load(open(V3+PN+'_need.json')); i,n=int(ARGR[1]),int(ARGR[2]); r_=[k for k in r_ if not os.path.exists(V3+f'c/{k}.png')]; q_=(len(r_)+n-1)//n; [cache(k) for k in r_[i*q_:(i+1)*q_]]
 elif m=='still':
     for t in map(float,ARGR[1:]): render(round(t*F),1,lambda im,_:im.save(V3+f'r_{t:07.2f}.jpg',quality=93))
 elif m=='part':

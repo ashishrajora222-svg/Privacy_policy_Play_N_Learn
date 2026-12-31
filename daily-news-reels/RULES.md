@@ -336,7 +336,7 @@ Chairperson: 2-3 baar banane se timeline chhoot-ti hai aur news ka impact khatm 
 2. Awaaz: poori recording suno/scan karo: gala, khaansi, click, saans, do baar bole ya atke shabd. Sab kaato, phir jode hue audio ko dobara jaancho.
 3. Cut-out: POORI recording ke cut-out ka scan (sirf preview ka nahi), sabse kharab tasveerein aankh se dekho: gardan, ungliyan, angoothi, ungliyon ke beech hara, baalon ka kinara.
 4. Layout: logo + naam ki jagah, GFX anchor par nahi, Shorts ka safe zone, credits, "AI" tag, kahin model/andar ka naam nahi.
-5. Speed 1.15x tak; dheemi jagah alag se sudhaaro.
+5. Speed 1.15x tak; dheemi jagah alag se sudhaaro. (31 Dec, chairperson, Rewind preview ke baad: long video mein **kam se kam 1.15x**, jahan padhte hue dheeme hon wahan **1.20x tak**, aur beech ke pauses ek chauthai chhote. Shorts/Reels ka 1.15x niyam waisa hi hai.)
 6. 1 minute ka preview: sabse MUSHKIL hisse bhi ho (tez haath, jod, clip), sirf shuruaat nahi. Usi mein look, speed, logo sab ek saath manzoor karao.
 7. Render job shuru karke 1 minute mein dekho ki sach mein chal raha hai. Samay ka andaza asli raftaar naap kar do, aur der ho to turant batao.
 8. Bhejne se pehle: frame ginti, awaaz ka milaan, contact sheet, `tools/check_public.py`. Video, cover, thumbnail, upload kit EK SAATH.

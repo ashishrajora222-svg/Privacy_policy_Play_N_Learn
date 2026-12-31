@@ -1,5 +1,5 @@
 import os
-from takes import P0 as _full
+from takes import P0 as _full  # preview timing was made with the older, slower speeds
 """Two-minute preview of Rewind 2026. Global time: file D = its own time, C = 1000+, B = 2000+, A = 3000+."""
 _F=_full(os.environ['RAW'])
 def _pick(a,b): return [q for q in _F if a<=q[0] and q[1]<=b+.6]
