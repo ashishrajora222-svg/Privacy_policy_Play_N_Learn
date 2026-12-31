@@ -352,3 +352,9 @@ Satire/Script Writer chairperson ko dene se PEHLE har script khud is kasauti par
 6. Kasne ke chakkar mein tathya, source, sarkar ka jawab ya aarop ka "aarop" kabhi nahi hatega.
 7. Long video abhi 20 min ke andar (chairperson, 31 Dec).
 8. Ads: promo sirf alag ad video par chalta hai; news video par nahi chal sakta. Aisi salah dobara mat do.
+
+## SEEKH (niyam nahi, samajh; chairperson, 31 Dec 2026)
+Script writer ke liye. Yantrik tarike se laagu mat karo, common sense se tay karo.
+- Jahan jaankari sarkar ne di hi nahi, wahan baat waise hi dikhe ("iska poora hisaab pata nahi"), jaise kami hamari khoj ki na lage. "Hamein nahi mila / nahi pata" kahin-kahin theek hai. Bina saboot "hisaab hai hi nahi" mat kaho.
+- Poora vaakya maayne rakhta hai: karta aur kriya dono hon. Headline jaise tukde ("Police ka, 50 hazaar", "gir gaya", "matlab kya?") sunne mein adhoore lagte hain. Chhota vaakya bhi poora ho.
+- Bhejne se pehle poori script ek baar anchor ki tarah padho aur adhoore vaakya khud pakdo, taaki chairperson ka review time ghate.
