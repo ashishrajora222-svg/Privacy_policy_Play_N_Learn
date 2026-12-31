@@ -67,6 +67,7 @@ EV=sorted({TT(q[0]) for c in CARDS for q in c[2]}|{TT(c[k]) for c in CARDS for k
 # ---------- background, clips
 SCN=[(TT(a) if a else -1,p,fp(f) if f else '',s_) for a,p,f,s_ in PL_.SCENE]; MV=Moving(D,SCN)
 CLP=[dict(f0=round(TT(a)*F),f1=round(TT(b)*F),f=fp(f),ss=ss,v=v,k=k,tx=[(TT(q[0]),)+tuple(q[1:]) for q in tx]) for a,b,f,ss,v,k,tx in PL_.CLIPS]; XF=6
+for c_ in CLP: c_['a']=any(q['f1']==c_['f0'] for q in CLP); c_['b']=any(q['f0']==c_['f1'] for q in CLP)      # clip straight after clip: plain cut
 TAGS=dict(ai='सांकेतिक दृश्य · AI',st='सांकेतिक दृश्य')
 class Rd:
     def __init__(s,c,g):
@@ -76,18 +77,19 @@ yy_=np.mgrid[0:1080,0:1920][0].astype(np.float32); SHD=(1-.62*np.clip((yy_-560)/
 def tagpos(k):
     k=k.split(':')[0]
     if k in ('ai','st'): return TAGS[k]
-    return 'Video साभार: '+k
+    return k[1:] if k[0]=='=' else 'Video साभार: '+k
 def dress(x,c,t):
     im=Image.fromarray((x*SHD).astype(np.uint8)).convert('RGBA'); l=lab(tagpos(c['k']),32,'S',1100); l=l.crop(l.getbbox()); im.alpha_composite(l,(1920-l.width-48,1080-58)); y=980
     for q in reversed(c['tx']): l=lab(q[1],q[3],q[2],1500); y-=l.height+6; put(im,l,90,y,ease((t-q[0])/.35))
-    strip(im,t); im.alpha_composite(BUG,(BX,BY_)); return np.asarray(im.convert('RGB'))
+    if c['k'].split(':')[0] in TAGS: strip(im,t)          # a news clip keeps its own logo there
+    im.alpha_composite(BUG,(BX,BY_)); return np.asarray(im.convert('RGB'))
 def render(f0,n,sink):
     global BGS
     lay=None; key_=None; cur=rd_=None
     mov=lambda t:any(-1/F<=t-e<.95 for e in EV) or any(-.35<=t-e<=.05 for e in EV) or any(-.05<=t-a<=s_+.1 for a,_,_,s_ in PG)
     for j in range(f0,f0+n):
         t=j/F+1e-6; c=next((c for c in CLP if c['f0']<=j<c['f1']),None); u=0
-        if c: u=min(1,(j-c['f0']+1)/XF,(c['f1']-j)/XF); u=u*u*(3-2*u)
+        if c: u=min(1,1 if c['a'] else (j-c['f0']+1)/XF,1 if c['b'] else (c['f1']-j)/XF); u=u*u*(3-2*u)
         if u<1:
             i,p,l,Ln=frame_src(j); f=at3(p,l)
             if i+1 in JO and l>=Ln-JN: f=joint(f,at3(SEG[i+1],0),(l-(Ln-JN)+.5)/(2*JN))
