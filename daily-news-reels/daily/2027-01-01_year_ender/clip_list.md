@@ -30,3 +30,7 @@ asansol.mp4 (miners, family at mine gate, sealed letter, dulha), cricket ground,
 ## D. Stock (Pexels, downloaded in scratch stock/)
 bazaar1 31485217, bazaar2 30279182, mumbai_road 30608914, bengaluru_road 16177622, ghat 29214416, farm 35644813, rice 34999648, tanker 4911815, stove 14441758, nepal_village 38825802, nepal_valley 38642532, factory 31373748/31529054, waves 5009934, rashtrapati_bhavan 20794145, india_gate 20794139, fireworks 41587128, tap 9200530, press 38826405, flood_farm 38479841, flood_kerala 34732718.
 Foreign protest clips rejected: they would look like the Delhi protest.
+
+## E. AI clips made (31 Dec 2026)
+36 clips, 5 s, 1344x768, in scratch `vq/`: 01-18 = section A (same numbers), L01-L18 = section B (same order). Files not in git.
+Edit notes: 06_dhaba a small flame shows mid-clip, use only the last ~1.5 s; 10_chowkidar has a burning mashaal, not an electric torch; L14_ambulance shows a carmaker logo, use the first ~1.5 s or crop.
