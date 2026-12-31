@@ -28,7 +28,9 @@ import re
 X=1200
 def rowlab(q,t): return lab(cnt(q[3],min(1,max(.02,(t-TT(q[0]))/.8))) if q[1]=='N' else q[3],q[2],'Y' if q[1]=='N' else q[1],650)
 def words(im,t):
+    onpage=any(a<=t<a+s_-.22 for a,_,_,s_ in PG)       # while the calendar page is up nothing else stands there
     for a,b,rows in CARDS:
+        if onpage: break
         t0,t1=TT(a),TT(b)
         if not t0<=t<t1: continue
         L=Image.new('RGBA',(1920,1080),(0,0,0,0)); out=min(1,(t1-t)/.22); full=[lab(q[3],q[2],'Y' if q[1]=='N' else q[1],650) for q in rows]; Ls=[rowlab(q,t) for q in rows]
