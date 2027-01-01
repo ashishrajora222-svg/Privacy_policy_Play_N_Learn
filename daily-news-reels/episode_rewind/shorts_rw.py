@@ -74,7 +74,10 @@ if m8=='plan':
 elif m8=='cache': r=[k for k in used() if not os.path.exists(V3+f'c/{k}.png')]; i,n=int(A8[2]),int(A8[3]); [cache(k) for k in r[len(r)*i//n:len(r)*(i+1)//n]]
 elif m8=='audio':          # own file names, so the long video's sound files stay
     PV=lambda a:[x.replace(D+'vo.wav',D+PN+'_vo.wav').replace(D+'mix.wav',D+PN+'_mix.wav') if isinstance(x,str) else x for x in a]; _w,_u=sf.write,sp.run
-    sf.write=lambda f,*a,**k:_w(PV([f])[0],*a,**k); sp.run=lambda a,*b,**k:_u(PV(a),*b,**k)
+    def _sw(f,x,*a,**k):
+        if str(f).endswith('/vo.wav'): x=x.copy(); x[int((TT(3184.33)+.05)*48000):]=0      # nothing of the next word under the end card
+        _w(PV([f])[0],x,*a,**k)
+    sf.write=_sw; sp.run=lambda a,*b,**k:_u(PV(a),*b,**k)
     PL_.SFX=list(RR['sfx'])+[('whoosh',a,-27) for a,k,_ in SHOTS[1:] if k=='card']+[('whoosh',c[0],-25) for c in RR['clips']]; mix(); print(NR,'audio',sf.info(D+PN+'.wav').duration)
 elif m8=='still':
     heads(); G=sorted({round((x[0]+(x[3]-x[0])*.85)*F) for x in S9}|{round((c['f0']*.25+c['f1']*.75)) for c in CL}|{round((E9+2)*F)}); O=[]; film(G,lambda im,t:O.append(cv2.resize(np.asarray(im),(360,640),interpolation=cv2.INTER_AREA))); O+=[O[0]*0]*(-len(O)%8); Image.fromarray(np.vstack([np.hstack(O[i:i+8]) for i in range(0,len(O),8)])).save(A8[2],quality=88)
