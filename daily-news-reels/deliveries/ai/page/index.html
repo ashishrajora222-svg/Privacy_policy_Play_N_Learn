@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload Kit – AI वरदान है या विनाश?</title>
+<meta name="claude:search" content="An upload kit for news videos: pick the video or a reel at the top, see its thumbnail, then copy titles, description, tags and captions for YouTube, Facebook and Instagram, with a checklist at the bottom. Also called a publishing sheet or packaging card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0d0c);--ink:light-dark(#141210,#f4f1ec);--mute:light-dark(#5d5850,#a9a39a);--line:light-dark(#e6e1da,#2a2724);--panel:light-dark(#faf8f5,#171513);--acc:#ff5a14;--ok:#1f8a3c;--band:light-dark(#141210,#000)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#fff}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+h1 span{color:var(--acc)}
+.lede{color:#cfc9c0;margin:0;max-width:56ch}
+.thumbs{display:grid;grid-template-columns:minmax(0,360px);gap:18px;margin-top:26px;align-items:end}
+figure{margin:0}
+figure img{display:block;width:100%;border-radius:12px;border:1px solid #2f2b27}
+figcaption{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#bdb6ac;margin-top:8px}
+figcaption b{color:#fff;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.plat{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:20px}
+.plat h2{margin:0 0 4px;font-size:26px;line-height:1.15;font-weight:800;display:flex;align-items:center;gap:10px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.plat>p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.f{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.fh h3{margin:0;font-size:16px;font-weight:800}
+.cnt{font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cnt.over{color:#d33}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px;margin:0}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;margin-bottom:8px}
+.opt .txt{font-weight:600}
+button{font:600 15px Mukta,system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--acc)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.full{margin-top:8px;width:100%}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:14px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.check{margin:0;padding-left:20px}
+.check li{margin-bottom:6px}
+.note{font-size:14px;color:var(--mute);margin:18px 0 0}
+@media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.hd{grid-template-columns:minmax(0,1fr)}.thumbs{grid-template-columns:minmax(0,0.42fr) minmax(0,1fr);gap:10px}}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pick button{background:transparent;color:#fff;border-color:#4a443e;min-height:44px}
+.pick button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#141210}
+.thumbs{grid-template-columns:none;display:flex;flex-wrap:wrap;gap:14px;align-items:end}
+.thumbs .v{width:min(42%,230px)}.thumbs .h{width:min(100%,460px)}
+figcaption{flex-wrap:wrap}
+.when{margin:18px 0 0;color:#cfc9c0}.when b{color:#fff}
+</style></head><body>
+<section class="band top"><div class="wrap">
+<h1>AI वरदान है या विनाश?</h1><p class="lede">पूरा video और 4 Shorts। नीचे video या Short चुनें, हर box के साथ Copy button है।</p>
+<div class="pick" id="pick"></div><p class="when" id="when"></p><div class="thumbs" id="thumbs"></div>
+</div></section>
+<section class="band"><div class="wrap cols" id="cols"></div>
+<div class="wrap"><div class="plat" style="margin-top:22px"><h2><span class="dot" style="background:var(--acc)"></span>Post करने से पहले</h2><ol class="check"><li>पूरा video, Short 1, Short 3 और Short 4 पहले Unlisted upload करें। Copyright check साफ़ आए, तभी Public करें। इनमें दूसरों के छोटे clips हैं, इसलिए claim न आने की गारंटी नहीं है।</li><li>YouTube में “Altered or synthetic content” पर पूरे video और Short 1, 2, 3 के लिए Yes चुनें। इनमें AI से बने दृश्य हैं। Short 4 के cover में भी AI की तस्वीर है।</li><li>Public करने से पहले बैंकों की ताज़ा ख़बर एक बार देख लें: गिरफ़्तारियों की गिनती और बैंकों की संख्या बदल सकती है।</li><li>Bank of Maharashtra की चोरी को title में “AI ने की” न लिखें, सवाल ही रहने दें। police ने ऐसा नहीं कहा है।</li><li>पूरा video Public होने के बाद Shorts में [पूरे video का YouTube link] की जगह असली link डालें, और “Related video” चुनें।</li><li>YouTube Shorts: app में “Thumbnail” से 9:16 cover चुनें। Instagram: “Edit cover”, फिर “Add from camera roll”। Facebook Reels: “Cover”।</li><li>Thumbnail A मुख्य रखें। B को Test &amp; Compare में लगाएँ।</li></ol></div></div></section>
+<script>
+{
+const ITEMS=[
+ {
+  "id": "video",
+  "tab": "पूरा video",
+  "name": "पूरा video · AI वरदान है या विनाश?",
+  "when": "Unlisted में copyright check साफ़ आने के बाद, शाम 7–9 बजे",
+  "thumbs": [
+   {
+    "src": "Thumbnail_A.jpg",
+    "cap": "A: मुख्य thumbnail",
+    "size": "1280×720"
+   },
+   {
+    "src": "Thumbnail_B.jpg",
+    "cap": "B: Test & Compare के लिए",
+    "size": "1280×720"
+   }
+  ],
+  "k": [
+   {
+    "name": "YouTube",
+    "color": "#e8231b",
+    "sub": "पूरा video। Title 100 characters तक।",
+    "fields": [
+     {
+      "h": "Title (3 options)",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "AI वरदान है या विनाश? बैंकों पर हमले, नक़ली आवाज़ और दुनिया का डर",
+       "8 बैंकों पर cyber हमला, और Europe बोला घर में cash रखो | AI कितना ख़तरनाक है?",
+       "क्या AI इंसानों को ख़त्म कर देगा? पूरा सच, डर और फ़ायदा दोनों | Hindi"
+      ]
+     },
+     {
+      "h": "Description",
+      "type": "text",
+      "max": 5000,
+      "text": "December 2026 में India के कम से कम 8 बैंकों ने cyber हमले या गड़बड़ी की जानकारी दी। Europe के केंद्रीय बैंक ने लोगों से कहा कि घर में थोड़ा नक़द रखिए। और AI की नींव रखने वाले एक वैज्ञानिक को डर है कि ये इंसानों को ख़त्म भी कर सकता है। तो AI वरदान है या विनाश?\n\nइस video में: बैंकों पर हमलों का हिसाब, नक़ली आवाज़ से ठगी, ताक़तवर देशों का डर, AI के असली फ़ायदे, और आपके घर के लिए 4 आसान काम।\n\n🚨 Online ठगी हो जाए तो फ़ौरन 1930 पर call करें या cybercrime.gov.in पर शिकायत करें।\n\n⏱️ Chapters\n0:00 AI: वरदान या विनाश?\n0:55 इस video के पाँच सवाल\n1:20 बैंकों पर हमले क्यों हो रहे हैं?\n2:01 क्या चोरी AI ने की?\n3:14 54 घंटे अंदर घूमता रहा AI\n3:58 AI इतना ख़तरनाक क्यों?\n4:12 नक़ली आवाज़: 63 बार पैसा भेजा\n5:15 नौकरियों पर असर\n6:05 ताक़तवर देश डरे हुए क्यों हैं?\n6:46 Europe की सलाह: घर में नक़द रखिए\n7:45 AI पर लगाम क्यों नहीं?\n8:44 दूसरा डर: जंग\n9:03 India कहाँ खड़ा है?\n10:50 सरकार और विपक्ष, दोनों का पक्ष\n11:35 AI के फ़ायदे: इलाज, खेती, नौकरी\n13:37 क्या क़यामत आ रही है?\n16:15 समाधान: सरकार और बैंकों के 4 काम\n17:00 आपके घर के 4 काम\n17:48 पैसा कट जाए तो 1930\n18:50 आख़िरी बात और आपसे सवाल\n\nAI आपके लिए वरदान है या विनाश? Comment में एक शब्द लिखिए 👇\n\nये video 28 December 2026 तक की ख़बरों पर आधारित है। Thumbnail सांकेतिक है: किस बैंक में क्या हुआ, video में सुनिए। Bank of Maharashtra की चोरी AI ने की, ये police ने अब तक नहीं कहा है। ताज़ा ख़बरों में हमले झेलने वाले बैंकों की गिनती 9 बताई गई है। “सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n\n🎥 Video साभार: NDTV Profit, 60 Minutes, DWS News, MeridianBrief26, G20 South Africa 2025\n📷 ECB की तस्वीर: DXR, Wikimedia Commons, CC BY-SA 4.0\n\n📚 स्रोत\nबैंकों पर हमले: https://www.businesstoday.in/technology/news/story/cyberattacks-hit-8-indian-banks-in-14-days-what-happened-at-axis-saraswat-boi-and-others-575956-2026-12-28\n9 बैंक, सरकार की बैठक: https://theprint.in/tech/regulators-agencies-meet-after-9-banks-targeted-it-secy-says-cybersecurity-highest-priority/3138524/\nBank of Maharashtra: https://www.outlookindia.com/national/bank-of-maharashtra-cyber-theft-how-hackers-siphoned-925-crore\nचार गिरफ़्तारियाँ: https://www.thehawk.in/news/states-and-uts/maharashtra/bank-of-maharashtra-cyber-fraud-two-more-arrested-in-pune-total-arrests-rise-to-four\nपहले से मिली चेतावनी: https://www.thequint.com/news/breaking-news/bank-maharashtra-cyberattack-flagged-ip-addresses-investigation\nAI वाले हमले: https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/\n63 बार पैसा भेजा: https://businesstoday.in/latest/trends/story/63-transactions-rs10-crore-gone-how-a-fake-whatsapp-message-fooled-a-company-537698-2026-06-18\nECB की सलाह: https://www.france24.com/en/business/20261221-ecb-warns-people-to-keep-emergency-cash-at-home-as-cyberattacks-surge\n20 देशों की अपील: https://theprint.in/theprint-essential/20-countries-eu-ai-watchdog-unga-decleration/3051474/\nNirmala Sitharaman: https://www.aninews.in/news/business/ai-darknet-complicate-digital-loan-fraud-control-as-mule-accounts-keep-re-emerging-fm-sitharaman20261228145313/\nBreast cancer का अध्ययन: https://ascopost.com/articles/2026/02-february/randomized-trial-shows-ai-supported-mammography-improves-sensitivity-and-lowers-interval-cancer-rate/\nनौकरियों का अनुमान: https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/2-jobs-outlook/\nGeoffrey Hinton: https://www.irishexaminer.com/world/arid-41544136.html\n1930 के आँकड़े: https://pib.gov.in/PressReleasePage.aspx?PRID=2290377\n\nCockroachBiceps · संवाद से समाधान तक | Editor: Ashish Rajora\n#AI #CyberFraud #BankCyberAttack #HindiNews #CockroachBiceps"
+     },
+     {
+      "h": "Tags",
+      "type": "tags",
+      "max": 500,
+      "items": [
+       "ai vardan ya vinash",
+       "artificial intelligence hindi",
+       "ai kitna khatarnak hai",
+       "bank cyber attack india",
+       "bank of maharashtra cyber fraud",
+       "axis bank",
+       "saraswat bank",
+       "bank of india",
+       "ai voice cloning scam",
+       "1930 cyber helpline",
+       "cyber fraud hindi",
+       "ecb cash at home",
+       "geoffrey hinton",
+       "yann lecun",
+       "ai jobs india",
+       "ai regulation india",
+       "ai ke fayde aur nuksan",
+       "hindi news explainer",
+       "cockroach biceps"
+      ]
+     },
+     {
+      "h": "Pinned comment",
+      "type": "text",
+      "max": 500,
+      "text": "AI आपके लिए वरदान है या विनाश? Comment में एक शब्द लिखिए 👇\n\n🚨 Online ठगी हो जाए तो फ़ौरन 1930 पर call करें। ये video अपने माता-पिता को ज़रूर भेजिए।\n\nVideo साभार: NDTV Profit, 60 Minutes, DWS News, MeridianBrief26, G20 South Africa 2025 (सभी स्रोत description में)"
+     }
+    ]
+   },
+   {
+    "name": "Facebook",
+    "color": "#1877f2",
+    "sub": "Video या Reel post के साथ।",
+    "fields": [
+     {
+      "h": "Post text",
+      "type": "text",
+      "max": 2200,
+      "text": "AI वरदान है या विनाश?\n\nDecember 2026 में India के कम से कम 8 बैंकों ने cyber हमले या गड़बड़ी की जानकारी दी। Europe के केंद्रीय बैंक ने लोगों से कहा कि घर में थोड़ा नक़द रखिए। और AI की नींव रखने वाले एक वैज्ञानिक को डर है कि ये इंसानों को ख़त्म भी कर सकता है। तो AI वरदान है या विनाश?\n\n🚨 Online ठगी हो जाए तो फ़ौरन 1930 पर call करें।\n\nAI आपके लिए वरदान है या विनाश? Comment में एक शब्द लिखिए 👇\n\nये video 28 December 2026 तक की ख़बरों पर आधारित है। Thumbnail सांकेतिक है: किस बैंक में क्या हुआ, video में सुनिए। Bank of Maharashtra की चोरी AI ने की, ये police ने अब तक नहीं कहा है। ताज़ा ख़बरों में हमले झेलने वाले बैंकों की गिनती 9 बताई गई है। “सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n\n🎥 Video साभार: NDTV Profit, 60 Minutes, DWS News, MeridianBrief26, G20 South Africa 2025\n📷 ECB की तस्वीर: DXR, Wikimedia Commons, CC BY-SA 4.0\n\nCockroachBiceps · संवाद से समाधान तक\n#AI #CyberFraud #BankCyberAttack #HindiNews #CockroachBiceps"
+     }
+    ]
+   },
+   {
+    "name": "Instagram",
+    "color": "#c13584",
+    "sub": "Caption 2,200 characters तक, hashtags 3–5।",
+    "fields": [
+     {
+      "h": "Reel title",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "AI वरदान है या विनाश?"
+      ]
+     },
+     {
+      "h": "Caption",
+      "type": "text",
+      "max": 2200,
+      "text": "December 2026 में India के कम से कम 8 बैंकों ने cyber हमले या गड़बड़ी की जानकारी दी। Europe के केंद्रीय बैंक ने लोगों से कहा कि घर में थोड़ा नक़द रखिए। और AI की नींव रखने वाले एक वैज्ञानिक को डर है कि ये इंसानों को ख़त्म भी कर सकता है। तो AI वरदान है या विनाश?\n\nपूरा video CockroachBiceps YouTube channel पर देखें (link bio में)।\n\nAI आपके लिए वरदान है या विनाश? Comment में एक शब्द लिखिए 👇\n\n🎥 Video साभार: NDTV Profit, 60 Minutes, DWS News, MeridianBrief26, G20 South Africa 2025\n📷 ECB की तस्वीर: DXR, Wikimedia Commons, CC BY-SA 4.0\n#ai #cyberfraud #hindinews #cybersafety #cockroachbiceps"
+     },
+     {
+      "h": "Cover text (Reel grid)",
+      "type": "opts",
+      "max": 60,
+      "items": [
+       "AI वरदान है या विनाश?"
+      ]
+     },
+     {
+      "h": "Story sticker / Poll",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "AI क्या है? वरदान / विनाश"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "short-1",
+  "tab": "Short 1",
+  "name": "Short 1 · ₹92.54 करोड़ की चोरी",
+  "when": "पूरा video आने के 2–3 घंटे बाद",
+  "thumbs": [
+   {
+    "src": "Cover_Short1.jpg",
+    "cap": "Shorts · Reels · Story का cover",
+    "size": "1080×1920",
+    "v": 1
+   }
+  ],
+  "k": [
+   {
+    "name": "YouTube",
+    "color": "#e8231b",
+    "sub": "Shorts के लिए। Title 100 characters तक।",
+    "fields": [
+     {
+      "h": "Title (3 options)",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "Bank of Maharashtra से ₹92.54 करोड़ निकले: क्या चोरी AI ने की? #Shorts",
+       "4 दिन, 1,113 बार transfer, 57 बैंकों के खाते: ₹92.54 करोड़ की पूरी कहानी #Shorts",
+       "AI ने बैंक लूटा? police ने अब तक क्या कहा है #Shorts"
+      ]
+     },
+     {
+      "h": "Description",
+      "type": "text",
+      "max": 5000,
+      "text": "14 से 17 December 2026 के बीच Bank of Maharashtra से 92 करोड़ 54 लाख रुपये निकल गए। 1,113 बार पैसा भेजा गया, 57 अलग-अलग बैंकों के खातों में। 28 December तक police 4 लोगों को गिरफ़्तार कर चुकी थी। चोरी AI ने की, ये police ने अब तक नहीं कहा है।\n\nपूरा video: [पूरे video का YouTube link]\n\nक्या आपको अपने बैंक की सुरक्षा पर भरोसा है? 👇\n\nVideo साभार: NDTV Profit\n“सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\nCockroachBiceps · संवाद से समाधान तक\n#AI #CyberFraud #HindiNews #Shorts"
+     },
+     {
+      "h": "Tags",
+      "type": "tags",
+      "max": 500,
+      "items": [
+       "ai",
+       "artificial intelligence",
+       "cyber fraud",
+       "hindi news",
+       "shorts",
+       "cockroach biceps",
+       "bank of maharashtra",
+       "bank cyber attack",
+       "92 crore",
+       "pune police",
+       "cyber theft"
+      ]
+     },
+     {
+      "h": "Pinned comment",
+      "type": "text",
+      "max": 500,
+      "text": "क्या आपको अपने बैंक की सुरक्षा पर भरोसा है? 👇\nपूरा video CockroachBiceps channel पर देखें।"
+     }
+    ]
+   },
+   {
+    "name": "Facebook",
+    "color": "#1877f2",
+    "sub": "Video या Reel post के साथ।",
+    "fields": [
+     {
+      "h": "Post text",
+      "type": "text",
+      "max": 2200,
+      "text": "Bank of Maharashtra से ₹92.54 करोड़ निकले: क्या चोरी AI ने की?\n\n14 से 17 December 2026 के बीच Bank of Maharashtra से 92 करोड़ 54 लाख रुपये निकल गए। 1,113 बार पैसा भेजा गया, 57 अलग-अलग बैंकों के खातों में। 28 December तक police 4 लोगों को गिरफ़्तार कर चुकी थी। चोरी AI ने की, ये police ने अब तक नहीं कहा है।\n\nपूरा video देखने के लिए CockroachBiceps channel देखें।\n\nक्या आपको अपने बैंक की सुरक्षा पर भरोसा है? 👇\n\nVideo साभार: NDTV Profit\n“सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n#AI #CyberFraud #HindiNews #CockroachBiceps"
+     }
+    ]
+   },
+   {
+    "name": "Instagram",
+    "color": "#c13584",
+    "sub": "Caption 2,200 characters तक, hashtags 3–5।",
+    "fields": [
+     {
+      "h": "Reel title",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "₹92.54 करोड़: चोरी AI ने की?"
+      ]
+     },
+     {
+      "h": "Caption",
+      "type": "text",
+      "max": 2200,
+      "text": "14 से 17 December 2026 के बीच Bank of Maharashtra से 92 करोड़ 54 लाख रुपये निकल गए। 1,113 बार पैसा भेजा गया, 57 अलग-अलग बैंकों के खातों में। 28 December तक police 4 लोगों को गिरफ़्तार कर चुकी थी। चोरी AI ने की, ये police ने अब तक नहीं कहा है।\n\nपूरा video CockroachBiceps YouTube channel पर देखें (link bio में)।\n\nक्या आपको अपने बैंक की सुरक्षा पर भरोसा है? 👇\n\nVideo साभार: NDTV Profit\n“सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n#ai #cyberfraud #hindinews #cockroachbiceps"
+     },
+     {
+      "h": "Cover text (Reel grid)",
+      "type": "opts",
+      "max": 60,
+      "items": [
+       "चोरी AI ने की?"
+      ]
+     },
+     {
+      "h": "Story sticker / Poll",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "बैंक पर भरोसा है? हाँ / नहीं"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "short-2",
+  "tab": "Short 2",
+  "name": "Short 2 · रात 11 बजे बेटे का phone",
+  "when": "अगले दिन सुबह 9–10 बजे",
+  "thumbs": [
+   {
+    "src": "Cover_Short2.jpg",
+    "cap": "Shorts · Reels · Story का cover",
+    "size": "1080×1920",
+    "v": 1
+   }
+  ],
+  "k": [
+   {
+    "name": "YouTube",
+    "color": "#e8231b",
+    "sub": "Shorts के लिए। Title 100 characters तक।",
+    "fields": [
+     {
+      "h": "Title (3 options)",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "रात 11 बजे बेटे का phone: “माँ, मैं मुसीबत में हूँ” | नक़ली आवाज़ से बचने के 4 क़दम #Shorts",
+       "आवाज़ बेटे की, पर बेटा नहीं! घर का गुप्त शब्द आज ही तय कीजिए #Shorts",
+       "1930 याद रखिए: AI की नक़ली आवाज़ वाली ठगी से घर को बचाइए #Shorts"
+      ]
+     },
+     {
+      "h": "Description",
+      "type": "text",
+      "max": 5000,
+      "text": "AI अब आपके अपनों की आवाज़ की नक़ल कर सकता है। चार क़दम याद रखिए: 1. परिवार का एक गुप्त शब्द तय कीजिए। 2. phone काटिए और पुराने number पर ख़ुद call कीजिए। 3. OTP, PIN और screen share किसी को नहीं। 4. पैसा कट जाए तो फ़ौरन बैंक और 1930 पर बताइए।\n\nपूरा video: [पूरे video का YouTube link]\n\nक्या आपने घर का गुप्त शब्द तय किया? हाँ या नहीं लिखिए, शब्द मत लिखिए 👇\n\n“सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\nCockroachBiceps · संवाद से समाधान तक\n#AI #CyberFraud #HindiNews #Shorts"
+     },
+     {
+      "h": "Tags",
+      "type": "tags",
+      "max": 500,
+      "items": [
+       "ai",
+       "artificial intelligence",
+       "cyber fraud",
+       "hindi news",
+       "shorts",
+       "cockroach biceps",
+       "voice cloning scam",
+       "1930 helpline",
+       "otp fraud",
+       "family code word",
+       "cyber safety"
+      ]
+     },
+     {
+      "h": "Pinned comment",
+      "type": "text",
+      "max": 500,
+      "text": "क्या आपने घर का गुप्त शब्द तय किया? हाँ या नहीं लिखिए, शब्द मत लिखिए 👇\nपूरा video CockroachBiceps channel पर देखें।"
+     }
+    ]
+   },
+   {
+    "name": "Facebook",
+    "color": "#1877f2",
+    "sub": "Video या Reel post के साथ।",
+    "fields": [
+     {
+      "h": "Post text",
+      "type": "text",
+      "max": 2200,
+      "text": "रात 11 बजे बेटे का phone: “माँ, मैं मुसीबत में हूँ” | नक़ली आवाज़ से बचने के 4 क़दम\n\nAI अब आपके अपनों की आवाज़ की नक़ल कर सकता है। चार क़दम याद रखिए: 1. परिवार का एक गुप्त शब्द तय कीजिए। 2. phone काटिए और पुराने number पर ख़ुद call कीजिए। 3. OTP, PIN और screen share किसी को नहीं। 4. पैसा कट जाए तो फ़ौरन बैंक और 1930 पर बताइए।\n\nपूरा video देखने के लिए CockroachBiceps channel देखें।\n\nक्या आपने घर का गुप्त शब्द तय किया? हाँ या नहीं लिखिए, शब्द मत लिखिए 👇\n\n“सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n#AI #CyberFraud #HindiNews #CockroachBiceps"
+     }
+    ]
+   },
+   {
+    "name": "Instagram",
+    "color": "#c13584",
+    "sub": "Caption 2,200 characters तक, hashtags 3–5।",
+    "fields": [
+     {
+      "h": "Reel title",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "घर के 4 क़दम, ठगी से बचाव"
+      ]
+     },
+     {
+      "h": "Caption",
+      "type": "text",
+      "max": 2200,
+      "text": "AI अब आपके अपनों की आवाज़ की नक़ल कर सकता है। चार क़दम याद रखिए: 1. परिवार का एक गुप्त शब्द तय कीजिए। 2. phone काटिए और पुराने number पर ख़ुद call कीजिए। 3. OTP, PIN और screen share किसी को नहीं। 4. पैसा कट जाए तो फ़ौरन बैंक और 1930 पर बताइए।\n\nपूरा video CockroachBiceps YouTube channel पर देखें (link bio में)।\n\nक्या आपने घर का गुप्त शब्द तय किया? हाँ या नहीं लिखिए, शब्द मत लिखिए 👇\n\n“सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n#ai #cyberfraud #hindinews #cockroachbiceps"
+     },
+     {
+      "h": "Cover text (Reel grid)",
+      "type": "opts",
+      "max": 60,
+      "items": [
+       "आवाज़ बेटे की, पर बेटा नहीं!"
+      ]
+     },
+     {
+      "h": "Story sticker / Poll",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "घर का गुप्त शब्द है? हाँ / नहीं"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "short-3",
+  "tab": "Short 3",
+  "name": "Short 3 · घर में cash रखो",
+  "when": "अगले दिन शाम 7–8 बजे",
+  "thumbs": [
+   {
+    "src": "Cover_Short3.jpg",
+    "cap": "Shorts · Reels · Story का cover",
+    "size": "1080×1920",
+    "v": 1
+   }
+  ],
+  "k": [
+   {
+    "name": "YouTube",
+    "color": "#e8231b",
+    "sub": "Shorts के लिए। Title 100 characters तक।",
+    "fields": [
+     {
+      "h": "Title (3 options)",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "Europe का बैंक बोला: घर में cash रखो! नानी सही थीं #Shorts",
+       "2016 में कहा cashless बनो, 2026 में सलाह: घर में नक़द रखो #Shorts",
+       "आटे के डिब्बे वाली नानी, Europe के केंद्रीय बैंक से आगे निकलीं #Shorts"
+      ]
+     },
+     {
+      "h": "Description",
+      "type": "text",
+      "max": 5000,
+      "text": "21 December 2026 को Europe के केंद्रीय बैंक ECB ने लोगों को सलाह दी कि घर में ज़रूरत भर की नक़दी रखिए, क्योंकि cyber हमले बढ़े हैं। ECB ने ये भी कहा कि पैसा ग़ायब होने का डर नहीं है, तैयारी रुकावट और देरी के लिए है। हमारी नानी-दादी तो ये काम आटे के डिब्बे में पहले से कर रही थीं!\n\nपूरा video: [पूरे video का YouTube link]\n\nआपकी नानी-दादी पैसे कहाँ छुपाती थीं? 👇\n\nVideo साभार: MeridianBrief26 (ECB की तस्वीर: DXR, CC BY-SA 4.0)\n“सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\nCockroachBiceps · संवाद से समाधान तक\n#AI #CyberFraud #HindiNews #Shorts"
+     },
+     {
+      "h": "Tags",
+      "type": "tags",
+      "max": 500,
+      "items": [
+       "ai",
+       "artificial intelligence",
+       "cyber fraud",
+       "hindi news",
+       "shorts",
+       "cockroach biceps",
+       "ecb",
+       "cash at home",
+       "notebandi",
+       "cashless",
+       "nani dadi"
+      ]
+     },
+     {
+      "h": "Pinned comment",
+      "type": "text",
+      "max": 500,
+      "text": "आपकी नानी-दादी पैसे कहाँ छुपाती थीं? 👇\nपूरा video CockroachBiceps channel पर देखें।"
+     }
+    ]
+   },
+   {
+    "name": "Facebook",
+    "color": "#1877f2",
+    "sub": "Video या Reel post के साथ।",
+    "fields": [
+     {
+      "h": "Post text",
+      "type": "text",
+      "max": 2200,
+      "text": "Europe का बैंक बोला: घर में cash रखो! नानी सही थीं\n\n21 December 2026 को Europe के केंद्रीय बैंक ECB ने लोगों को सलाह दी कि घर में ज़रूरत भर की नक़दी रखिए, क्योंकि cyber हमले बढ़े हैं। ECB ने ये भी कहा कि पैसा ग़ायब होने का डर नहीं है, तैयारी रुकावट और देरी के लिए है। हमारी नानी-दादी तो ये काम आटे के डिब्बे में पहले से कर रही थीं!\n\nपूरा video देखने के लिए CockroachBiceps channel देखें।\n\nआपकी नानी-दादी पैसे कहाँ छुपाती थीं? 👇\n\nVideo साभार: MeridianBrief26 (ECB की तस्वीर: DXR, CC BY-SA 4.0)\n“सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n#AI #CyberFraud #HindiNews #CockroachBiceps"
+     }
+    ]
+   },
+   {
+    "name": "Instagram",
+    "color": "#c13584",
+    "sub": "Caption 2,200 characters तक, hashtags 3–5।",
+    "fields": [
+     {
+      "h": "Reel title",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "नानी सही थीं!"
+      ]
+     },
+     {
+      "h": "Caption",
+      "type": "text",
+      "max": 2200,
+      "text": "21 December 2026 को Europe के केंद्रीय बैंक ECB ने लोगों को सलाह दी कि घर में ज़रूरत भर की नक़दी रखिए, क्योंकि cyber हमले बढ़े हैं। ECB ने ये भी कहा कि पैसा ग़ायब होने का डर नहीं है, तैयारी रुकावट और देरी के लिए है। हमारी नानी-दादी तो ये काम आटे के डिब्बे में पहले से कर रही थीं!\n\nपूरा video CockroachBiceps YouTube channel पर देखें (link bio में)।\n\nआपकी नानी-दादी पैसे कहाँ छुपाती थीं? 👇\n\nVideo साभार: MeridianBrief26 (ECB की तस्वीर: DXR, CC BY-SA 4.0)\n“सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n#ai #cyberfraud #hindinews #cockroachbiceps"
+     },
+     {
+      "h": "Cover text (Reel grid)",
+      "type": "opts",
+      "max": 60,
+      "items": [
+       "घर में cash रखो!"
+      ]
+     },
+     {
+      "h": "Story sticker / Poll",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "घर में cash रखते हैं? हाँ / नहीं"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "short-4",
+  "tab": "Short 4",
+  "name": "Short 4 · क्या AI इंसानों को ख़त्म कर देगा?",
+  "when": "दो दिन बाद शाम 7–8 बजे",
+  "thumbs": [
+   {
+    "src": "Cover_Short4.jpg",
+    "cap": "Shorts · Reels · Story का cover",
+    "size": "1080×1920",
+    "v": 1
+   }
+  ],
+  "k": [
+   {
+    "name": "YouTube",
+    "color": "#e8231b",
+    "sub": "Shorts के लिए। Title 100 characters तक।",
+    "fields": [
+     {
+      "h": "Title (3 options)",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "क्या AI इंसानों को ख़त्म कर देगा? AI के godfather की चेतावनी #Shorts",
+       "10 से 20 प्रतिशत: Geoffrey Hinton का डर, Yann LeCun का जवाब #Shorts",
+       "क़यामत कल सुबह नहीं आ रही, पर ख़तरा आपके phone तक आ चुका है #Shorts"
+      ]
+     },
+     {
+      "h": "Description",
+      "type": "text",
+      "max": 5000,
+      "text": "AI के godfather कहे जाने वाले Geoffrey Hinton ने December 2024 में कहा था कि अगले 30 साल में AI से इंसानों के ख़त्म होने की आशंका 10 से 20 प्रतिशत है। ये उनका अनुमान है। उतने ही बड़े वैज्ञानिक Yann LeCun को ज़रा भी चिंता नहीं है। यानी जिन्होंने AI बनाया, वो ख़ुद एकमत नहीं हैं।\n\nपूरा video: [पूरे video का YouTube link]\n\nआप किसकी बात मानते हैं, Hinton या LeCun? 👇\n\nVideo साभार: 60 Minutes\nCockroachBiceps · संवाद से समाधान तक\n#AI #CyberFraud #HindiNews #Shorts"
+     },
+     {
+      "h": "Tags",
+      "type": "tags",
+      "max": 500,
+      "items": [
+       "ai",
+       "artificial intelligence",
+       "cyber fraud",
+       "hindi news",
+       "shorts",
+       "cockroach biceps",
+       "geoffrey hinton",
+       "yann lecun",
+       "ai danger",
+       "ai extinction",
+       "nobel"
+      ]
+     },
+     {
+      "h": "Pinned comment",
+      "type": "text",
+      "max": 500,
+      "text": "आप किसकी बात मानते हैं, Hinton या LeCun? 👇\nपूरा video CockroachBiceps channel पर देखें।"
+     }
+    ]
+   },
+   {
+    "name": "Facebook",
+    "color": "#1877f2",
+    "sub": "Video या Reel post के साथ।",
+    "fields": [
+     {
+      "h": "Post text",
+      "type": "text",
+      "max": 2200,
+      "text": "क्या AI इंसानों को ख़त्म कर देगा? AI के godfather की चेतावनी\n\nAI के godfather कहे जाने वाले Geoffrey Hinton ने December 2024 में कहा था कि अगले 30 साल में AI से इंसानों के ख़त्म होने की आशंका 10 से 20 प्रतिशत है। ये उनका अनुमान है। उतने ही बड़े वैज्ञानिक Yann LeCun को ज़रा भी चिंता नहीं है। यानी जिन्होंने AI बनाया, वो ख़ुद एकमत नहीं हैं।\n\nपूरा video देखने के लिए CockroachBiceps channel देखें।\n\nआप किसकी बात मानते हैं, Hinton या LeCun? 👇\n\nVideo साभार: 60 Minutes\n#AI #CyberFraud #HindiNews #CockroachBiceps"
+     }
+    ]
+   },
+   {
+    "name": "Instagram",
+    "color": "#c13584",
+    "sub": "Caption 2,200 characters तक, hashtags 3–5।",
+    "fields": [
+     {
+      "h": "Reel title",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "AI के godfather का डर"
+      ]
+     },
+     {
+      "h": "Caption",
+      "type": "text",
+      "max": 2200,
+      "text": "AI के godfather कहे जाने वाले Geoffrey Hinton ने December 2024 में कहा था कि अगले 30 साल में AI से इंसानों के ख़त्म होने की आशंका 10 से 20 प्रतिशत है। ये उनका अनुमान है। उतने ही बड़े वैज्ञानिक Yann LeCun को ज़रा भी चिंता नहीं है। यानी जिन्होंने AI बनाया, वो ख़ुद एकमत नहीं हैं।\n\nपूरा video CockroachBiceps YouTube channel पर देखें (link bio में)।\n\nआप किसकी बात मानते हैं, Hinton या LeCun? 👇\n\nVideo साभार: 60 Minutes\n#ai #cyberfraud #hindinews #cockroachbiceps"
+     },
+     {
+      "h": "Cover text (Reel grid)",
+      "type": "opts",
+      "max": 60,
+      "items": [
+       "क्या AI हमें ख़त्म करेगा?"
+      ]
+     },
+     {
+      "h": "Story sticker / Poll",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "किसकी बात सही? Hinton / LeCun"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+];
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+let store=[];const put=t=>{store.push(t);return store.length-1};
+const len=t=>[...t].length;
+const cnt=(n,max)=>`<span class="cnt${n>max?' over':''}">${n} / ${max}</span>`;
+const field=f=>{
+ if(f.type==='opts')return `<div class="f"><div class="fh"><h3>${esc(f.h)}</h3></div>${f.items.map(t=>`<div class="opt"><p class="txt">${esc(t)}</p><button type="button" data-i="${put(t)}">Copy</button></div><div class="fh" style="justify-content:flex-end;margin:-4px 0 8px">${cnt(len(t),f.max)}</div>`).join('')}</div>`;
+ if(f.type==='tags'){const all=f.items.join(', ');return `<div class="f"><div class="fh"><h3>${esc(f.h)}</h3>${cnt(len(all),f.max)}</div><div class="tags">${f.items.map(t=>`<span>${esc(t)}</span>`).join('')}</div><button type="button" class="full" data-i="${put(all)}">Copy all tags</button></div>`}
+ return `<div class="f"><div class="fh"><h3>${esc(f.h)}</h3>${cnt(len(f.text),f.max)}</div><p class="txt">${esc(f.text)}</p><button type="button" class="full" data-i="${put(f.text)}">Copy</button></div>`};
+const $=i=>document.getElementById(i);
+const show=id=>{const it=ITEMS.find(x=>x.id===id)||ITEMS[0];store=[];
+ $('pick').innerHTML=ITEMS.map(x=>`<button type="button" data-id="${x.id}" aria-pressed="${x===it}">${esc(x.tab)}</button>`).join('');
+ $('when').innerHTML=`<b>${esc(it.name)}</b><br>कब: ${esc(it.when)}`;
+ $('thumbs').innerHTML=it.thumbs.map(t=>`<figure class="${t.v?'v':'h'}"><img src="${t.src}" alt="${esc(t.cap)}"><figcaption><b>${esc(t.cap)}</b><span>${t.size}</span></figcaption></figure>`).join('');
+ $('cols').innerHTML=it.k.map(p=>`<div class="plat"><h2><span class="dot" style="background:${p.color}"></span>${esc(p.name)}</h2><p>${esc(p.sub)}</p>${p.fields.map(field).join('')}</div>`).join('')};
+$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(b.dataset.id);try{history.replaceState(null,'','#'+b.dataset.id)}catch(_){}});
+const oldCopy=text=>{const t=document.createElement('textarea');t.value=text;t.readOnly=true;t.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';document.body.appendChild(t);t.focus({preventScroll:true});t.select();t.setSelectionRange(0,text.length);let ok=false;try{ok=document.execCommand('copy')}catch(_){}t.remove();return ok};
+$('cols').addEventListener('click',async e=>{const b=e.target.closest('button[data-i]');if(!b||b.dataset.busy)return;const label=b.textContent,text=store[+b.dataset.i];b.dataset.busy=1;
+ let ok=oldCopy(text);b.focus({preventScroll:true});if(!ok)try{await navigator.clipboard.writeText(text);ok=true}catch(_){}
+ b.textContent=ok?'✓ Copied':'Copy नहीं हुआ, text दबाकर चुनें';b.classList.toggle('done',ok);
+ setTimeout(()=>{b.textContent=label;b.classList.remove('done');delete b.dataset.busy},1600)});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));show(location.hash.slice(1));
+}
+</script></body></html>

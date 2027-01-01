@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chinakuri teleprompter CB-TWS</title>
+<meta name="claude:search" content="A full-screen auto-scrolling teleprompter for a Hindi news explainer script. Large white text on black with a yellow reading band, play/pause, speed, font size, mirror mode and section jump controls. Also called a prompter or autocue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--ink:#f6f4ee;--dim:#8d8a82;--acc:#ffd84a;--bar:#18181b;--fs:56px;--w:900px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;overflow-y:auto;scrollbar-width:none;cursor:pointer}
+#stage::-webkit-scrollbar{display:none}
+#text{max-width:var(--w);margin:0 auto;padding:45vh max(5vw,20px) 80vh;font-size:var(--fs);line-height:1.45;font-weight:600;transition:transform .2s}
+body.mirror #text{transform:scaleX(-1)}
+#text h2{font-size:.42em;font-weight:800;color:var(--acc);margin:1.6em 0 .6em;line-height:1.2}
+#text h2:first-child{margin-top:0}
+#text p{margin:0 0 .75em}
+#text b{color:var(--acc);font-weight:800;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.18em}
+#text .p{font-style:normal;font-weight:800;margin:0 .12em}
+#text .p1{color:#7fb2ff}#text .p2{color:#ff9f43}#text .p3{color:#ff5a5a}
+#text .cue{display:inline-block;vertical-align:.35em;font:800 .34em/1 system-ui,sans-serif;letter-spacing:.06em;padding:.3em .5em;border-radius:.4em;margin-right:.35em;color:#111;background:#bbb}
+.c-CAMERA{background:#3ee0d0!important}.c-SLOW{background:#7fb2ff!important}.c-FAST{background:#ffb86b!important}.c-LOW{background:#c39bff!important}.c-RISE{background:#ff6b6b!important}.c-SMILE{background:#7ee081!important}.c-NEUTRAL{background:#cfcac0!important}.c-BREATH{background:#5ad1ff!important}
+body.nocue #text .cue,body.nocue #text .p{display:none}
+#legend{position:fixed;top:34px;left:14px;font:600 12px/1.7 system-ui,sans-serif;color:var(--dim);pointer-events:none;max-width:60vw}
+#legend .cue{font-size:11px;vertical-align:0;padding:2px 6px}
+#legend .p{font-style:normal;font-weight:800}
+body.playing #legend{display:none}
+@media(max-width:600px){#legend{display:none}}
+
+#text .end{text-align:center;color:var(--dim);font-size:.5em}
+#band{position:fixed;left:0;right:0;top:38%;height:calc(var(--fs) * 1.6);transform:translateY(-35%);pointer-events:none;background:linear-gradient(90deg,rgba(255,216,74,.13),rgba(255,216,74,.06) 50%,rgba(255,216,74,.13));border-top:1px solid rgba(255,216,74,.35);border-bottom:1px solid rgba(255,216,74,.35)}
+#band::before,#band::after{content:"";position:absolute;top:50%;width:0;height:0;border:14px solid transparent;transform:translateY(-50%)}
+#band::before{left:6px;border-left-color:var(--acc)}
+#band::after{right:6px;border-right-color:var(--acc)}
+.fade{position:fixed;left:0;right:0;height:18vh;pointer-events:none}
+.fade.t{top:0;background:linear-gradient(var(--bg),transparent)}
+.fade.b{bottom:0;background:linear-gradient(transparent,var(--bg))}
+#bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:var(--bar);border:1px solid #2a2a2e;border-radius:14px;padding:10px;max-width:calc(100vw - 24px);transition:opacity .4s}
+body.playing.idle #bar{opacity:0;pointer-events:none}
+button,select{font:600 16px Mukta,system-ui,sans-serif;color:var(--ink);background:#26262b;border:1px solid #34343a;border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.on{background:var(--acc);color:#111;border-color:var(--acc)}
+#play{min-width:110px;background:var(--acc);color:#111;border-color:var(--acc)}
+.grp{display:flex;align-items:center;gap:6px}
+.lbl{font-size:14px;color:var(--dim);white-space:nowrap}
+.val{min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+select{max-width:260px}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--acc);width:0}
+#time{position:fixed;top:10px;right:14px;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums;pointer-events:none}
+#help{position:fixed;top:10px;left:14px;font-size:13px;color:var(--dim);pointer-events:none}
+body.playing #help{display:none}
+@media(max-width:600px){:root{--fs:34px}#help{display:none}select{max-width:150px}button{padding:0 10px}}
+@media(prefers-reduced-motion:reduce){#bar,#text{transition:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="help">Space: चलाएँ/रोकें · ↑↓ speed · ←→ पिछली/अगली खबर · +/− font · M mirror</div>
+<div id="time"></div>
+<div id="legend"><span class="p p1" style="color:#7fb2ff">/</span> 0.5s · <span class="p p2" style="color:#ff9f43">//</span> 1s · <span class="p p3" style="color:#ff5a5a">///</span> 2s · <b style="color:var(--acc)">bold</b> = ज़ोर · निशान बोलने नहीं हैं</div>
+<div id="stage"><div id="text"></div></div>
+<div class="fade t"></div><div class="fade b"></div>
+<div id="band"></div>
+<div id="bar">
+  <button id="play" type="button">▶ शुरू</button>
+  <button id="top" type="button" title="शुरू से">⟲</button>
+  <div class="grp"><span class="lbl">Speed</span><button id="sDown" type="button">−</button><span id="sVal" class="val">3</span><button id="sUp" type="button">+</button></div>
+  <div class="grp"><span class="lbl">Font</span><button id="fDown" type="button">A−</button><button id="fUp" type="button">A+</button></div>
+  <select id="jump" aria-label="Section पर जाएँ"></select>
+  <button id="cue" type="button" class="on" title="निशान दिखाएँ/छुपाएँ">निशान</button>
+  <button id="mir" type="button" title="Glass teleprompter के लिए">Mirror</button>
+  <button id="fs" type="button">Full screen</button>
+</div>
+<script>
+{
+const S=[["शुरुआत: एक चिट्ठी, दो दिन", ["[CAMERA] [SLOW] **11 December 2026.** // पश्चिम बंगाल के Kulti में / खदान मज़दूरों की एक यूनियन ने एक चिट्ठी लिखी।", "ये चिट्ठी गई ECL को, / खदानों की सुरक्षा देखने वाले विभाग DGMS को, / और श्रम अधिकारियों को। //", "उसमें साफ़ लिखा था / कि खदान में **methane gas** जमा हो रही है। / काम ख़तरनाक तरीके से हो रहा है, / इसलिए **तुरंत जाँच** की जाए। //", "[BREATH] [LOW] इस चिट्ठी के ठीक **दो दिन बाद**, / 13 December की शाम, / उसी Chinakuri No. 3 खदान में / ज़मीन से सैकड़ों मीटर नीचे / एक बहुत बड़ा धमाका हुआ। ///", "18 December तक की रिपोर्टों के मुताबिक़ / इस धमाके में **कम से कम 36 मज़दूरों** की जान जा चुकी है। / कुछ रिपोर्टें ये संख्या **42** बता रही हैं। //", "कई परिवार आज भी खदान के गेट पर खड़े हैं। / उन्हें अपनों के लौटने का इंतज़ार है। ///", "[CAMERA] [SLOW] यानी चेतावनी **ऊपर तक** पहुँची थी, / लेकिन उसका जवाब **नीचे** कभी नहीं आया। ///"]], ["बड़ा सवाल", ["[NEUTRAL] मरने वालों के परिवार कह रहे हैं / कि ये हादसा नहीं, / हत्या है। //", "[CAMERA] हम आपसे बस इतना कहेंगे / कि पहले सबूत देखिए, / फिर ख़ुद फ़ैसला कीजिए। //", "सबूत बताते हैं कि सरकार के पास **पहले से चेतावनी** थी। / ठेके को लेकर कई ख़तरे के संकेत थे। / और इस हादसे को रोकने का पूरा मौका था, / जो सरकार ने **गँवा दिया**। ///", "[BREATH] आज हम **पाँच सवालों** के जवाब ढूँढेंगे। //", "[FAST] खदान के अंदर क्या हुआ? / चेतावनी क्यों अनसुनी हुई? / खदान एक नई कंपनी को कैसे मिली? / मौत के काम के लिए सिर्फ़ 500 रुपये क्यों? / और अब क्या बदलना चाहिए? //"]], ["सवाल 1: खदान के अंदर क्या हुआ", ["[NEUTRAL] Chinakuri No. 3 कोई आम खदान नहीं है। / DGMS ने इसे **\"Degree-III gassy mine\"** माना है। / यानी वो खदान जिसमें methane gas **सबसे ज़्यादा** निकलती है। //", "PTI के मुताबिक़ / ये खदान करीब **दो साल बंद** रहने के बाद दोबारा खोली गई थी। //", "[SLOW] Methane का न रंग होता है, / न गंध। / हवा में इसकी मात्रा **5 से 15 प्रतिशत** होते ही / एक छोटी सी चिंगारी भी धमाका कर सकती है। //", "जानकारों का अंदाज़ा है कि यहाँ पहले methane भड़की। / फिर कोयले की धूल ने धमाके को **कई गुना** बड़ा कर दिया। //", "[BREATH] [NEUTRAL] इसे एक घरेलू मिसाल से समझिए। / मान लीजिए आपकी रसोई में **gas leak** हो रही है। / और कोई कहे, / \"बस एक बार माचिस जलाकर देख लो।\" //", "[LOW] खदान के अंदर वही माचिस है **blasting**। / यानी कोयला तोड़ने के लिए किए जाने वाले धमाके। //", "धमाके के बाद खदान में ज़हरीली **carbon monoxide** भर गई। / Al Jazeera के मुताबिक़, / इसी वजह से बचाव टीमें कई दिनों तक **level 13** से आगे नहीं जा पाईं। //"]], ["सवाल 2: चेतावनी थी, तो सुनी क्यों नहीं गई", ["[NEUTRAL] अब The Federal की ground report देखिए। / **11 December** को यूनियन के अध्यक्ष **Sudipta Pal** ने / ECL और DGMS को चिट्ठी लिखी। / उन्होंने **तुरंत safety inspection** की माँग की थी। //", "मज़दूरों का कहना है कि वो methane को लेकर **बार-बार** शिकायत कर रहे थे। / लेकिन उनकी बात अनसुनी की जाती रही। //", "[BREATH] PTI से बात करते हुए मज़दूरों ने एक और आरोप लगाया। / ECL के समय एक shift में **4 से 5 blast** होते थे। / निजी कंपनी के आने के बाद ये **15 से 16** हो गए। / और gas की जाँच भी ठीक से नहीं होती थी। //", "[SLOW] और ये बात **काग़ज़ पर दर्ज** है / कि चेतावनी धमाके से **दो दिन पहले** / सरकार के दफ़्तरों तक पहुँच चुकी थी। ///", "[CAMERA] चेतावनी **ऊपर तक** पहुँची थी, / लेकिन उसका जवाब **नीचे** कभी नहीं आया। ///", "[NEUTRAL] खदानों की निगरानी का काम DGMS का है। / ये विभाग **केंद्र सरकार के श्रम मंत्रालय** के तहत आता है। //", "Business Standard के मुताबिक़, / January 2025 तक DGMS में जाँच करने वाले अफ़सरों के **269 पदों** में से / **87 पद ख़ाली** थे। / यानी हर तीन में से **एक कुर्सी ख़ाली**। //", "[CAMERA] सरकार ने निगरानी करने वाले विभाग को ख़ुद कमज़ोर रखा। / तो चेतावनी पर नज़र जाती भी कैसे? ///"]], ["सवाल 3: कुछ ही दिन पुरानी कंपनी को खदान कैसे मिली", ["[NEUTRAL] पहले थोड़ा इतिहास देखिए। // **1958** में इसी Chinakuri इलाके की एक खदान में धमाका हुआ था। / करीब **176 मज़दूर** मारे गए थे। / और तब खदान एक **निजी कंपनी** चला रही थी। //", "ऐसे हादसों के बाद देश ने तय किया / कि कोयले की खदानें सरकार ख़ुद चलाएगी। / **1973** तक इनका राष्ट्रीयकरण पूरा हो गया। //", "[SLOW] पचास साल बाद / सरकार ने ये कहानी **उल्टी दिशा** में मोड़ दी। //", "Coal India ने **\"MDO\"** नाम का मॉडल अपनाया। / इसमें खदान तो केंद्र सरकार की कंपनी ECL की ही रहती है। / लेकिन उसे चलाने का काम / एक **निजी कंपनी** को दे दिया जाता है। //", "[BREATH] [SLOW] अब इस ठेके के सबूत / एक-एक करके देखिए। //", "**24 March 2022** को / Coal India की ही एक और कंपनी BCCL ने / **BKB Transport** नाम की कंपनी पर **दो साल की रोक** लगा दी। //", "Indian PSU की रिपोर्ट के मुताबिक़, / ये रोक एक tender में **हितों के टकराव** से जुड़े आरोप की वजह से लगी थी। //", "अब संसद में **Coal Ministry का अपना जवाब** देखिए। / इसी रोक के दौरान, / **23 December 2022** को, / ECL ने इसी BKB Transport को / Chinakuri का **25 साल का ठेका** दे दिया। ///", "[CAMERA] यानी Coal India की एक कंपनी / जिसे अपने यहाँ से **बाहर** कर रही थी, / उसी को दूसरी कंपनी / अपनी खदान की **चाबी** सौंप रही थी। ///", "[NEUTRAL] कहानी यहीं ख़त्म नहीं होती। // **23 February 2023** को Jharkhand High Court ने ये रोक हटा दी। //", "[RISE] इसके **सिर्फ़ 19 दिन बाद** / Innovative Mining Projects नाम की एक **नई कंपनी** बनी। / और उसके **53 दिन बाद** / इसी कंपनी ने ECL के साथ Chinakuri No. 3 का समझौता कर लिया। //", "[NEUTRAL] CRISIL के एक document के मुताबिक़, / इस नई कंपनी में **75 प्रतिशत** हिस्सेदारी / BKB Transport की ही है। // **June 2025** से / यही कंपनी इस ख़तरनाक खदान को चला रही थी। ///", "आम आदमी को नया gas connection लेने में **हफ़्तों** लग जाते हैं। / और यहाँ सबसे ख़तरनाक खदान / **25 साल** के लिए / कुछ ही दिन पुरानी कंपनी के हाथ में पहुँच गई। //", "[BREATH] [SLOW] ठेका देने वाली ECL **केंद्र सरकार की कंपनी** है। / निगरानी करने वाला DGMS **केंद्र सरकार का विभाग** है। //", "जिस कंपनी पर रोक लगी थी, / उसका रिकॉर्ड Coal India की अपनी कंपनी के पास था। / इसके बावजूद ठेका दिया गया, / नई कंपनी बनी, / और खदान उसके हाथ में पहुँच गई। //", "[CAMERA] क्या इसे सिर्फ़ एक सरकारी प्रक्रिया कहा जा सकता है? ///", "[LOW] हमारी नज़र में / ये सीधी **मिलीभगत** है। / और मिलीभगत को आम आदमी की भाषा में / **भ्रष्टाचार** कहते हैं। ///", "[NEUTRAL] इसकी जाँच किसी **स्वतंत्र एजेंसी** से होनी चाहिए। / उसी मंत्रालय की कमेटी से नहीं, / जिसकी कंपनी ने ये ठेका दिया था। //", "[BREATH] धमाके के बाद पुलिस ने कंपनी के **HR director** समेत तीन लोगों को गिरफ़्तार किया। // लेकिन The Statesman की रिपोर्ट के समय तक / कंपनी का **मालिक** पकड़ से बाहर था। / और ECL के किसी अफ़सर पर / अब तक कार्रवाई की कोई ख़बर नहीं है। //", "[CAMERA] यानी **छोटी मछलियाँ** जाल में हैं, / और **जाल बुनने वाले** बाहर। ///"]], ["सवाल 4: 500 रुपये रोज़ में मौत का काम", ["[NEUTRAL] ThePrint से बात करते हुए वहाँ के लोगों ने आरोप लगाया / कि निजी ठेकेदार इस जानलेवा काम के लिए / मुश्किल से **500 रुपये रोज़** देते थे। //", "The Wire से एक मज़दूर ने बताया / कि Coal Ministry की High-Powered Committee ने / **1,416 रुपये रोज़** की सिफ़ारिश की थी। / लेकिन उन्हें सिर्फ़ **600 रुपये** मिलते थे। //", "[SLOW] यानी सबसे ख़तरनाक काम करने वालों को / सरकार की **अपनी सिफ़ारिश से आधे से भी कम** पैसे मिल रहे थे। ///", "[BREATH] [NEUTRAL] परिवारों का ये भी कहना है / कि खदान के अंदर कितने लोग थे, / इसकी सरकारी गिनती और उनकी गिनती **मेल नहीं खाती**। // आरोप है कि कई मज़दूरों के नाम / **register में दर्ज ही नहीं** थे। //", "[LOW] [SLOW] सोचिए। / जिस मज़दूर का नाम ज़िंदा रहते / किसी register में नहीं लिखा गया, / उसकी मौत की गिनती **अब कौन करेगा**? ///", "[NEUTRAL] अब सरकार हर परिवार को **97 लाख रुपये** और एक नौकरी दे रही है। // लेकिन अगर मज़दूरों को पूरी दिहाड़ी दी जाती, / और यूनियन की चिट्ठी समय पर पढ़ी जाती, / तो शायद ये मुआवज़ा देने की **नौबत ही नहीं** आती। //", "[BREATH] धमाके के बाद बंगाल के मुख्यमंत्री **Suvendu Adhikari** ने / खदान के इलाके में किसी के भी जाने पर रोक लगा दी। // पूर्व मुख्यमंत्री **Mamata Banerjee** ने आरोप लगाया / कि गेट पर इंतज़ार कर रहे परिवारों के साथ / पुलिस ने **बदसलूकी** की। //", "[LOW] यानी जिनका आदमी नीचे फँसा है, / उन्हें जवाब की जगह / **डंडे का डर** मिला। ///", "[RISE] केंद्र सरकार की कंपनी ने **ठेका दिया**। / केंद्र सरकार के विभाग ने **चेतावनी अनसुनी** की। / और राज्य सरकार की पुलिस ने / सवाल पूछने वालों को **धकेला**। //", "[CAMERA] [SLOW] सरकार चाहे कोई भी हो, / इस बार ग़लती साफ़ है। / और वो ग़लती **सरकार की** है। ///"]], ["सवाल 5: अब क्या बदलना चाहिए", ["[NEUTRAL] **पहला।** / इस ठेके की पूरी फ़ाइल की **स्वतंत्र जाँच** हो। / और तब तक कोई नई underground खदान / निजी ठेके पर न दी जाए। //", "**दूसरा।** / हर shift की **methane reading online** दर्ज हो, / जिसे DGMS और यूनियन दोनों देख सकें। / gas ख़तरे के निशान पर पहुँचते ही / blasting **अपने आप रुक** जाए। //", "**तीसरा।** / DGMS की **ख़ाली कुर्सियाँ** भरी जाएँ। / और यूनियन की शिकायत पर / **48 घंटे** में जाँच ज़रूरी हो। //", "**चौथा।** / ठेका किसी को भी दिया जाए, / **ज़िम्मेदारी ECL की** रहे। // हर मज़दूर का नाम register में हो। / और उसे वही दिहाड़ी मिले / जो सरकार की **अपनी कमेटी** ने तय की है। ///"]], ["निचोड़", ["[SLOW] **1958** में Chinakuri ने सरकार को एक सबक सिखाया था। / कि मुनाफ़े के आगे / मज़दूर की जान **सस्ती नहीं** होनी चाहिए। //", "[LOW] लेकिन **2026** में सरकार वो सबक भूल गई। / और धमाके से दो दिन पहले आई चिट्ठी / किसी **मेज़ पर पड़ी** रह गई। ///", "[CAMERA] [SLOW] चेतावनी **ऊपर तक** पहुँची थी, / लेकिन उसका जवाब **नीचे** कभी नहीं आया। ///", "अब देखना ये है / कि जवाब **अदालत** से आता है, / या किसी और खदान से आने वाली / **अगली चिट्ठी** से। ///", "[BREATH] [CAMERA] [NEUTRAL] अब आप बताइए। / क्या देश की सबसे ख़तरनाक खदानें / **निजी ठेके** पर दी जानी चाहिए? // हाँ या ना? / और क्यों? //", "और अगर आपके इलाके में कोई मज़दूर / ठेके पर ख़तरनाक काम करता है, / तो उसकी कहानी **comment** में ज़रूर लिखिए। //", "नमस्कार। / आप देख रहे थे **CockroachBiceps**, / संवाद से समाधान तक।"]]];
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fmt=t=>esc(t).replace(/\/\/\/|\/\/|\//g,m=>`<i class="p p${m.length}">${m}</i>`).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[(CAMERA|SLOW|FAST|LOW|RISE|SMILE|NEUTRAL|BREATH)\]/g,(m,k)=>`<span class="cue c-${k}">${k}</span>`);
+const text=document.getElementById('text'),stage=document.getElementById('stage');
+text.innerHTML=S.map((s,i)=>`<h2 id="s${i}">${esc(s[0])}</h2>`+s[1].map(p=>`<p>${fmt(p)}</p>`).join('')).join('')+'<p class="end">— समाप्त —</p>';
+const jump=document.getElementById('jump');
+jump.innerHTML=S.map((s,i)=>`<option value="${i}">${esc(s[0])}</option>`).join('');
+let st={speed:3,fs:innerWidth<600?34:56,mirror:false};
+try{Object.assign(st,JSON.parse(localStorage.getItem('tp-set')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('tp-set',JSON.stringify(st))}catch(e){}};
+const sVal=document.getElementById('sVal'),mir=document.getElementById('mir'),playB=document.getElementById('play');
+const apply=()=>{document.documentElement.style.setProperty('--fs',st.fs+'px');sVal.textContent=st.speed;document.body.classList.toggle('mirror',st.mirror);mir.classList.toggle('on',st.mirror);save()};
+apply();
+let playing=false,last=0,acc=0;
+const pxPerSec=()=>st.speed*st.fs*0.22;
+function tick(t){if(!playing)return;if(last){acc+=pxPerSec()*(t-last)/1000;const w=Math.floor(acc);if(w){stage.scrollTop+=w;acc-=w}}last=t;if(stage.scrollTop+stage.clientHeight>=stage.scrollHeight-2){setPlay(false)}else requestAnimationFrame(tick)}
+function setPlay(p){playing=p;last=0;acc=0;document.body.classList.toggle('playing',p);playB.textContent=p?'❚❚ रोकें':'▶ चलाएँ';if(p)requestAnimationFrame(tick);nudge()}
+playB.onclick=e=>{e.stopPropagation();setPlay(!playing)};
+stage.onclick=()=>setPlay(!playing);
+document.getElementById('top').onclick=()=>{stage.scrollTop=0;setPlay(false)};
+const sp=d=>{st.speed=Math.max(1,Math.min(15,st.speed+d));apply()};
+const fz=d=>{const y=stage.scrollTop/stage.scrollHeight;st.fs=Math.max(24,Math.min(110,st.fs+d));apply();stage.scrollTop=y*stage.scrollHeight};
+document.getElementById('sUp').onclick=()=>sp(1);document.getElementById('sDown').onclick=()=>sp(-1);
+document.getElementById('fUp').onclick=()=>fz(6);document.getElementById('fDown').onclick=()=>fz(-6);
+document.getElementById('cue').onclick=e=>{const b=e.currentTarget;b.classList.toggle('on');document.body.classList.toggle('nocue',!b.classList.contains('on'))};
+mir.onclick=()=>{st.mirror=!st.mirror;apply()};
+document.getElementById('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){}};
+const go=i=>{i=Math.max(0,Math.min(S.length-1,i));const h=document.getElementById('s'+i);stage.scrollTop=h.offsetTop-stage.clientHeight*0.38;jump.value=i};
+jump.onchange=()=>go(+jump.value);
+const cur=()=>{const line=stage.scrollTop+stage.clientHeight*0.38;let c=0;S.forEach((s,i)=>{if(document.getElementById('s'+i).offsetTop<=line+5)c=i});return c};
+addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;const k=e.key;
+  if(k===' '){e.preventDefault();setPlay(!playing)}
+  else if(k==='ArrowUp'){e.preventDefault();sp(1)}
+  else if(k==='ArrowDown'){e.preventDefault();sp(-1)}
+  else if(k==='ArrowRight'){e.preventDefault();go(cur()+1)}
+  else if(k==='ArrowLeft'){e.preventDefault();go(cur()-1)}
+  else if(k==='+'||k==='='){fz(6)}else if(k==='-'){fz(-6)}
+  else if(k==='m'||k==='M'){st.mirror=!st.mirror;apply()}
+  else if(k==='Home'){stage.scrollTop=0}});
+const prog=document.getElementById('prog'),time=document.getElementById('time');
+const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+stage.addEventListener('scroll',()=>{const max=stage.scrollHeight-stage.clientHeight;const f=max>0?stage.scrollTop/max:0;prog.style.width=(f*100)+'%';const left=(max-stage.scrollTop)/pxPerSec();time.textContent=`${Math.round(f*100)}% · बाक़ी ≈ ${mmss(left)}`;if(!playing)jump.value=cur()});
+stage.dispatchEvent(new Event('scroll'));
+let idleT;function nudge(){document.body.classList.remove('idle');clearTimeout(idleT);if(playing)idleT=setTimeout(()=>document.body.classList.add('idle'),2500)}
+addEventListener('mousemove',nudge);addEventListener('touchstart',nudge,{passive:true});
+}
+</script>
+</body>
+</html>

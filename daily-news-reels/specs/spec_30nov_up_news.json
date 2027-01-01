@@ -1,0 +1,420 @@
+{
+ "duration": 151.5,
+ "date": "30 नवंबर 2026",
+ "editor": "Ashish Rajora",
+ "editor_role": "Editor  |  Cockroach Biceps",
+ "intro_style": "collage",
+ "montage_cut": 0.546,
+ "montage_repeat": 1,
+ "hook_words": [
+  [
+   "क्या",
+   0.15
+  ],
+  [
+   "UP",
+   0.31
+  ],
+  [
+   "की",
+   0.67
+  ],
+  [
+   "लोकसभा",
+   0.8
+  ],
+  [
+   "सीटें",
+   1.28
+  ],
+  [
+   "80",
+   1.63
+  ],
+  [
+   "से",
+   2.02
+  ],
+  [
+   "बढ़कर",
+   2.17
+  ],
+  [
+   "120",
+   2.54
+  ],
+  [
+   "होंगी?",
+   3.19
+  ]
+ ],
+ "segment": "UP News",
+ "top_title": "UP News",
+ "collage_title": "बड़ी खबरें",
+ "image_tag": "सांकेतिक तस्वीर (AI)",
+ "comment_sticker": "UP की सीटें 120? comment करें",
+ "ticker": "  UP News  •  Agra  •  UP Politics  •  Cockroach Biceps  •  Follow करें @cockroachbiceps  ",
+ "outro_start": 146.14,
+ "lower_thirds": [
+  [
+   7.2,
+   10.0
+  ]
+ ],
+ "tile_highlights": [
+  [
+   4.9,
+   5.1
+  ],
+  [
+   5.1000000000000005,
+   5.3
+  ],
+  [
+   5.300000000000001,
+   5.5
+  ],
+  [
+   5.5,
+   5.699999999999999
+  ],
+  [
+   5.7,
+   5.8999999999999995
+  ],
+  [
+   5.9,
+   6.1
+  ],
+  [
+   6.1000000000000005,
+   6.3
+  ],
+  [
+   6.300000000000001,
+   6.5
+  ],
+  [
+   6.5,
+   6.699999999999999
+  ],
+  [
+   6.7,
+   6.8999999999999995
+  ]
+ ],
+ "cards": [
+  {
+   "place": "UP Politics",
+   "banner": "UP की सीटें 80 से 120?",
+   "tile": "सीटें 80 से 120",
+   "headline": [
+    "परिसीमन बिल"
+   ],
+   "stats": [
+    {
+     "text": "120",
+     "size": 120,
+     "label": "प्रस्तावित सीटें (अभी 80)"
+    }
+   ],
+   "sub": "हर राज्य में +50% का प्रस्ताव",
+   "start": 6.85,
+   "end": 20.24,
+   "num": "01",
+   "image": "img/n01.jpg",
+   "image_tag": "ग्राफ़िक"
+  },
+  {
+   "place": "UP Politics",
+   "banner": "Akhilesh: विरोध नीयत से",
+   "tile": "Akhilesh LS में",
+   "headline": [
+    "Lok Sabha में Akhilesh"
+   ],
+   "stats": [
+    {
+     "text": "नीयत पर सवाल",
+     "latin": false,
+     "size": 84,
+     "label": "महिला आरक्षण का समर्थन"
+    }
+   ],
+   "sub": "SP का three-line whip",
+   "start": 20.189999999999998,
+   "end": 37.12,
+   "num": "02",
+   "image": "img/n02.jpg",
+   "image_tag": "ग्राफ़िक"
+  },
+  {
+   "place": "UP Politics",
+   "banner": "Mayawati: SC-ST कोटा भी",
+   "tile": "Mayawati",
+   "headline": [
+    "Mayawati की मांग"
+   ],
+   "stats": [
+    {
+     "text": "33%",
+     "size": 120,
+     "label": "महिला आरक्षण का स्वागत"
+    }
+   ],
+   "sub": "SC-ST महिलाओं के लिए अलग आरक्षण",
+   "start": 37.07,
+   "end": 51.12,
+   "num": "03",
+   "image": "img/n03.jpg",
+   "image_tag": "ग्राफ़िक"
+  },
+  {
+   "place": "UP Politics",
+   "banner": "SIR: फर्ज़ी वोटर का आरोप",
+   "tile": "55,584 वोटर?",
+   "headline": [
+    "Voter list पर आरोप"
+   ],
+   "stats": [
+    {
+     "text": "55,584",
+     "size": 110,
+     "label": "फर्ज़ी वोटर का आरोप (Akhilesh)"
+    }
+   ],
+   "sub": "EC: ये सामान्य प्रक्रिया है",
+   "start": 51.07,
+   "end": 65.33,
+   "num": "04",
+   "image": "img/n04.jpg",
+   "image_tag": "ग्राफ़िक"
+  },
+  {
+   "place": "UP Politics",
+   "banner": "Gorakhpur को 502 करोड़",
+   "tile": "Gorakhpur",
+   "headline": [
+    "Yogi की सौगात"
+   ],
+   "stats": [
+    {
+     "text": "104",
+     "size": 120,
+     "label": "परियोजनाएं, 502 करोड़+"
+    }
+   ],
+   "sub": "जनता दर्शन में ~150 शिकायतें",
+   "start": 65.28,
+   "end": 78.96,
+   "num": "05",
+   "image": "img/n05.jpg"
+  },
+  {
+   "place": "Agra",
+   "banner": "Russia में Agra का युवक लापता",
+   "tile": "Russia में लापता",
+   "headline": [
+    "देशराज सिंह लापता"
+   ],
+   "stats": [
+    {
+     "text": "21 साल",
+     "latin": false,
+     "size": 100,
+     "label": "Russian सेना में भर्ती"
+    }
+   ],
+   "sub": "परिवार की PM से गुहार",
+   "start": 78.91,
+   "end": 95.47,
+   "num": "06",
+   "image": "img/n06.jpg",
+   "image_tag": "ग्राफ़िक"
+  },
+  {
+   "place": "Agra",
+   "banner": "ताजमहल की सुरक्षा में चूक",
+   "tile": "ताज सुरक्षा",
+   "headline": [
+    "ताज पर चूक"
+   ],
+   "stats": [
+    {
+     "text": "2 युवक",
+     "latin": false,
+     "size": 100,
+     "label": "नशे में, कार पूर्वी गेट तक"
+    }
+   ],
+   "sub": "Tajganj police ने पकड़ा",
+   "start": 95.42,
+   "end": 107.94,
+   "num": "07",
+   "image": "img/n07.jpg"
+  },
+  {
+   "place": "Agra",
+   "banner": "Yamuna में तलाश जारी",
+   "tile": "Yamuna तलाश",
+   "headline": [
+    "पार्वती देवी लापता"
+   ],
+   "stats": [
+    {
+     "text": "6 दिन",
+     "latin": false,
+     "size": 110,
+     "label": "से तलाश जारी"
+    }
+   ],
+   "sub": "दीपदान के दौरान Yamuna में बहीं",
+   "start": 107.89,
+   "end": 121.16,
+   "num": "08",
+   "image": "img/n08.jpg",
+   "image_tag": "ग्राफ़िक"
+  },
+  {
+   "place": "UP",
+   "banner": "KGMU: 38 MBBS छात्र निलंबित",
+   "tile": "KGMU ragging",
+   "headline": [
+    "Ragging पर एक्शन"
+   ],
+   "stats": [
+    {
+     "text": "38",
+     "size": 120,
+     "label": "MBBS छात्र, 3 महीने निलंबित"
+    }
+   ],
+   "sub": "Viral video के बाद",
+   "start": 121.11,
+   "end": 134.53,
+   "num": "09",
+   "image": "img/n09.jpg",
+   "image_tag": "सांकेतिक तस्वीर"
+  },
+  {
+   "place": "UP",
+   "banner": "Tanvi Sharma उपविजेता",
+   "tile": "Tanvi Sharma",
+   "headline": [
+    "Syed Modi final"
+   ],
+   "stats": [
+    {
+     "text": "Runner-up",
+     "size": 96,
+     "label": "Tanvi Sharma, Lucknow"
+    }
+   ],
+   "sub": "Thailand की Katethong जीतीं",
+   "start": 134.48,
+   "end": 146.14,
+   "num": "10",
+   "image": "img/n10.jpg"
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.1,
+   "end": 3.6,
+   "text": "क्या UP की लोकसभा सीटें 80 से बढ़कर 120 होंगी?"
+  },
+  {
+   "start": 3.9,
+   "end": 5.6,
+   "text": "UP की 10 बड़ी खबरें…"
+  },
+  {
+   "start": 7.0,
+   "end": 20.139999999999997,
+   "text": "Parliament के special session में आज से परिसीमन और महिला आरक्षण के बिल पर चर्चा है। प्रस्ताव में हर राज्य की लोकसभा सीटें 50 प्रतिशत बढ़ाने की बात है, यानी UP की 80 सीटें 120 हो सकती हैं।"
+  },
+  {
+   "start": 20.389999999999997,
+   "end": 37.019999999999996,
+   "text": "Lok Sabha में Akhilesh Yadav ने कहा, हम महिला आरक्षण के साथ हैं, हमारा विरोध मकसद से नहीं, नीयत से है। उन्होंने Census में देरी पर सवाल उठाया और कहा कि परिसीमन से UP को बड़ा नुकसान हो सकता है। SP ने अपने सांसदों को three-line whip जारी किया है।"
+  },
+  {
+   "start": 37.269999999999996,
+   "end": 51.019999999999996,
+   "text": "BSP प्रमुख Mayawati ने 33 प्रतिशत महिला आरक्षण का स्वागत किया, लेकिन मांग की कि इसमें SC-ST महिलाओं के लिए अलग आरक्षण हो। परिसीमन में गड़बड़ी रोकने के लिए उन्होंने सुरक्षा उपायों की मांग भी की।"
+  },
+  {
+   "start": 51.269999999999996,
+   "end": 65.23,
+   "text": "Akhilesh ने आरोप लगाया है कि SIR के बाद UP की voter list में 55,584 फर्ज़ी वोटर जोड़े गए। Election Commission का कहना है कि ये सामान्य प्रक्रिया है, जिसमें मृत और दोहरे नाम हटाए जाते हैं।"
+  },
+  {
+   "start": 65.48,
+   "end": 78.86,
+   "text": "CM Yogi ने Gorakhpur में GIDA के स्थापना दिवस पर 502 करोड़ रुपये से ज़्यादा की 104 परियोजनाओं की सौगात दी। जनता दर्शन में उन्होंने करीब 150 लोगों की शिकायतें सुनीं।"
+  },
+  {
+   "start": 79.11,
+   "end": 95.37,
+   "text": "Agra के Pinahat इलाके के 21 साल के देशराज सिंह रोज़गार के लिए Russia गए थे, और वहां Russian सेना में भर्ती हो गए। कई हफ्तों से उनसे कोई संपर्क नहीं है। परिवार ने प्रधानमंत्री और विदेश मंत्रालय से उनकी सुरक्षित वापसी की गुहार लगाई है।"
+  },
+  {
+   "start": 95.62,
+   "end": 107.84,
+   "text": "Agra में ताजमहल की सुरक्षा में बड़ी चूक सामने आई। पुलिस का घेरा तोड़कर एक कार पूर्वी गेट तक पहुंच गई। Tajganj police ने कार सवार दो युवकों को पकड़ा, medical जांच में वे नशे में पाए गए।"
+  },
+  {
+   "start": 108.09,
+   "end": 121.06,
+   "text": "कार्तिक पूर्णिमा पर Yamuna में दीपदान करने गईं 60 साल की पार्वती देवी छह दिन से लापता हैं। गोताखोर और रेस्क्यू टीम तलाश में जुटी है, और परिवार सीताराम घाट पर इंतज़ार कर रहा है।"
+  },
+  {
+   "start": 121.31,
+   "end": 134.43,
+   "text": "Lucknow के KGMU में ragging के viral video के बाद 38 MBBS छात्रों को तीन महीने के लिए निलंबित किया गया। Video में junior छात्र कतार में खड़े होकर seniors को प्रणाम करते दिख रहे थे।"
+  },
+  {
+   "start": 134.68,
+   "end": 146.04,
+   "text": "Lucknow में Syed Modi International badminton के final में भारत की Tanvi Sharma को Thailand की Supanida Katethong ने तीन games में हराया। Tanvi उपविजेता रहीं।"
+  },
+  {
+   "start": 146.3,
+   "end": 149.4,
+   "text": "For more such great news, follow करें Cockroach Biceps"
+  }
+ ],
+ "montage_images": [
+  [
+   "mont/1.jpg",
+   "ताज पर चूक"
+  ],
+  [
+   "mont/2.jpg",
+   "UP की सीटें"
+  ],
+  [
+   "mont/3.jpg",
+   "Agra"
+  ],
+  [
+   "mont/4.jpg",
+   "Russia में लापता"
+  ],
+  [
+   "mont/5.jpg",
+   "KGMU ragging"
+  ],
+  [
+   "mont/6.jpg",
+   "SIR पर आरोप"
+  ],
+  [
+   "mont/7.jpg",
+   "Gorakhpur"
+  ],
+  [
+   "mont/8.jpg",
+   "Tanvi Sharma"
+  ]
+ ]
+}

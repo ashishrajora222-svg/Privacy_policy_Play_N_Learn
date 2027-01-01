@@ -1,0 +1,126 @@
+<title>Daily news upload kit</title>
+<meta name="claude:search" content="A phone-friendly upload kit for one daily news Short (1 main + 2 short stories). Each item lists ready-to-paste titles, descriptions, tags, pinned comments and captions for YouTube, Facebook and Instagram, each with a Copy button and a character count. A checklist at the top names the files and upload order. Also called a publishing checklist or metadata sheet.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Khand:wght@700&display=swap">
+<style>
+/* VOICE work: a copy-paste desk for upload day
+   IDEA a newsroom slug sheet: one card per upload, platform strips, copy buttons
+   PICTURE the upload order strip at the top (video, then three reels, with times)
+   COLOUR warm paper ground, ink, channel red, YouTube/Facebook/Instagram strips, yellow highlight
+   TYPE Khand for headings, Mukta for text
+   LAYOUT single column 760px; order strip, checklist, then cards */
+:root{color-scheme:light dark;--bg:light-dark(#f7f2f0,#150c0c);--card:light-dark(#fff,#211515);--ink:light-dark(#1d1414,#f5ecea);--muted:light-dark(#6d5a57,#b9a4a0);--line:light-dark(#e8dcd8,#3b2828);--accent:light-dark(#c8141e,#ff4a52);--hi:#ffd21f;--code:light-dark(#faf6f4,#1a1010);--yt:light-dark(#d40000,#ff4d4d);--fb:light-dark(#1877f2,#6aa8ff);--ig:light-dark(#c13584,#f07ac0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Mukta","Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:780px;margin:0 auto;padding-block:20px 56px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+h1{font:700 clamp(32px,6vw,46px)/1.05 "Khand",sans-serif;margin:0;letter-spacing:-.01em}
+h1 b{color:var(--accent)}
+.sub{color:var(--muted);margin:0}
+.order{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:2px}
+.step .n{font:700 28px/1 "Khand",sans-serif;color:var(--accent)}
+.step .w{font-weight:800;line-height:1.25}
+.step .t{color:var(--muted);font-size:.9rem}
+.check{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.check h2{margin:0 0 6px}
+.check ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+code{background:var(--code);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:.88em;overflow-wrap:anywhere}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+h2{font:700 1.5rem/1.1 "Khand",sans-serif;margin:0}
+.meta{color:var(--muted);font-size:.92rem;margin:0}
+.meta b{color:var(--ink)}
+.plat{border-top:3px solid var(--c);padding-top:8px;display:flex;flex-direction:column;gap:10px}
+.plat h3{margin:0;font-size:1rem;color:var(--c);font-weight:800}
+.field{display:flex;flex-direction:column;gap:6px}
+.fhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.flab{font-size:.85rem;color:var(--muted);font-weight:700}
+.cnt{font-weight:400}
+.copy{font:700 .95rem "Mukta",sans-serif;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:6px 16px;cursor:pointer;min-height:40px}
+.copy.done{background:#1d8a3a}
+.copy:focus-visible,a:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.95rem;max-height:340px;overflow:auto}
+.note{border-left:4px solid var(--hi);padding:6px 12px;background:var(--code);border-radius:6px;margin:0;font-size:.95rem}
+</style>
+<div class="wrap">
+<h1>Upload Kit · <b>Daily News</b> · 21 Dec</h1>
+<p class="sub">आज की 3 ख़बरें (1 मुख्य, 2 छोटी) का YouTube Short, Facebook Reel और Instagram Reel: title, description, tags, pinned comment और caption। हर box में Copy button है।</p>
+
+<div class="order" id="order"></div>
+
+<section class="check">
+<h2>Upload से पहले</h2>
+<ul>
+<li><b>Video file:</b> <code>DailyNews_21Dec2026_final_v2.mp4</code> (2:38, speed 1.10–1.15x, 9:16, 1080×1920; captions ऊपर, नीचे का red zone खाली), chat में भेजी गई</li>
+<li><b>Cover / thumbnail:</b> <code>DailyNews_21Dec2026_cover_A.jpg</code> (Rahul vs Pawar, "Pawar ने चोरी की!", anchor की photo नहीं), chat में भेजा गया</li>
+<li><b>शुरुआत:</b> hook पहले सेकंड से, logo intro नहीं; हर 2–5 सेकंड पर screen बदलती है; captions चेहरे के नीचे, 1–2 शब्द</li>
+<li><b>Footage:</b> Saharanpur रैली के छोटे shots (Rahul Gandhi के official channel की रिकॉर्डिंग से, बिना YouTube बटन/logo के); Lok Sabha के 4 shots (~3 सेकंड), हर एक पर "साभार: Sansad TV", किसी दूसरे channel का logo या पट्टी नहीं।</li>
+<li><b>Photos:</b> Yogi Adityanath (GODL-India) और Akhilesh Yadav (CC BY 3.0, Prateek Dubey), Wikimedia Commons से; credit description में है।</li>
+<li><b>Compliance:</b> Rahul के बयान "रिपोर्टों के मुताबिक़"; "चोरी" शब्द Rahul Gandhi का quote है, हमारा आरोप नहीं; सरकार का दावा और Akhilesh का आरोप दोनों पक्ष; 2004 वाला दावा "रिपोर्टों के मुताबिक़"।</li>
+</ul>
+</section>
+
+<div id="items"></div>
+</div>
+<script>
+{
+const DISC = `यह वीडियो 21 December 2026 तक की मीडिया रिपोर्टों पर आधारित है। नेताओं के बयान रिपोर्टों के मुताबिक़ हैं; "चोरी" शब्द Rahul Gandhi के बयान का हिस्सा है, चैनल का आरोप नहीं। CM KAMAL योजना पर सरकार का दावा और विपक्ष का आरोप, दोनों पक्ष दिखाए गए हैं।
+
+📚 Footage / photo साभार
+Lok Sabha visuals: साभार Sansad TV
+Saharanpur रैली: Rahul Gandhi (official YouTube), https://www.youtube.com/watch?v=uh1Fk_UZRZs
+Yogi Adityanath photo: Wikimedia Commons (GODL-India)
+Akhilesh Yadav photo: Prateek Dubey, Wikimedia Commons (CC BY 3.0)
+Sharad Pawar photo (thumbnail): Wikimedia Commons (GODL-India)`;
+const items = [
+{id:"r1", name:"Daily News · Rahul: \"Pawar ने चोरी की\" (+ संसद का पहला दिन, CM KAMAL योजना)", fmt:"9:16, 2:38 · cover DailyNews_21Dec2026_cover_A.jpg", when:"आज, शाम 6:30–7:30 बजे", why:"मुख्य ख़बर: Congress का अपने ही साथियों पर हमला; hook 0–3 सेकंड",
+ yt:[["Title",`Rahul: "Pawar ने चोरी की" 😳 अपने ही साथियों पर हमला! | संसद में हंगामा | CM KAMAL योजना #Shorts`],
+ ["Description",`Saharanpur रैली में Rahul Gandhi ने अपने ही साथियों, Sharad Pawar और DMK पर कहा: "इन्होंने चोरी की, ये खड़े नहीं हो सकते" (रिपोर्टों के मुताबिक़)। वजह: परिसीमन वाले बिलों के पक्ष में वोट। NCP-SP ने कड़ी आपत्ति जताई, SP सांसद ने निजी टिप्पणी से बचने को कहा, BJP बोली Congress के साथी दूर हो रहे हैं।
+
+आज की 3 ख़बरें:
+1. Rahul Gandhi बनाम अपने ही साथी (Pawar, DMK, Owaisi, Chandrashekhar Azad)
+2. Winter Session: सिर्फ़ 7 बैठकें, पहला दिन हंगामे में, Lok Sabha स्थगित
+3. UP की CM KAMAL योजना: 1 करोड़+ registration का दावा, Akhilesh बोले "कर्ज़ का जाल"
+
+आपकी राय: अपने ही साथियों पर सबके सामने हमला, हिम्मत या ग़लती? Comment में लिखिए 👇
+
+${DISC}`],
+ ["Tags",`rahul gandhi, sharad pawar, rahul gandhi saharanpur, india alliance, congress, ncp sp, dmk, owaisi, chandrashekhar azad, delimitation bill, parliament winter session 2026, lok sabha adjourned, om birla, cm kamal yojana, yogi adityanath, akhilesh yadav, up election 2027, hindi news, aaj ki 3 khabrein, shorts, cockroach biceps`],
+ ["Pinned comment",`अपने ही साथियों पर सबके सामने हमला: हिम्मत या ग़लती? 🤔 आपकी राय नीचे लिखिए 👇 (footage/photo साभार description में)`]],
+ fb:[["Title",`Rahul: "Pawar ने चोरी की" | अपने ही साथियों पर हमला | आज की 3 ख़बरें`],
+ ["Description",`Saharanpur रैली में Rahul Gandhi का अपने ही साथियों पर हमला, NCP-SP और SP नाराज़।
+साथ में: Winter Session का पहला दिन हंगामे में, और UP की CM KAMAL योजना पर तकरार।
+
+हिम्मत या ग़लती? 👇
+
+${DISC}
+Cockroach Biceps · संवाद से समाधान तक`],
+ ["Hashtags",`#RahulGandhi #SharadPawar #INDIAAlliance #WinterSession #CMKamalYojana #UPPolitics #HindiNews #CockroachBiceps`]],
+ ig:[["Caption",`Rahul: "Pawar ने चोरी की" 😳
+अपने ही साथियों पर हमला, साथी बोले: सम्मान दो!
++ संसद का पहला दिन हंगामे में, 7 में से 1 बैठक गई
++ UP: कमल खिलेगा या कर्ज़ बनेगा?
+हिम्मत या ग़लती? comment में 👇
+(Lok Sabha visuals: साभार Sansad TV)`],
+ ["Hashtags",`#rahulgandhi #sharadpawar #indiaalliance #wintersession #cmkamalyojana #uppolitics #hindinews #reelsindia #cockroachbiceps`]]}
+];
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let n = 0;
+const plat = (label, cls, fields) => `<div class="plat" style="--c:var(--${cls})"><h3>${label}</h3>` + fields.map(([lab, val]) => {
+  const id = "f" + (n++);
+  return `<div class="field"><div class="fhead"><span class="flab">${esc(lab)} <span class="cnt">(${[...val].length})</span></span><button type="button" class="copy" data-t="${id}">Copy</button></div><pre id="${id}">${esc(val)}</pre></div>`;
+}).join("") + `</div>`;
+document.getElementById("items").innerHTML = items.map(it => `<section class="item" id="${it.id}"><h2>${esc(it.name)}</h2>
+<p class="meta"><b>${esc(it.fmt)}</b> · Upload: ${esc(it.when)} · ${esc(it.why)}</p>
+${it.note ? `<p class="note">${esc(it.note)}</p>` : ""}
+${plat("YouTube", "yt", it.yt)}${plat("Facebook", "fb", it.fb)}${plat("Instagram", "ig", it.ig)}</section>`).join("");
+document.getElementById("order").innerHTML = items.map((it, i) => `<a class="step" href="#${it.id}"><span class="n">${i + 1}</span><span class="w">${esc(it.name)}</span><span class="t">${esc(it.when)}</span></a>`).join("");
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button.copy"); if (!b) return;
+  const el = document.getElementById(b.dataset.t);
+  try { await navigator.clipboard.writeText(el.textContent); b.textContent = "Copied ✓"; b.classList.add("done"); }
+  catch (_) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; }
+  setTimeout(() => { b.textContent = "Copy"; b.classList.remove("done"); }, 2000);
+});
+}
+</script>

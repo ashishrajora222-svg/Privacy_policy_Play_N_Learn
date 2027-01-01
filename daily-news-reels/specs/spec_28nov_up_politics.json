@@ -1,0 +1,33 @@
+{
+ "duration": 69.5,
+ "date": "28 नवंबर 2026",
+ "editor": "Ashish Rajora",
+ "editor_role": "Editor  |  Cockroach Biceps",
+ "intro_style": "collage",
+ "segment": "UP Politics",
+ "top_title": "UP Politics",
+ "collage_title": "बड़ी खबरें",
+ "image_tag": "सांकेतिक तस्वीर (AI)",
+ "ticker": "  UP Politics  •  Cockroach Biceps  •  फटाफट अपडेट  •  Follow करें @cockroachbiceps  ",
+ "outro_start": 65.3,
+ "lower_thirds": [[7.0, 9.8]],
+ "tile_highlights": [[2.4, 3.4], [3.4, 4.4], [4.4, 5.4], [5.4, 6.4]],
+ "cards": [
+  {"start": 6.6, "end": 23.7, "num": "01", "image": "n1.png", "place": "Lucknow", "banner": "Yogi की 80 सांसदों से अपील", "tile": "Delimitation Bill", "headline": ["80 सांसदों से अपील"],
+   "stats": [{"text": "80 सांसद", "latin": false, "size": 90, "label": "Bill के समर्थन की अपील"}, {"text": "33%", "size": 100, "label": "महिला आरक्षण, 2029"}]},
+  {"start": 23.6, "end": 35.4, "num": "02", "image": "n2.png", "place": "Samajwadi Party", "banner": "Akhilesh: Bill चुनाव के लिए", "tile": "Akhilesh का आरोप", "headline": ["Akhilesh का आरोप"],
+   "stats": [{"text": "2027", "size": 110, "label": "UP चुनाव पर नज़र: Akhilesh"}], "sub": "SP Bill के खिलाफ वोट करेगी"},
+  {"start": 35.3, "end": 49.9, "num": "03", "image": "n3.png", "place": "Voter List", "banner": "फर्ज़ी voters का आरोप", "tile": "Voter List", "headline": ["फर्ज़ी voters का आरोप"],
+   "stats": [{"value": 2.84, "fmt": "{:.2f} लाख", "latin": false, "label": "Akhilesh का दावा"}], "sub": "आयोग का जवाब अभी नहीं आया"},
+  {"start": 49.8, "end": 65.3, "num": "04", "image": "n4.png", "place": "Prayagraj", "banner": "APO prelims result रद्द", "tile": "UPPSC APO", "headline": ["APO result रद्द"],
+   "stats": [{"text": "नई merit list", "latin": false, "size": 84, "label": "फिर से mains होगा"}], "sub": "Akhilesh: 22वीं परीक्षा रद्द (दावा)"}
+ ],
+ "captions": [
+  {"start": 0.46, "end": 6.4, "text": "क्या Delimitation Bill से बदलेगी UP की सियासत? UP Politics की 4 बड़ी खबरें…"},
+  {"start": 6.76, "end": 23.4, "text": "मुख्यमंत्री Yogi Adityanath ने UP के सभी 80 सांसदों से Delimitation Bill का समर्थन करने की अपील की। Union Cabinet ने 27 November को संशोधित Bill को मंज़ूरी दी, जिससे 2029 से महिलाओं को 33 प्रतिशत आरक्षण का रास्ता खुल सकता है।"},
+  {"start": 23.82, "end": 35.2, "text": "Samajwadi Party प्रमुख Akhilesh Yadav ने आरोप लगाया कि ये Bill 2027 का UP चुनाव जीतने के लिए लाया जा रहा है। उन्होंने कहा कि उनकी पार्टी इसके खिलाफ वोट करेगी।"},
+  {"start": 35.49, "end": 49.7, "text": "Akhilesh ने BJP और Election Commission पर voter list में फर्ज़ी नाम जोड़ने का आरोप भी लगाया। उनका दावा है कि draft list में करीब 2.84 लाख फर्ज़ी और duplicate voters हैं। इस आरोप पर आयोग का जवाब अभी सामने नहीं आया है।"},
+  {"start": 50.01, "end": 65.0, "text": "Allahabad High Court ने UPPSC की APO भर्ती परीक्षा का prelims result रद्द कर दिया और नई merit list बनाकर दोबारा mains कराने को कहा। Akhilesh ने दावा किया कि BJP सरकार में ये 22वीं परीक्षा है जो रद्द हुई।"},
+  {"start": 65.35, "end": 68.3, "text": "ऐसी ही खबरों के लिए follow करें Cockroach Biceps।"}
+ ]
+}

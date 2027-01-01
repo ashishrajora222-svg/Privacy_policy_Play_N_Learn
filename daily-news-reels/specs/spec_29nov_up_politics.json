@@ -1,0 +1,207 @@
+{
+ "duration": 71.0,
+ "date": "29 नवंबर 2026",
+ "editor": "Ashish Rajora",
+ "editor_role": "Editor  |  Cockroach Biceps",
+ "intro_style": "collage",
+ "montage_cut": 0.6,
+ "montage_repeat": 2,
+ "hook_words": [
+  [
+   "क्या",
+   0.35
+  ],
+  [
+   "Ayodhya",
+   0.76
+  ],
+  [
+   "बनेगा",
+   1.16
+  ],
+  [
+   "2027",
+   1.57
+  ],
+  [
+   "की",
+   1.97
+  ],
+  [
+   "सबसे",
+   2.38
+  ],
+  [
+   "बड़ी",
+   2.78
+  ],
+  [
+   "लड़ाई",
+   3.19
+  ],
+  [
+   "का",
+   3.59
+  ],
+  [
+   "मैदान?",
+   4.0
+  ]
+ ],
+ "segment": "UP Politics",
+ "top_title": "UP Politics",
+ "collage_title": "बड़ी खबरें",
+ "image_tag": "सांकेतिक तस्वीर (AI)",
+ "ticker": "  UP Politics  •  Cockroach Biceps  •  फटाफट अपडेट  •  Follow करें @cockroachbiceps  ",
+ "outro_start": 66.2,
+ "lower_thirds": [
+  [
+   8.0,
+   10.8
+  ]
+ ],
+ "tile_highlights": [
+  [
+   5.6,
+   6.1
+  ],
+  [
+   6.1,
+   6.6
+  ],
+  [
+   6.6,
+   7.1
+  ],
+  [
+   7.1,
+   7.6
+  ]
+ ],
+ "cards": [
+  {
+   "start": 7.65,
+   "end": 25.4,
+   "num": "01",
+   "image": "img/n1.jpg",
+   "place": "Varanasi",
+   "banner": "Yogi: हमारी pitch पर खेलिए",
+   "tile": "Yogi का पलटवार",
+   "headline": [
+    "Yogi का पलटवार"
+   ],
+   "stats": [
+    {
+     "text": "2027",
+     "size": 110,
+     "label": "तीसरी बार सरकार का दावा"
+    }
+   ],
+   "sub": "Akhilesh की Ayodhya चुनौती पर जवाब"
+  },
+  {
+   "start": 25.3,
+   "end": 38.7,
+   "num": "02",
+   "image": "img/n2.jpg",
+   "place": "Ayodhya",
+   "banner": "Akhilesh: 12 Dec, Ram मंदिर",
+   "tile": "Akhilesh 12 Dec",
+   "headline": [
+    "Ram मंदिर दौरा"
+   ],
+   "stats": [
+    {
+     "text": "12 December",
+     "size": 96,
+     "label": "पहली बार Ram मंदिर दौरा"
+    }
+   ],
+   "sub": "Yogi की मांग: कार सेवकों पर गोलीबारी की माफ़ी"
+  },
+  {
+   "start": 38.6,
+   "end": 51.5,
+   "num": "03",
+   "image": "img/n3.jpg",
+   "place": "UP Police",
+   "banner": "30 IPS अफसरों के तबादले",
+   "tile": "30 IPS तबादले",
+   "headline": [
+    "IPS तबादले"
+   ],
+   "stats": [
+    {
+     "value": 30,
+     "fmt": "{:.0f} IPS",
+     "size": 110,
+     "label": "अफसरों के तबादले"
+    }
+   ],
+   "sub": "Noida ⇄ Ghaziabad Commissioners"
+  },
+  {
+   "start": 51.4,
+   "end": 66.2,
+   "num": "04",
+   "image": "img/n4.jpg",
+   "place": "Make in UP",
+   "banner": "₹8,500 करोड़ के incentives",
+   "tile": "Make in UP",
+   "headline": [
+    "Make in UP"
+   ],
+   "stats": [
+    {
+     "text": "8,500 करोड़",
+     "latin": false,
+     "size": 92,
+     "label": "निवेशकों को incentives"
+    },
+    {
+     "text": "3,500 करोड़",
+     "latin": false,
+     "size": 80,
+     "label": "दिए जा चुके"
+    }
+   ]
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.31,
+   "end": 4.85,
+   "text": "क्या Ayodhya बनेगा 2027 की सबसे बड़ी लड़ाई का मैदान?"
+  },
+  {
+   "start": 4.91,
+   "end": 7.6,
+   "text": "UP Politics की 4 बड़ी खबरें…"
+  },
+  {
+   "start": 7.69,
+   "end": 25.2,
+   "text": "मुख्यमंत्री Yogi Adityanath ने Akhilesh Yadav की Ayodhya से चुनाव लड़ने की चुनौती पर पलटवार किया। Varanasi में उन्होंने कहा, हमारी pitch पर आकर खेलिए। उन्होंने दावा किया कि 2027 में BJP लगातार तीसरी बार सरकार बनाएगी।"
+  },
+  {
+   "start": 25.4,
+   "end": 38.5,
+   "text": "Akhilesh Yadav 12 December को पहली बार Ayodhya के Ram मंदिर जाने वाले हैं। इससे पहले Yogi ने मांग की कि Akhilesh, SP सरकार के समय कार सेवकों पर हुई गोलीबारी के लिए माफ़ी मांगें।"
+  },
+  {
+   "start": 38.69,
+   "end": 51.3,
+   "text": "UP सरकार ने 30 IPS अफसरों के तबादले किए। Noida और Ghaziabad के Police Commissioners ने आपस में जगह बदली, और Varanasi के Commissioner Mohit Agarwal को Prayagraj भेजा गया।"
+  },
+  {
+   "start": 51.51,
+   "end": 66.0,
+   "text": "Make in UP के तहत सरकार निवेशकों को करीब 8,500 करोड़ रुपये के incentives देगी। करीब 3,500 करोड़ दिए जा चुके हैं, और अगले कुछ हफ्तों में 2,600 करोड़ से ज़्यादा और दिए जाएँगे।"
+  },
+  {
+   "start": 66.32,
+   "end": 69.9,
+   "text": "ऐसी ही खबरों के लिए follow करें Cockroach Biceps।"
+  }
+ ]
+}

@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload Kit – Rewind 2026</title>
+<meta name="claude:search" content="An upload kit for news videos: pick the video or a reel at the top, see its thumbnail, then copy titles, description, tags and captions for YouTube, Facebook and Instagram, with a checklist at the bottom. Also called a publishing sheet or packaging card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0d0c);--ink:light-dark(#141210,#f4f1ec);--mute:light-dark(#5d5850,#a9a39a);--line:light-dark(#e6e1da,#2a2724);--panel:light-dark(#faf8f5,#171513);--acc:#ff5a14;--ok:#1f8a3c;--band:light-dark(#141210,#000)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#fff}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+h1 span{color:var(--acc)}
+.lede{color:#cfc9c0;margin:0;max-width:56ch}
+.thumbs{display:grid;grid-template-columns:minmax(0,360px);gap:18px;margin-top:26px;align-items:end}
+figure{margin:0}
+figure img{display:block;width:100%;border-radius:12px;border:1px solid #2f2b27}
+figcaption{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#bdb6ac;margin-top:8px}
+figcaption b{color:#fff;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.plat{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:20px}
+.plat h2{margin:0 0 4px;font-size:26px;line-height:1.15;font-weight:800;display:flex;align-items:center;gap:10px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.plat>p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.f{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.fh h3{margin:0;font-size:16px;font-weight:800}
+.cnt{font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cnt.over{color:#d33}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px;margin:0}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;margin-bottom:8px}
+.opt .txt{font-weight:600}
+button{font:600 15px Mukta,system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--acc)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.full{margin-top:8px;width:100%}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:14px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.check{margin:0;padding-left:20px}
+.check li{margin-bottom:6px}
+.note{font-size:14px;color:var(--mute);margin:18px 0 0}
+@media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.hd{grid-template-columns:minmax(0,1fr)}.thumbs{grid-template-columns:minmax(0,0.42fr) minmax(0,1fr);gap:10px}}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pick button{background:transparent;color:#fff;border-color:#4a443e;min-height:44px}
+.pick button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#141210}
+.thumbs{grid-template-columns:none;display:flex;flex-wrap:wrap;gap:14px;align-items:end}
+.thumbs .v{width:min(42%,230px)}.thumbs .h{width:min(100%,460px)}
+figcaption{flex-wrap:wrap}
+.when{margin:18px 0 0;color:#cfc9c0}.when b{color:#fff}
+</style></head><body>
+<section class="band top"><div class="wrap">
+<h1>Rewind 2026</h1><p class="lede">पूरे साल का recap, 17 मिनट 28 सेकंड, और 4 Shorts। नीचे video या Short चुनें, हर box के साथ Copy button है।</p>
+<div class="pick" id="pick"></div><p class="when" id="when"></p><div class="thumbs" id="thumbs"></div>
+</div></section>
+<section class="band"><div class="wrap cols" id="cols"></div>
+<div class="wrap"><div class="plat" style="margin-top:22px"><h2><span class="dot" style="background:var(--acc)"></span>Post करने से पहले</h2><ol class="check"><li>पूरा video और चारों Shorts पहले Unlisted upload करें। Copyright check साफ़ आए, तभी Public करें। पूरे video, Short 3 और Short 4 में दूसरों के छोटे clips हैं, इसलिए claim न आने की गारंटी नहीं है।</li><li>YouTube में “Altered or synthetic content” पर पूरे video और चारों Shorts के लिए Yes चुनें। इनमें AI से बने दृश्य हैं।</li><li>Public करने से पहले Chinakuri की ताज़ा ख़बर एक बार देख लें। Video में 30 December तक की स्थिति है।</li><li>Thumbnail A मुख्य रखें। B और C को Test &amp; Compare में लगाएँ।</li><li>Title में किसी को दोषी न लिखें। NEET मामले में आरोप तय हुए हैं, फ़ैसला अभी अदालत को देना है।</li><li>Upload के बाद chapters का समय एक बार जाँच लें, और pinned comment लगा दें।</li><li>पूरा video Public होने के बाद Shorts में [पूरे video का YouTube link] की जगह असली link डालें, और “Related video” चुनें।</li><li>YouTube Shorts: app में “Thumbnail” से 9:16 cover चुनें। Instagram: “Edit cover”, फिर “Add from camera roll”। Facebook Reels: “Cover”।</li></ol></div></div></section>
+<script>
+{
+const ITEMS=[
+ {
+  "id": "video",
+  "tab": "पूरा video",
+  "name": "पूरा video · Rewind 2026",
+  "when": "1 January, copyright check साफ़ आने के बाद, शाम 7–9 बजे",
+  "thumbs": [
+   {
+    "src": "Thumbnail_A.jpg",
+    "cap": "A: मुख्य thumbnail",
+    "size": "1280×720"
+   },
+   {
+    "src": "Thumbnail_B.jpg",
+    "cap": "B: Test & Compare के लिए",
+    "size": "1280×720"
+   },
+   {
+    "src": "Thumbnail_C.jpg",
+    "cap": "C: Test & Compare के लिए",
+    "size": "1280×720"
+   }
+  ],
+  "k": [
+   {
+    "name": "YouTube",
+    "color": "#e8231b",
+    "sub": "पूरा video। Title 100 characters तक।",
+    "fields": [
+     {
+      "h": "Title (3 options)",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "Modi, Rahul और 2026: पूरे साल का हिसाब, जवाब कौन देगा? | Rewind 2026",
+       "Rewind 2026: 12 महीने, 12 बड़ी ख़बरें… फिर क्या हुआ? | Year Ender Hindi",
+       "22 लाख बच्चे, paper बिका, आरोपी अफ़सर: 0 | Rewind 2026"
+      ]
+     },
+     {
+      "h": "Description",
+      "type": "text",
+      "max": 5000,
+      "text": "NEET का paper बिका, 22 लाख से ज़्यादा बच्चों की परीक्षा रद्द हुई और शिक्षा मंत्री की कुर्सी गई। CBI की chargesheet में सरकारी अफ़सर कितने? एक भी नहीं। Noida में मज़दूर सड़क पर उतरे तो अगले ही दिन मज़दूरी बढ़ गई। ये सब एक ही साल में हुआ। सच बताइए, इसमें से कितना याद था?\n\nJanuary से December तक, हर महीने की वो बड़ी ख़बर, जिसने सुर्ख़ियाँ बटोरीं। तब क्या हुआ था, और अब बात कहाँ पहुँची।\n\n⏱️ Chapters\n0:00 2026: कितना याद है आपको?\n0:37 Rewind 2026 की शुरुआत\n1:18 जनवरी: Baramati हादसा और Indore का पानी\n2:15 फ़रवरी: America से deal, registry बाक़ी\n3:28 मार्च: जंग Iran में, चूल्हा यहाँ\n5:03 अप्रैल: Noida के मज़दूर\n6:20 मई: Bengal, Vijay और आधी बारात\n7:39 जून: NEET का paper बिका\n8:39 जुलाई: मज़ाक़ से आंदोलन, मंत्री का इस्तीफ़ा\n10:04 अगस्त: Nepal का glacier\n10:53 सितंबर: SIR और voter list\n11:55 अक्टूबर: Cyclone Arnab\n12:56 नवंबर: विपक्ष की भीड़ का गणित\n14:00 दिसंबर: Lok Sabha में 850 सीटें?\n15:18 Chinakuri: वो पन्ना, जो पलटा नहीं जाता\n16:00 2026 ने सिखाया क्या? तीन काम\n\n2027 में सत्ता से आपका पहला सवाल क्या होगा? Comment में लिखिए 👇\n\nये video 30 December 2026 तक की ख़बरों पर आधारित है। ढाबा, मज़दूर, छात्र और बुज़ुर्ग वाले “सोचिए” दृश्य कल्पना हैं, असली व्यक्ति नहीं। “सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n\n🎥 Video साभार: Business Standard, Al Jazeera English, The Indian Express, CCTV / Reuters, The Hindu, Newslaundry, India Today / Sansad TV\n📷 Post साभार: Truth Social · Stock दृश्य: Pexels, Pixabay\n📷 Thumbnail: Narendra Modi, PMO (GODL-India); Rahul Gandhi, INC (CC BY-SA 3.0), Wikimedia Commons\n\n📚 स्रोत\nBaramati हादसा: https://www.thestatesman.com/india/preliminary-report-on-baramati-plane-crash-probe-released-1503564434.html\nIndore का पानी: https://www.fact.net.in/states/madhya-pradesh/indore-water-deaths-preventable-delayed-pipeline-tenders-contributed-to-tragedy-judicial-panel\nAmerica से deal: https://www.theweek.in/news/india/2026/12/15/rahul-gandhi-criticises-india-us-trade-deal.html\nMumbai के होटल: https://www.deccanherald.com/india/lpg-shortage-20-hotels-restaurants-shut-down-in-mumbai-operations-hit-in-bengaluru-chennai-3926080\nNoida की मज़दूरी: https://www.business-standard.com/industry/news/up-hikes-minimum-wage-21-pc-after-worker-protests-noida-126041400864_1.html\nज़मानत: https://www.livelaw.in/high-court/allahabad-high-court/noida-workers-protest-allahabad-high-court-bail-satyam-verma-akriti-chaudhary-563798\nNEET: https://www.newsdrum.in/national/neet-ug-2026-cancelled-govt-orders-cbi-inquiry-into-paper-leak-allegations-11826090\nJuly का मार्च: https://www.aljazeera.com/news/2026/7/21/indias-cockroach-protest-movement-halts-marches-after-police-violence\nVikram-1: https://www.isro.gov.in/ISRO_EN/First_private_orbital_launch_lifts_from_Sriharikota.html\nNepal: https://www.malaymail.com/news/world/2026/12/03/nepal-declares-3915-missing-dead-after-august-glacier-flood-54-of-them-malaysians/245766\nSIR: https://thefederal.com/category/news/one-year-sir-nearly-6-crore-names-deleted-legal-battle-19-states-ut-248122\nCyclone Arnab: https://www.orissapost.com/cyclone-arnab-claimed-seven-lives-in-andhra-losses-estimated-at-rs-4600-crore/\nRamlila Maidan: https://www.nationalheraldindia.com/politics/india-bloc-supporters-gather-at-delhis-ramlila-maidan-for-chalo-dilli-protest\nDelimitation: https://www.nationalheraldindia.com/politics/parliament-passes-delimitation-bill-after-marathon-debate-177-vote-in-favour\nChinakuri: https://www.thestatesman.com/cities/kolkata/chinakuri-mine-tragedy-36-bodies-recovered-ecl-initiates-compensation-as-rescue-continues-1503680062.html\n\nCockroachBiceps · संवाद से समाधान तक | Editor: Ashish Rajora\n#Rewind2026 #YearEnder2026 #HindiNews #NEET #CockroachBiceps"
+     },
+     {
+      "h": "Tags",
+      "type": "tags",
+      "max": 500,
+      "items": [
+       "rewind 2026",
+       "year ender 2026",
+       "2026 recap hindi",
+       "2026 ki badi khabrein",
+       "neet paper leak 2026",
+       "dharmendra pradhan resign",
+       "rahul gandhi",
+       "narendra modi",
+       "noida workers protest",
+       "ajit pawar plane crash",
+       "iran war lpg",
+       "sir voter list",
+       "delimitation bill 850 seats",
+       "cyclone arnab",
+       "nepal glacier flood",
+       "chinakuri coal mine",
+       "vijay tvk",
+       "happy new year 2027",
+       "hindi news",
+       "cockroach biceps"
+      ]
+     },
+     {
+      "h": "Pinned comment",
+      "type": "text",
+      "max": 500,
+      "text": "2027 में सत्ता से आपका पहला सवाल क्या होगा? Comment में लिखिए 👇\n\nहमारा पहला सवाल: paper बिका, तो chargesheet में एक भी सरकारी अफ़सर क्यों नहीं?\n\nआप सबको नया साल मुबारक। सभी स्रोत और video credits description में हैं।"
+     }
+    ]
+   },
+   {
+    "name": "Facebook",
+    "color": "#1877f2",
+    "sub": "Video या Reel post के साथ।",
+    "fields": [
+     {
+      "h": "Post text",
+      "type": "text",
+      "max": 2200,
+      "text": "Rewind 2026: पूरे साल का हिसाब, एक ही video में\n\nNEET का paper बिका, 22 लाख से ज़्यादा बच्चों की परीक्षा रद्द हुई और शिक्षा मंत्री की कुर्सी गई। CBI की chargesheet में सरकारी अफ़सर कितने? एक भी नहीं। Noida में मज़दूर सड़क पर उतरे तो अगले ही दिन मज़दूरी बढ़ गई। ये सब एक ही साल में हुआ। सच बताइए, इसमें से कितना याद था?\n\n2027 में सत्ता से आपका पहला सवाल क्या होगा? Comment में लिखिए 👇\n\nये video 30 December 2026 तक की ख़बरों पर आधारित है। ढाबा, मज़दूर, छात्र और बुज़ुर्ग वाले “सोचिए” दृश्य कल्पना हैं, असली व्यक्ति नहीं। “सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n\n🎥 Video साभार: Business Standard, Al Jazeera English, The Indian Express, CCTV / Reuters, The Hindu, Newslaundry, India Today / Sansad TV\n📷 Post साभार: Truth Social · Stock दृश्य: Pexels, Pixabay\n📷 Thumbnail: Narendra Modi, PMO (GODL-India); Rahul Gandhi, INC (CC BY-SA 3.0), Wikimedia Commons\n\nCockroachBiceps · संवाद से समाधान तक\n#Rewind2026 #YearEnder2026 #HindiNews #NEET #CockroachBiceps"
+     }
+    ]
+   },
+   {
+    "name": "Instagram",
+    "color": "#c13584",
+    "sub": "Caption 2,200 characters तक, hashtags 3–5।",
+    "fields": [
+     {
+      "h": "Reel title",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "Rewind 2026: सवाल ज़िंदा हैं!"
+      ]
+     },
+     {
+      "h": "Caption",
+      "type": "text",
+      "max": 2200,
+      "text": "NEET का paper बिका, 22 लाख से ज़्यादा बच्चों की परीक्षा रद्द हुई और शिक्षा मंत्री की कुर्सी गई। CBI की chargesheet में सरकारी अफ़सर कितने? एक भी नहीं। Noida में मज़दूर सड़क पर उतरे तो अगले ही दिन मज़दूरी बढ़ गई। ये सब एक ही साल में हुआ। सच बताइए, इसमें से कितना याद था?\n\nपूरा video CockroachBiceps YouTube channel पर देखें (link bio में)।\n\n2027 में सत्ता से आपका पहला सवाल क्या होगा? Comment में लिखिए 👇\n\n🎥 Video साभार: Business Standard, Al Jazeera English, The Indian Express, CCTV / Reuters, The Hindu, Newslaundry, India Today / Sansad TV\n📷 Post साभार: Truth Social · Stock दृश्य: Pexels, Pixabay\n📷 Thumbnail: Narendra Modi, PMO (GODL-India); Rahul Gandhi, INC (CC BY-SA 3.0), Wikimedia Commons\n#rewind2026 #yearender #hindinews #neet #cockroachbiceps"
+     },
+     {
+      "h": "Cover text (Reel grid)",
+      "type": "opts",
+      "max": 60,
+      "items": [
+       "2026 REWIND: सवाल ज़िंदा हैं!"
+      ]
+     },
+     {
+      "h": "Story sticker / Poll",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "2026 में सबसे बड़ी ख़बर? NEET / महंगाई / SIR / Noida"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "short-1",
+  "tab": "Short 1",
+  "name": "Short 1 · NEET: paper किस गली से निकला?",
+  "when": "पूरा video आने के 2–3 घंटे बाद",
+  "thumbs": [
+   {
+    "src": "Cover_Short1.jpg",
+    "cap": "Shorts · Reels · Story का cover",
+    "size": "1080×1920",
+    "v": 1
+   }
+  ],
+  "k": [
+   {
+    "name": "YouTube",
+    "color": "#e8231b",
+    "sub": "Shorts के लिए। Title 100 characters तक।",
+    "fields": [
+     {
+      "h": "Title (3 options)",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "Pizza map पर दिखता है, NEET का paper किस गली से निकला? #Shorts",
+       "NEET chargesheet में सरकारी अफ़सर कितने? 0 #Shorts",
+       "ताला टूटा, सामान गया, चौकीदार का नाम पर्चे में नहीं | NEET 2026 #Shorts"
+      ]
+     },
+     {
+      "h": "Description",
+      "type": "text",
+      "max": 5000,
+      "text": "क़रीब 22 लाख बच्चों ने NEET का form भरा। 3 May की परीक्षा paper leak की वजह से 12 May को रद्द हुई, और 21 June को वही बच्चे फिर परीक्षा देने बैठे। CBI ने 14 लोगों को आरोपी बनाया, और November में अदालत ने आरोप तय किए। सभी आरोपियों ने आरोपों से इनकार किया है, फ़ैसला अदालत का होगा। पर chargesheet में किसी सरकारी अफ़सर का नाम नहीं है।\n\nपूरा video: [पूरे video का YouTube link]\n\nघर आपका होता, तो आप मान लेते? 👇\n\n“सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n\nस्रोत: https://www.newsdrum.in/national/neet-ug-2026-cancelled-govt-orders-cbi-inquiry-into-paper-leak-allegations-11826090\n\nCockroachBiceps · संवाद से समाधान तक\n#Rewind2026 #HindiNews #Shorts"
+     },
+     {
+      "h": "Tags",
+      "type": "tags",
+      "max": 500,
+      "items": [
+       "rewind 2026",
+       "hindi news",
+       "shorts",
+       "cockroach biceps",
+       "neet 2026",
+       "neet paper leak",
+       "neet ug",
+       "cbi chargesheet",
+       "nta",
+       "re exam"
+      ]
+     },
+     {
+      "h": "Pinned comment",
+      "type": "text",
+      "max": 500,
+      "text": "घर आपका होता, तो आप मान लेते? 👇\nपूरे साल का हिसाब CockroachBiceps channel पर देखें।"
+     }
+    ]
+   },
+   {
+    "name": "Facebook",
+    "color": "#1877f2",
+    "sub": "Video या Reel post के साथ।",
+    "fields": [
+     {
+      "h": "Post text",
+      "type": "text",
+      "max": 2200,
+      "text": "Pizza map पर दिखता है, NEET का paper किस गली से निकला?\n\nक़रीब 22 लाख बच्चों ने NEET का form भरा। 3 May की परीक्षा paper leak की वजह से 12 May को रद्द हुई, और 21 June को वही बच्चे फिर परीक्षा देने बैठे। CBI ने 14 लोगों को आरोपी बनाया, और November में अदालत ने आरोप तय किए। सभी आरोपियों ने आरोपों से इनकार किया है, फ़ैसला अदालत का होगा। पर chargesheet में किसी सरकारी अफ़सर का नाम नहीं है।\n\nपूरा video देखने के लिए CockroachBiceps channel देखें।\n\nघर आपका होता, तो आप मान लेते? 👇\n\n“सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n#Rewind2026 #HindiNews #CockroachBiceps"
+     }
+    ]
+   },
+   {
+    "name": "Instagram",
+    "color": "#c13584",
+    "sub": "Caption 2,200 characters तक, hashtags 3–5।",
+    "fields": [
+     {
+      "h": "Reel title",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "NEET का paper किस गली से निकला?"
+      ]
+     },
+     {
+      "h": "Caption",
+      "type": "text",
+      "max": 2200,
+      "text": "क़रीब 22 लाख बच्चों ने NEET का form भरा। 3 May की परीक्षा paper leak की वजह से 12 May को रद्द हुई, और 21 June को वही बच्चे फिर परीक्षा देने बैठे। CBI ने 14 लोगों को आरोपी बनाया, और November में अदालत ने आरोप तय किए। सभी आरोपियों ने आरोपों से इनकार किया है, फ़ैसला अदालत का होगा। पर chargesheet में किसी सरकारी अफ़सर का नाम नहीं है।\n\nपूरा video CockroachBiceps YouTube channel पर देखें (link bio में)।\n\nघर आपका होता, तो आप मान लेते? 👇\n\n“सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n#rewind2026 #hindinews #cockroachbiceps"
+     },
+     {
+      "h": "Cover text (Reel grid)",
+      "type": "opts",
+      "max": 60,
+      "items": [
+       "Paper किस गली से निकला?"
+      ]
+     },
+     {
+      "h": "Story sticker / Poll",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "जवाबदेही तय हुई? हाँ / नहीं"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "short-2",
+  "tab": "Short 2",
+  "name": "Short 2 · Voter list: “बेटा, मैं सामने खड़ा हूँ”",
+  "when": "अगले दिन सुबह 9–10 बजे",
+  "thumbs": [
+   {
+    "src": "Cover_Short2.jpg",
+    "cap": "Shorts · Reels · Story का cover",
+    "size": "1080×1920",
+    "v": 1
+   }
+  ],
+  "k": [
+   {
+    "name": "YouTube",
+    "color": "#e8231b",
+    "sub": "Shorts के लिए। Title 100 characters तक।",
+    "fields": [
+     {
+      "h": "Title (3 options)",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "“बेटा, मैं आपके सामने खड़ा हूँ” “पर काग़ज़ दिखाइए” | Voter list और SIR #Shorts",
+       "एक साल में voter list से क़रीब 6 करोड़ नाम हटे: SIR का पूरा हिसाब #Shorts",
+       "ज़िंदा हैं, पर काग़ज़ पर नहीं | SIR और voter list #Shorts"
+      ]
+     },
+     {
+      "h": "Description",
+      "type": "text",
+      "max": 5000,
+      "text": "SIR यानी voter list की गहरी जाँच। Media reports के हिसाब से एक साल में देशभर की list से क़रीब 6 करोड़ नाम हटे। चुनाव आयोग कहता है कि सब क़ानून से हुआ, और हटे हुए ज़्यादातर लोग गुज़र चुके थे, पता बदल चुके थे या दो जगह दर्ज थे। Supreme Court इस प्रक्रिया को सही ठहरा चुका है। विपक्ष का आरोप है कि असली voter भी कटे। बुज़ुर्ग वाला “सोचिए” दृश्य कल्पना है, असली व्यक्ति नहीं।\n\nपूरा video: [पूरे video का YouTube link]\n\nआपने voter list में अपना नाम जाँचा? हाँ या नहीं लिखिए 👇\n\n“सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n\nस्रोत: https://thefederal.com/category/news/one-year-sir-nearly-6-crore-names-deleted-legal-battle-19-states-ut-248122\n\nCockroachBiceps · संवाद से समाधान तक\n#Rewind2026 #HindiNews #Shorts"
+     },
+     {
+      "h": "Tags",
+      "type": "tags",
+      "max": 500,
+      "items": [
+       "rewind 2026",
+       "hindi news",
+       "shorts",
+       "cockroach biceps",
+       "sir voter list",
+       "voter list name check",
+       "election commission",
+       "supreme court sir",
+       "6 crore names"
+      ]
+     },
+     {
+      "h": "Pinned comment",
+      "type": "text",
+      "max": 500,
+      "text": "आपने voter list में अपना नाम जाँचा? हाँ या नहीं लिखिए 👇\nपूरे साल का हिसाब CockroachBiceps channel पर देखें।"
+     }
+    ]
+   },
+   {
+    "name": "Facebook",
+    "color": "#1877f2",
+    "sub": "Video या Reel post के साथ।",
+    "fields": [
+     {
+      "h": "Post text",
+      "type": "text",
+      "max": 2200,
+      "text": "“बेटा, मैं आपके सामने खड़ा हूँ” “पर काग़ज़ दिखाइए” | Voter list और SIR\n\nSIR यानी voter list की गहरी जाँच। Media reports के हिसाब से एक साल में देशभर की list से क़रीब 6 करोड़ नाम हटे। चुनाव आयोग कहता है कि सब क़ानून से हुआ, और हटे हुए ज़्यादातर लोग गुज़र चुके थे, पता बदल चुके थे या दो जगह दर्ज थे। Supreme Court इस प्रक्रिया को सही ठहरा चुका है। विपक्ष का आरोप है कि असली voter भी कटे। बुज़ुर्ग वाला “सोचिए” दृश्य कल्पना है, असली व्यक्ति नहीं।\n\nपूरा video देखने के लिए CockroachBiceps channel देखें।\n\nआपने voter list में अपना नाम जाँचा? हाँ या नहीं लिखिए 👇\n\n“सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n#Rewind2026 #HindiNews #CockroachBiceps"
+     }
+    ]
+   },
+   {
+    "name": "Instagram",
+    "color": "#c13584",
+    "sub": "Caption 2,200 characters तक, hashtags 3–5।",
+    "fields": [
+     {
+      "h": "Reel title",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "ज़िंदा हैं, पर काग़ज़ पर नहीं"
+      ]
+     },
+     {
+      "h": "Caption",
+      "type": "text",
+      "max": 2200,
+      "text": "SIR यानी voter list की गहरी जाँच। Media reports के हिसाब से एक साल में देशभर की list से क़रीब 6 करोड़ नाम हटे। चुनाव आयोग कहता है कि सब क़ानून से हुआ, और हटे हुए ज़्यादातर लोग गुज़र चुके थे, पता बदल चुके थे या दो जगह दर्ज थे। Supreme Court इस प्रक्रिया को सही ठहरा चुका है। विपक्ष का आरोप है कि असली voter भी कटे। बुज़ुर्ग वाला “सोचिए” दृश्य कल्पना है, असली व्यक्ति नहीं।\n\nपूरा video CockroachBiceps YouTube channel पर देखें (link bio में)।\n\nआपने voter list में अपना नाम जाँचा? हाँ या नहीं लिखिए 👇\n\n“सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n#rewind2026 #hindinews #cockroachbiceps"
+     },
+     {
+      "h": "Cover text (Reel grid)",
+      "type": "opts",
+      "max": 60,
+      "items": [
+       "बेटा, मैं सामने खड़ा हूँ"
+      ]
+     },
+     {
+      "h": "Story sticker / Poll",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "Voter list में नाम जाँचा? हाँ / नहीं"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "short-3",
+  "tab": "Short 3",
+  "name": "Short 3 · Noida: 1 दिन और 8 महीने",
+  "when": "अगले दिन शाम 7–8 बजे",
+  "thumbs": [
+   {
+    "src": "Cover_Short3.jpg",
+    "cap": "Shorts · Reels · Story का cover",
+    "size": "1080×1920",
+    "v": 1
+   }
+  ],
+  "k": [
+   {
+    "name": "YouTube",
+    "color": "#e8231b",
+    "sub": "Shorts के लिए। Title 100 characters तक।",
+    "fields": [
+     {
+      "h": "Title (3 options)",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "मज़दूरी बढ़ी 1 दिन में, ज़मानत मिली 8 महीने में | Noida #Shorts",
+       "महीना 30 दिन का, तनख़्वाह 20 दिन की | Noida के मज़दूर #Shorts",
+       "₹11,313 से ₹13,690: Noida के मज़दूरों की पूरी कहानी #Shorts"
+      ]
+     },
+     {
+      "h": "Description",
+      "type": "text",
+      "max": 5000,
+      "text": "13 April को Noida में हज़ारों मज़दूर सड़क पर उतरे। न्यूनतम मज़दूरी 11,313 रुपये थी। प्रदर्शन हिंसक हुआ और क़रीब 300 लोग गिरफ़्तार हुए। हिंसा ग़लत थी। अगले ही दिन UP सरकार ने मज़दूरी 13,690 रुपये कर दी। सरकार ने साज़िश का कोण बताया और एक पत्रकार और एक छात्र कार्यकर्ता पर NSA लगाया। Allahabad High Court ने NSA हटाया, UP सरकार इसे Supreme Court में चुनौती दे रही है। दोनों को 22 December को ज़मानत मिली।\n\nपूरा video: [पूरे video का YouTube link]\n\nआपके शहर में ₹13,690 में महीना चल सकता है? 👇\n\nVideo साभार: Business Standard\n“सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n\nस्रोत: https://www.business-standard.com/industry/news/up-hikes-minimum-wage-21-pc-after-worker-protests-noida-126041400864_1.html\n\nCockroachBiceps · संवाद से समाधान तक\n#Rewind2026 #HindiNews #Shorts"
+     },
+     {
+      "h": "Tags",
+      "type": "tags",
+      "max": 500,
+      "items": [
+       "rewind 2026",
+       "hindi news",
+       "shorts",
+       "cockroach biceps",
+       "noida workers protest",
+       "minimum wage up",
+       "nsa",
+       "allahabad high court",
+       "majdoor"
+      ]
+     },
+     {
+      "h": "Pinned comment",
+      "type": "text",
+      "max": 500,
+      "text": "आपके शहर में ₹13,690 में महीना चल सकता है? 👇\nपूरे साल का हिसाब CockroachBiceps channel पर देखें।"
+     }
+    ]
+   },
+   {
+    "name": "Facebook",
+    "color": "#1877f2",
+    "sub": "Video या Reel post के साथ।",
+    "fields": [
+     {
+      "h": "Post text",
+      "type": "text",
+      "max": 2200,
+      "text": "मज़दूरी बढ़ी 1 दिन में, ज़मानत मिली 8 महीने में | Noida\n\n13 April को Noida में हज़ारों मज़दूर सड़क पर उतरे। न्यूनतम मज़दूरी 11,313 रुपये थी। प्रदर्शन हिंसक हुआ और क़रीब 300 लोग गिरफ़्तार हुए। हिंसा ग़लत थी। अगले ही दिन UP सरकार ने मज़दूरी 13,690 रुपये कर दी। सरकार ने साज़िश का कोण बताया और एक पत्रकार और एक छात्र कार्यकर्ता पर NSA लगाया। Allahabad High Court ने NSA हटाया, UP सरकार इसे Supreme Court में चुनौती दे रही है। दोनों को 22 December को ज़मानत मिली।\n\nपूरा video देखने के लिए CockroachBiceps channel देखें।\n\nआपके शहर में ₹13,690 में महीना चल सकता है? 👇\n\nVideo साभार: Business Standard\n“सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n#Rewind2026 #HindiNews #CockroachBiceps"
+     }
+    ]
+   },
+   {
+    "name": "Instagram",
+    "color": "#c13584",
+    "sub": "Caption 2,200 characters तक, hashtags 3–5।",
+    "fields": [
+     {
+      "h": "Reel title",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "मज़दूरी 1 दिन में, ज़मानत 8 महीने में"
+      ]
+     },
+     {
+      "h": "Caption",
+      "type": "text",
+      "max": 2200,
+      "text": "13 April को Noida में हज़ारों मज़दूर सड़क पर उतरे। न्यूनतम मज़दूरी 11,313 रुपये थी। प्रदर्शन हिंसक हुआ और क़रीब 300 लोग गिरफ़्तार हुए। हिंसा ग़लत थी। अगले ही दिन UP सरकार ने मज़दूरी 13,690 रुपये कर दी। सरकार ने साज़िश का कोण बताया और एक पत्रकार और एक छात्र कार्यकर्ता पर NSA लगाया। Allahabad High Court ने NSA हटाया, UP सरकार इसे Supreme Court में चुनौती दे रही है। दोनों को 22 December को ज़मानत मिली।\n\nपूरा video CockroachBiceps YouTube channel पर देखें (link bio में)।\n\nआपके शहर में ₹13,690 में महीना चल सकता है? 👇\n\nVideo साभार: Business Standard\n“सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n#rewind2026 #hindinews #cockroachbiceps"
+     },
+     {
+      "h": "Cover text (Reel grid)",
+      "type": "opts",
+      "max": 60,
+      "items": [
+       "1 दिन बनाम 8 महीने"
+      ]
+     },
+     {
+      "h": "Story sticker / Poll",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "₹13,690 में महीना चलेगा? हाँ / नहीं"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "short-4",
+  "tab": "Short 4",
+  "name": "Short 4 · 850 सांसद और महिला आरक्षण",
+  "when": "दो दिन बाद शाम 7–8 बजे",
+  "thumbs": [
+   {
+    "src": "Cover_Short4.jpg",
+    "cap": "Shorts · Reels · Story का cover",
+    "size": "1080×1920",
+    "v": 1
+   }
+  ],
+  "k": [
+   {
+    "name": "YouTube",
+    "color": "#e8231b",
+    "sub": "Shorts के लिए। Title 100 characters तक।",
+    "fields": [
+     {
+      "h": "Title (3 options)",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "850 सांसद: सवाल बढ़ेंगे या canteen का bill? | Delimitation #Shorts",
+       "महिला आरक्षण या वो रिश्तेदार, जो कहे “बस पाँच मिनट!” #Shorts",
+       "Lok Sabha में 543 से 850 सीटें? महिला आरक्षण कब मिलेगा? #Shorts"
+      ]
+     },
+     {
+      "h": "Description",
+      "type": "text",
+      "max": 5000,
+      "text": "December में संविधान बदलने वाला bill क़ानून बना: पक्ष में 363 vote, ख़िलाफ़ 166। Lok Sabha की सीटें 543 से 850 तक हो सकती हैं, और एक-तिहाई महिलाओं के लिए होंगी। पर कब? Delimitation पूरा होने के बाद। दक्षिण के राज्यों को डर है कि उनकी आवाज़ घट जाएगी। Amit Shah ने भरोसा दिया है कि ऐसा नहीं होगा।\n\nपूरा video: [पूरे video का YouTube link]\n\n850 सांसद बैठेंगे तो सवाल बढ़ेंगे, या सिर्फ़ canteen का bill? 👇\n\nVideo साभार: India Today / Sansad TV\n“सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n\nस्रोत: https://www.nationalheraldindia.com/politics/parliament-passes-delimitation-bill-after-marathon-debate-177-vote-in-favour\n\nCockroachBiceps · संवाद से समाधान तक\n#Rewind2026 #HindiNews #Shorts"
+     },
+     {
+      "h": "Tags",
+      "type": "tags",
+      "max": 500,
+      "items": [
+       "rewind 2026",
+       "hindi news",
+       "shorts",
+       "cockroach biceps",
+       "delimitation bill",
+       "850 seats lok sabha",
+       "mahila aarakshan",
+       "women reservation",
+       "amit shah",
+       "kharge"
+      ]
+     },
+     {
+      "h": "Pinned comment",
+      "type": "text",
+      "max": 500,
+      "text": "850 सांसद बैठेंगे तो सवाल बढ़ेंगे, या सिर्फ़ canteen का bill? 👇\nपूरे साल का हिसाब CockroachBiceps channel पर देखें।"
+     }
+    ]
+   },
+   {
+    "name": "Facebook",
+    "color": "#1877f2",
+    "sub": "Video या Reel post के साथ।",
+    "fields": [
+     {
+      "h": "Post text",
+      "type": "text",
+      "max": 2200,
+      "text": "850 सांसद: सवाल बढ़ेंगे या canteen का bill? | Delimitation\n\nDecember में संविधान बदलने वाला bill क़ानून बना: पक्ष में 363 vote, ख़िलाफ़ 166। Lok Sabha की सीटें 543 से 850 तक हो सकती हैं, और एक-तिहाई महिलाओं के लिए होंगी। पर कब? Delimitation पूरा होने के बाद। दक्षिण के राज्यों को डर है कि उनकी आवाज़ घट जाएगी। Amit Shah ने भरोसा दिया है कि ऐसा नहीं होगा।\n\nपूरा video देखने के लिए CockroachBiceps channel देखें।\n\n850 सांसद बैठेंगे तो सवाल बढ़ेंगे, या सिर्फ़ canteen का bill? 👇\n\nVideo साभार: India Today / Sansad TV\n“सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n#Rewind2026 #HindiNews #CockroachBiceps"
+     }
+    ]
+   },
+   {
+    "name": "Instagram",
+    "color": "#c13584",
+    "sub": "Caption 2,200 characters तक, hashtags 3–5।",
+    "fields": [
+     {
+      "h": "Reel title",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "850 सांसद: क्या बढ़ेगा?"
+      ]
+     },
+     {
+      "h": "Caption",
+      "type": "text",
+      "max": 2200,
+      "text": "December में संविधान बदलने वाला bill क़ानून बना: पक्ष में 363 vote, ख़िलाफ़ 166। Lok Sabha की सीटें 543 से 850 तक हो सकती हैं, और एक-तिहाई महिलाओं के लिए होंगी। पर कब? Delimitation पूरा होने के बाद। दक्षिण के राज्यों को डर है कि उनकी आवाज़ घट जाएगी। Amit Shah ने भरोसा दिया है कि ऐसा नहीं होगा।\n\nपूरा video CockroachBiceps YouTube channel पर देखें (link bio में)।\n\n850 सांसद बैठेंगे तो सवाल बढ़ेंगे, या सिर्फ़ canteen का bill? 👇\n\nVideo साभार: India Today / Sansad TV\n“सांकेतिक दृश्य · AI” लिखे दृश्य AI से बने हैं।\n#rewind2026 #hindinews #cockroachbiceps"
+     },
+     {
+      "h": "Cover text (Reel grid)",
+      "type": "opts",
+      "max": 60,
+      "items": [
+       "सवाल या canteen का bill?"
+      ]
+     },
+     {
+      "h": "Story sticker / Poll",
+      "type": "opts",
+      "max": 100,
+      "items": [
+       "850 सांसद से क्या बढ़ेगा? सवाल / canteen का bill"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+];
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+let store=[];const put=t=>{store.push(t);return store.length-1};
+const len=t=>[...t].length;
+const cnt=(n,max)=>`<span class="cnt${n>max?' over':''}">${n} / ${max}</span>`;
+const field=f=>{
+ if(f.type==='opts')return `<div class="f"><div class="fh"><h3>${esc(f.h)}</h3></div>${f.items.map(t=>`<div class="opt"><p class="txt">${esc(t)}</p><button type="button" data-i="${put(t)}">Copy</button></div><div class="fh" style="justify-content:flex-end;margin:-4px 0 8px">${cnt(len(t),f.max)}</div>`).join('')}</div>`;
+ if(f.type==='tags'){const all=f.items.join(', ');return `<div class="f"><div class="fh"><h3>${esc(f.h)}</h3>${cnt(len(all),f.max)}</div><div class="tags">${f.items.map(t=>`<span>${esc(t)}</span>`).join('')}</div><button type="button" class="full" data-i="${put(all)}">Copy all tags</button></div>`}
+ return `<div class="f"><div class="fh"><h3>${esc(f.h)}</h3>${cnt(len(f.text),f.max)}</div><p class="txt">${esc(f.text)}</p><button type="button" class="full" data-i="${put(f.text)}">Copy</button></div>`};
+const $=i=>document.getElementById(i);
+const show=id=>{const it=ITEMS.find(x=>x.id===id)||ITEMS[0];store=[];
+ $('pick').innerHTML=ITEMS.map(x=>`<button type="button" data-id="${x.id}" aria-pressed="${x===it}">${esc(x.tab)}</button>`).join('');
+ $('when').innerHTML=`<b>${esc(it.name)}</b><br>कब: ${esc(it.when)}`;
+ $('thumbs').innerHTML=it.thumbs.map(t=>`<figure class="${t.v?'v':'h'}"><img src="${t.src}" alt="${esc(t.cap)}"><figcaption><b>${esc(t.cap)}</b><span>${t.size}</span></figcaption></figure>`).join('');
+ $('cols').innerHTML=it.k.map(p=>`<div class="plat"><h2><span class="dot" style="background:${p.color}"></span>${esc(p.name)}</h2><p>${esc(p.sub)}</p>${p.fields.map(field).join('')}</div>`).join('')};
+$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(b.dataset.id);try{history.replaceState(null,'','#'+b.dataset.id)}catch(_){}});
+const oldCopy=text=>{const t=document.createElement('textarea');t.value=text;t.readOnly=true;t.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';document.body.appendChild(t);t.focus({preventScroll:true});t.select();t.setSelectionRange(0,text.length);let ok=false;try{ok=document.execCommand('copy')}catch(_){}t.remove();return ok};
+$('cols').addEventListener('click',async e=>{const b=e.target.closest('button[data-i]');if(!b||b.dataset.busy)return;const label=b.textContent,text=store[+b.dataset.i];b.dataset.busy=1;
+ let ok=oldCopy(text);b.focus({preventScroll:true});if(!ok)try{await navigator.clipboard.writeText(text);ok=true}catch(_){}
+ b.textContent=ok?'✓ Copied':'Copy नहीं हुआ, text दबाकर चुनें';b.classList.toggle('done',ok);
+ setTimeout(()=>{b.textContent=label;b.classList.remove('done');delete b.dataset.busy},1600)});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));show(location.hash.slice(1));
+}
+</script></body></html>
