@@ -81,7 +81,7 @@ for c_ in CLP: c_['a']=any(q['f1']==c_['f0'] for q in CLP); c_['b']=any(q['f0']=
 TAGS=dict(ai='सांकेतिक दृश्य · AI',st='सांकेतिक दृश्य')
 class Rd:
     def __init__(s,c,g):
-        n=c['f1']-c['f0']+30; s.g=g; s.p=sp.Popen(['ffmpeg','-nostdin','-v','error','-ss',f"{c['ss']+(g-c['f0'])/F*c['v']:.3f}",'-i',c['f'],'-vf',(c['k'].split(':')[1]+',' if ':' in c['k'] else '')+f"setpts=(PTS-STARTPTS)/{c['v']},"+('minterpolate=fps=30:mi_mode=blend,' if c['v']!=1 else 'fps=30,')+"scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,unsharp=5:5:.45,tpad=stop_mode=clone:stop_duration=6",'-frames:v',str(n),'-f','rawvideo','-pix_fmt','rgb24','-'],stdout=sp.PIPE,bufsize=1<<24)
+        n=c['f1']-c['f0']+30; s.g=g; s.p=sp.Popen(['ffmpeg','-nostdin','-v','error','-ss',f"{c['ss']+(g-c['f0'])/F*c['v']:.3f}",'-i',c['f'],'-vf',(c['k'].split(':',1)[1]+',' if ':' in c['k'] else '')+f"setpts=(PTS-STARTPTS)/{c['v']},"+('minterpolate=fps=30:mi_mode=blend,' if c['v']!=1 else 'fps=30,')+"scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,unsharp=5:5:.45,tpad=stop_mode=clone:stop_duration=6",'-frames:v',str(n),'-f','rawvideo','-pix_fmt','rgb24','-'],stdout=sp.PIPE,bufsize=1<<24)
     def get(s): b=s.p.stdout.read(1920*1080*3); return np.frombuffer(b,np.uint8).reshape(1080,1920,3)
 yy_=np.mgrid[0:1080,0:1920][0].astype(np.float32); SHD=(1-.62*np.clip((yy_-560)/520,0,1)**1.3)[...,None].astype(np.float32); SHD*=(1-.35*np.clip((190-yy_)/190,0,1))[...,None]
 def tagpos(k):

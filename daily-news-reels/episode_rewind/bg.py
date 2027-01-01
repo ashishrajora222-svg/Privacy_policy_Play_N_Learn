@@ -46,7 +46,7 @@ class Moving:
     def clip(s,f,ss):
         k=(f,ss)
         if k not in s.c:
-            q=sp.run(['ffmpeg','-nostdin','-v','error','-ss',str(ss),'-i',f,'-t','12','-vf','fps=15,scale=480:270:force_original_aspect_ratio=increase,crop=480:270,gblur=sigma=2.1','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout
+            q=sp.run(['ffmpeg','-nostdin','-v','error','-ss',str(ss),'-i',f,'-t','12','-vf',('crop=iw*.87:ih*.87:0:0,' if '/ai/' in f else '')+'fps=15,scale=480:270:force_original_aspect_ratio=increase,crop=480:270,gblur=sigma=2.1','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout
             if len(s.c)>3: s.c.pop(next(iter(s.c)))
             s.c[k]=np.frombuffer(q,np.uint8).reshape(-1,270,480,3)
         return s.c[k]
